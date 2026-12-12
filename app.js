@@ -430,8 +430,33 @@ function updatePageSizeButtons() {
   });
 }
 
+let lockedScrollY = 0;
+let isBodyScrollLocked = false;
+
 function isMobileViewport() {
   return window.innerWidth < 1100;
+}
+
+function syncBodyScrollLock(resetScrollToTop = false) {
+  const leftOpenOnMobile = isMobileViewport() && !document.body.classList.contains("sidebar-collapsed");
+  const rightDrawer = document.getElementById("rightResetDrawer");
+  const rightOpen = Boolean(rightDrawer && rightDrawer.classList.contains("open"));
+  const anyModalOpen = Boolean(document.querySelector(".modal-overlay:not(.hidden)"));
+  const shouldLock = leftOpenOnMobile || rightOpen || anyModalOpen;
+
+  if (shouldLock && !isBodyScrollLocked) {
+    lockedScrollY = window.scrollY || window.pageYOffset || 0;
+    isBodyScrollLocked = true;
+    document.documentElement.classList.add("scroll-locked");
+    document.body.classList.add("scroll-locked");
+    document.body.style.top = `-${lockedScrollY}px`;
+  } else if (!shouldLock && isBodyScrollLocked) {
+    isBodyScrollLocked = false;
+    document.documentElement.classList.remove("scroll-locked");
+    document.body.classList.remove("scroll-locked");
+    document.body.style.top = "";
+    window.scrollTo({ top: resetScrollToTop ? 0 : lockedScrollY, behavior: "instant" });
+  }
 }
 
 function openLeftSidebar() {
@@ -441,9 +466,10 @@ function openLeftSidebar() {
   } else {
     savePref("sidebarCollapsed", false);
   }
+  syncBodyScrollLock(false);
 }
 
-function closeLeftSidebar() {
+function closeLeftSidebar(resetScrollToTop = false) {
   document.body.classList.add("sidebar-collapsed");
   if (!document.getElementById("rightResetDrawer").classList.contains("open")) {
     document.getElementById("drawerBackdrop").classList.add("hidden");
@@ -451,6 +477,7 @@ function closeLeftSidebar() {
   if (!isMobileViewport()) {
     savePref("sidebarCollapsed", true);
   }
+  syncBodyScrollLock(resetScrollToTop);
 }
 
 function toggleLeftSidebar() {
@@ -465,6 +492,7 @@ function openRightResetDrawer() {
   updateResetDrawerCounts();
   document.getElementById("rightResetDrawer").classList.add("open");
   document.getElementById("drawerBackdrop").classList.remove("hidden");
+  syncBodyScrollLock(false);
 }
 
 function closeRightResetDrawer() {
@@ -473,6 +501,7 @@ function closeRightResetDrawer() {
   if (!leftOpenOnMobile) {
     document.getElementById("drawerBackdrop").classList.add("hidden");
   }
+  syncBodyScrollLock(false);
 }
 
 function bindUIEvents() {
@@ -486,10 +515,10 @@ function bindUIEvents() {
   // Sol Çekmece Kontrolleri
   document.getElementById("topbarMenuBtn").addEventListener("click", toggleLeftSidebar);
   document.getElementById("leftEdgeHandle").addEventListener("click", openLeftSidebar);
-  document.getElementById("closeLeftSidebarBtn").addEventListener("click", closeLeftSidebar);
+  document.getElementById("closeLeftSidebarBtn").addEventListener("click", () => closeLeftSidebar(false));
   document.getElementById("brandHomeBtn").addEventListener("click", () => {
+    if (isMobileViewport()) closeLeftSidebar(true);
     switchMode("dashboard");
-    if (isMobileViewport()) closeLeftSidebar();
   });
 
   // Sağ Sıfırlama Çekmecesi Kontrolleri
@@ -537,9 +566,18 @@ function bindUIEvents() {
   document.querySelectorAll("[data-mode]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const targetMode = btn.getAttribute("data-mode");
+      if (isMobileViewport()) closeLeftSidebar(true);
       switchMode(targetMode);
-      if (isMobileViewport()) closeLeftSidebar();
     });
+  });
+
+  // Ekran boyutu değiştiğinde (mobil <-> masaüstü) scroll kilidini ve backdrop'ı eşitle
+  window.addEventListener("resize", () => {
+    const rightOpen = document.getElementById("rightResetDrawer").classList.contains("open");
+    if (!isMobileViewport() && !rightOpen) {
+      document.getElementById("drawerBackdrop").classList.add("hidden");
+    }
+    syncBodyScrollLock(false);
   });
 
   // Ana Menü Hızlı Devam Et
@@ -569,6 +607,7 @@ function bindUIEvents() {
   document.getElementById("courseSelect").addEventListener("change", (e) => {
     currentCourseId = e.target.value;
     currentPage = 1;
+    lockedScrollY = 0;
     currentErrorOrderIds = [];
     populateTestSelector();
     refreshActiveScreen();
@@ -577,6 +616,7 @@ function bindUIEvents() {
   document.getElementById("testSelect").addEventListener("change", (e) => {
     currentTestId = e.target.value;
     currentPage = 1;
+    lockedScrollY = 0;
     currentErrorOrderIds = [];
     refreshActiveScreen();
   });
@@ -2133,10 +2173,12 @@ function openUploadModal() {
   document.getElementById("uploadJsonFile").value = "";
   document.getElementById("uploadJsonTextarea").value = "";
   document.getElementById("uploadModal").classList.remove("hidden");
+  syncBodyScrollLock(false);
 }
 
 function closeUploadModal() {
   document.getElementById("uploadModal").classList.add("hidden");
+  syncBodyScrollLock(false);
 }
 
 async function handleAddNewTest() {
@@ -2211,10 +2253,12 @@ function openAddQuestionModal() {
   document.getElementById("addBulkFile").value = "";
   document.getElementById("addCorrectOpt").value = "A";
   document.getElementById("addQuestionModal").classList.remove("hidden");
+  syncBodyScrollLock(false);
 }
 
 function closeAddQuestionModal() {
   document.getElementById("addQuestionModal").classList.add("hidden");
+  syncBodyScrollLock(false);
 }
 
 function getNextQuestionIdForTest(testObj) {
@@ -2400,10 +2444,12 @@ function openEditQuestionModal(q) {
   document.getElementById("editExplanation").value = q.aciklama || "";
   document.getElementById("deleteEditedQuestionBtn").classList.toggle("hidden", currentMode === "exam");
   document.getElementById("editQuestionModal").classList.remove("hidden");
+  syncBodyScrollLock(false);
 }
 
 function closeEditModal() {
   document.getElementById("editQuestionModal").classList.add("hidden");
+  syncBodyScrollLock(false);
   editingTarget = null;
 }
 
@@ -2465,11 +2511,13 @@ function handleSaveEditedQuestion() {
 function openAndCopyJsonPrompt() {
   document.getElementById("jsonPromptPreview").value = JSON_CONVERTER_PROMPT;
   document.getElementById("promptModal").classList.remove("hidden");
+  syncBodyScrollLock(false);
   copyTextToClipboard(JSON_CONVERTER_PROMPT, "JSON Prompt panoya kopyalandı!");
 }
 
 function closePromptModal() {
   document.getElementById("promptModal").classList.add("hidden");
+  syncBodyScrollLock(false);
 }
 
 function exportDatabaseJS() {
@@ -2539,10 +2587,12 @@ function openSyncModal() {
   updateSyncCodeLabels();
   document.getElementById("syncCodeInput").value = "";
   document.getElementById("syncModal").classList.remove("hidden");
+  syncBodyScrollLock(false);
 }
 
 function closeSyncModal() {
   document.getElementById("syncModal").classList.add("hidden");
+  syncBodyScrollLock(false);
 }
 
 async function handleApplyNewSyncCode() {
@@ -2847,10 +2897,12 @@ function openImportDbModal() {
   preview.innerHTML = "";
   document.getElementById("confirmImportDbBtn").disabled = true;
   document.getElementById("importDbModal").classList.remove("hidden");
+  syncBodyScrollLock(false);
 }
 
 function closeImportDbModal() {
   document.getElementById("importDbModal").classList.add("hidden");
+  syncBodyScrollLock(false);
   pendingImportedDb = null;
 }
 

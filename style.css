@@ -104,6 +104,11 @@ html {
   scroll-behavior: auto;
 }
 
+html.scroll-locked {
+  overflow: hidden !important;
+  overscroll-behavior: none;
+}
+
 body {
   font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   background-color: var(--bg-canvas);
@@ -111,6 +116,15 @@ body {
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+}
+
+body.scroll-locked {
+  position: fixed;
+  left: 0;
+  right: 0;
+  width: 100%;
+  overflow: hidden !important;
+  overscroll-behavior: none;
 }
 
 h1, h2, h3, h4, .brand-name {
@@ -146,6 +160,8 @@ h1, h2, h3, h4, .brand-name {
   display: flex;
   flex-direction: column;
   z-index: 120;
+  height: 100dvh;
+  overscroll-behavior: contain;
   transform: translate3d(0, 0, 0);
   will-change: transform;
   contain: layout style;
@@ -164,6 +180,7 @@ body.sidebar-collapsed .left-sidebar {
   justify-content: space-between;
   border-bottom: 1px solid var(--sb-border);
   flex-shrink: 0;
+  touch-action: none;
 }
 
 .brand-lockup {
@@ -235,6 +252,9 @@ body.sidebar-collapsed .left-sidebar {
 .sidebar-scroll {
   flex: 1;
   overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
   padding: 14px;
   display: flex;
   flex-direction: column;
@@ -539,6 +559,7 @@ body.sidebar-collapsed .left-sidebar {
   padding: 10px 16px;
   border-top: 1px solid var(--sb-border);
   flex-shrink: 0;
+  touch-action: none;
 }
 
 .sync-mini-indicator {
@@ -658,6 +679,8 @@ body.sidebar-collapsed .left-edge-handle {
   background: rgba(8, 15, 22, 0.42);
   z-index: 110;
   opacity: 1;
+  touch-action: none;
+  overscroll-behavior: none;
   transition: opacity 0.18s ease;
 }
 
@@ -673,6 +696,8 @@ body.sidebar-collapsed .left-edge-handle {
   z-index: 130;
   display: flex;
   flex-direction: column;
+  height: 100dvh;
+  overscroll-behavior: contain;
   transform: translate3d(100%, 0, 0);
   will-change: transform;
   contain: layout style;
@@ -690,6 +715,7 @@ body.sidebar-collapsed .left-edge-handle {
   justify-content: space-between;
   align-items: flex-start;
   gap: 10px;
+  touch-action: none;
 }
 
 .right-drawer-header h3 {
@@ -706,6 +732,9 @@ body.sidebar-collapsed .left-edge-handle {
 .right-drawer-body {
   flex: 1;
   overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
   padding: 16px;
   display: flex;
   flex-direction: column;
@@ -1881,6 +1910,9 @@ body.sidebar-collapsed .app-shell {
 .modal-body {
   padding: 18px;
   overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
 }
 
 .modal-note {
