@@ -1,20 +1,58 @@
 // ============================================================================
-// GOSS VARDİYA MÜHENDİSLİĞİ ÇALIŞMA VE SINAV MOTORU
-// IndexedDB (Soru/Test Deposu) + LocalStorage (İstatistik ve Hata Borcu)
+// GOSS VARDİYA MÜHENDİSLİĞİ ÇALIŞMA VE SINAV MOTORU v3
+// Base DB (database.js) + Kişiye Özel Patch Katmanı + Firebase Bulut Eşleme
 // ============================================================================
 
-const DB_NAME = "GOSS_QuestionBank_DB_v2";
-const DB_VERSION = 1;
-const STORE_NAME = "courses_store";
+const FIREBASE_URL = "https://goss-sinav-bulut-default-rtdb.firebaseio.com";
 
-let appData = null; // Tüm dersler ve testler
+const LEGACY_IDB_NAME = "GOSS_QuestionBank_DB_v2";
+const LEGACY_IDB_STORE = "courses_store";
+const CUSTOM_DB_KEY = "goss_custom_db_v3";
+const MIGRATION_FLAG_KEY = "goss_legacy_migrated_v3";
+const PREFS_KEY = "goss_ui_prefs_v3";
+const LAST_VISITED_KEY = "goss_last_visited_v3";
+
+const JSON_CONVERTER_PROMPT = `Aşağıdaki GASM / GOSS sınav sorularını eksiksiz şekilde analiz et ve SADECE geçerli bir JSON dizisi olarak çıktı ver (başına veya sonuna açıklama, markdown kodu dışında ek metin yazma).
+
+Kurallar:
+1. Her soruda 5 şık ("A) ...", "B) ...", "C) ...", "D) ...", "E) ...") bulunsun.
+2. "dogru" alanı yalnızca tek büyük harf ("A", "B", "C", "D" veya "E") olsun.
+3. "aciklama" alanına doğru cevabın kısa ve teknik gerekçesini yaz.
+4. Format birebir şu yapıda olsun:
+
+[
+  {
+    "id": 1,
+    "soru": "Soru metni buraya...",
+    "secenekler": [
+      "A) Birinci şık",
+      "B) İkinci şık",
+      "C) Üçüncü şık",
+      "D) Dördüncü şık",
+      "E) Beşinci şık"
+    ],
+    "dogru": "A",
+    "aciklama": "Kısa teknik açıklama..."
+  }
+]
+
+Sorular:
+`;
+
+// Uygulama Durumu
+let appData = null; // INITIAL_DATABASE + customDb birleşimi
+let customDb = createEmptyCustomDb();
 let currentMode = "dashboard"; // 'dashboard' | 'study' | 'exam' | 'errors' | 'stars'
-let currentCourseId = "hukuk";
-let currentTestId = "test_1";
+let currentCourseId = "";
+let currentTestId = "";
 let searchQuery = "";
+let pageSize = 50; // 10 | 50 | 100
+let currentPage = 1;
+let currentErrorOrderIds = []; // Hata havuzu sayfalama sırasında şık basınca sıra bozulmasın diye sabitlenir
 
-// Düzenleme Modalı İçin Geçici Referans
-let editingTarget = null; // { courseId, testId, questionId, uniqueId }
+// Modal Referansları
+let editingTarget = null;
+let addQuestionTab = "single";
 
 // Deneme Sınavı Durumu
 let activeExam = {
@@ -26,63 +64,219 @@ let activeExam = {
 };
 
 // ============================================================================
-// 1. VERİTABANI (IndexedDB) BAŞLATMA VE SENKRONİZASYON
+// 1. KİŞİYE ÖZEL VERİTABANI (PATCH) VE OTOMATİK ESKİ VERİ MİGRASYONU
 // ============================================================================
-function openIndexedDB() {
-  return new Promise((resolve, reject) => {
-    const req = indexedDB.open(DB_NAME, DB_VERSION);
-    req.onupgradeneeded = (e) => {
-      const db = e.target.result;
-      if (!db.objectStoreNames.contains(STORE_NAME)) {
-        db.createObjectStore(STORE_NAME, { keyPath: "id" });
-      }
-    };
-    req.onsuccess = (e) => resolve(e.target.result);
-    req.onerror = (e) => reject(e.target.error);
-  });
+function createEmptyCustomDb() {
+  return {
+    updatedAt: 0,
+    addedCourses: [],    // [ { id, name, examQuestionCount, examDurationMinutes, passScore, tests: [] } ]
+    addedTests: {},      // courseId -> [ { id, name, questions: [...] } ]
+    deletedTestIds: {},  // courseId -> [ testId, ... ]
+    addedQuestions: {},  // testId -> [ { id, soru, secenekler, dogru, aciklama } ]
+    deletedQuestions: {},// testId -> [ questionId, ... ]
+    editedQuestions: {}  // `${testId}_${questionId}` -> { soru, secenekler, dogru, aciklama }
+  };
 }
 
-async function loadDatabase() {
-  try {
-    const db = await openIndexedDB();
-    return new Promise((resolve) => {
-      const tx = db.transaction(STORE_NAME, "readonly");
-      const store = tx.objectStore(STORE_NAME);
-      const getReq = store.get("main_db");
-      getReq.onsuccess = async () => {
-        if (getReq.result && getReq.result.data) {
-          resolve(getReq.result.data);
-        } else {
-          // İlk açılışta database.js içindeki başlangıç verisini yükle
-          const initial = JSON.parse(JSON.stringify(window.INITIAL_DATABASE));
-          await saveDatabase(initial);
-          resolve(initial);
-        }
-      };
-      getReq.onerror = () => resolve(JSON.parse(JSON.stringify(window.INITIAL_DATABASE)));
-    });
-  } catch (err) {
-    return JSON.parse(JSON.stringify(window.INITIAL_DATABASE));
-  }
+function normalizeCustomDb(raw) {
+  const base = createEmptyCustomDb();
+  if (!raw || typeof raw !== "object") return base;
+  return {
+    updatedAt: Number(raw.updatedAt || 0),
+    addedCourses: Array.isArray(raw.addedCourses) ? raw.addedCourses : [],
+    addedTests: raw.addedTests && typeof raw.addedTests === "object" ? raw.addedTests : {},
+    deletedTestIds: raw.deletedTestIds && typeof raw.deletedTestIds === "object" ? raw.deletedTestIds : {},
+    addedQuestions: raw.addedQuestions && typeof raw.addedQuestions === "object" ? raw.addedQuestions : {},
+    deletedQuestions: raw.deletedQuestions && typeof raw.deletedQuestions === "object" ? raw.deletedQuestions : {},
+    editedQuestions: raw.editedQuestions && typeof raw.editedQuestions === "object" ? raw.editedQuestions : {}
+  };
 }
 
-async function saveDatabase(dataObj) {
-  appData = dataObj;
+function loadLocalCustomDb() {
   try {
-    const db = await openIndexedDB();
-    return new Promise((resolve) => {
-      const tx = db.transaction(STORE_NAME, "readwrite");
-      const store = tx.objectStore(STORE_NAME);
-      store.put({ id: "main_db", data: dataObj });
-      tx.oncomplete = () => resolve();
-    });
+    const raw = localStorage.getItem(CUSTOM_DB_KEY);
+    customDb = raw ? normalizeCustomDb(JSON.parse(raw)) : createEmptyCustomDb();
   } catch (e) {
-    console.error("Veritabanı kayıt hatası:", e);
+    customDb = createEmptyCustomDb();
+  }
+}
+
+function saveLocalCustomDb(syncToCloud = true) {
+  customDb.updatedAt = Date.now();
+  localStorage.setItem(CUSTOM_DB_KEY, JSON.stringify(customDb));
+  buildEffectiveDatabase();
+  if (syncToCloud) {
+    pushCustomDbToCloud();
+  }
+}
+
+// Eski IndexedDB (v2) içinde yerel olarak eklenmiş Test 5 vb. testleri tek seferlik kurtarır
+async function migrateLegacyIndexedDbIfNeeded() {
+  if (localStorage.getItem(MIGRATION_FLAG_KEY) === "true") return false;
+
+  try {
+    const legacyData = await new Promise((resolve) => {
+      if (!window.indexedDB) return resolve(null);
+      const req = indexedDB.open(LEGACY_IDB_NAME, 1);
+      req.onupgradeneeded = () => {
+        // Yeni boş DB oluşturuyorsak eski veri yoktur
+      };
+      req.onsuccess = (e) => {
+        const db = e.target.result;
+        if (!db.objectStoreNames.contains(LEGACY_IDB_STORE)) {
+          db.close();
+          return resolve(null);
+        }
+        const tx = db.transaction(LEGACY_IDB_STORE, "readonly");
+        const store = tx.objectStore(LEGACY_IDB_STORE);
+        const getReq = store.get("main_db");
+        getReq.onsuccess = () => {
+          const val = getReq.result && getReq.result.data ? getReq.result.data : null;
+          db.close();
+          resolve(val);
+        };
+        getReq.onerror = () => {
+          db.close();
+          resolve(null);
+        };
+      };
+      req.onerror = () => resolve(null);
+    });
+
+    localStorage.setItem(MIGRATION_FLAG_KEY, "true");
+    if (!legacyData || !Array.isArray(legacyData.courses)) return false;
+
+    const baseDb = window.INITIAL_DATABASE || { courses: [] };
+    let migratedCount = 0;
+
+    legacyData.courses.forEach((legacyCourse) => {
+      const baseCourse = baseDb.courses.find((c) => c.id === legacyCourse.id);
+      if (!baseCourse) return;
+      const baseTestMap = new Map(baseCourse.tests.map((t) => [t.id, t]));
+
+      (legacyCourse.tests || []).forEach((legacyTest) => {
+        const baseTest = baseTestMap.get(legacyTest.id);
+        if (!baseTest) {
+          // Kullanıcının PC'de eklediği ekstra test (Örn: Test 5)
+          if (!customDb.addedTests[legacyCourse.id]) customDb.addedTests[legacyCourse.id] = [];
+          if (!customDb.addedTests[legacyCourse.id].some((t) => t.id === legacyTest.id)) {
+            customDb.addedTests[legacyCourse.id].push(legacyTest);
+            migratedCount++;
+          }
+        } else {
+          // Mevcut test içindeki soru düzenlemeleri veya eklenen sorular
+          const baseQMap = new Map(baseTest.questions.map((q) => [String(q.id), q]));
+          (legacyTest.questions || []).forEach((lq) => {
+            const bq = baseQMap.get(String(lq.id));
+            if (!bq) {
+              if (!customDb.addedQuestions[legacyTest.id]) customDb.addedQuestions[legacyTest.id] = [];
+              if (!customDb.addedQuestions[legacyTest.id].some((x) => String(x.id) === String(lq.id))) {
+                customDb.addedQuestions[legacyTest.id].push(lq);
+                migratedCount++;
+              }
+            } else if (
+              lq.soru !== bq.soru ||
+              lq.dogru !== bq.dogru ||
+              lq.aciklama !== bq.aciklama ||
+              JSON.stringify(lq.secenekler) !== JSON.stringify(bq.secenekler)
+            ) {
+              const uid = `${legacyTest.id}_${lq.id}`;
+              customDb.editedQuestions[uid] = {
+                soru: lq.soru,
+                secenekler: lq.secenekler,
+                dogru: lq.dogru,
+                aciklama: lq.aciklama
+              };
+              migratedCount++;
+            }
+          });
+        }
+      });
+    });
+
+    if (migratedCount > 0) {
+      saveLocalCustomDb(true);
+      showToast(`Önceki sürümde eklediğin ${migratedCount} test/düzenleme buluta aktarıldı!`, "success");
+      return true;
+    }
+  } catch (err) {
+    console.warn("Eski veri kontrolü atlandı:", err);
+  }
+  return false;
+}
+
+const DEFAULT_COURSES_FALLBACK = [
+  { id: "hukuk", name: "Deniz Hukuku ve Uluslararası Sözleşmeler", examQuestionCount: 20, examDurationMinutes: 40, passScore: 70, tests: [] },
+  { id: "ana_makine", name: "Ana Makine Bakım ve Operasyon", examQuestionCount: 20, examDurationMinutes: 50, passScore: 70, tests: [] },
+  { id: "yardimci_makine", name: "Yardımcı Makine Bakım ve Operasyon", examQuestionCount: 20, examDurationMinutes: 40, passScore: 70, tests: [] },
+  { id: "ingilizce", name: "Denizcilik İngilizcesi", examQuestionCount: 20, examDurationMinutes: 40, passScore: 70, tests: [] }
+];
+
+// INITIAL_DATABASE + customDb birleştirerek her zaman taze etkin veritabanı kurar
+function buildEffectiveDatabase() {
+  const hasBaseDb = Boolean(window.INITIAL_DATABASE && Array.isArray(window.INITIAL_DATABASE.courses) && window.INITIAL_DATABASE.courses.length > 0);
+  const baseClone = hasBaseDb
+    ? JSON.parse(JSON.stringify(window.INITIAL_DATABASE))
+    : { courses: JSON.parse(JSON.stringify(DEFAULT_COURSES_FALLBACK)) };
+
+  // Kişisel olarak yüklenen ekstra dersler varsa ekle
+  (customDb.addedCourses || []).forEach((extraCourse) => {
+    if (extraCourse && extraCourse.id && !baseClone.courses.some((c) => c.id === extraCourse.id)) {
+      baseClone.courses.push(JSON.parse(JSON.stringify(extraCourse)));
+    }
+  });
+
+  baseClone.courses.forEach((course) => {
+    // Güncel GOSS sınav kuralı: Her ders 20 soru; Ana Makine 50 dk, diğerleri 40 dk
+    course.examQuestionCount = 20;
+    course.examDurationMinutes = course.id === "ana_makine" ? 50 : 40;
+    course.passScore = 70;
+    const deletedTests = new Set(customDb.deletedTestIds[course.id] || []);
+    course.tests = (course.tests || []).filter((t) => !deletedTests.has(t.id));
+
+    // Kişinin eklediği testleri ekle
+    const extraTests = customDb.addedTests[course.id] || [];
+    extraTests.forEach((et) => {
+      if (!deletedTests.has(et.id) && !course.tests.some((t) => t.id === et.id)) {
+        course.tests.push(JSON.parse(JSON.stringify(et)));
+      }
+    });
+
+    // Her test için soru ekleme, silme ve düzenlemeleri uygula
+    course.tests.forEach((testObj) => {
+      const deletedQs = new Set((customDb.deletedQuestions[testObj.id] || []).map(String));
+      testObj.questions = (testObj.questions || []).filter((q) => !deletedQs.has(String(q.id)));
+
+      const addedQs = customDb.addedQuestions[testObj.id] || [];
+      addedQs.forEach((aq) => {
+        if (!deletedQs.has(String(aq.id)) && !testObj.questions.some((q) => String(q.id) === String(aq.id))) {
+          testObj.questions.push(JSON.parse(JSON.stringify(aq)));
+        }
+      });
+
+      testObj.questions.forEach((q) => {
+        const uid = `${testObj.id}_${q.id}`;
+        const edit = customDb.editedQuestions[uid];
+        if (edit) {
+          q.soru = edit.soru;
+          q.secenekler = edit.secenekler;
+          q.dogru = edit.dogru;
+          q.aciklama = edit.aciklama;
+        }
+      });
+    });
+  });
+
+  appData = baseClone;
+
+  // Geçerli ders ve test seçimini koru / doğrula
+  if (!appData.courses.some((c) => c.id === currentCourseId)) {
+    currentCourseId = appData.courses.length > 0 ? appData.courses[0].id : "";
   }
 }
 
 // ============================================================================
-// 2. KULLANICI İSTATİSTİKLERİ VE HATA BORCU (localStorage)
+// 2. KULLANICI İSTATİSTİKLERİ, TERCİHLER VE SON KALINAN SORU
 // ============================================================================
 function getCourseStateKey(courseId) {
   return `goss_state_v2_${courseId}`;
@@ -91,80 +285,299 @@ function getCourseStateKey(courseId) {
 function loadCourseState(courseId) {
   const raw = localStorage.getItem(getCourseStateKey(courseId));
   if (!raw) {
-    return {
-      answers: {},     // uniqueId -> "A" | "B" ...
-      status: {},      // uniqueId -> "correct" | "wrong" | "revealed"
-      errorCounts: {}, // uniqueId -> 1..5 (Hata havuzu tekrar borcu)
-      stars: []        // [uniqueId, ...]
-    };
+    return { answers: {}, status: {}, errorCounts: {}, stars: [] };
   }
-  const parsed = JSON.parse(raw);
-  parsed.answers = parsed.answers || {};
-  parsed.status = parsed.status || {};
-  parsed.errorCounts = parsed.errorCounts || {};
-  parsed.stars = parsed.stars || [];
-  return parsed;
+  try {
+    const parsed = JSON.parse(raw);
+    return {
+      answers: parsed.answers && typeof parsed.answers === "object" ? parsed.answers : {},
+      status: parsed.status && typeof parsed.status === "object" ? parsed.status : {},
+      errorCounts: parsed.errorCounts && typeof parsed.errorCounts === "object" ? parsed.errorCounts : {},
+      stars: Array.isArray(parsed.stars) ? parsed.stars : []
+    };
+  } catch (e) {
+    return { answers: {}, status: {}, errorCounts: {}, stars: [] };
+  }
 }
 
 function saveCourseState(courseId, stateObj) {
   localStorage.setItem(getCourseStateKey(courseId), JSON.stringify(stateObj));
-  pushToCloud(); // Her soru çözüldüğünde otomatik buluta yedekler
+  pushProgressToCloud();
 }
 
 function loadExamHistory() {
-  const raw = localStorage.getItem("goss_exam_history_v2");
-  return raw ? JSON.parse(raw) : [];
+  try {
+    const raw = localStorage.getItem("goss_exam_history_v2");
+    return raw ? JSON.parse(raw) : [];
+  } catch (e) {
+    return [];
+  }
 }
 
 function saveExamHistory(list) {
   localStorage.setItem("goss_exam_history_v2", JSON.stringify(list));
-  pushToCloud(); // Her soru çözüldüğünde otomatik buluta yedekler
+  pushProgressToCloud();
+}
+
+function loadLastVisitedMap() {
+  try {
+    const raw = localStorage.getItem(LAST_VISITED_KEY);
+    return raw ? JSON.parse(raw) : {};
+  } catch (e) {
+    return {};
+  }
+}
+
+function getLastVisitedScopeKey() {
+  return `${currentCourseId}__${currentMode}__${currentTestId}`;
+}
+
+function recordLastVisited(uniqueId, questionNumber) {
+  const map = loadLastVisitedMap();
+  const pool = getFilteredQuestionPool();
+  const idx = pool.findIndex((item) => item.uniqueId === uniqueId);
+  const nextItem = idx >= 0 && idx + 1 < pool.length ? pool[idx + 1] : null;
+
+  const payload = {
+    uniqueId,
+    questionNumber,
+    poolIndex: idx >= 0 ? idx : 0,
+    nextUniqueId: nextItem ? nextItem.uniqueId : null,
+    nextQuestionNumber: nextItem ? nextItem.id : null,
+    timestamp: Date.now()
+  };
+  map[getLastVisitedScopeKey()] = payload;
+  // Ayrıca son genel çalışma bilgisini tut (Ana Menü "Devam Et" butonu için)
+  map.__globalLast = {
+    courseId: currentCourseId,
+    testId: currentTestId,
+    mode: currentMode === "dashboard" || currentMode === "exam" ? "study" : currentMode,
+    uniqueId,
+    questionNumber,
+    timestamp: Date.now()
+  };
+  localStorage.setItem(LAST_VISITED_KEY, JSON.stringify(map));
+  updateGoToLastButtonState();
+}
+
+function loadPrefs() {
+  try {
+    const raw = localStorage.getItem(PREFS_KEY);
+    return raw ? JSON.parse(raw) : {};
+  } catch (e) {
+    return {};
+  }
+}
+
+function savePref(key, value) {
+  const prefs = loadPrefs();
+  prefs[key] = value;
+  localStorage.setItem(PREFS_KEY, JSON.stringify(prefs));
 }
 
 // ============================================================================
 // 3. UYGULAMA BAŞLATICI
 // ============================================================================
 document.addEventListener("DOMContentLoaded", async () => {
-  appData = await loadDatabase();
-  await initCloudSync(); // Açılışta buluttaki son kayıtları çeker
+  applyInitialThemeAndLayout();
+  loadLocalCustomDb();
+  buildEffectiveDatabase();
+
   bindUIEvents();
   populateCourseSelectors();
   switchMode("dashboard");
+
+  if (!window.INITIAL_DATABASE || !Array.isArray(window.INITIAL_DATABASE.courses) || window.INITIAL_DATABASE.courses.length === 0) {
+    showToast("Uyarı: database.js dosyası bu klasörde bulunamadı. Soruların görünmesi için database.js dosyasını index.html yanına koyun.", "warn");
+  }
+
+  // Eski yerel testleri kurtar ve bulut ile eşitle
+  await migrateLegacyIndexedDbIfNeeded();
+  await initCloudSync();
 });
 
+function applyInitialThemeAndLayout() {
+  const prefs = loadPrefs();
+
+  // Tema (Varsayılan Konsept 3: Açık okuma alanı + koyu sol çekmece)
+  if (prefs.theme === "dark") {
+    document.body.classList.add("dark-mode");
+  }
+  updateThemeIcons();
+
+  // Sayfa başına soru sayısı
+  if ([10, 50, 100].includes(Number(prefs.pageSize))) {
+    pageSize = Number(prefs.pageSize);
+  }
+  updatePageSizeButtons();
+
+  // Sol çekmece: Mobilde (<1100px) daima kapalı başlar; masaüstünde tercihi hatırlar
+  const isMobile = window.innerWidth < 1100;
+  if (isMobile || prefs.sidebarCollapsed === true) {
+    document.body.classList.add("sidebar-collapsed");
+  }
+}
+
+function updateThemeIcons() {
+  const isDark = document.body.classList.contains("dark-mode");
+  document.getElementById("themeIconMoon").classList.toggle("hidden", isDark);
+  document.getElementById("themeIconSun").classList.toggle("hidden", !isDark);
+}
+
+function updatePageSizeButtons() {
+  document.querySelectorAll(".seg-btn").forEach((btn) => {
+    btn.classList.toggle("active", Number(btn.getAttribute("data-pagesize")) === pageSize);
+  });
+}
+
+function isMobileViewport() {
+  return window.innerWidth < 1100;
+}
+
+function openLeftSidebar() {
+  document.body.classList.remove("sidebar-collapsed");
+  if (isMobileViewport()) {
+    document.getElementById("drawerBackdrop").classList.remove("hidden");
+  } else {
+    savePref("sidebarCollapsed", false);
+  }
+}
+
+function closeLeftSidebar() {
+  document.body.classList.add("sidebar-collapsed");
+  if (!document.getElementById("rightResetDrawer").classList.contains("open")) {
+    document.getElementById("drawerBackdrop").classList.add("hidden");
+  }
+  if (!isMobileViewport()) {
+    savePref("sidebarCollapsed", true);
+  }
+}
+
+function toggleLeftSidebar() {
+  if (document.body.classList.contains("sidebar-collapsed")) {
+    openLeftSidebar();
+  } else {
+    closeLeftSidebar();
+  }
+}
+
+function openRightResetDrawer() {
+  updateResetDrawerCounts();
+  document.getElementById("rightResetDrawer").classList.add("open");
+  document.getElementById("drawerBackdrop").classList.remove("hidden");
+}
+
+function closeRightResetDrawer() {
+  document.getElementById("rightResetDrawer").classList.remove("open");
+  const leftOpenOnMobile = isMobileViewport() && !document.body.classList.contains("sidebar-collapsed");
+  if (!leftOpenOnMobile) {
+    document.getElementById("drawerBackdrop").classList.add("hidden");
+  }
+}
+
 function bindUIEvents() {
-  // Tema Değiştir
+  // Tema Değiştir (Tek, temiz buton)
   document.getElementById("themeToggleBtn").addEventListener("click", () => {
-    document.body.classList.toggle("dark-mode");
+    const isDark = document.body.classList.toggle("dark-mode");
+    savePref("theme", isDark ? "dark" : "light");
+    updateThemeIcons();
   });
 
-  // Sıfırlama Açılır Menüsü Tıklama Kontrolü
-  const resetBtn = document.getElementById("resetMenuBtn");
-  const resetMenu = document.getElementById("resetDropdownMenu");
-  resetBtn.addEventListener("click", (e) => {
-    e.stopPropagation();
-    resetMenu.classList.toggle("show");
+  // Sol Çekmece Kontrolleri
+  document.getElementById("topbarMenuBtn").addEventListener("click", toggleLeftSidebar);
+  document.getElementById("leftEdgeHandle").addEventListener("click", openLeftSidebar);
+  document.getElementById("closeLeftSidebarBtn").addEventListener("click", closeLeftSidebar);
+  document.getElementById("brandHomeBtn").addEventListener("click", () => {
+    switchMode("dashboard");
+    if (isMobileViewport()) closeLeftSidebar();
   });
-  document.addEventListener("click", () => resetMenu.classList.remove("show"));
 
-  // Navigasyon Mod Butonları
-  document.querySelectorAll(".nav-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const targetMode = btn.getAttribute("data-mode");
-      switchMode(targetMode);
+  // Sağ Sıfırlama Çekmecesi Kontrolleri
+  document.getElementById("rightEdgeHandle").addEventListener("click", openRightResetDrawer);
+  document.getElementById("openRightDrawerTopBtn").addEventListener("click", openRightResetDrawer);
+  document.getElementById("closeRightDrawerBtn").addEventListener("click", closeRightResetDrawer);
+
+  // Backdrop Tıklama
+  document.getElementById("drawerBackdrop").addEventListener("click", () => {
+    closeRightResetDrawer();
+    if (isMobileViewport()) closeLeftSidebar();
+  });
+
+  // ESC ile çekmece / modal / custom dropdown kapatma
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      closeAllCustomSelects();
+      closeRightResetDrawer();
+      closeUploadModal();
+      closeAddQuestionModal();
+      closeEditModal();
+      closeSyncModal();
+      closePromptModal();
+      closeImportDbModal();
+    }
+  });
+
+  // Dışarı tıklayınca özel açılır listeleri kapat
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest(".custom-select")) {
+      closeAllCustomSelects();
+    }
+  });
+
+  initCustomSelectTriggers();
+
+  // Akordeon Menü Daralt / Genişlet
+  document.querySelectorAll(".accordion-trigger").forEach((trigger) => {
+    trigger.addEventListener("click", () => {
+      trigger.closest(".nav-accordion").classList.toggle("open");
     });
   });
 
-  // Ders Seçimi Değiştiğinde
+  // Navigasyon Modları
+  document.querySelectorAll("[data-mode]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const targetMode = btn.getAttribute("data-mode");
+      switchMode(targetMode);
+      if (isMobileViewport()) closeLeftSidebar();
+    });
+  });
+
+  // Ana Menü Hızlı Devam Et
+  document.getElementById("quickResumeStudyBtn").addEventListener("click", () => {
+    const map = loadLastVisitedMap();
+    if (map.__globalLast && getCourseById(map.__globalLast.courseId)) {
+      currentCourseId = map.__globalLast.courseId;
+      document.getElementById("courseSelect").value = currentCourseId;
+      syncCustomSelect("courseSelect");
+      switchMode(map.__globalLast.mode || "study");
+      if (map.__globalLast.testId && currentMode === "study") {
+        const course = getCourseById(currentCourseId);
+        if (course && course.tests.some((t) => t.id === map.__globalLast.testId)) {
+          currentTestId = map.__globalLast.testId;
+          document.getElementById("testSelect").value = currentTestId;
+          syncCustomSelect("testSelect");
+          refreshActiveScreen();
+        }
+      }
+      setTimeout(() => jumpToLastQuestion(true), 60);
+    } else {
+      switchMode("study");
+    }
+  });
+
+  // Ders & Test Değişimi
   document.getElementById("courseSelect").addEventListener("change", (e) => {
     currentCourseId = e.target.value;
+    currentPage = 1;
+    currentErrorOrderIds = [];
     populateTestSelector();
     refreshActiveScreen();
   });
 
-  // Test Seçimi Değiştiğinde
   document.getElementById("testSelect").addEventListener("change", (e) => {
     currentTestId = e.target.value;
+    currentPage = 1;
+    currentErrorOrderIds = [];
     refreshActiveScreen();
   });
 
@@ -173,28 +586,90 @@ function bindUIEvents() {
   const clearSearchBtn = document.getElementById("clearSearchBtn");
   searchInput.addEventListener("input", (e) => {
     searchQuery = e.target.value.trim();
+    currentPage = 1;
     clearSearchBtn.classList.toggle("hidden", searchQuery.length === 0);
     renderQuestionListScreen();
   });
   clearSearchBtn.addEventListener("click", () => {
     searchInput.value = "";
     searchQuery = "";
+    currentPage = 1;
     clearSearchBtn.classList.add("hidden");
     renderQuestionListScreen();
   });
 
-  // Sıfırlama Seçenekleri
-  document.getElementById("resetWrongsBtn").addEventListener("click", () => resetByCategory("wrong"));
-  document.getElementById("resetRevealedBtn").addEventListener("click", () => resetByCategory("revealed"));
-  document.getElementById("resetCorrectsBtn").addEventListener("click", () => resetByCategory("correct"));
-  document.getElementById("resetActiveTestBtn").addEventListener("click", () => resetActiveTestOnly());
-  document.getElementById("resetCourseAllBtn").addEventListener("click", () => resetEntireCourse());
+  // Sayfa Boyutu (1-10 / 1-50 / 1-100)
+  document.querySelectorAll(".seg-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      pageSize = Number(btn.getAttribute("data-pagesize"));
+      currentPage = 1;
+      savePref("pageSize", pageSize);
+      updatePageSizeButtons();
+      renderQuestionListScreen();
+    });
+  });
+
+  // Son Kaldığın Soruya Git
+  document.getElementById("goToLastQuestionBtn").addEventListener("click", () => jumpToLastQuestion(false));
+
+  // Yıldızlı Sorular Tepesindeki İşaretleri Sıfırla & Yıldızları Kaldır Butonları
+  document.getElementById("resetStarredTopBtn").addEventListener("click", resetStarredMarksOnly);
+  document.getElementById("clearStarredTopBtn").addEventListener("click", clearScopedStarsOnly);
+  document.getElementById("resetErrorScopeBtn").addEventListener("click", resetActiveErrorScope);
+  document.getElementById("resetCourseToggleBtn").addEventListener("click", () => {
+    document.getElementById("resetCourseAccordion").classList.toggle("open");
+  });
+
+  // Yukarı Çık Butonu
+  const scrollTopBtn = document.getElementById("scrollTopBtn");
+  window.addEventListener("scroll", () => {
+    scrollTopBtn.classList.toggle("hidden", window.scrollY < 280);
+  }, { passive: true });
+  scrollTopBtn.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  // Sağ Çekmece Sıfırlama Butonları (Net ve Hata-Siz)
+  document.getElementById("resetTestWrongsBtn").addEventListener("click", () => resetTestByStatus("wrong"));
+  document.getElementById("resetTestCorrectsBtn").addEventListener("click", () => resetTestByStatus("correct"));
+  document.getElementById("resetTestRevealedBtn").addEventListener("click", () => resetTestByStatus("revealed"));
+  document.getElementById("resetActiveTestBtn").addEventListener("click", resetActiveTestMarksOnly);
+  document.getElementById("resetStarredMarksBtn").addEventListener("click", resetStarredMarksOnly);
+  document.getElementById("clearCourseStarsBtn").addEventListener("click", clearScopedStarsOnly);
+  document.getElementById("resetCourseWrongsBtn").addEventListener("click", resetCourseWrongsOnly);
+  document.getElementById("resetCourseMarksBtn").addEventListener("click", resetCourseMarksKeepStars);
+  document.getElementById("resetCourseAllBtn").addEventListener("click", resetEntireCourseComplete);
+
+  // JSON Prompt Butonları
+  document.getElementById("jsonPromptBtn").addEventListener("click", openAndCopyJsonPrompt);
+  document.getElementById("sidebarJsonPromptBtn").addEventListener("click", () => {
+    if (isMobileViewport()) closeLeftSidebar();
+    openAndCopyJsonPrompt();
+  });
+  document.getElementById("closePromptModalBtn").addEventListener("click", closePromptModal);
+  document.getElementById("closePromptFooterBtn").addEventListener("click", closePromptModal);
+  document.getElementById("copyPromptAgainBtn").addEventListener("click", () => copyTextToClipboard(JSON_CONVERTER_PROMPT, "JSON Prompt panoya kopyalandı!"));
 
   // Yeni Test Ekleme Modalı
   document.getElementById("openUploadModalBtn").addEventListener("click", openUploadModal);
   document.getElementById("closeUploadModalBtn").addEventListener("click", closeUploadModal);
   document.getElementById("cancelUploadBtn").addEventListener("click", closeUploadModal);
   document.getElementById("confirmUploadBtn").addEventListener("click", handleAddNewTest);
+
+  // Mevcut Teste Soru Ekleme Modalı
+  document.getElementById("openAddQuestionModalBtn").addEventListener("click", openAddQuestionModal);
+  document.getElementById("toolbarAddQuestionBtn").addEventListener("click", openAddQuestionModal);
+  document.getElementById("closeAddQuestionModalBtn").addEventListener("click", closeAddQuestionModal);
+  document.getElementById("cancelAddQuestionBtn").addEventListener("click", closeAddQuestionModal);
+  document.getElementById("confirmAddQuestionBtn").addEventListener("click", handleConfirmAddQuestion);
+  document.querySelectorAll(".modal-tab").forEach((tab) => {
+    tab.addEventListener("click", () => {
+      addQuestionTab = tab.getAttribute("data-tab");
+      document.querySelectorAll(".modal-tab").forEach((t) => t.classList.toggle("active", t === tab));
+      document.getElementById("addQSinglePane").classList.toggle("hidden", addQuestionTab !== "single");
+      document.getElementById("addQBulkPane").classList.toggle("hidden", addQuestionTab !== "bulk");
+    });
+  });
 
   // Seçili Testi Silme
   document.getElementById("deleteTestBtn").addEventListener("click", handleDeleteCurrentTest);
@@ -203,48 +678,94 @@ function bindUIEvents() {
   document.getElementById("closeEditModalBtn").addEventListener("click", closeEditModal);
   document.getElementById("cancelEditBtn").addEventListener("click", closeEditModal);
   document.getElementById("saveEditQuestionBtn").addEventListener("click", handleSaveEditedQuestion);
+  document.getElementById("deleteEditedQuestionBtn").addEventListener("click", () => {
+    if (editingTarget) {
+      const target = { ...editingTarget };
+      closeEditModal();
+      handleDeleteSingleQuestion(target.courseId, target.testId, target.questionId);
+    }
+  });
 
-  // Dışa Aktarma (Yedekleme ve Paylaşım)
+  // Dışa Aktarma & Veritabanı Yükleme
   document.getElementById("exportDatabaseBtn").addEventListener("click", exportDatabaseJS);
   document.getElementById("exportCurrentTestBtn").addEventListener("click", exportSelectedTestJSON);
+  document.getElementById("openImportDbModalBtn").addEventListener("click", () => {
+    if (isMobileViewport()) closeLeftSidebar();
+    openImportDbModal();
+  });
+  document.getElementById("closeImportDbModalBtn").addEventListener("click", closeImportDbModal);
+  document.getElementById("cancelImportDbBtn").addEventListener("click", closeImportDbModal);
+  document.getElementById("importDbFile").addEventListener("change", handleImportDbFileSelected);
+  document.getElementById("confirmImportDbBtn").addEventListener("click", handleConfirmImportDb);
 
-  // Deneme Sınavı Kontrolleri
+  // Cihaz Eşleme Modalı
+  document.getElementById("cloudSyncBtn").addEventListener("click", openSyncModal);
+  document.getElementById("sidebarSyncBtn").addEventListener("click", () => {
+    if (isMobileViewport()) closeLeftSidebar();
+    openSyncModal();
+  });
+  document.getElementById("closeSyncModalBtn").addEventListener("click", closeSyncModal);
+  document.getElementById("copySyncCodeBtn").addEventListener("click", () => {
+    copyTextToClipboard(getOrCreateSyncCode(), "Eşleme kodu kopyalandı!");
+  });
+  document.getElementById("applySyncCodeBtn").addEventListener("click", handleApplyNewSyncCode);
+  document.getElementById("forcePullSyncBtn").addEventListener("click", async () => {
+    await pullAllFromCloud(getOrCreateSyncCode(), true);
+    closeSyncModal();
+  });
+  document.getElementById("forcePushSyncBtn").addEventListener("click", async () => {
+    await pushProgressToCloud();
+    await pushCustomDbToCloud();
+    showToast("Bu cihazdaki tüm veriler ve testler buluta yazıldı.", "success");
+    closeSyncModal();
+  });
+
+  // Deneme Sınavı
   document.getElementById("startExamNowBtn").addEventListener("click", startTimedExam);
   document.getElementById("finishExamBtn").addEventListener("click", () => finishTimedExam(false));
   document.getElementById("clearExamHistoryBtn").addEventListener("click", () => {
     if (confirm("Tüm deneme sınavı geçmişi silinsin mi?")) {
       saveExamHistory([]);
       renderDashboard();
+      showToast("Deneme sınavı geçmişi temizlendi.", "success");
     }
   });
 }
 
 // ============================================================================
-// 4. DERS VE TEST SEÇİCİLERİ YÖNETİMİ
+// 4. DERS, TEST SEÇİCİLERİ VE MOD GEÇİŞİ
 // ============================================================================
 function getCourseById(courseId) {
-  return appData.courses.find((c) => c.id === courseId);
+  return (appData && appData.courses || []).find((c) => c.id === courseId);
+}
+
+function getTestById(courseId, testId) {
+  const c = getCourseById(courseId);
+  if (!c) return null;
+  return (c.tests || []).find((t) => t.id === testId) || null;
 }
 
 function populateCourseSelectors() {
   const select = document.getElementById("courseSelect");
-  const uploadCourseSelect = document.getElementById("uploadCourseSelect");
+  const uploadSelect = document.getElementById("uploadCourseSelect");
   select.innerHTML = "";
-  uploadCourseSelect.innerHTML = "";
+  uploadSelect.innerHTML = "";
 
-  appData.courses.forEach((c) => {
-    const opt1 = document.createElement("option");
-    opt1.value = c.id;
-    opt1.textContent = c.name;
-    select.appendChild(opt1);
+  (appData.courses || []).forEach((c) => {
+    const o1 = document.createElement("option");
+    o1.value = c.id;
+    o1.textContent = c.name;
+    select.appendChild(o1);
 
-    const opt2 = document.createElement("option");
-    opt2.value = c.id;
-    opt2.textContent = c.name;
-    uploadCourseSelect.appendChild(opt2);
+    const o2 = document.createElement("option");
+    o2.value = c.id;
+    o2.textContent = c.name;
+    uploadSelect.appendChild(o2);
   });
 
-  select.value = currentCourseId;
+  if (currentCourseId) select.value = currentCourseId;
+  syncCustomSelect("courseSelect");
+  syncCustomSelect("uploadCourseSelect");
   populateTestSelector();
 }
 
@@ -254,11 +775,10 @@ function populateTestSelector() {
   const course = getCourseById(currentCourseId);
   if (!course) return;
 
-  // Hata Havuzu veya Yıldızlı Sorular modunda "Tüm Testleri Birleştir" seçeneği
   if (currentMode === "errors" || currentMode === "stars") {
     const optAll = document.createElement("option");
     optAll.value = "ALL_COMBINED";
-    optAll.textContent = "⚡ Tüm Testlerin Birleşik Havuzu";
+    optAll.textContent = "Tüm Testler (Birleşik Havuz)";
     testSelect.appendChild(optAll);
   }
 
@@ -269,16 +789,19 @@ function populateTestSelector() {
     testSelect.appendChild(opt);
   });
 
+  const validValues = Array.from(testSelect.options).map((o) => o.value);
   if (currentMode === "errors" || currentMode === "stars") {
-    currentTestId = "ALL_COMBINED";
+    if (!validValues.includes(currentTestId)) currentTestId = "ALL_COMBINED";
   } else {
-    currentTestId = course.tests.length > 0 ? course.tests[0].id : "";
+    if (!validValues.includes(currentTestId)) {
+      currentTestId = course.tests.length > 0 ? course.tests[0].id : "";
+    }
   }
   testSelect.value = currentTestId;
+  syncCustomSelect("testSelect");
 }
 
 function switchMode(mode) {
-  // Eğer aktif bir sınav varsa ve çıkılıyorsa uyar
   if (activeExam.timerInterval && mode !== "exam") {
     if (!confirm("Aktif deneme sınavından çıkarsanız sınav iptal olur. Çıkmak istiyor musunuz?")) {
       return;
@@ -288,67 +811,66 @@ function switchMode(mode) {
   }
 
   currentMode = mode;
-  document.querySelectorAll(".nav-btn").forEach((b) => {
-    b.classList.toggle("active", b.getAttribute("data-mode") === mode);
+  currentPage = 1;
+  currentErrorOrderIds = [];
+
+  document.querySelectorAll("[data-mode]").forEach((el) => {
+    el.classList.toggle("active", el.getAttribute("data-mode") === mode);
   });
+
+  // Soru çöz alt modlarından biri seçildiyse akordeonu açık tut
+  if (["study", "exam", "errors", "stars"].includes(mode)) {
+    const solveAcc = document.querySelector('.nav-accordion[data-accordion="solve"]');
+    if (solveAcc) solveAcc.classList.add("open");
+  }
 
   populateTestSelector();
   refreshActiveScreen();
+  window.scrollTo({ top: 0, behavior: "auto" });
 }
 
 function refreshActiveScreen() {
   const dashView = document.getElementById("dashboardView");
   const qView = document.getElementById("questionsView");
   const examView = document.getElementById("examView");
-  const testGroup = document.getElementById("testGroup");
+  const testSelectWrap = document.getElementById("testSelectWrap");
 
   dashView.classList.add("hidden");
   qView.classList.add("hidden");
   examView.classList.add("hidden");
 
-  updateSidebarStats();
+  updateSidebarStatsAndHeader();
+  updateResetDrawerCounts();
+
+  const isExam = currentMode === "exam";
+  document.getElementById("rightEdgeHandle").classList.toggle("hidden", isExam);
+  document.getElementById("openRightDrawerTopBtn").classList.toggle("hidden", isExam);
+  if (isExam) closeRightResetDrawer();
 
   if (currentMode === "dashboard") {
-    testGroup.classList.remove("hidden");
+    testSelectWrap.classList.remove("hidden");
     dashView.classList.remove("hidden");
     renderDashboard();
-  } else if (currentMode === "exam") {
-    testGroup.classList.add("hidden");
+  } else if (isExam) {
+    testSelectWrap.classList.add("hidden");
     examView.classList.remove("hidden");
     renderExamSetup();
   } else {
-    testGroup.classList.remove("hidden");
+    testSelectWrap.classList.remove("hidden");
     qView.classList.remove("hidden");
     renderQuestionListScreen();
   }
 }
 
 // ============================================================================
-// 5. SOL PANEL CANLI İSTATİSTİK HESAPLAMA
+// 5. SOL ÇEKMECE İSTATİSTİK VE ÜST BAR BREADCRUMB GÜNCELLEME
 // ============================================================================
-function updateSidebarStats() {
-  const state = loadCourseState(currentCourseId);
-  const pool = getQuestionsForCurrentSelection();
-  let c = 0, w = 0, r = 0;
-
-  pool.forEach((q) => {
-    const st = state.status[q.uniqueId];
-    if (st === "correct") c++;
-    else if (st === "wrong") w++;
-    else if (st === "revealed") r++;
-  });
-
-  document.getElementById("statCorrect").textContent = c;
-  document.getElementById("statWrong").textContent = w;
-  document.getElementById("statRevealed").textContent = r;
-}
-
-function getQuestionsForCurrentSelection() {
-  const course = getCourseById(currentCourseId);
+function getQuestionsForScope(courseId, testId) {
+  const course = getCourseById(courseId);
   if (!course) return [];
 
-  let list = [];
-  if (currentTestId === "ALL_COMBINED") {
+  const list = [];
+  if (testId === "ALL_COMBINED" || !testId) {
     course.tests.forEach((t) => {
       t.questions.forEach((q) => {
         list.push({
@@ -362,7 +884,7 @@ function getQuestionsForCurrentSelection() {
       });
     });
   } else {
-    const testObj = course.tests.find((t) => t.id === currentTestId);
+    const testObj = course.tests.find((t) => t.id === testId);
     if (testObj) {
       testObj.questions.forEach((q) => {
         list.push({
@@ -379,156 +901,488 @@ function getQuestionsForCurrentSelection() {
   return list;
 }
 
+function updateSidebarStatsAndHeader() {
+  const course = getCourseById(currentCourseId);
+  if (!course) return;
+  const state = loadCourseState(currentCourseId);
+
+  // Seçili havuz istatistikleri
+  const pool = getQuestionsForScope(currentCourseId, currentMode === "dashboard" ? "ALL_COMBINED" : currentTestId);
+  let c = 0, w = 0, r = 0, s = 0;
+  pool.forEach((q) => {
+    const st = state.status[q.uniqueId];
+    if (st === "correct") c++;
+    else if (st === "wrong") w++;
+    else if (st === "revealed") r++;
+    if (state.stars.includes(q.uniqueId)) s++;
+  });
+
+  const total = pool.length;
+  const pct = total > 0 ? Math.round(((c + w) / total) * 100) : 0;
+
+  document.getElementById("sidebarActiveCourse").textContent = course.name;
+  const testObj = getTestById(currentCourseId, currentTestId);
+  document.getElementById("sidebarActiveTest").textContent =
+    currentMode === "dashboard"
+      ? `Tüm Ders (${course.tests.length} Test)`
+      : (currentTestId === "ALL_COMBINED" ? "Tüm Testler (Birleşik)" : (testObj ? testObj.name : "Test Seçilmedi"));
+
+  document.getElementById("sidebarProgressPct").textContent = `%${pct}`;
+  document.getElementById("sidebarProgressBar").style.width = `${pct}%`;
+
+  document.getElementById("statCorrect").textContent = c;
+  document.getElementById("statWrong").textContent = w;
+  document.getElementById("statRevealed").textContent = r;
+  document.getElementById("statStar").textContent = s;
+
+  // Ders genelinde hata & yıldız sayıları (sol menü rozetleri)
+  const fullCoursePool = getQuestionsForScope(currentCourseId, "ALL_COMBINED");
+  let courseWrongs = 0, courseStars = 0;
+  fullCoursePool.forEach((q) => {
+    if (state.status[q.uniqueId] === "wrong") courseWrongs++;
+    if (state.stars.includes(q.uniqueId)) courseStars++;
+  });
+  document.getElementById("navErrorCount").textContent = courseWrongs;
+  document.getElementById("navStarCount").textContent = courseStars;
+
+  // Üst bar breadcrumb
+  const modeNames = {
+    dashboard: "Ana Menü",
+    study: "Serbest Çözüm",
+    exam: "Deneme Sınavı",
+    errors: "Yanlış Sorular",
+    stars: "Yıldızlı Sorular"
+  };
+
+  if (currentMode === "dashboard") {
+    document.getElementById("crumbCourse").textContent = "GOSS";
+    document.getElementById("crumbContext").textContent = "Ana Menü";
+  } else {
+    document.getElementById("crumbCourse").textContent = course.name;
+    const testSuffix = testObj && currentTestId !== "ALL_COMBINED" && currentMode !== "exam" ? ` • ${testObj.name}` : "";
+    document.getElementById("crumbContext").textContent = `${modeNames[currentMode] || ""}${testSuffix}`;
+  }
+}
+
 // ============================================================================
-// 6. GENEL İLERLEME PANELİ (DASHBOARD)
+// 6. ANA MENÜ (DASHBOARD) — SADE KPI + DÜZENLİ TABLOLAR
 // ============================================================================
 function renderDashboard() {
-  const container = document.getElementById("dashboardCards");
-  container.innerHTML = "";
+  const kpiContainer = document.getElementById("dashboardKpis");
+  const tbody = document.getElementById("dashboardCourseTableBody");
+  tbody.innerHTML = "";
 
-  appData.courses.forEach((course) => {
+  let grandTotal = 0;
+  let grandCorrect = 0;
+  let grandWrong = 0;
+
+  (appData.courses || []).forEach((course) => {
     const state = loadCourseState(course.id);
-    let totalQ = 0;
-    let correctCount = 0;
-    let wrongCount = 0;
-    let revealedCount = 0;
+    let totalQ = 0, correct = 0, wrong = 0, starCount = 0;
 
     course.tests.forEach((t) => {
       t.questions.forEach((q) => {
         totalQ++;
         const uid = `${t.id}_${q.id}`;
         const st = state.status[uid];
-        if (st === "correct") correctCount++;
-        else if (st === "wrong") wrongCount++;
-        else if (st === "revealed") revealedCount++;
+        if (st === "correct") correct++;
+        else if (st === "wrong") wrong++;
+        if (state.stars.includes(uid)) starCount++;
       });
     });
 
-    const solvedTotal = correctCount + wrongCount; // Sadece şık işaretlenenler çözüldü sayılır
-    const card = document.createElement("div");
-    card.className = "dash-card";
-    card.innerHTML = `
-      <h4>${course.name}</h4>
-      <div class="dash-stat-line"><span>Toplam Test Sayısı:</span> <strong>${course.tests.length} Test</strong></div>
-      <div class="dash-stat-line"><span>Toplam Soru Havuzu:</span> <strong>${totalQ} Soru</strong></div>
-      <div class="dash-stat-line"><span>Çözülen (İşaretlenen):</span> <strong>${solvedTotal} / ${totalQ}</strong></div>
-      <div class="dash-stat-line"><span style="color:var(--col-correct)">Doğru Çözülen:</span> <strong>${correctCount}</strong></div>
-      <div class="dash-stat-line"><span style="color:var(--col-wrong)">Hata Havuzundaki:</span> <strong>${wrongCount}</strong></div>
-      <div class="dash-stat-line"><span style="color:var(--col-revealed)">Cevabı Gösterilen:</span> <strong>${revealedCount}</strong></div>
-      <div class="dash-stat-line"><span>⭐ Yıldızlı Soru:</span> <strong>${state.stars.length}</strong></div>
+    grandTotal += totalQ;
+    grandCorrect += correct;
+    grandWrong += wrong;
+
+    const solved = correct + wrong;
+    const accuracy = solved > 0 ? Math.round((correct / solved) * 100) : 0;
+
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td class="course-name-cell">${escapeHTML(course.name)}</td>
+      <td class="num-cell">${course.tests.length}</td>
+      <td class="num-cell">${totalQ}</td>
+      <td class="num-cell">${solved} / ${totalQ}</td>
+      <td class="num-cell" style="color:var(--col-correct); font-weight:600;">${correct}</td>
+      <td class="num-cell" style="color:var(--col-wrong); font-weight:600;">${wrong}</td>
+      <td class="num-cell" style="color:var(--col-star); font-weight:600;">${starCount}</td>
+      <td>
+        <div class="rate-bar-inline">
+          <div class="rate-track"><div class="rate-fill" style="width:${accuracy}%"></div></div>
+          <span class="num-cell">%${accuracy}</span>
+        </div>
+      </td>
+      <td>
+        <div class="table-action-group">
+          <button class="tbl-btn primary" data-quick-study="${course.id}">Çalış</button>
+          <button class="tbl-btn" data-quick-errors="${course.id}">Hatalar</button>
+        </div>
+      </td>
     `;
-    container.appendChild(card);
+    tbody.appendChild(tr);
   });
 
+  // Tablo içi hızlı geçiş butonları
+  tbody.querySelectorAll("[data-quick-study]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      currentCourseId = btn.getAttribute("data-quick-study");
+      document.getElementById("courseSelect").value = currentCourseId;
+      syncCustomSelect("courseSelect");
+      switchMode("study");
+    });
+  });
+
+  tbody.querySelectorAll("[data-quick-errors]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      currentCourseId = btn.getAttribute("data-quick-errors");
+      document.getElementById("courseSelect").value = currentCourseId;
+      syncCustomSelect("courseSelect");
+      switchMode("errors");
+    });
+  });
+
+  // Üst KPI Şeridi
+  const grandSolved = grandCorrect + grandWrong;
+  const grandAccuracy = grandSolved > 0 ? Math.round((grandCorrect / grandSolved) * 100) : 0;
+  kpiContainer.innerHTML = `
+    <div class="kpi-tile">
+      <div class="kpi-label">Toplam Soru Havuzu</div>
+      <div class="kpi-value">${grandTotal}</div>
+    </div>
+    <div class="kpi-tile">
+      <div class="kpi-label">Çözülen Soru</div>
+      <div class="kpi-value accent">${grandSolved}</div>
+    </div>
+    <div class="kpi-tile">
+      <div class="kpi-label">Genel Doğruluk</div>
+      <div class="kpi-value correct">%${grandAccuracy}</div>
+    </div>
+    <div class="kpi-tile">
+      <div class="kpi-label">Aktif Hata Havuzu</div>
+      <div class="kpi-value wrong">${grandWrong}</div>
+    </div>
+  `;
+
   // Sınav Geçmişi Tablosu
-  const tbody = document.getElementById("examHistoryBody");
+  const examBody = document.getElementById("examHistoryBody");
   const history = loadExamHistory();
-  tbody.innerHTML = "";
+  examBody.innerHTML = "";
 
   if (history.length === 0) {
-    tbody.innerHTML = `<tr><td colspan="6" class="muted-text" style="text-align:center;">Henüz tamamlanmış deneme sınavı bulunmuyor.</td></tr>`;
+    examBody.innerHTML = `<tr><td colspan="6" class="muted-text" style="text-align:center; padding:20px;">Henüz tamamlanmış deneme sınavı yok.</td></tr>`;
     return;
   }
 
   history.slice().reverse().forEach((item) => {
     const tr = document.createElement("tr");
     tr.innerHTML = `
-      <td>${item.date}</td>
-      <td>${item.courseName}</td>
+      <td class="num-cell">${escapeHTML(item.date)}</td>
+      <td class="course-name-cell">${escapeHTML(item.courseName)}</td>
       <td>${item.examType === "smart" ? "Akıllı (%35 Hata)" : "Standart Karma"}</td>
-      <td>${item.correct} D / ${item.wrong} Y / ${item.empty} B</td>
-      <td><strong>${item.score}</strong></td>
-      <td><span class="${item.passed ? "pass-tag" : "fail-tag"}">${item.passed ? "GEÇTİ" : "KALDI"}</span></td>
+      <td class="num-cell">${item.correct} / ${item.wrong} / ${item.empty}</td>
+      <td class="num-cell"><strong>${item.score}</strong></td>
+      <td><span class="status-badge ${item.passed ? "pass" : "fail"}">${item.passed ? "GEÇTİ" : "KALDI"}</span></td>
     `;
-    tbody.appendChild(tr);
+    examBody.appendChild(tr);
   });
 }
 
 // ============================================================================
-// 7. SORU LİSTELEME (SERBEST ÇALIŞMA / HATA HAVUZU / YILDIZLILAR)
+// 7. SORU LİSTELEME, SAYFALAMA (1-10 / 1-50 / 1-100) VE SON KALINAN SORU
 // ============================================================================
-function renderQuestionListScreen() {
-  const course = getCourseById(currentCourseId);
+function getFilteredQuestionPool() {
   const state = loadCourseState(currentCourseId);
-  let pool = getQuestionsForCurrentSelection();
+  let pool = getQuestionsForScope(currentCourseId, currentTestId);
 
-  const heading = document.getElementById("viewHeading");
-  const subheading = document.getElementById("viewSubheading");
-
-  if (currentMode === "study") {
-    // SERBEST ÇALIŞMA: Sıra ASLA karışmaz (her zaman 1'den N'e sabit sıra)
-    heading.textContent = `${course.name} — Serbest Çalışma`;
-    subheading.textContent = "Sorular sabit sırasıyla listelenir. 'Cevabı Göster' butonuna basmak soruyu Hata Havuzuna düşürmez.";
-  } else if (currentMode === "errors") {
-    // HATA HAVUZU: Sadece 'wrong' olanlar ve KARIŞIK sıra
+  if (currentMode === "errors") {
     pool = pool.filter((q) => state.status[q.uniqueId] === "wrong");
-    shuffleArray(pool);
-    heading.textContent = `${course.name} — Hata Havuzu (Karışık Sıra)`;
-    subheading.textContent = "Kaç kez hata yapıldıysa (maks. 5) o kadar doğru çözülünce havuzdan otomatik düşer.";
+    // Sayfalamada tutarlı karışık sıra koru
+    const poolMap = new Map(pool.map((q) => [q.uniqueId, q]));
+    if (currentErrorOrderIds.length === 0) {
+      const shuffled = [...pool];
+      shuffleArray(shuffled);
+      currentErrorOrderIds = shuffled.map((q) => q.uniqueId);
+    } else {
+      // Yeni eklenen hatalar varsa ekle, düşenleri çıkar
+      const existingSet = new Set(currentErrorOrderIds);
+      pool.forEach((q) => {
+        if (!existingSet.has(q.uniqueId)) currentErrorOrderIds.push(q.uniqueId);
+      });
+      currentErrorOrderIds = currentErrorOrderIds.filter((uid) => poolMap.has(uid));
+    }
+    pool = currentErrorOrderIds.map((uid) => poolMap.get(uid)).filter(Boolean);
   } else if (currentMode === "stars") {
     pool = pool.filter((q) => state.stars.includes(q.uniqueId));
-    heading.textContent = `${course.name} — Yıldızlı Sorular`;
-    subheading.textContent = "Önemli olarak işaretlediğin sorular.";
   }
 
-  // Arama Filtresi Uygulama
   if (searchQuery.length > 0) {
     const qLower = searchQuery.toLocaleLowerCase("tr-TR");
     pool = pool.filter((q) => {
       const matchId = String(q.id) === qLower || `soru ${q.id}` === qLower;
       const matchText = q.soru.toLocaleLowerCase("tr-TR").includes(qLower);
-      const matchOpts = q.secenekler.some((opt) => opt.toLocaleLowerCase("tr-TR").includes(qLower));
+      const matchOpts = (q.secenekler || []).some((opt) => opt.toLocaleLowerCase("tr-TR").includes(qLower));
       return matchId || matchText || matchOpts;
     });
   }
 
+  return pool;
+}
+
+function updateGoToLastButtonState() {
+  const btn = document.getElementById("goToLastQuestionBtn");
+  const label = document.getElementById("goToLastBtnLabel");
+  if (!btn || !label) return;
+
+  const map = loadLastVisitedMap();
+  const entry = map[getLastVisitedScopeKey()];
+  if (!entry) {
+    label.textContent = "Son Kaldığın Soruya Git";
+    return;
+  }
+
+  const pool = getFilteredQuestionPool();
+  if (entry.uniqueId && pool.some((q) => q.uniqueId === entry.uniqueId)) {
+    label.textContent = `Son Kaldığın Soruya Git (Soru ${entry.questionNumber})`;
+  } else if (entry.nextUniqueId && pool.some((q) => q.uniqueId === entry.nextUniqueId)) {
+    label.textContent = `Kaldığın Yerden Devam Et (Soru ${entry.nextQuestionNumber})`;
+  } else if (typeof entry.poolIndex === "number" && pool.length > 0) {
+    const fallbackQ = pool[Math.min(entry.poolIndex, pool.length - 1)];
+    label.textContent = fallbackQ ? `Kaldığın Yerden Devam Et (Soru ${fallbackQ.id})` : "Son Kaldığın Soruya Git";
+  } else {
+    label.textContent = "Son Kaldığın Soruya Git";
+  }
+}
+
+function renderQuestionListScreen() {
+  const course = getCourseById(currentCourseId);
+  if (!course) return;
+  const state = loadCourseState(currentCourseId);
+  const pool = getFilteredQuestionPool();
+
+  const heading = document.getElementById("viewHeading");
+  const subheading = document.getElementById("viewSubheading");
+  const resetStarredTopBtn = document.getElementById("resetStarredTopBtn");
+  const clearStarredTopBtn = document.getElementById("clearStarredTopBtn");
+  const toolbarAddQBtn = document.getElementById("toolbarAddQuestionBtn");
+
+  if (currentMode === "study") {
+    const testObj = getTestById(currentCourseId, currentTestId);
+    heading.textContent = testObj ? `${testObj.name} — Serbest Çözüm` : "Serbest Çözüm";
+    subheading.textContent = `${course.name} • Sabit sıralı çalışma. Yanlış tıkladığın soruyu altındaki 'İşareti Sıfırla' ile tekil temizleyebilirsin.`;
+    resetStarredTopBtn.classList.add("hidden");
+    clearStarredTopBtn.classList.add("hidden");
+  } else if (currentMode === "errors") {
+    heading.textContent = "Yanlış Sorular (Hata Havuzu)";
+    subheading.textContent = `${course.name} • Hata yapılan sorular tekrar borcu sıfırlanana kadar burada listelenir.`;
+    resetStarredTopBtn.classList.add("hidden");
+    clearStarredTopBtn.classList.add("hidden");
+  } else if (currentMode === "stars") {
+    heading.textContent = "Yıldızlı Sorular";
+    subheading.textContent = `${course.name} • Yıldızladığın sorular. İşaretleri sıfırlayıp tekrar çözebilir veya yıldızları kaldırabilirsin.`;
+    resetStarredTopBtn.classList.remove("hidden");
+    clearStarredTopBtn.classList.remove("hidden");
+  }
+
+  // Teste soru ekle butonu sadece tekil bir test seçiliyken gösterilir
+  const canAddQuestion = currentTestId && currentTestId !== "ALL_COMBINED" && Boolean(getTestById(currentCourseId, currentTestId));
+  toolbarAddQBtn.classList.toggle("hidden", !canAddQuestion);
+
+  updateGoToLastButtonState();
   document.getElementById("questionCountBadge").textContent = `${pool.length} Soru`;
+
+  // Sayfalama Hesabı
+  const totalPages = Math.max(1, Math.ceil(pool.length / pageSize));
+  if (currentPage > totalPages) currentPage = totalPages;
+  if (currentPage < 1) currentPage = 1;
+
+  const startIdx = (currentPage - 1) * pageSize;
+  const endIdx = Math.min(pool.length, startIdx + pageSize);
+  const visibleSlice = pool.slice(startIdx, endIdx);
+
+  renderPaginationBar(document.getElementById("paginationTop"), pool.length, startIdx, endIdx, totalPages, false);
+  renderPaginationBar(document.getElementById("paginationBottom"), pool.length, startIdx, endIdx, totalPages, true);
+
   const container = document.getElementById("questionsContainer");
   container.innerHTML = "";
 
-  if (pool.length === 0) {
+  if (visibleSlice.length === 0) {
     container.innerHTML = `
-      <div class="question-card" style="text-align:center; color:var(--text-secondary);">
-        Bu görünümde veya arama kriterinde soru bulunamadı.
+      <div class="empty-state-card">
+        <strong>Bu görünümde gösterilecek soru bulunamadı.</strong>
+        <p class="muted-text" style="margin-top:6px;">Arama filtresini temizleyebilir veya sol menüden farklı bir test seçebilirsin.</p>
       </div>
     `;
     return;
   }
 
-  pool.forEach((q) => {
-    const card = buildQuestionCard(q, state);
-    container.appendChild(card);
+  visibleSlice.forEach((q) => {
+    container.appendChild(buildQuestionCard(q, state));
+  });
+}
+
+function renderPaginationBar(targetEl, totalItems, startIdx, endIdx, totalPages, scrollToTopOnClick) {
+  if (totalItems === 0) {
+    targetEl.classList.add("hidden");
+    return;
+  }
+  targetEl.classList.remove("hidden");
+
+  const rangeText = `${startIdx + 1}–${endIdx} / ${totalItems} Soru • Sayfa ${currentPage}/${totalPages}`;
+
+  // Sayfa numaralarını akıllı kısaltma ile üret
+  const pages = [];
+  if (totalPages <= 7) {
+    for (let i = 1; i <= totalPages; i++) pages.push(i);
+  } else {
+    pages.push(1);
+    if (currentPage > 3) pages.push("...");
+    const startP = Math.max(2, currentPage - 1);
+    const endP = Math.min(totalPages - 1, currentPage + 1);
+    for (let i = startP; i <= endP; i++) pages.push(i);
+    if (currentPage < totalPages - 2) pages.push("...");
+    pages.push(totalPages);
+  }
+
+  targetEl.innerHTML = `
+    <span class="page-info-text">${rangeText}</span>
+    <div class="page-buttons">
+      <button class="pg-btn" data-pg="${currentPage - 1}" ${currentPage === 1 ? "disabled" : ""}>‹ Önceki</button>
+      ${pages.map((p) => {
+        if (p === "...") return `<span class="pg-ellipsis">…</span>`;
+        return `<button class="pg-btn ${p === currentPage ? "active" : ""}" data-pg="${p}">${p}</button>`;
+      }).join("")}
+      <button class="pg-btn" data-pg="${currentPage + 1}" ${currentPage === totalPages ? "disabled" : ""}>Sonraki ›</button>
+    </div>
+  `;
+
+  targetEl.querySelectorAll(".pg-btn[data-pg]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const nextP = Number(btn.getAttribute("data-pg"));
+      if (nextP >= 1 && nextP <= totalPages && nextP !== currentPage) {
+        currentPage = nextP;
+        renderQuestionListScreen();
+        if (scrollToTopOnClick) {
+          const anchor = document.getElementById("questionsView");
+          const topY = anchor ? Math.max(0, anchor.offsetTop - 68) : 0;
+          window.scrollTo({ top: topY, behavior: "smooth" });
+        }
+      }
+    });
+  });
+}
+
+// ANINDA IŞINLANMA + YUMUŞAK DURUŞ VE VURGU ANİMASYONU
+function jumpToLastQuestion(silentIfMissing) {
+  const pool = getFilteredQuestionPool();
+  if (pool.length === 0) {
+    if (!silentIfMissing) showToast("Bu görünümde soru bulunmuyor.", "warn");
+    return;
+  }
+
+  const state = loadCourseState(currentCourseId);
+  const map = loadLastVisitedMap();
+  const saved = map[getLastVisitedScopeKey()];
+
+  let targetIdx = -1;
+
+  // 1. Öncelik: Bu görünümde kaydedilmiş son etkileşime girilen soru hâlâ havuzdaysa doğrudan ona git
+  if (saved && saved.uniqueId) {
+    targetIdx = pool.findIndex((q) => q.uniqueId === saved.uniqueId);
+  }
+
+  // 2. Öncelik (Özellikle Hata Havuzunda): Son çözülen soru doğru bilinip havuzdan çıktıysa, hemen arkasındaki soruya git
+  if (targetIdx === -1 && saved && saved.nextUniqueId) {
+    targetIdx = pool.findIndex((q) => q.uniqueId === saved.nextUniqueId);
+  }
+
+  // 3. Öncelik: Hata havuzunda sıradaki soru da silindiyse kaldığın sıra pozisyonuna odaklan
+  if (targetIdx === -1 && saved && typeof saved.poolIndex === "number" && pool.length > 0) {
+    targetIdx = Math.min(saved.poolIndex, pool.length - 1);
+  }
+
+  // 4. Yedek (Yalnızca Serbest ve Yıldızlı modda): Kayıt yoksa bu havuzda işaretlenmiş en son soruyu bul
+  if (targetIdx === -1 && currentMode !== "errors") {
+    for (let i = pool.length - 1; i >= 0; i--) {
+      const uid = pool[i].uniqueId;
+      if (state.answers[uid] || state.status[uid]) {
+        targetIdx = i;
+        break;
+      }
+    }
+  }
+
+  if (targetIdx === -1) {
+    if (!silentIfMissing) {
+      showToast(
+        currentMode === "errors"
+          ? "Hata havuzunda henüz bu oturumda çözülen bir soru yok."
+          : "Bu testte henüz işaretlenmiş bir soru bulunmuyor.",
+        "warn"
+      );
+    }
+    return;
+  }
+
+  const targetQ = pool[targetIdx];
+  const targetPage = Math.floor(targetIdx / pageSize) + 1;
+
+  if (currentPage !== targetPage) {
+    currentPage = targetPage;
+    renderQuestionListScreen();
+  }
+
+  const card = document.querySelector(`.question-card[data-uid="${CSS.escape(targetQ.uniqueId)}"]`);
+  if (!card) return;
+
+  // Önce hedef kartın 140px yakınına ANINDA ışınlan (uzun bekleyiş yok)
+  const rect = card.getBoundingClientRect();
+  const absoluteY = window.scrollY + rect.top - 96;
+  const instantStartY = Math.max(0, absoluteY - 110);
+
+  window.scrollTo({ top: instantStartY, behavior: "instant" });
+
+  // Ardından kısa ve yumuşak duruş + vurgu animasyonu
+  requestAnimationFrame(() => {
+    window.scrollTo({ top: Math.max(0, absoluteY), behavior: "smooth" });
+    card.classList.remove("jump-highlight");
+    void card.offsetWidth; // reflow tetikle
+    card.classList.add("jump-highlight");
   });
 }
 
 function buildQuestionCard(q, state) {
   const card = document.createElement("div");
   card.className = "question-card";
+  card.setAttribute("data-uid", q.uniqueId);
 
   const isStarred = state.stars.includes(q.uniqueId);
   const chosenAns = state.answers[q.uniqueId];
   const status = state.status[q.uniqueId];
   const debtCount = state.errorCounts[q.uniqueId] || 0;
-
-  // Hata havuzunda sorunun tekrar çözülmesine izin verilir; serbest çalışmada işaretlendiyse gösterilir
   const allowClickInErrorMode = currentMode === "errors";
+  // Hata havuzunda soru bu oturumda henüz çözülmediği için "İşareti Sıfırla" başta pasif olur;
+  // ancak kullanıcı bir şık işaretlerse sadece o oturumdaki seçimi geri almak için aktifleşir.
+  const hasAnyMark = allowClickInErrorMode ? false : Boolean(chosenAns || status || debtCount > 0);
 
   card.innerHTML = `
     <div class="q-meta-bar">
       <div class="q-badges">
-        <span class="source-badge">📌 ${q.courseName} • ${q.testName} • Soru ${q.id}</span>
-        ${debtCount > 0 ? `<span class="debt-badge">⚠️ Kalan Pekiştirme Tekrarı: ${debtCount}</span>` : ""}
+        <span class="q-number-tag">Soru ${q.id}</span>
+        <span class="source-badge">${escapeHTML(q.testName)}</span>
+        ${debtCount > 0 ? `<span class="debt-badge">Kalan Tekrar: ${debtCount}</span>` : ""}
       </div>
       <div class="q-actions">
-        <button class="edit-q-btn" title="Soruyu veya Cevabını Düzenle">✏️ Düzenle</button>
-        <button class="star-btn ${isStarred ? "starred" : ""}" title="Yıldızla / İşaretle">★</button>
+        <button class="q-icon-btn edit-q-btn" title="Soruyu Düzenle">Düzenle</button>
+        <button class="q-icon-btn del delete-q-btn" title="Soruyu Testten Sil">Sil</button>
+        <button class="star-btn ${isStarred ? "starred" : ""}" title="Yıldızla / Kaldır">★</button>
       </div>
     </div>
 
     <div class="q-body-text">${escapeHTML(q.soru)}</div>
 
     <div class="options-group">
-      ${q.secenekler.map((optStr) => {
+      ${(q.secenekler || []).map((optStr) => {
         const letter = optStr.trim().charAt(0).toUpperCase();
         let btnClass = "option-btn";
         let disabledAttr = "";
@@ -543,57 +1397,84 @@ function buildQuestionCard(q, state) {
     </div>
 
     <div class="q-footer-bar">
-      <button class="reveal-btn">🔍 Cevabı Göster / Gizle</button>
+      <div class="q-footer-actions">
+        <div class="q-footer-left">
+          <button class="reveal-btn">${status === "revealed" ? "Cevabı Gizle" : "Cevabı Göster"}</button>
+        </div>
+        <button class="reset-single-btn" ${hasAnyMark ? "" : "disabled"} title="${allowClickInErrorMode ? "Bu oturumda yaptığın seçimi geri al (soru hata havuzunda kalır)" : "Yalnızca bu sorunun işaretini sıfırla"}">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          <span>${allowClickInErrorMode ? "Seçimi Geri Al" : "İşareti Sıfırla"}</span>
+        </button>
+      </div>
       <div class="explanation-box ${status === "revealed" ? "open" : ""}">
-        <strong>Doğru Cevap: ${q.dogru}</strong><br>
-        <span>${escapeHTML(q.aciklama || "Bu soru için ek açıklama girilmemiş.")}</span>
+        <strong>Doğru Cevap: ${escapeHTML(q.dogru)}</strong><br>
+        <span>${escapeHTML(q.aciklama || "Bu soru için açıklama girilmemiş.")}</span>
       </div>
     </div>
   `;
 
-  // Şık Tıklama Olayı
   const optButtons = card.querySelectorAll(".option-btn");
+  const resetSingleBtn = card.querySelector(".reset-single-btn");
+  const revealBtn = card.querySelector(".reveal-btn");
+  const expBox = card.querySelector(".explanation-box");
+
+  // Şık Tıklama
   optButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
       const selectedLetter = btn.getAttribute("data-letter");
-      handleQuestionAnswer(q, selectedLetter, card, optButtons);
+      handleQuestionAnswer(q, selectedLetter, card, optButtons, resetSingleBtn);
     });
   });
 
-  // Cevabı Göster Butonu (Hata Havuzuna DÜŞÜRMEZ)
-  const revealBtn = card.querySelector(".reveal-btn");
-  const expBox = card.querySelector(".explanation-box");
+  // Cevabı Göster (Hata havuzuna düşürmez)
   revealBtn.addEventListener("click", () => {
-    expBox.classList.toggle("open");
+    const isNowOpen = expBox.classList.toggle("open");
+    revealBtn.textContent = isNowOpen ? "Cevabı Gizle" : "Cevabı Göster";
+    recordLastVisited(q.uniqueId, q.id);
     const freshState = loadCourseState(currentCourseId);
-    // Eğer henüz doğru/yanlış işaretlenmemişse 'revealed' (Cevabı Gösterilen) olarak kaydet
     if (!freshState.status[q.uniqueId]) {
       freshState.status[q.uniqueId] = "revealed";
       saveCourseState(currentCourseId, freshState);
-      updateSidebarStats();
+      resetSingleBtn.disabled = false;
+      updateSidebarStatsAndHeader();
+      updateResetDrawerCounts();
     }
   });
 
-  // Yıldızlama Butonu
-  const starBtn = card.querySelector(".star-btn");
-  starBtn.addEventListener("click", () => {
-    toggleQuestionStar(q.courseId, q.uniqueId, starBtn);
+  // TEK SORU İŞARETİ SIFIRLA (Sadece bu soruyu temizler, hata panosundan da kaldırır)
+  resetSingleBtn.addEventListener("click", () => {
+    resetSingleQuestionMark(q, card, optButtons, expBox, revealBtn, resetSingleBtn);
   });
 
-  // Canlı Soru Düzenleme Butonu
-  const editBtn = card.querySelector(".edit-q-btn");
-  editBtn.addEventListener("click", () => {
-    openEditQuestionModal(q);
+  // Yıldızla
+  card.querySelector(".star-btn").addEventListener("click", (e) => {
+    toggleQuestionStar(q.courseId, q.uniqueId, e.currentTarget);
+  });
+
+  // Düzenle
+  card.querySelector(".edit-q-btn").addEventListener("click", () => openEditQuestionModal(q));
+
+  // Tekil Soru Sil
+  card.querySelector(".delete-q-btn").addEventListener("click", () => {
+    handleDeleteSingleQuestion(q.courseId, q.testId, q.id);
   });
 
   return card;
 }
 
-function handleQuestionAnswer(q, selectedLetter, cardElement, optButtons) {
+function handleQuestionAnswer(q, selectedLetter, cardElement, optButtons, resetSingleBtn) {
   const state = loadCourseState(currentCourseId);
   const isCorrect = selectedLetter === q.dogru;
 
-  // Kart üzerindeki şıkları anında renklendir
+  // Hata havuzunda şıkka basmadan önceki durumu sakla (Geri Al basılırsa soru havuzdan düşmesin, eski borcuna dönsün)
+  if (currentMode === "errors" && !cardElement._errorPrevSnapshot) {
+    cardElement._errorPrevSnapshot = {
+      answer: state.answers[q.uniqueId],
+      status: state.status[q.uniqueId] || "wrong",
+      errorCount: state.errorCounts[q.uniqueId] || 1
+    };
+  }
+
   optButtons.forEach((b) => {
     b.disabled = true;
     const l = b.getAttribute("data-letter");
@@ -606,25 +1487,22 @@ function handleQuestionAnswer(q, selectedLetter, cardElement, optButtons) {
 
   if (isCorrect) {
     if (currentMode === "errors") {
-      // Hata havuzunda doğru bilindi: Borç 1 düşer
       currentDebt = Math.max(0, currentDebt - 1);
       state.errorCounts[q.uniqueId] = currentDebt;
       if (currentDebt === 0) {
         state.status[q.uniqueId] = "correct";
       }
-      // Kart üzerindeki borç rozetini güncelle
       const debtBadge = cardElement.querySelector(".debt-badge");
       if (debtBadge) {
         debtBadge.textContent = currentDebt > 0
-          ? `⚠️ Kalan Pekiştirme Tekrarı: ${currentDebt}`
-          : "✔️ Pekiştirme Tamamlandı (Havuzdan Çıktı)";
+          ? `Kalan Tekrar: ${currentDebt}`
+          : "Pekiştirme Tamamlandı";
       }
     } else {
       state.status[q.uniqueId] = "correct";
       state.errorCounts[q.uniqueId] = 0;
     }
   } else {
-    // Yanlış işaretlendi: Hata havuzuna girer ve tekrar borcu 1 artar (Maksimum 5)
     currentDebt = Math.min(5, currentDebt + 1);
     state.errorCounts[q.uniqueId] = currentDebt;
     state.status[q.uniqueId] = "wrong";
@@ -636,11 +1514,79 @@ function handleQuestionAnswer(q, selectedLetter, cardElement, optButtons) {
       debtBadge.className = "debt-badge";
       badgesContainer.appendChild(debtBadge);
     }
-    debtBadge.textContent = `⚠️ Kalan Pekiştirme Tekrarı: ${currentDebt}`;
+    debtBadge.textContent = `Kalan Tekrar: ${currentDebt}`;
   }
 
+  recordLastVisited(q.uniqueId, q.id);
   saveCourseState(currentCourseId, state);
-  updateSidebarStats();
+  if (resetSingleBtn) resetSingleBtn.disabled = false;
+  updateSidebarStatsAndHeader();
+  updateResetDrawerCounts();
+}
+
+function resetSingleQuestionMark(q, cardEl, optButtons, expBox, revealBtn, resetSingleBtn) {
+  const state = loadCourseState(currentCourseId);
+
+  // Hata Havuzunda: Soruyu havuzdan SİLMEZ, yalnızca bu oturumda yapılan şık seçimini geri alır
+  if (currentMode === "errors") {
+    const snap = cardEl._errorPrevSnapshot;
+    if (!snap) return; // Bu oturumda henüz çözülmemişse işlem yapma
+
+    if (snap.answer !== undefined) state.answers[q.uniqueId] = snap.answer;
+    else delete state.answers[q.uniqueId];
+    state.status[q.uniqueId] = snap.status || "wrong";
+    state.errorCounts[q.uniqueId] = snap.errorCount || 1;
+    delete cardEl._errorPrevSnapshot;
+
+    saveCourseState(currentCourseId, state);
+    updateSidebarStatsAndHeader();
+    updateResetDrawerCounts();
+
+    optButtons.forEach((b) => {
+      b.disabled = false;
+      b.classList.remove("correct-ans", "wrong-ans", "selected-exam");
+    });
+
+    const badgesContainer = cardEl.querySelector(".q-badges");
+    let debtBadge = cardEl.querySelector(".debt-badge");
+    if (!debtBadge) {
+      debtBadge = document.createElement("span");
+      debtBadge.className = "debt-badge";
+      badgesContainer.appendChild(debtBadge);
+    }
+    debtBadge.textContent = `Kalan Tekrar: ${state.errorCounts[q.uniqueId]}`;
+
+    expBox.classList.remove("open");
+    revealBtn.textContent = "Cevabı Göster";
+    resetSingleBtn.disabled = true;
+    showToast(`Soru ${q.id} seçimi geri alındı (hata havuzunda korundu).`, "success");
+    return;
+  }
+
+  // Serbest veya Yıldızlı ekranda: Çözülmemişse işlem yapma
+  if (!state.answers[q.uniqueId] && !state.status[q.uniqueId] && !(state.errorCounts[q.uniqueId] > 0)) {
+    return;
+  }
+
+  delete state.answers[q.uniqueId];
+  delete state.status[q.uniqueId];
+  delete state.errorCounts[q.uniqueId];
+
+  saveCourseState(currentCourseId, state);
+  updateSidebarStatsAndHeader();
+  updateResetDrawerCounts();
+
+  optButtons.forEach((b) => {
+    b.disabled = false;
+    b.classList.remove("correct-ans", "wrong-ans", "selected-exam");
+  });
+  const debtBadge = cardEl.querySelector(".debt-badge");
+  if (debtBadge) debtBadge.remove();
+  expBox.classList.remove("open");
+  revealBtn.textContent = "Cevabı Göster";
+  resetSingleBtn.disabled = true;
+
+  showToast(`Soru ${q.id} işareti sıfırlandı.`, "success");
 }
 
 function toggleQuestionStar(courseId, uniqueId, btnEl) {
@@ -653,43 +1599,37 @@ function toggleQuestionStar(courseId, uniqueId, btnEl) {
     btnEl.classList.add("starred");
   }
   saveCourseState(courseId, state);
+  updateSidebarStatsAndHeader();
+  updateResetDrawerCounts();
+
+  if (currentMode === "stars") {
+    renderQuestionListScreen();
+  }
 }
 
 // ============================================================================
-// 8. SÜRELİ GOSS DENEME SINAVI MOTORU (40/50 DK, %35 HATA TAKVİYESİ, 70 BARAJ)
+// 8. SÜRELİ GOSS DENEME SINAVI MOTORU
 // ============================================================================
 function renderExamSetup() {
   const course = getCourseById(currentCourseId);
+  if (!course) return;
   document.getElementById("examSetupBox").classList.remove("hidden");
   document.getElementById("examActiveBox").classList.add("hidden");
   document.getElementById("examResultBox").classList.add("hidden");
 
   document.getElementById("examCourseRulesText").textContent =
-    `Seçili Ders: ${course.name} | Soru Sayısı: ${course.examQuestionCount} Soru | Süre: ${course.examDurationMinutes} Dakika | Geçme Barajı: ${course.passScore} Puan`;
+    `${course.name} • ${course.examQuestionCount} Soru • ${course.examDurationMinutes} Dakika • Geçme Barajı: ${course.passScore} Puan`;
 }
 
 function startTimedExam() {
   const course = getCourseById(currentCourseId);
+  if (!course) return;
   const state = loadCourseState(currentCourseId);
   const selectedType = document.querySelector('input[name="examType"]:checked').value;
 
-  // Dersteki tüm soruları topla
-  let allCourseQuestions = [];
-  course.tests.forEach((t) => {
-    t.questions.forEach((q) => {
-      allCourseQuestions.push({
-        ...q,
-        courseId: course.id,
-        courseName: course.name,
-        testId: t.id,
-        testName: t.name,
-        uniqueId: `${t.id}_${q.id}`
-      });
-    });
-  });
-
+  const allCourseQuestions = getQuestionsForScope(currentCourseId, "ALL_COMBINED");
   if (allCourseQuestions.length === 0) {
-    alert("Bu derste henüz soru bulunmuyor. Lütfen önce test ekleyin.");
+    showToast("Bu derste henüz soru bulunmuyor.", "warn");
     return;
   }
 
@@ -697,18 +1637,14 @@ function startTimedExam() {
   let chosenQuestions = [];
 
   if (selectedType === "smart") {
-    // %35 Hata Havuzundan + %65 Kalan Havuzdan
     const errorPool = allCourseQuestions.filter((q) => state.status[q.uniqueId] === "wrong");
     shuffleArray(errorPool);
-    const maxFromErrors = Math.round(targetCount * 0.35);
-    const pickedErrors = errorPool.slice(0, maxFromErrors);
+    const pickedErrors = errorPool.slice(0, Math.round(targetCount * 0.35));
     const pickedIds = new Set(pickedErrors.map((q) => q.uniqueId));
 
     const remainingPool = allCourseQuestions.filter((q) => !pickedIds.has(q.uniqueId));
     shuffleArray(remainingPool);
-    const neededRest = targetCount - pickedErrors.length;
-
-    chosenQuestions = pickedErrors.concat(remainingPool.slice(0, neededRest));
+    chosenQuestions = pickedErrors.concat(remainingPool.slice(0, targetCount - pickedErrors.length));
     shuffleArray(chosenQuestions);
   } else {
     const copyPool = [...allCourseQuestions];
@@ -727,8 +1663,8 @@ function startTimedExam() {
   document.getElementById("examSetupBox").classList.add("hidden");
   document.getElementById("examResultBox").classList.add("hidden");
   document.getElementById("examActiveBox").classList.remove("hidden");
-
   document.getElementById("examRunningTitle").textContent = `${course.name} Sınavı`;
+
   updateExamProgressBadge();
   renderExamQuestions(state);
   startExamCountdown();
@@ -742,22 +1678,24 @@ function renderExamQuestions(state) {
     const card = document.createElement("div");
     card.className = "question-card";
     const isStarred = state.stars.includes(q.uniqueId);
+    const chosen = activeExam.userChoices[q.uniqueId];
 
     card.innerHTML = `
       <div class="q-meta-bar">
         <div class="q-badges">
-          <span class="source-badge">Sınav Sorusu ${idx + 1} • [Kaynak: ${q.testName} - Soru ${q.id}]</span>
+          <span class="q-number-tag">Sınav ${idx + 1}</span>
+          <span class="source-badge">${escapeHTML(q.testName)} • Soru ${q.id}</span>
         </div>
         <div class="q-actions">
-          <button class="edit-q-btn" title="Soruyu Düzenle">✏️ Düzenle</button>
-          <button class="star-btn ${isStarred ? "starred" : ""}" title="Yıldızla">★</button>
+          <button class="q-icon-btn edit-q-btn">Düzenle</button>
+          <button class="star-btn ${isStarred ? "starred" : ""}">★</button>
         </div>
       </div>
       <div class="q-body-text">${escapeHTML(q.soru)}</div>
       <div class="options-group">
-        ${q.secenekler.map((optStr) => {
+        ${(q.secenekler || []).map((optStr) => {
           const letter = optStr.trim().charAt(0).toUpperCase();
-          return `<button class="option-btn" data-letter="${letter}">${escapeHTML(optStr)}</button>`;
+          return `<button class="option-btn ${chosen === letter ? "selected-exam" : ""}" data-letter="${letter}">${escapeHTML(optStr)}</button>`;
         }).join("")}
       </div>
     `;
@@ -776,18 +1714,14 @@ function renderExamQuestions(state) {
       toggleQuestionStar(q.courseId, q.uniqueId, e.currentTarget);
     });
 
-    card.querySelector(".edit-q-btn").addEventListener("click", () => {
-      openEditQuestionModal(q);
-    });
-
+    card.querySelector(".edit-q-btn").addEventListener("click", () => openEditQuestionModal(q));
     container.appendChild(card);
   });
 }
 
 function updateExamProgressBadge() {
   const answered = Object.keys(activeExam.userChoices).length;
-  const total = activeExam.questions.length;
-  document.getElementById("examAnsweredCounter").textContent = `${answered} / ${total} İşaretlendi`;
+  document.getElementById("examAnsweredCounter").textContent = `${answered} / ${activeExam.questions.length}`;
 }
 
 function startExamCountdown() {
@@ -798,7 +1732,7 @@ function startExamCountdown() {
     if (activeExam.remainingSeconds <= 0) {
       clearInterval(activeExam.timerInterval);
       activeExam.timerInterval = null;
-      alert("Sınav süresi doldu! Sonuçlarınız hesaplanıyor.");
+      showToast("Sınav süresi doldu, sonuçlar hesaplanıyor.", "warn");
       finishTimedExam(true);
     }
   }, 1000);
@@ -821,10 +1755,7 @@ function finishTimedExam(autoFinish) {
 
   const course = getCourseById(currentCourseId);
   const state = loadCourseState(currentCourseId);
-
-  let correct = 0;
-  let wrong = 0;
-  let empty = 0;
+  let correct = 0, wrong = 0, empty = 0;
 
   activeExam.questions.forEach((q) => {
     const userChoice = activeExam.userChoices[q.uniqueId];
@@ -840,118 +1771,364 @@ function finishTimedExam(autoFinish) {
       wrong++;
       state.answers[q.uniqueId] = userChoice;
       state.status[q.uniqueId] = "wrong";
-      const prevDebt = state.errorCounts[q.uniqueId] || 0;
-      state.errorCounts[q.uniqueId] = Math.min(5, prevDebt + 1);
+      state.errorCounts[q.uniqueId] = Math.min(5, (state.errorCounts[q.uniqueId] || 0) + 1);
     }
   });
 
   saveCourseState(currentCourseId, state);
-  updateSidebarStats();
+  updateSidebarStatsAndHeader();
+  updateResetDrawerCounts();
 
   const totalQ = activeExam.questions.length;
   const score = Math.round((correct / totalQ) * 100);
   const passed = score >= course.passScore;
 
-  // Sınav Geçmişine Kaydet
   const history = loadExamHistory();
   history.push({
     date: new Date().toLocaleString("tr-TR"),
     courseName: course.name,
     examType: activeExam.examType,
-    correct,
-    wrong,
-    empty,
-    score,
-    passed
+    correct, wrong, empty, score, passed
   });
   saveExamHistory(history);
 
-  // Sonuç Raporunu Göster
   document.getElementById("examActiveBox").classList.add("hidden");
   const resBox = document.getElementById("examResultBox");
   resBox.classList.remove("hidden");
 
   resBox.innerHTML = `
-    <h2>Sınav Sonucu: <span class="${passed ? "pass-tag" : "fail-tag"}">${score} PUAN — ${passed ? "BAŞARILI (GEÇTİ)" : "BAŞARISIZ (KALDI)"}</span></h2>
-    <p class="muted-text" style="margin:8px 0 18px;">
-      Doğru: <strong>${correct}</strong> | Yanlış: <strong>${wrong}</strong> | Boş: <strong>${empty}</strong> (Baraj: ${course.passScore})
-      <br>Bu sınavda yanlış yaptığın ${wrong} soru otomatik olarak <strong>${course.name} Hata Havuzuna</strong> eklendi.
+    <h2>Sınav Sonucu: <span class="status-badge ${passed ? "pass" : "fail"}" style="font-size:15px;">${score} PUAN — ${passed ? "GEÇTİ" : "KALDI"}</span></h2>
+    <p class="muted-text" style="margin:10px 0 18px;">
+      Doğru: <strong>${correct}</strong> • Yanlış: <strong>${wrong}</strong> • Boş: <strong>${empty}</strong> (Baraj: ${course.passScore})
+      <br>Yanlış yaptığın ${wrong} soru otomatik olarak <strong>${escapeHTML(course.name)}</strong> Hata Havuzuna eklendi.
     </p>
     <button id="newExamBtn" class="btn-primary">Yeni Sınav Kurulumuna Dön</button>
   `;
-
   document.getElementById("newExamBtn").addEventListener("click", renderExamSetup);
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 // ============================================================================
-// 9. MODÜLER SIFIRLAMA MOTORU
+// 9. HATASIZ MODÜLER SIFIRLAMA MOTORU (SAĞ KAYAR PANEL)
 // ============================================================================
-function resetByCategory(targetStatus) {
-  const labelMap = {
-    wrong: "SADECE HATALI SORULAR (Doğrular ve Cevabı Gösterilenler korunacak)",
-    revealed: "SADECE CEVABI GÖSTERİLENLER (Doğrular ve Hatalar korunacak)",
-    correct: "SADECE DOĞRU ÇÖZÜLENLER (Hatalar ve Gösterilenler korunacak)"
-  };
+function getActiveTestUniqueIds() {
+  const testObj = getTestById(currentCourseId, currentTestId);
+  if (!testObj) return [];
+  return testObj.questions.map((q) => `${testObj.id}_${q.id}`);
+}
 
-  if (!confirm(`Bu dersteki ${labelMap[targetStatus]} sıfırlansın mı?`)) return;
+function updateResetDrawerCounts() {
+  const course = getCourseById(currentCourseId);
+  const testObj = course ? getTestById(currentCourseId, currentTestId) : null;
+  const hasSingleTest = Boolean(testObj && currentTestId !== "ALL_COMBINED");
 
+  const testSec = document.getElementById("resetTestSection");
+  const starsSec = document.getElementById("resetStarsSection");
+  const errorsSec = document.getElementById("resetErrorsSection");
+  const courseAcc = document.getElementById("resetCourseAccordion");
+
+  // Mod bazlı sade görünürlük (her ekranda sadece o ekranın ilgili seçenekleri çıkar)
+  const showTestSec = currentMode === "study" && hasSingleTest;
+  const showStarsSec = currentMode === "stars";
+  const showErrorsSec = currentMode === "errors";
+
+  testSec.classList.toggle("hidden", !showTestSec);
+  starsSec.classList.toggle("hidden", !showStarsSec);
+  errorsSec.classList.toggle("hidden", !showErrorsSec);
+
+  // Ana Menüde "Tüm Ders" bölümü açık; soru çözüm modlarında kapalı durur (göz yormaz)
+  courseAcc.classList.toggle("hidden", showStarsSec || showErrorsSec);
+  if (currentMode === "dashboard") {
+    courseAcc.classList.add("open");
+  } else {
+    courseAcc.classList.remove("open");
+  }
+
+  if (!course) return;
   const state = loadCourseState(currentCourseId);
-  Object.keys(state.status).forEach((uid) => {
-    if (state.status[uid] === targetStatus) {
-      delete state.status[uid];
-      delete state.answers[uid];
-      if (targetStatus === "wrong") {
-        delete state.errorCounts[uid];
-      }
-    }
-  });
 
-  saveCourseState(currentCourseId, state);
-  refreshActiveScreen();
+  // Üst kapsam başlığı
+  if (showStarsSec) {
+    document.getElementById("resetDrawerScope").textContent = hasSingleTest
+      ? `${course.name} • ${testObj.name} (Yıldızlılar)`
+      : `${course.name} • Yıldızlı Sorular`;
+  } else if (showErrorsSec) {
+    document.getElementById("resetDrawerScope").textContent = hasSingleTest
+      ? `${course.name} • ${testObj.name} (Hatalar)`
+      : `${course.name} • Hata Havuzu`;
+  } else if (showTestSec) {
+    document.getElementById("resetDrawerScope").textContent = `${course.name} • ${testObj.name}`;
+  } else {
+    document.getElementById("resetDrawerScope").textContent = `${course.name} • Tüm Ders`;
+  }
+
+  document.getElementById("resetScopeCourseName").textContent = course.name;
+
+  // Aktif test sayıları
+  if (hasSingleTest) {
+    document.getElementById("resetScopeTestName").textContent = testObj.name;
+    const testUids = getActiveTestUniqueIds();
+    let tw = 0, tc = 0, tr = 0;
+    testUids.forEach((uid) => {
+      if (state.status[uid] === "wrong") tw++;
+      else if (state.status[uid] === "correct") tc++;
+      else if (state.status[uid] === "revealed") tr++;
+    });
+    document.getElementById("cntTestWrong").textContent = tw;
+    document.getElementById("cntTestCorrect").textContent = tc;
+    document.getElementById("cntTestRevealed").textContent = tr;
+    document.getElementById("cntTestTotal").textContent = tw + tc + tr;
+  }
+
+  // Yıldızlı kapsam sayısı
+  const starScopePool = getQuestionsForScope(currentCourseId, currentMode === "stars" ? currentTestId : "ALL_COMBINED");
+  const scopedStarsCount = starScopePool.filter((q) => state.stars.includes(q.uniqueId)).length;
+  document.getElementById("cntCourseStars").textContent = scopedStarsCount;
+
+  // Hata havuzu kapsam sayısı
+  const errorScopePool = getQuestionsForScope(currentCourseId, currentMode === "errors" ? currentTestId : "ALL_COMBINED");
+  const scopedErrCount = errorScopePool.filter((q) => state.status[q.uniqueId] === "wrong").length;
+  document.getElementById("cntErrorScope").textContent = scopedErrCount;
+  document.getElementById("resetErrorScopeTitle").textContent = hasSingleTest && currentMode === "errors"
+    ? `${testObj.name} Hatalarını Sıfırla`
+    : "Hata Havuzunu Sıfırla";
+  document.getElementById("resetErrorScopeDesc").textContent = hasSingleTest && currentMode === "errors"
+    ? "Sadece bu testteki yanlışları ve borçları temizler"
+    : "Bu dersteki tüm yanlışları ve tekrar borçlarını temizler";
+
+  // Tüm ders sayıları
+  const allUids = getQuestionsForScope(currentCourseId, "ALL_COMBINED").map((q) => q.uniqueId);
+  let cw = 0, cTotal = 0;
+  allUids.forEach((uid) => {
+    if (state.status[uid] === "wrong") cw++;
+    if (state.status[uid] || state.answers[uid]) cTotal++;
+  });
+  document.getElementById("cntCourseWrong").textContent = cw;
+  document.getElementById("cntCourseTotal").textContent = cTotal;
 }
 
-function resetActiveTestOnly() {
-  if (currentTestId === "ALL_COMBINED") {
-    alert("Lütfen önce sol menüden sıfırlamak istediğiniz tekil testi seçin.");
+function clearScopedStarsOnly() {
+  const course = getCourseById(currentCourseId);
+  if (!course) return;
+  const state = loadCourseState(currentCourseId);
+  const scopePool = getQuestionsForScope(currentCourseId, currentMode === "stars" ? currentTestId : "ALL_COMBINED");
+  const targetSet = new Set(scopePool.map((q) => q.uniqueId).filter((uid) => state.stars.includes(uid)));
+
+  if (targetSet.size === 0) {
+    showToast("Kaldırılacak yıldızlı soru bulunmuyor.", "warn");
     return;
   }
-  if (!confirm(`Sadece seçili testin (${currentTestId}) işaretleri sıfırlansın mı?`)) return;
+  if (!confirm(`${targetSet.size} sorunun yıldız işareti kaldırılsın mı?
+(Çözdüğün cevaplar korunur.)`)) return;
 
+  state.stars = state.stars.filter((uid) => !targetSet.has(uid));
+  saveCourseState(currentCourseId, state);
+  refreshActiveScreen();
+  closeRightResetDrawer();
+  showToast(`${targetSet.size} yıldız kaldırıldı.`, "success");
+}
+
+function resetActiveErrorScope() {
+  const course = getCourseById(currentCourseId);
+  if (!course) return;
   const state = loadCourseState(currentCourseId);
-  const prefix = `${currentTestId}_`;
+  const scopePool = getQuestionsForScope(currentCourseId, currentTestId);
+  const wrongUids = scopePool.map((q) => q.uniqueId).filter((uid) => state.status[uid] === "wrong");
 
-  Object.keys(state.status).forEach((uid) => {
-    if (uid.startsWith(prefix)) {
-      delete state.status[uid];
-      delete state.answers[uid];
-      delete state.errorCounts[uid];
-    }
+  if (wrongUids.length === 0) {
+    showToast("Bu görünümde sıfırlanacak hatalı soru yok.", "warn");
+    return;
+  }
+  const testObj = getTestById(currentCourseId, currentTestId);
+  const scopeLabel = testObj && currentTestId !== "ALL_COMBINED" ? testObj.name : course.name;
+  if (!confirm(`${scopeLabel} hata havuzundaki ${wrongUids.length} hatalı soru sıfırlansın mı?
+(Doğrular ve yıldızlar korunur.)`)) return;
+
+  wrongUids.forEach((uid) => {
+    delete state.status[uid];
+    delete state.answers[uid];
+    delete state.errorCounts[uid];
   });
 
   saveCourseState(currentCourseId, state);
+  currentErrorOrderIds = [];
   refreshActiveScreen();
+  closeRightResetDrawer();
+  showToast(`${scopeLabel}: ${wrongUids.length} hatalı soru sıfırlandı.`, "success");
 }
 
-function resetEntireCourse() {
-  const course = getCourseById(currentCourseId);
-  if (!confirm(`DİKKAT: "${course.name}" dersine ait tüm doğrular, hatalar, incelenenler ve yıldızlar tamamen sıfırlanacak. Emin misiniz?`)) return;
-  
-  // Yerel hafızayı temizle
-  localStorage.removeItem(getCourseStateKey(currentCourseId));
-  
-  // Sıfırlamayı anında buluta bildir
-  if (typeof pushToCloud === "function") {
-    pushToCloud();
+function resetTestByStatus(targetStatus) {
+  const testObj = getTestById(currentCourseId, currentTestId);
+  if (!testObj) {
+    showToast("Önce sol menüden tekil bir test seçmelisin.", "warn");
+    return;
   }
-  
+  const labels = {
+    wrong: "hatalı sorular",
+    correct: "doğru çözülen sorular",
+    revealed: "cevabı gösterilen sorular"
+  };
+
+  const state = loadCourseState(currentCourseId);
+  const testUids = getActiveTestUniqueIds();
+  const matching = testUids.filter((uid) => state.status[uid] === targetStatus);
+
+  if (matching.length === 0) {
+    showToast(`${testObj.name} içinde sıfırlanacak ${labels[targetStatus]} yok.`, "warn");
+    return;
+  }
+
+  if (!confirm(`${testObj.name} testindeki ${matching.length} adet ${labels[targetStatus]} sıfırlansın mı?\n(Diğer testler ve yıldızlar etkilenmez.)`)) return;
+
+  matching.forEach((uid) => {
+    delete state.status[uid];
+    delete state.answers[uid];
+    if (targetStatus === "wrong") delete state.errorCounts[uid];
+  });
+
+  saveCourseState(currentCourseId, state);
+  currentErrorOrderIds = [];
   refreshActiveScreen();
+  showToast(`${testObj.name}: ${matching.length} soru sıfırlandı.`, "success");
+}
+
+function resetActiveTestMarksOnly() {
+  const testObj = getTestById(currentCourseId, currentTestId);
+  if (!testObj) {
+    showToast("Önce tekil bir test seçmelisin.", "warn");
+    return;
+  }
+
+  if (!confirm(`${testObj.name} testindeki TÜM şık işaretleri sıfırlansın mı?\n(Yıldızlı soruların ve diğer testlerin korunur.)`)) return;
+
+  const state = loadCourseState(currentCourseId);
+  getActiveTestUniqueIds().forEach((uid) => {
+    delete state.status[uid];
+    delete state.answers[uid];
+    delete state.errorCounts[uid];
+  });
+
+  saveCourseState(currentCourseId, state);
+  currentErrorOrderIds = [];
+  refreshActiveScreen();
+  showToast(`${testObj.name} işaretleri temizlendi.`, "success");
+}
+
+function resetStarredMarksOnly() {
+  const course = getCourseById(currentCourseId);
+  if (!course) return;
+  const state = loadCourseState(currentCourseId);
+
+  const scopePool = getQuestionsForScope(currentCourseId, currentMode === "stars" ? currentTestId : "ALL_COMBINED");
+  const starredUids = scopePool
+    .map((q) => q.uniqueId)
+    .filter((uid) => state.stars.includes(uid) && (state.answers[uid] || state.status[uid] || state.errorCounts[uid]));
+
+  if (starredUids.length === 0) {
+    showToast("Bu görünümde sıfırlanacak işaretli yıldızlı soru bulunamadı.", "warn");
+    return;
+  }
+
+  if (!confirm(`${starredUids.length} işaretli yıldızlı sorunun şık işareti sıfırlansın mı?\n(Yıldızların tamamı korunur, soruları yeniden çözebilirsin.)`)) return;
+
+  starredUids.forEach((uid) => {
+    delete state.answers[uid];
+    delete state.status[uid];
+    delete state.errorCounts[uid];
+  });
+
+  saveCourseState(currentCourseId, state);
+  currentErrorOrderIds = [];
+  refreshActiveScreen();
+  closeRightResetDrawer();
+  showToast(`${starredUids.length} yıldızlı sorunun işareti sıfırlandı (yıldızlar korundu).`, "success");
+}
+
+function clearCourseStarsOnly() {
+  const course = getCourseById(currentCourseId);
+  if (!course) return;
+  const state = loadCourseState(currentCourseId);
+  if (state.stars.length === 0) {
+    showToast("Bu derste yıldızlı soru bulunmuyor.", "warn");
+    return;
+  }
+  if (!confirm(`"${course.name}" dersindeki ${state.stars.length} yıldız işareti kaldırılsın mı?\n(Çözdüğün cevaplar korunur.)`)) return;
+
+  state.stars = [];
+  saveCourseState(currentCourseId, state);
+  refreshActiveScreen();
+  showToast("Dersteki yıldızlar kaldırıldı.", "success");
+}
+
+function resetCourseWrongsOnly() {
+  const course = getCourseById(currentCourseId);
+  if (!course) return;
+  const state = loadCourseState(currentCourseId);
+  const wrongUids = Object.keys(state.status).filter((uid) => state.status[uid] === "wrong");
+
+  if (wrongUids.length === 0) {
+    showToast("Bu derste hata havuzunda soru yok.", "warn");
+    return;
+  }
+  if (!confirm(`"${course.name}" dersindeki TÜM testlerin hata havuzu (${wrongUids.length} soru) sıfırlansın mı?\n(Doğrular ve yıldızlar korunur.)`)) return;
+
+  wrongUids.forEach((uid) => {
+    delete state.status[uid];
+    delete state.answers[uid];
+    delete state.errorCounts[uid];
+  });
+
+  saveCourseState(currentCourseId, state);
+  currentErrorOrderIds = [];
+  refreshActiveScreen();
+  showToast(`${course.name} hata havuzu temizlendi.`, "success");
+}
+
+function resetCourseMarksKeepStars() {
+  const course = getCourseById(currentCourseId);
+  if (!course) return;
+  if (!confirm(`"${course.name}" dersindeki TÜM testlerin doğru, yanlış ve gösterilen işaretleri sıfırlansın mı?\n(Yıldızlı soruların korunacaktır.)`)) return;
+
+  const state = loadCourseState(currentCourseId);
+  state.answers = {};
+  state.status = {};
+  state.errorCounts = {};
+
+  saveCourseState(currentCourseId, state);
+  currentErrorOrderIds = [];
+  refreshActiveScreen();
+  showToast(`${course.name} tüm işaretleri sıfırlandı.`, "success");
+}
+
+function resetEntireCourseComplete() {
+  const course = getCourseById(currentCourseId);
+  if (!course) return;
+  if (!confirm(`DİKKAT: "${course.name}" dersindeki tüm doğrular, yanlışlar, gösterilenler VE YILDIZLAR kalıcı olarak sıfırlanacak. Emin misiniz?`)) return;
+
+  const emptyState = { answers: {}, status: {}, errorCounts: {}, stars: [] };
+  saveCourseState(currentCourseId, emptyState);
+  currentErrorOrderIds = [];
+  refreshActiveScreen();
+  closeRightResetDrawer();
+  showToast(`${course.name} tamamen sıfırlandı.`, "success");
 }
 
 // ============================================================================
-// 10. UYGULAMA İÇİNDEN JSON TEST EKLEME VE SİLME
+// 10. TEST EKLEME / SİLME VE TEST İÇİNE SORU EKLEME / ÇIKARMA (BULUTLU)
 // ============================================================================
+function normalizeImportedQuestions(parsedArr, startingId = 1) {
+  return parsedArr.map((item, idx) => ({
+    id: item.id !== undefined && item.id !== null && item.id !== "" ? item.id : startingId + idx,
+    soru: String(item.soru || "").trim(),
+    secenekler: Array.isArray(item.secenekler) ? item.secenekler.map(String) : [],
+    dogru: String(item.dogru || item.dogru_cevap || "A").trim().charAt(0).toUpperCase(),
+    aciklama: String(item.aciklama || "").trim()
+  }));
+}
+
 function openUploadModal() {
   document.getElementById("uploadCourseSelect").value = currentCourseId;
+  syncCustomSelect("uploadCourseSelect");
   document.getElementById("uploadTestName").value = "";
   document.getElementById("uploadJsonFile").value = "";
   document.getElementById("uploadJsonTextarea").value = "";
@@ -969,7 +2146,7 @@ async function handleAddNewTest() {
   const rawTextarea = document.getElementById("uploadJsonTextarea").value.trim();
 
   if (!testNameInput) {
-    alert("Lütfen teste bir isim verin (Örn: Test 2 veya Çıkmış Sorular).");
+    showToast("Lütfen teste bir isim verin.", "warn");
     return;
   }
 
@@ -977,73 +2154,227 @@ async function handleAddNewTest() {
   if (fileInput.files && fileInput.files.length > 0) {
     jsonText = await fileInput.files[0].text();
   }
-
   if (!jsonText) {
-    alert("Lütfen bir .json dosyası seçin veya JSON içeriğini kutuya yapıştırın.");
+    showToast("Lütfen bir JSON dosyası seçin veya metni yapıştırın.", "warn");
     return;
   }
 
   try {
-    const parsedQuestions = JSON.parse(jsonText);
+    const cleaned = stripMarkdownCodeFences(jsonText);
+    const parsedQuestions = JSON.parse(cleaned);
     if (!Array.isArray(parsedQuestions) || parsedQuestions.length === 0) {
-      alert("JSON dosyası geçerli bir soru listesi ([ ... ]) içermiyor.");
+      showToast("JSON geçerli bir soru dizisi ([ ... ]) içermiyor.", "error");
       return;
     }
 
-    // Soru formatını normalize et
-    const normalizedQuestions = parsedQuestions.map((item, idx) => ({
-      id: item.id || idx + 1,
-      soru: String(item.soru || "").trim(),
-      secenekler: Array.isArray(item.secenekler) ? item.secenekler : [],
-      dogru: String(item.dogru || item.dogru_cevap || "A").trim().charAt(0).toUpperCase(),
-      aciklama: String(item.aciklama || "").trim()
-    }));
-
-    const course = getCourseById(targetCourseId);
+    const normalizedQuestions = normalizeImportedQuestions(parsedQuestions, 1);
     const newTestId = `test_${Date.now()}`;
 
-    course.tests.push({
+    if (!customDb.addedTests[targetCourseId]) customDb.addedTests[targetCourseId] = [];
+    customDb.addedTests[targetCourseId].push({
       id: newTestId,
       name: testNameInput,
       questions: normalizedQuestions
     });
 
-    await saveDatabase(appData);
+    saveLocalCustomDb(true);
+
     currentCourseId = targetCourseId;
     document.getElementById("courseSelect").value = currentCourseId;
+    syncCustomSelect("courseSelect");
+    if (currentMode === "dashboard" || currentMode === "exam") currentMode = "study";
     populateTestSelector();
     currentTestId = newTestId;
     document.getElementById("testSelect").value = newTestId;
+    syncCustomSelect("testSelect");
+    currentPage = 1;
 
     closeUploadModal();
     refreshActiveScreen();
-    alert(`"${testNameInput}" (${normalizedQuestions.length} soru) başarıyla eklendi!`);
+    showToast(`"${testNameInput}" (${normalizedQuestions.length} soru) eklendi ve buluta eşitlendi!`, "success");
   } catch (err) {
-    alert("JSON formatı hatalı! Lütfen parantezleri veya dosya yapısını kontrol edin.\nDetay: " + err.message);
+    alert("JSON formatı hatalı!\nDetay: " + err.message);
   }
 }
 
-async function handleDeleteCurrentTest() {
-  if (!currentTestId || currentTestId === "ALL_COMBINED") {
-    alert("Silmek için lütfen sol menüden tekil bir test seçin.");
+function openAddQuestionModal() {
+  const testObj = getTestById(currentCourseId, currentTestId);
+  if (!testObj || currentTestId === "ALL_COMBINED") {
+    showToast("Soru eklemek için önce sol menüden tekil bir test seçin.", "warn");
     return;
   }
 
-  const course = getCourseById(currentCourseId);
-  const testObj = course.tests.find((t) => t.id === currentTestId);
+  document.getElementById("addQuestionModalTitle").textContent = `${testObj.name} — Soru Ekle`;
+  ["addQText", "addOptA", "addOptB", "addOptC", "addOptD", "addOptE", "addExplanation", "addBulkTextarea"].forEach((id) => {
+    document.getElementById(id).value = "";
+  });
+  document.getElementById("addBulkFile").value = "";
+  document.getElementById("addCorrectOpt").value = "A";
+  document.getElementById("addQuestionModal").classList.remove("hidden");
+}
+
+function closeAddQuestionModal() {
+  document.getElementById("addQuestionModal").classList.add("hidden");
+}
+
+function getNextQuestionIdForTest(testObj) {
+  let maxId = 0;
+  (testObj.questions || []).forEach((q) => {
+    const n = Number(q.id);
+    if (!Number.isNaN(n) && n > maxId) maxId = n;
+  });
+  return maxId + 1;
+}
+
+async function handleConfirmAddQuestion() {
+  const testObj = getTestById(currentCourseId, currentTestId);
+  if (!testObj) return;
+
+  const isCustomTest = (customDb.addedTests[currentCourseId] || []).some((t) => t.id === testObj.id);
+  const nextId = getNextQuestionIdForTest(testObj);
+
+  if (addQuestionTab === "single") {
+    const soru = document.getElementById("addQText").value.trim();
+    const optA = document.getElementById("addOptA").value.trim();
+    const optB = document.getElementById("addOptB").value.trim();
+    const optC = document.getElementById("addOptC").value.trim();
+    const optD = document.getElementById("addOptD").value.trim();
+    const optE = document.getElementById("addOptE").value.trim();
+    const dogru = document.getElementById("addCorrectOpt").value;
+    const aciklama = document.getElementById("addExplanation").value.trim();
+
+    if (!soru || !optA || !optB) {
+      showToast("Soru metni ve en az A, B şıkları dolu olmalıdır.", "warn");
+      return;
+    }
+
+    const secenekler = [`A) ${optA}`, `B) ${optB}`];
+    if (optC) secenekler.push(`C) ${optC}`);
+    if (optD) secenekler.push(`D) ${optD}`);
+    if (optE) secenekler.push(`E) ${optE}`);
+
+    const newQ = { id: nextId, soru, secenekler, dogru, aciklama };
+    appendQuestionsToCustomDb(currentCourseId, testObj.id, [newQ], isCustomTest);
+    closeAddQuestionModal();
+    populateTestSelector();
+    refreshActiveScreen();
+    showToast(`Soru ${nextId}, ${testObj.name} içine eklendi ve eşitlendi.`, "success");
+  } else {
+    const fileInput = document.getElementById("addBulkFile");
+    let raw = document.getElementById("addBulkTextarea").value.trim();
+    if (fileInput.files && fileInput.files.length > 0) {
+      raw = await fileInput.files[0].text();
+    }
+    if (!raw) {
+      showToast("Lütfen JSON yapıştırın veya dosya seçin.", "warn");
+      return;
+    }
+    try {
+      const parsed = JSON.parse(stripMarkdownCodeFences(raw));
+      if (!Array.isArray(parsed) || parsed.length === 0) {
+        showToast("JSON geçerli bir soru listesi içermiyor.", "error");
+        return;
+      }
+      const newQuestions = parsed.map((item, idx) => ({
+        id: nextId + idx,
+        soru: String(item.soru || "").trim(),
+        secenekler: Array.isArray(item.secenekler) ? item.secenekler.map(String) : [],
+        dogru: String(item.dogru || item.dogru_cevap || "A").trim().charAt(0).toUpperCase(),
+        aciklama: String(item.aciklama || "").trim()
+      }));
+      appendQuestionsToCustomDb(currentCourseId, testObj.id, newQuestions, isCustomTest);
+      closeAddQuestionModal();
+      populateTestSelector();
+      refreshActiveScreen();
+      showToast(`${newQuestions.length} yeni soru ${testObj.name} içine eklendi ve eşitlendi!`, "success");
+    } catch (err) {
+      alert("JSON formatı hatalı!\nDetay: " + err.message);
+    }
+  }
+}
+
+function appendQuestionsToCustomDb(courseId, testId, questionsArr, isCustomTest) {
+  if (isCustomTest) {
+    const targetTest = (customDb.addedTests[courseId] || []).find((t) => t.id === testId);
+    if (targetTest) {
+      targetTest.questions.push(...questionsArr);
+    }
+  } else {
+    if (!customDb.addedQuestions[testId]) customDb.addedQuestions[testId] = [];
+    customDb.addedQuestions[testId].push(...questionsArr);
+  }
+  saveLocalCustomDb(true);
+}
+
+function handleDeleteSingleQuestion(courseId, testId, questionId) {
+  const testObj = getTestById(courseId, testId);
+  if (!testObj) return;
+
+  if (!confirm(`${testObj.name} içindeki Soru ${questionId} kalıcı olarak silinsin mi?`)) return;
+
+  const customTest = (customDb.addedTests[courseId] || []).find((t) => t.id === testId);
+  if (customTest) {
+    customTest.questions = customTest.questions.filter((q) => String(q.id) !== String(questionId));
+  } else {
+    // Eğer sonradan eklenmiş bir soruysa addedQuestions'tan çıkar, değilse deletedQuestions'a ekle
+    const addedList = customDb.addedQuestions[testId] || [];
+    const wasAdded = addedList.some((q) => String(q.id) === String(questionId));
+    if (wasAdded) {
+      customDb.addedQuestions[testId] = addedList.filter((q) => String(q.id) !== String(questionId));
+    } else {
+      if (!customDb.deletedQuestions[testId]) customDb.deletedQuestions[testId] = [];
+      if (!customDb.deletedQuestions[testId].map(String).includes(String(questionId))) {
+        customDb.deletedQuestions[testId].push(questionId);
+      }
+    }
+  }
+
+  // O soruya ait eski düzenleme ve çözüm işaretlerini de temizle
+  const uid = `${testId}_${questionId}`;
+  delete customDb.editedQuestions[uid];
+
+  const state = loadCourseState(courseId);
+  delete state.answers[uid];
+  delete state.status[uid];
+  delete state.errorCounts[uid];
+  state.stars = state.stars.filter((s) => s !== uid);
+  saveCourseState(courseId, state);
+
+  saveLocalCustomDb(true);
+  populateTestSelector();
+  refreshActiveScreen();
+  showToast(`Soru ${questionId} testten silindi.`, "success");
+}
+
+function handleDeleteCurrentTest() {
+  if (!currentTestId || currentTestId === "ALL_COMBINED") {
+    showToast("Silmek için sol menüden tekil bir test seçin.", "warn");
+    return;
+  }
+
+  const testObj = getTestById(currentCourseId, currentTestId);
   if (!testObj) return;
 
   if (!confirm(`"${testObj.name}" testini (${testObj.questions.length} soru) silmek istediğinize emin misiniz?`)) return;
 
-  course.tests = course.tests.filter((t) => t.id !== currentTestId);
-  await saveDatabase(appData);
+  const addedList = customDb.addedTests[currentCourseId] || [];
+  if (addedList.some((t) => t.id === currentTestId)) {
+    customDb.addedTests[currentCourseId] = addedList.filter((t) => t.id !== currentTestId);
+  } else {
+    if (!customDb.deletedTestIds[currentCourseId]) customDb.deletedTestIds[currentCourseId] = [];
+    if (!customDb.deletedTestIds[currentCourseId].includes(currentTestId)) {
+      customDb.deletedTestIds[currentCourseId].push(currentTestId);
+    }
+  }
 
+  saveLocalCustomDb(true);
   populateTestSelector();
   refreshActiveScreen();
+  showToast(`"${testObj.name}" silindi.`, "success");
 }
 
 // ============================================================================
-// 11. UYGULAMA İÇİ CANLI SORU DÜZENLEME (İSTATİSTİKLERİ SIFIRLAMADAN)
+// 11. CANLI SORU DÜZENLEME
 // ============================================================================
 function openEditQuestionModal(q) {
   editingTarget = {
@@ -1053,24 +2384,21 @@ function openEditQuestionModal(q) {
     uniqueId: q.uniqueId
   };
 
-  document.getElementById("editModalTitle").textContent =
-    `✏️ Düzenle: ${q.testName} • Soru ${q.id}`;
+  document.getElementById("editModalTitle").textContent = `Düzenle: ${q.testName} • Soru ${q.id}`;
   document.getElementById("editQText").value = q.soru;
 
-  // Şıkları A, B, C, D, E kutularına yerleştir
   const optInputs = ["editOptA", "editOptB", "editOptC", "editOptD", "editOptE"];
-  optInputs.forEach((inputId) => (document.getElementById(inputId).value = ""));
+  optInputs.forEach((id) => (document.getElementById(id).value = ""));
 
-  q.secenekler.forEach((optStr, i) => {
+  (q.secenekler || []).forEach((optStr, i) => {
     if (i < 5) {
-      const cleaned = optStr.replace(/^[A-Ea-e]\)\s*/, "").trim();
-      document.getElementById(optInputs[i]).value = cleaned;
+      document.getElementById(optInputs[i]).value = optStr.replace(/^[A-Ea-e]\)\s*/, "").trim();
     }
   });
 
   document.getElementById("editCorrectOpt").value = q.dogru;
   document.getElementById("editExplanation").value = q.aciklama || "";
-
+  document.getElementById("deleteEditedQuestionBtn").classList.toggle("hidden", currentMode === "exam");
   document.getElementById("editQuestionModal").classList.remove("hidden");
 }
 
@@ -1079,7 +2407,7 @@ function closeEditModal() {
   editingTarget = null;
 }
 
-async function handleSaveEditedQuestion() {
+function handleSaveEditedQuestion() {
   if (!editingTarget) return;
 
   const newQText = document.getElementById("editQText").value.trim();
@@ -1092,86 +2420,290 @@ async function handleSaveEditedQuestion() {
   const newExp = document.getElementById("editExplanation").value.trim();
 
   if (!newQText || !optA || !optB) {
-    alert("Soru metni ve en az A, B şıkları dolu olmalıdır.");
+    showToast("Soru metni ve en az A, B şıkları dolu olmalıdır.", "warn");
     return;
   }
 
-  const updatedOptions = [
-    `A) ${optA}`,
-    `B) ${optB}`,
-    `C) ${optC}`,
-    `D) ${optD}`
-  ];
-  if (optE) {
-    updatedOptions.push(`E) ${optE}`);
+  const updatedOptions = [`A) ${optA}`, `B) ${optB}`];
+  if (optC) updatedOptions.push(`C) ${optC}`);
+  if (optD) updatedOptions.push(`D) ${optD}`);
+  if (optE) updatedOptions.push(`E) ${optE}`);
+
+  const editedObj = {
+    soru: newQText,
+    secenekler: updatedOptions,
+    dogru: newCorrect,
+    aciklama: newExp
+  };
+
+  // Özel testin içindeyse doğrudan güncelle, ayrıca editedQuestions'a yaz
+  const customTest = (customDb.addedTests[editingTarget.courseId] || []).find((t) => t.id === editingTarget.testId);
+  if (customTest) {
+    const qItem = customTest.questions.find((x) => String(x.id) === String(editingTarget.questionId));
+    if (qItem) Object.assign(qItem, editedObj);
+  } else {
+    customDb.editedQuestions[editingTarget.uniqueId] = editedObj;
   }
 
-  // Ana veritabanında soruyu bul ve yerinde güncelle (uniqueId asla değişmez!)
-  const course = getCourseById(editingTarget.courseId);
-  const testObj = course.tests.find((t) => t.id === editingTarget.testId);
-  const qItem = testObj.questions.find((item) => item.id === editingTarget.questionId);
+  saveLocalCustomDb(true);
 
-  if (qItem) {
-    qItem.soru = newQText;
-    qItem.secenekler = updatedOptions;
-    qItem.dogru = newCorrect;
-    qItem.aciklama = newExp;
-    await saveDatabase(appData);
-  }
-
-  // Eğer aktif bir deneme sınavının içindeysek oradaki kopyayı da güncelle
   if (currentMode === "exam" && activeExam.questions.length > 0) {
     const examQ = activeExam.questions.find((eq) => eq.uniqueId === editingTarget.uniqueId);
-    if (examQ) {
-      examQ.soru = newQText;
-      examQ.secenekler = updatedOptions;
-      examQ.dogru = newCorrect;
-      examQ.aciklama = newExp;
-    }
-    const state = loadCourseState(currentCourseId);
-    renderExamQuestions(state);
+    if (examQ) Object.assign(examQ, editedObj);
+    renderExamQuestions(loadCourseState(currentCourseId));
   } else {
     refreshActiveScreen();
   }
 
   closeEditModal();
+  showToast("Soru güncellendi ve buluta eşitlendi.", "success");
 }
 
 // ============================================================================
-// 12. VERİTABANI VE TEST DIŞA AKTARMA (ARKADAŞLA PAYLAŞIM & YEDEK)
+// 12. JSON PROMPT & DIŞA AKTARMA ARAÇLARI
 // ============================================================================
+function openAndCopyJsonPrompt() {
+  document.getElementById("jsonPromptPreview").value = JSON_CONVERTER_PROMPT;
+  document.getElementById("promptModal").classList.remove("hidden");
+  copyTextToClipboard(JSON_CONVERTER_PROMPT, "JSON Prompt panoya kopyalandı!");
+}
+
+function closePromptModal() {
+  document.getElementById("promptModal").classList.add("hidden");
+}
+
 function exportDatabaseJS() {
   const content = "window.INITIAL_DATABASE = " + JSON.stringify(appData, null, 2) + ";\n";
-  const blob = new Blob([content], { type: "application/javascript;charset=utf-8" });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = "database.js";
-  a.click();
-  URL.revokeObjectURL(url);
+  downloadTextFile(content, "database.js", "application/javascript;charset=utf-8");
+  showToast("Güncel database.js indirildi.", "success");
 }
 
 function exportSelectedTestJSON() {
-  if (!currentTestId || currentTestId === "ALL_COMBINED") {
-    alert("İndirmek için lütfen sol menüden tekil bir test seçin.");
+  const testObj = getTestById(currentCourseId, currentTestId);
+  if (!testObj || currentTestId === "ALL_COMBINED") {
+    showToast("İndirmek için sol menüden tekil bir test seçin.", "warn");
     return;
   }
-  const course = getCourseById(currentCourseId);
-  const testObj = course.tests.find((t) => t.id === currentTestId);
-  if (!testObj) return;
-
   const content = JSON.stringify(testObj.questions, null, 2);
-  const blob = new Blob([content], { type: "application/json;charset=utf-8" });
+  downloadTextFile(content, `${currentCourseId}_${testObj.id}.json`, "application/json;charset=utf-8");
+  showToast(`${testObj.name} JSON olarak indirildi.`, "success");
+}
+
+function downloadTextFile(content, filename, mimeType) {
+  const blob = new Blob([content], { type: mimeType });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
-  a.download = `${course.id}_${testObj.id}.json`;
+  a.download = filename;
   a.click();
   URL.revokeObjectURL(url);
 }
 
 // ============================================================================
-// YARDIMCI FONKSİYONLAR
+// 13. BULUT SENKRONİZASYON MOTORU (İLERLEME + KİŞİSEL VERİTABANI AYRI NODE)
+// ============================================================================
+function getOrCreateSyncCode() {
+  let code = localStorage.getItem("goss_sync_code");
+  if (!code) {
+    const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+    let randomPart = "";
+    for (let i = 0; i < 4; i++) {
+      randomPart += chars.charAt(Math.floor(Math.random() * chars.length));
+    }
+    code = `GOSS-${randomPart}`;
+    localStorage.setItem("goss_sync_code", code);
+  }
+  return code;
+}
+
+function setSyncStatus(status) {
+  ["syncDot", "topSyncDot"].forEach((id) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.classList.remove("synced", "syncing", "error");
+    el.classList.add(status);
+  });
+}
+
+function updateSyncCodeLabels() {
+  const code = getOrCreateSyncCode();
+  const topEl = document.getElementById("syncCodeDisplay");
+  const sbEl = document.getElementById("sidebarSyncCode");
+  const modalEl = document.getElementById("modalCurrentSyncCode");
+  if (topEl) topEl.textContent = code;
+  if (sbEl) sbEl.textContent = code;
+  if (modalEl) modalEl.textContent = code;
+}
+
+function openSyncModal() {
+  updateSyncCodeLabels();
+  document.getElementById("syncCodeInput").value = "";
+  document.getElementById("syncModal").classList.remove("hidden");
+}
+
+function closeSyncModal() {
+  document.getElementById("syncModal").classList.add("hidden");
+}
+
+async function handleApplyNewSyncCode() {
+  const raw = document.getElementById("syncCodeInput").value.trim().toUpperCase();
+  if (!raw || raw.length < 4) {
+    showToast("Geçerli bir eşleme kodu girin (Örn: GOSS-4K9A).", "warn");
+    return;
+  }
+  localStorage.setItem("goss_sync_code", raw);
+  updateSyncCodeLabels();
+  await pullAllFromCloud(raw, true);
+  closeSyncModal();
+}
+
+async function initCloudSync() {
+  updateSyncCodeLabels();
+  await pullAllFromCloud(getOrCreateSyncCode(), false);
+}
+
+// Yalnızca ilerleme verisini PATCH ile yazar (customDb'yi ezmez ve her tıklamada büyük test verisi yollamaz)
+async function pushProgressToCloud() {
+  if (!FIREBASE_URL || FIREBASE_URL.includes("SENIN-PROJEN")) return;
+  const code = getOrCreateSyncCode();
+  setSyncStatus("syncing");
+
+  const payload = {
+    updatedAt: Date.now(),
+    examHistory: loadExamHistory(),
+    lastVisited: loadLastVisitedMap(),
+    coursesState: {}
+  };
+
+  if (appData && appData.courses) {
+    appData.courses.forEach((c) => {
+      const state = loadCourseState(c.id);
+      payload.coursesState[c.id] = {
+        answers: state.answers,
+        status: state.status,
+        errorCounts: state.errorCounts,
+        stars: state.stars,
+        _syncedAt: Date.now()
+      };
+    });
+  }
+
+  try {
+    const cleanUrl = FIREBASE_URL.replace(/\/+$/, "");
+    const res = await fetch(`${cleanUrl}/users/${code}.json`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    setSyncStatus(res.ok ? "synced" : "error");
+  } catch (err) {
+    setSyncStatus("error");
+    console.warn("İlerleme buluta gönderilemedi:", err);
+  }
+}
+
+// Kişiye özel eklenen/silinen/düzenlenen test ve soruları ayrı düğüme yazar
+async function pushCustomDbToCloud() {
+  if (!FIREBASE_URL || FIREBASE_URL.includes("SENIN-PROJEN")) return;
+  const code = getOrCreateSyncCode();
+  setSyncStatus("syncing");
+
+  try {
+    const cleanUrl = FIREBASE_URL.replace(/\/+$/, "");
+    const res = await fetch(`${cleanUrl}/users/${code}/customDb.json`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(customDb)
+    });
+    setSyncStatus(res.ok ? "synced" : "error");
+  } catch (err) {
+    setSyncStatus("error");
+    console.warn("Özel testler buluta gönderilemedi:", err);
+  }
+}
+
+async function pullAllFromCloud(code, showNotification = false) {
+  if (!FIREBASE_URL || FIREBASE_URL.includes("SENIN-PROJEN")) return;
+  setSyncStatus("syncing");
+
+  try {
+    const cleanUrl = FIREBASE_URL.replace(/\/+$/, "");
+    const res = await fetch(`${cleanUrl}/users/${code}.json`);
+    if (!res.ok) {
+      setSyncStatus("error");
+      return;
+    }
+    const cloudData = await res.json();
+
+    if (cloudData) {
+      // 1. Önce kişisel veritabanı değişikliklerini (eklenen testler/sorular) çek
+      if (cloudData.customDb) {
+        const remoteCustom = normalizeCustomDb(cloudData.customDb);
+        // Bulut daha güncelse veya manuel eşitleme istendiyse bulutu al
+        if (showNotification || remoteCustom.updatedAt >= customDb.updatedAt) {
+          customDb = remoteCustom;
+          localStorage.setItem(CUSTOM_DB_KEY, JSON.stringify(customDb));
+          buildEffectiveDatabase();
+        } else if (customDb.updatedAt > remoteCustom.updatedAt) {
+          // Yerel customDb daha güncelse buluta gönder
+          pushCustomDbToCloud();
+        }
+      } else if (customDb.updatedAt > 0) {
+        // Bulutta henüz customDb yoksa yereldeki özel testleri buluta yolla
+        pushCustomDbToCloud();
+      }
+
+      // 2. Ders istatistiklerini çek (Yıldızları silen eski bug tamamen giderildi!)
+      if (appData && appData.courses) {
+        appData.courses.forEach((c) => {
+          const courseKey = getCourseStateKey(c.id);
+          const remoteCourse = cloudData.coursesState ? cloudData.coursesState[c.id] : null;
+
+          if (remoteCourse) {
+            const cleanState = {
+              answers: remoteCourse.answers && typeof remoteCourse.answers === "object" ? remoteCourse.answers : {},
+              status: remoteCourse.status && typeof remoteCourse.status === "object" ? remoteCourse.status : {},
+              errorCounts: remoteCourse.errorCounts && typeof remoteCourse.errorCounts === "object" ? remoteCourse.errorCounts : {},
+              stars: Array.isArray(remoteCourse.stars) ? remoteCourse.stars : []
+            };
+            localStorage.setItem(courseKey, JSON.stringify(cleanState));
+          } else {
+            localStorage.removeItem(courseKey);
+          }
+        });
+      }
+
+      // 3. Sınav geçmişini ve son kalınan soruyu çek
+      if (Array.isArray(cloudData.examHistory)) {
+        localStorage.setItem("goss_exam_history_v2", JSON.stringify(cloudData.examHistory));
+      } else {
+        localStorage.removeItem("goss_exam_history_v2");
+      }
+
+      if (cloudData.lastVisited && typeof cloudData.lastVisited === "object") {
+        localStorage.setItem(LAST_VISITED_KEY, JSON.stringify(cloudData.lastVisited));
+      }
+
+      populateCourseSelectors();
+      refreshActiveScreen();
+
+      if (showNotification) {
+        showToast(`"${code}" profili (testler ve ilerleme) eşitlendi!`, "success");
+      }
+    } else if (showNotification) {
+      await pushProgressToCloud();
+      await pushCustomDbToCloud();
+      showToast(`"${code}" kodu buluta tanımlandı.`, "success");
+    }
+    setSyncStatus("synced");
+  } catch (err) {
+    setSyncStatus("error");
+    if (showNotification) showToast("İnternet bağlantısı kurulamadı.", "error");
+  }
+}
+
+// ============================================================================
+// 14. YARDIMCI FONKSİYONLAR
 // ============================================================================
 function shuffleArray(arr) {
   for (let i = arr.length - 1; i > 0; i--) {
@@ -1187,122 +2719,314 @@ function escapeHTML(str) {
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
 }
-// ============================================================================
-// 13. BULUT SENKRONİZASYON MOTORU (CİHAZLAR ARASI OTOMATİK EŞİTLEME)
-// ============================================================================
-// DİKKAT: Sonunda kesinlikle "/" olmamalıdır
-const FIREBASE_URL = "https://goss-sinav-bulut-default-rtdb.firebaseio.com";
 
-function getOrCreateSyncCode() {
-  let code = localStorage.getItem("goss_sync_code");
-  if (!code) {
-    const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-    let randomPart = "";
-    for (let i = 0; i < 4; i++) {
-      randomPart += chars.charAt(Math.floor(Math.random() * chars.length));
+function stripMarkdownCodeFences(str) {
+  return str.replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/i, "").trim();
+}
+
+async function copyTextToClipboard(text, successMsg) {
+  try {
+    await navigator.clipboard.writeText(text);
+    showToast(successMsg, "success");
+  } catch (e) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    document.body.removeChild(ta);
+    showToast(successMsg, "success");
+  }
+}
+
+function showToast(message, type = "success") {
+  const container = document.getElementById("toastContainer");
+  if (!container) return;
+  const el = document.createElement("div");
+  el.className = `toast ${type}`;
+  el.textContent = message;
+  container.appendChild(el);
+  setTimeout(() => {
+    el.style.opacity = "0";
+    el.style.transition = "opacity 0.25s ease";
+    setTimeout(() => el.remove(), 260);
+  }, 2800);
+}
+
+
+// ============================================================================
+// 15. ÖZEL TASARIM DROPDOWN MOTORU (DERS & TEST SEÇİCİLER)
+// ============================================================================
+function closeAllCustomSelects(exceptWrap = null) {
+  document.querySelectorAll(".custom-select.open").forEach((wrap) => {
+    if (wrap === exceptWrap) return;
+    wrap.classList.remove("open");
+    const menu = wrap.querySelector(".custom-select-menu");
+    const trigger = wrap.querySelector(".custom-select-trigger");
+    if (menu) menu.classList.add("hidden");
+    if (trigger) trigger.setAttribute("aria-expanded", "false");
+  });
+}
+
+function initCustomSelectTriggers() {
+  document.querySelectorAll(".custom-select").forEach((wrap) => {
+    const trigger = wrap.querySelector(".custom-select-trigger");
+    const menu = wrap.querySelector(".custom-select-menu");
+    if (!trigger || !menu) return;
+
+    trigger.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const willOpen = !wrap.classList.contains("open");
+      closeAllCustomSelects(wrap);
+      wrap.classList.toggle("open", willOpen);
+      menu.classList.toggle("hidden", !willOpen);
+      trigger.setAttribute("aria-expanded", String(willOpen));
+    });
+  });
+}
+
+function syncCustomSelect(selectId) {
+  const selectEl = document.getElementById(selectId);
+  const wrap = document.querySelector(`.custom-select[data-for="${selectId}"]`);
+  if (!selectEl || !wrap) return;
+
+  const labelEl = wrap.querySelector(".custom-select-label");
+  const menuEl = wrap.querySelector(".custom-select-menu");
+  const options = Array.from(selectEl.options);
+  const selectedOpt = options.find((o) => o.value === selectEl.value) || options[0];
+
+  labelEl.textContent = selectedOpt ? selectedOpt.textContent : "Seçenek yok";
+  menuEl.innerHTML = "";
+
+  options.forEach((opt) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = `custom-select-option ${opt.value === selectEl.value ? "selected" : ""}`;
+    btn.setAttribute("role", "option");
+    btn.setAttribute("aria-selected", String(opt.value === selectEl.value));
+
+    // "TEST 1 (157 Soru)" biçimini temiz isim + sağda küçük sayaç rozeti olarak ayır
+    const match = opt.textContent.match(/^(.*)\s+\((\d+\s+Soru)\)$/);
+    const mainText = match ? match[1] : opt.textContent;
+    const metaText = match ? match[2] : "";
+
+    btn.innerHTML = `
+      <span class="custom-select-opt-main">
+        <svg class="custom-select-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        <span class="custom-select-opt-text" title="${escapeHTML(opt.textContent)}">${escapeHTML(mainText)}</span>
+      </span>
+      ${metaText ? `<span class="custom-select-opt-meta">${escapeHTML(metaText)}</span>` : ""}
+    `;
+
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const changed = selectEl.value !== opt.value;
+      selectEl.value = opt.value;
+      syncCustomSelect(selectId);
+      closeAllCustomSelects();
+      if (changed) {
+        selectEl.dispatchEvent(new Event("change", { bubbles: true }));
+      }
+    });
+
+    menuEl.appendChild(btn);
+  });
+}
+
+// ============================================================================
+// 16. KİŞİSEL VERİTABANI YÜKLEME (database.js / .json — İLERLEME KORUNUR)
+// ============================================================================
+let pendingImportedDb = null;
+
+function openImportDbModal() {
+  pendingImportedDb = null;
+  document.getElementById("importDbFile").value = "";
+  const preview = document.getElementById("importDbPreviewBox");
+  preview.classList.add("hidden");
+  preview.classList.remove("error");
+  preview.innerHTML = "";
+  document.getElementById("confirmImportDbBtn").disabled = true;
+  document.getElementById("importDbModal").classList.remove("hidden");
+}
+
+function closeImportDbModal() {
+  document.getElementById("importDbModal").classList.add("hidden");
+  pendingImportedDb = null;
+}
+
+function parseDatabaseFileText(rawText) {
+  let cleaned = stripMarkdownCodeFences(rawText).trim();
+  // "window.INITIAL_DATABASE = { ... };" yapısını saf JSON'a çevir
+  cleaned = cleaned.replace(/^(?:window\.)?INITIAL_DATABASE\s*=\s*/i, "");
+  cleaned = cleaned.replace(/;\s*$/, "").trim();
+  const parsed = JSON.parse(cleaned);
+  if (!parsed || !Array.isArray(parsed.courses)) {
+    throw new Error("Geçerli bir GOSS veritabanı değil ('courses' dizisi bulunamadı).");
+  }
+  return parsed;
+}
+
+function computeImportDiffSummary(importedDb) {
+  const baseCourses = (window.INITIAL_DATABASE && Array.isArray(window.INITIAL_DATABASE.courses))
+    ? window.INITIAL_DATABASE.courses
+    : DEFAULT_COURSES_FALLBACK;
+  const baseCourseMap = new Map(baseCourses.map((c) => [c.id, c]));
+
+  let newCourses = 0;
+  let newTests = 0;
+  let newQuestions = 0;
+  let editedQuestions = 0;
+
+  importedDb.courses.forEach((impCourse) => {
+    if (!impCourse || !impCourse.id) return;
+    const baseCourse = baseCourseMap.get(impCourse.id);
+    if (!baseCourse) {
+      newCourses++;
+      newTests += (impCourse.tests || []).length;
+      return;
     }
-    code = `GOSS-${randomPart}`;
-    localStorage.setItem("goss_sync_code", code);
-  }
-  return code;
-}
 
-async function initCloudSync() {
-  const code = getOrCreateSyncCode();
-  const displayEl = document.getElementById("syncCodeDisplay");
-  if (displayEl) displayEl.textContent = code;
-
-  const syncBtn = document.getElementById("cloudSyncBtn");
-  if (syncBtn) {
-    syncBtn.addEventListener("click", async () => {
-      const currentCode = getOrCreateSyncCode();
-      const input = prompt(
-        `Sizin Cihaz Eşleme Kodunuz: ${currentCode}\n\n` +
-        `Başka bir cihazdaki ilerlemenizi buraya aktarmak için o cihazdaki kodu yazın:`,
-        currentCode
-      );
-
-      if (!input) return;
-      const cleanCode = input.trim().toUpperCase();
-      localStorage.setItem("goss_sync_code", cleanCode);
-      if (displayEl) displayEl.textContent = cleanCode;
-      await pullFromCloud(cleanCode, true);
-    });
-  }
-
-  // Sayfa açılışında buluttan en güncel veriyi çek
-  await pullFromCloud(code, false);
-}
-
-async function pushToCloud() {
-  if (!FIREBASE_URL || FIREBASE_URL.includes("SENIN-PROJEN")) return;
-  const code = getOrCreateSyncCode();
-
-  const payload = {
-    updatedAt: Date.now(),
-    examHistory: loadExamHistory(),
-    coursesState: {}
-  };
-
-  if (appData && appData.courses) {
-    appData.courses.forEach((c) => {
-      const state = loadCourseState(c.id);
-      payload.coursesState[c.id] = {
-        ...state,
-        _syncedAt: Date.now() // Sıfırlamalarda Firebase objeyi silmesin diye zaman damgası
-      };
-    });
-  }
-
-  try {
-    const cleanUrl = FIREBASE_URL.replace(/\/+$/, ""); // Olası fazlalık slash'ları temizler
-    await fetch(`${cleanUrl}/users/${code}.json`, {
-      method: "PUT",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload)
-    });
-  } catch (err) {
-    console.warn("Buluta gönderilemedi:", err);
-  }
-}
-
-async function pullFromCloud(code, showNotification = false) {
-  if (!FIREBASE_URL || FIREBASE_URL.includes("SENIN-PROJEN")) return;
-
-  try {
-    const cleanUrl = FIREBASE_URL.replace(/\/+$/, "");
-    const res = await fetch(`${cleanUrl}/users/${code}.json`);
-    if (!res.ok) return;
-    const cloudData = await res.json();
-
-    if (cloudData) {
-      if (appData && appData.courses) {
-        appData.courses.forEach((c) => {
-          const courseKey = getCourseStateKey(c.id);
-          const remoteCourse = cloudData.coursesState ? cloudData.coursesState[c.id] : null;
-
-          // Eğer derse ait soru/cevap kalmamışsa veya sıfırlandıysa PC'de de temizle
-          if (remoteCourse && remoteCourse.status && Object.keys(remoteCourse.status).length > 0) {
-            localStorage.setItem(courseKey, JSON.stringify(remoteCourse));
-          } else {
-            localStorage.removeItem(courseKey);
+    const baseTestMap = new Map((baseCourse.tests || []).map((t) => [t.id, t]));
+    (impCourse.tests || []).forEach((impTest) => {
+      const baseTest = baseTestMap.get(impTest.id);
+      if (!baseTest) {
+        newTests++;
+      } else {
+        const baseQMap = new Map((baseTest.questions || []).map((q) => [String(q.id), q]));
+        (impTest.questions || []).forEach((iq) => {
+          const bq = baseQMap.get(String(iq.id));
+          if (!bq) {
+            newQuestions++;
+          } else if (
+            iq.soru !== bq.soru ||
+            iq.dogru !== bq.dogru ||
+            (iq.aciklama || "") !== (bq.aciklama || "") ||
+            JSON.stringify(iq.secenekler || []) !== JSON.stringify(bq.secenekler || [])
+          ) {
+            editedQuestions++;
           }
         });
       }
+    });
+  });
 
-      if (cloudData.examHistory) {
-        localStorage.setItem("goss_exam_history_v2", JSON.stringify(cloudData.examHistory));
-      } else {
-        localStorage.removeItem("goss_exam_history_v2");
-      }
+  return { newCourses, newTests, newQuestions, editedQuestions };
+}
 
-      refreshActiveScreen();
+async function handleImportDbFileSelected(e) {
+  const file = e.target.files && e.target.files[0];
+  const preview = document.getElementById("importDbPreviewBox");
+  const confirmBtn = document.getElementById("confirmImportDbBtn");
 
-      if (showNotification) {
-        alert(`"${code}" kodlu profil başarıyla eşitlendi!`);
-      }
-    }
-  } catch (err) {
-    if (showNotification) alert("İnternet bağlantısı kurulamadı.");
+  pendingImportedDb = null;
+  confirmBtn.disabled = true;
+
+  if (!file) {
+    preview.classList.add("hidden");
+    return;
   }
+
+  try {
+    const text = await file.text();
+    const parsed = parseDatabaseFileText(text);
+    const diff = computeImportDiffSummary(parsed);
+    const totalCourses = parsed.courses.length;
+    const totalTests = parsed.courses.reduce((acc, c) => acc + (c.tests ? c.tests.length : 0), 0);
+    const totalQs = parsed.courses.reduce(
+      (acc, c) => acc + (c.tests || []).reduce((a, t) => a + (t.questions ? t.questions.length : 0), 0),
+      0
+    );
+
+    pendingImportedDb = parsed;
+    preview.classList.remove("hidden", "error");
+    preview.innerHTML = `
+      <strong>Dosya doğrulandı:</strong> ${totalCourses} ders • ${totalTests} test • ${totalQs} toplam soru.<br>
+      Profiline eklenecek fark: <strong>${diff.newTests} yeni test</strong>, <strong>${diff.newQuestions} ek soru</strong>, <strong>${diff.editedQuestions} soru düzenlemesi</strong>${diff.newCourses > 0 ? `, <strong>${diff.newCourses} yeni ders</strong>` : ""}.
+    `;
+    confirmBtn.disabled = false;
+  } catch (err) {
+    preview.classList.remove("hidden");
+    preview.classList.add("error");
+    preview.textContent = "Dosya okunamadı: " + err.message;
+  }
+}
+
+function handleConfirmImportDb() {
+  if (!pendingImportedDb) return;
+
+  const baseCourses = (window.INITIAL_DATABASE && Array.isArray(window.INITIAL_DATABASE.courses))
+    ? window.INITIAL_DATABASE.courses
+    : DEFAULT_COURSES_FALLBACK;
+  const baseCourseMap = new Map(baseCourses.map((c) => [c.id, c]));
+
+  pendingImportedDb.courses.forEach((impCourse) => {
+    if (!impCourse || !impCourse.id) return;
+    const baseCourse = baseCourseMap.get(impCourse.id);
+
+    if (!baseCourse) {
+      if (!Array.isArray(customDb.addedCourses)) customDb.addedCourses = [];
+      const idx = customDb.addedCourses.findIndex((c) => c.id === impCourse.id);
+      const copyCourse = JSON.parse(JSON.stringify(impCourse));
+      if (idx >= 0) customDb.addedCourses[idx] = copyCourse;
+      else customDb.addedCourses.push(copyCourse);
+      return;
+    }
+
+    const baseTestMap = new Map((baseCourse.tests || []).map((t) => [t.id, t]));
+    (impCourse.tests || []).forEach((impTest) => {
+      if (!impTest || !impTest.id) return;
+
+      // Eğer daha önce silinmiş bir testse geri getir
+      if (Array.isArray(customDb.deletedTestIds[impCourse.id])) {
+        customDb.deletedTestIds[impCourse.id] = customDb.deletedTestIds[impCourse.id].filter((id) => id !== impTest.id);
+      }
+
+      const baseTest = baseTestMap.get(impTest.id);
+      if (!baseTest) {
+        if (!customDb.addedTests[impCourse.id]) customDb.addedTests[impCourse.id] = [];
+        const existingIdx = customDb.addedTests[impCourse.id].findIndex((t) => t.id === impTest.id);
+        const normalizedTest = {
+          id: impTest.id,
+          name: impTest.name || "Yüklenen Test",
+          questions: normalizeImportedQuestions(impTest.questions || [], 1)
+        };
+        if (existingIdx >= 0) customDb.addedTests[impCourse.id][existingIdx] = normalizedTest;
+        else customDb.addedTests[impCourse.id].push(normalizedTest);
+      } else {
+        const baseQMap = new Map((baseTest.questions || []).map((q) => [String(q.id), q]));
+        (impTest.questions || []).forEach((iq) => {
+          const qKey = String(iq.id);
+          if (Array.isArray(customDb.deletedQuestions[impTest.id])) {
+            customDb.deletedQuestions[impTest.id] = customDb.deletedQuestions[impTest.id].filter((id) => String(id) !== qKey);
+          }
+          const bq = baseQMap.get(qKey);
+          if (!bq) {
+            if (!customDb.addedQuestions[impTest.id]) customDb.addedQuestions[impTest.id] = [];
+            const exIdx = customDb.addedQuestions[impTest.id].findIndex((x) => String(x.id) === qKey);
+            const normQ = normalizeImportedQuestions([iq], Number(iq.id) || 1)[0];
+            if (exIdx >= 0) customDb.addedQuestions[impTest.id][exIdx] = normQ;
+            else customDb.addedQuestions[impTest.id].push(normQ);
+          } else if (
+            iq.soru !== bq.soru ||
+            iq.dogru !== bq.dogru ||
+            (iq.aciklama || "") !== (bq.aciklama || "") ||
+            JSON.stringify(iq.secenekler || []) !== JSON.stringify(bq.secenekler || [])
+          ) {
+            customDb.editedQuestions[`${impTest.id}_${iq.id}`] = {
+              soru: String(iq.soru || "").trim(),
+              secenekler: Array.isArray(iq.secenekler) ? iq.secenekler.map(String) : [],
+              dogru: String(iq.dogru || "A").trim().charAt(0).toUpperCase(),
+              aciklama: String(iq.aciklama || "").trim()
+            };
+          }
+        });
+      }
+    });
+  });
+
+  saveLocalCustomDb(true);
+  populateCourseSelectors();
+  refreshActiveScreen();
+  closeImportDbModal();
+  showToast("Veritabanı mevcut ilerlemen korunarak yüklendi ve buluta eşitlendi!", "success");
 }

@@ -2,290 +2,618 @@
 <html lang="tr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Uzakyol Vardiya Mühendisi (GOSS) Çalışma Sistemi</title>
-  <link rel="stylesheet" href="style.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>GOSS — Uzakyol Vardiya Mühendisliği Çalışma Platformu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=8">
 </head>
-<body class="dark-mode">
+<body>
 
-  <!-- ÜST BAR -->
-  <header class="topbar">
-    <div class="topbar-actions">
-      <!-- YENİ EKLENEN BULUT EŞLEME BUTONU -->
-      <button id="cloudSyncBtn" class="btn-subtle" title="Telefondaki ve Bilgisayardaki İlerlemeni Eşitle">
-        ☁️ Eşleme Kodu: <strong id="syncCodeDisplay">...</strong>
+  <!-- BACKDROP (Mobil çekmeceler ve sağ sıfırlama çekmecesi için) -->
+  <div id="drawerBackdrop" class="drawer-backdrop hidden"></div>
+
+  <!-- SOL KENAR SABİT GENİŞLETME TUTAMACI (Çekmece kapalıyken sayfa aşağı inse bile görünür) -->
+  <button id="leftEdgeHandle" class="edge-handle left-edge-handle" title="Menüyü Aç" aria-label="Sol Menüyü Aç">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+    <span class="edge-handle-label">Menü</span>
+  </button>
+
+  <!-- SAĞ KENAR SABİT SIFIRLAMA TUTAMACI -->
+  <button id="rightEdgeHandle" class="edge-handle right-edge-handle" title="Sıfırlama Panelini Aç" aria-label="Sıfırlama Panelini Aç">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+    <span class="edge-handle-label">Sıfırla</span>
+  </button>
+
+  <!-- YUKARI ÇIK BUTONU -->
+  <button id="scrollTopBtn" class="scroll-top-btn hidden" title="En Üste Çık" aria-label="En Üste Çık">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+  </button>
+
+  <!-- SOL KAYAR PANEL (KONSEPT 3 — KOYU ARDUVAZ / PETROL) -->
+  <aside id="leftSidebar" class="left-sidebar">
+    <div class="sidebar-top">
+      <div class="brand-lockup" id="brandHomeBtn" role="button" tabindex="0" title="Ana Menüye Dön">
+        <span class="brand-mark" aria-hidden="true">
+          <svg class="propeller-svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 9.4C11.1 7.2 9.4 4.7 10.6 2.8C11.5 1.5 13.7 1.8 14.4 3.5C15.1 5.1 13.9 7.8 12.9 9.5Z"/>
+            <path d="M14.6 12C16.8 11.1 19.3 9.4 21.2 10.6C22.5 11.5 22.2 13.7 20.5 14.4C18.9 15.1 16.2 13.9 14.5 12.9Z"/>
+            <path d="M12 14.6C12.9 16.8 14.6 19.3 13.4 21.2C12.5 22.5 10.3 22.2 9.6 20.5C8.9 18.9 10.1 16.2 11.1 14.5Z"/>
+            <path d="M9.4 12C7.2 12.9 4.7 14.6 2.8 13.4C1.5 12.5 1.8 10.3 3.5 9.6C5.1 8.9 7.8 10.1 9.5 11.1Z"/>
+            <circle cx="12" cy="12" r="2.3"/>
+            <circle cx="12" cy="12" r="0.9" fill="#0f1d28"/>
+          </svg>
+        </span>
+        <div class="brand-text">
+          <span class="brand-name">GOSS</span>
+          <span class="brand-tag">Vardiya Mühendisliği</span>
+        </div>
+      </div>
+      <button id="closeLeftSidebarBtn" class="sidebar-icon-btn" title="Paneli Daralt" aria-label="Paneli Daralt">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="11 17 6 12 11 7"/><polyline points="18 17 13 12 18 7"/></svg>
       </button>
+    </div>
 
-      <button id="themeToggleBtn" class="btn-subtle" title="Açık / Koyu Tema">🌓 Görünüm</button>
-    <div class="brand">
-      <span class="brand-icon">⚓</span>
+    <div class="sidebar-scroll">
+      <!-- KULLANICI DURUM VE AKTİF SKOR KARTI -->
+      <div class="sidebar-status-card">
+        <div class="status-card-head">
+          <span class="status-course-label" id="sidebarActiveCourse">Deniz Hukuku</span>
+          <span class="status-pct-badge" id="sidebarProgressPct">%0</span>
+        </div>
+        <div class="status-test-sub" id="sidebarActiveTest">TEST 1</div>
+        <div class="status-bar-track">
+          <div class="status-bar-fill" id="sidebarProgressBar" style="width: 0%;"></div>
+        </div>
+        <div class="status-pills">
+          <span class="mini-stat correct" title="Doğru">D: <strong id="statCorrect">0</strong></span>
+          <span class="mini-stat wrong" title="Yanlış">Y: <strong id="statWrong">0</strong></span>
+          <span class="mini-stat revealed" title="Gösterilen">G: <strong id="statRevealed">0</strong></span>
+          <span class="mini-stat star" title="Yıldızlı">★ <strong id="statStar">0</strong></span>
+        </div>
+      </div>
+
+      <!-- ANA NAVİGASYON -->
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-mode="dashboard">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          <span>Ana Menü</span>
+        </button>
+
+        <!-- AKORDEON GRUP 1: SORU ÇÖZ -->
+        <div class="nav-accordion open" data-accordion="solve">
+          <button class="accordion-trigger" type="button">
+            <span class="accordion-title-wrap">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+              <span>Soru Çöz</span>
+            </span>
+            <svg class="accordion-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="accordion-body">
+            <button class="nav-sub-item" data-mode="study">
+              <span>Serbest Çözüm</span>
+            </button>
+            <button class="nav-sub-item" data-mode="exam">
+              <span>Deneme Yap</span>
+            </button>
+            <button class="nav-sub-item" data-mode="errors">
+              <span>Yanlış Sorular</span>
+              <span class="nav-count-badge danger" id="navErrorCount">0</span>
+            </button>
+            <button class="nav-sub-item" data-mode="stars">
+              <span>Yıldızlı Sorular</span>
+              <span class="nav-count-badge warn" id="navStarCount">0</span>
+            </button>
+          </div>
+        </div>
+      </nav>
+
+      <!-- DERS & TEST SEÇİMİ -->
+      <div class="sidebar-block" id="courseTestBlock">
+        <div class="block-label">DERS & TEST</div>
+        <div class="select-field">
+          <label for="courseSelect">Ders</label>
+          <select id="courseSelect" class="sr-only-select" aria-hidden="true" tabindex="-1"></select>
+          <div class="custom-select dark" data-for="courseSelect">
+            <button type="button" class="custom-select-trigger" aria-haspopup="listbox" aria-expanded="false">
+              <span class="custom-select-label">Yükleniyor...</span>
+              <svg class="custom-select-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="custom-select-menu hidden" role="listbox"></div>
+          </div>
+        </div>
+        <div class="select-field" id="testSelectWrap">
+          <div class="select-label-row">
+            <label for="testSelect">Test</label>
+            <div class="inline-test-actions">
+              <button id="openUploadModalBtn" class="tiny-action-btn add" title="Yeni Test Ekle">+ Test</button>
+              <button id="openAddQuestionModalBtn" class="tiny-action-btn accent" title="Seçili Teste Soru Ekle">+ Soru</button>
+              <button id="deleteTestBtn" class="tiny-action-btn del" title="Seçili Testi Sil">Sil</button>
+            </div>
+          </div>
+          <select id="testSelect" class="sr-only-select" aria-hidden="true" tabindex="-1"></select>
+          <div class="custom-select dark" data-for="testSelect">
+            <button type="button" class="custom-select-trigger" aria-haspopup="listbox" aria-expanded="false">
+              <span class="custom-select-label">Yükleniyor...</span>
+              <svg class="custom-select-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="custom-select-menu hidden" role="listbox"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AKORDEON GRUP 2: VERİ & ARAÇLAR (Varsayılan kapalı — menü kabarık görünmez) -->
+      <div class="nav-accordion" data-accordion="tools">
+        <button class="accordion-trigger" type="button">
+          <span class="accordion-title-wrap">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>
+            <span>Veri & Araçlar</span>
+          </span>
+          <svg class="accordion-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="accordion-body">
+          <button id="sidebarJsonPromptBtn" class="nav-tool-btn">JSON Prompt</button>
+          <button id="exportCurrentTestBtn" class="nav-tool-btn">Seçili Testi JSON İndir</button>
+          <button id="exportDatabaseBtn" class="nav-tool-btn">Veritabanı İndir (database.js)</button>
+          <button id="openImportDbModalBtn" class="nav-tool-btn">Veritabanı Yükle (database.js)</button>
+          <button id="sidebarSyncBtn" class="nav-tool-btn">Cihaz Eşleme & Bulut</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="sidebar-footer">
+      <div class="sync-mini-indicator" id="sidebarSyncStatus">
+        <span class="sync-dot synced" id="syncDot"></span>
+        <span id="sidebarSyncCode">GOSS-....</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- SAĞ KAYAR SIFIRLAMA PANELİ -->
+  <aside id="rightResetDrawer" class="right-drawer" aria-label="Sıfırlama Seçenekleri">
+    <div class="right-drawer-header">
       <div>
-        <h1>UZAKYOL VARDİYA MÜHENDİSLİĞİ</h1>
-        <span class="subtitle">3. Mühendislik GOSS Hazırlık ve Soru Bankası</span>
+        <h3>Sıfırlama Paneli</h3>
+        <p class="drawer-scope-text" id="resetDrawerScope">Deniz Hukuku • TEST 1</p>
       </div>
+      <button id="closeRightDrawerBtn" class="icon-close-btn" aria-label="Kapat">✕</button>
     </div>
 
-    <div class="topbar-actions">
-      <button id="themeToggleBtn" class="btn-subtle" title="Açık / Koyu Tema">🌓 Görünüm</button>
-
-      <!-- Modüler Sıfırlama Açılır Menüsü -->
-      <div class="dropdown" id="resetDropdown">
-        <button id="resetMenuBtn" class="btn-subtle">⚙️ Sıfırlama Seçenekleri ▾</button>
-        <div class="dropdown-content" id="resetDropdownMenu">
-          <button id="resetWrongsBtn">❌ Sadece Hataları Sıfırla (Doğru ve İncelenenler Kalır)</button>
-          <button id="resetRevealedBtn">👁️ Sadece Cevabı Gösterilenleri Sıfırla</button>
-          <button id="resetCorrectsBtn">✔️ Sadece Doğruları Sıfırla</button>
-          <button id="resetActiveTestBtn">🔄 Sadece Seçili Testin İşaretlerini Sıfırla</button>
-          <hr>
-          <button id="resetCourseAllBtn" class="danger-item">⚠️ Bu Dersin Tüm İstatistiklerini Sıfırla</button>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <!-- ANA DÜZEN -->
-  <div class="app-layout">
-    
-    <!-- SOL KONTROL PANELİ -->
-    <aside class="sidebar">
-      
-      <!-- 1. Ana Navigasyon Modları -->
-      <div class="sidebar-group">
-        <label class="group-label">MENÜ / ÇALIŞMA MODU</label>
-        <nav class="nav-modes">
-          <button class="nav-btn active" data-mode="dashboard">📊 Genel İlerleme Paneli</button>
-          <button class="nav-btn" data-mode="study">📖 Serbest Çalışma (Sabit Sıra)</button>
-          <button class="nav-btn" data-mode="exam">⏱️ Süreli GOSS Deneme Sınavı</button>
-          <button class="nav-btn" data-mode="errors">❌ Hata Havuzu (Karışık Pekiştirme)</button>
-          <button class="nav-btn" data-mode="stars">⭐ Yıldızlı Sorular</button>
-        </nav>
-      </div>
-
-      <!-- 2. Ders Seçimi -->
-      <div class="sidebar-group" id="courseGroup">
-        <label class="group-label">DERS SEÇİMİ</label>
-        <select id="courseSelect" class="ui-select"></select>
-      </div>
-
-      <!-- 3. Test Seçimi ve Test Ekle/Sil Yönetimi -->
-      <div class="sidebar-group" id="testGroup">
-        <div class="group-header-row">
-          <label class="group-label">TEST SEÇİMİ</label>
-          <div class="test-manage-btns">
-            <button id="openUploadModalBtn" class="btn-mini add" title="JSON Formatında Yeni Test Ekle">+ Test Ekle</button>
-            <button id="deleteTestBtn" class="btn-mini del" title="Seçili Testi Sil">Kaldır</button>
+    <div class="right-drawer-body">
+      <!-- BÖLÜM 1: SEÇİLİ TEST (Yalnızca Serbest Çözüm modunda görünür) -->
+      <div class="reset-section" id="resetTestSection">
+        <div class="reset-section-title">AKTİF TEST • <span id="resetScopeTestName">TEST 1</span></div>
+        <button id="resetTestWrongsBtn" class="reset-action-row">
+          <div>
+            <strong>Hataları Sıfırla</strong>
+            <span>Yanlışlar ve hata borçları</span>
           </div>
-        </div>
-        <select id="testSelect" class="ui-select"></select>
-      </div>
-
-      <!-- 4. Seçili Ders / Test Canlı Sayaçları -->
-      <div class="sidebar-group" id="liveStatsGroup">
-        <label class="group-label">ANLIK İSTATİSTİK (SEÇİLİ HAVUZ)</label>
-        <div class="stats-grid">
-          <div class="stat-card correct">
-            <span class="stat-title">Doğru</span>
-            <span class="stat-num" id="statCorrect">0</span>
-          </div>
-          <div class="stat-card wrong">
-            <span class="stat-title">Hata</span>
-            <span class="stat-num" id="statWrong">0</span>
-          </div>
-          <div class="stat-card revealed">
-            <span class="stat-title">Gösterilen</span>
-            <span class="stat-num" id="statRevealed">0</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- 5. Veritabanı İndirme / Paylaşım -->
-      <div class="sidebar-group backup-box">
-        <label class="group-label">VERİ VE PAYLAŞIM</label>
-        <button id="exportDatabaseBtn" class="btn-full" title="Eklediğin testleri ve yaptığın soru düzeltmelerini database.js olarak indirir">
-          💾 Güncel Veritabanını İndir (database.js)
+          <span class="reset-pill danger" id="cntTestWrong">0</span>
         </button>
-        <button id="exportCurrentTestBtn" class="btn-full secondary" style="margin-top:6px;">
-          📥 Seçili Testi JSON İndir
+        <button id="resetTestCorrectsBtn" class="reset-action-row">
+          <div>
+            <strong>Doğruları Sıfırla</strong>
+            <span>Doğru işaretlenen sorular</span>
+          </div>
+          <span class="reset-pill success" id="cntTestCorrect">0</span>
+        </button>
+        <button id="resetTestRevealedBtn" class="reset-action-row">
+          <div>
+            <strong>Gösterilenleri Sıfırla</strong>
+            <span>Sadece cevabına bakılanlar</span>
+          </div>
+          <span class="reset-pill warn" id="cntTestRevealed">0</span>
+        </button>
+        <button id="resetActiveTestBtn" class="reset-action-row emphasis">
+          <div>
+            <strong>Testi Sıfırla</strong>
+            <span>Tüm şıklar temizlenir, yıldızlar kalır</span>
+          </div>
+          <span class="reset-pill" id="cntTestTotal">0</span>
         </button>
       </div>
 
-    </aside>
+      <!-- BÖLÜM 2: YILDIZLI SORULAR (Yalnızca Yıldızlı Sorular modunda görünür) -->
+      <div class="reset-section hidden" id="resetStarsSection">
+        <div class="reset-section-title">YILDIZLI SORULAR</div>
+        <button id="resetStarredMarksBtn" class="reset-action-row emphasis">
+          <div>
+            <strong>İşaretleri Sıfırla</strong>
+            <span>Yıldızlar korunur, şıklar temizlenir</span>
+          </div>
+          <span class="reset-pill warn" id="cntCourseStars">0</span>
+        </button>
+        <button id="clearCourseStarsBtn" class="reset-action-row danger-btn">
+          <div>
+            <strong>Yıldızları Kaldır</strong>
+            <span>Yıldızlar silinir, cevaplar kalır</span>
+          </div>
+          <span class="reset-pill danger">Kaldır</span>
+        </button>
+      </div>
 
-    <!-- SAĞ İÇERİK ALANI -->
+      <!-- BÖLÜM 3: HATA HAVUZU (Yalnızca Yanlış Sorular modunda görünür) -->
+      <div class="reset-section hidden" id="resetErrorsSection">
+        <div class="reset-section-title">HATA HAVUZU</div>
+        <button id="resetErrorScopeBtn" class="reset-action-row danger-btn">
+          <div>
+            <strong id="resetErrorScopeTitle">Hata Havuzunu Sıfırla</strong>
+            <span id="resetErrorScopeDesc">Seçili kapsamdaki yanlışları ve tekrar borçlarını temizler</span>
+          </div>
+          <span class="reset-pill danger" id="cntErrorScope">0</span>
+        </button>
+      </div>
+
+      <!-- BÖLÜM 4: TÜM DERS (Ana Menüde açık; diğer modlarda kapalı açılır başlık altında) -->
+      <div class="reset-advanced-wrap" id="resetCourseAccordion">
+        <button type="button" class="reset-advanced-toggle" id="resetCourseToggleBtn">
+          <span>Gelişmiş • Tüm Ders (<span id="resetScopeCourseName">Deniz Hukuku</span>)</span>
+          <svg class="reset-adv-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="reset-advanced-body" id="resetCourseBody">
+          <button id="resetCourseWrongsBtn" class="reset-action-row">
+            <div>
+              <strong>Dersin Hatalarını Sıfırla</strong>
+              <span>Tüm testlerdeki yanlışları temizler</span>
+            </div>
+            <span class="reset-pill danger" id="cntCourseWrong">0</span>
+          </button>
+          <button id="resetCourseMarksBtn" class="reset-action-row">
+            <div>
+              <strong>Dersin İşaretlerini Sıfırla</strong>
+              <span>Tüm şıkları siler, yıldızlar korunur</span>
+            </div>
+            <span class="reset-pill" id="cntCourseTotal">0</span>
+          </button>
+          <button id="resetCourseAllBtn" class="reset-action-row danger-btn">
+            <div>
+              <strong>Dersi Komple Sıfırla</strong>
+              <span>Tüm işaretler ve yıldızlar silinir</span>
+            </div>
+            <span class="reset-pill danger">Tümü</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ANA ÇALIŞMA ALANI -->
+  <div id="appShell" class="app-shell">
+    <!-- ÜST BAR (MASAÜSTÜ VE MOBİL İÇİN SIKIŞMAYAN TEK SATIR) -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button id="topbarMenuBtn" class="top-icon-btn" title="Menüyü Aç / Kapat" aria-label="Menü">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <div class="topbar-breadcrumb" id="topbarBreadcrumb">
+          <span class="crumb-primary" id="crumbCourse">GOSS</span>
+          <span class="crumb-sep">/</span>
+          <span class="crumb-secondary" id="crumbContext">Ana Menü</span>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <button id="jsonPromptBtn" class="top-pill-btn" title="Soruları JSON Formatına Dönüştüren Promptu Kopyala">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          <span class="btn-label-desktop">JSON Prompt</span>
+          <span class="btn-label-mobile">JSON</span>
+        </button>
+
+        <button id="cloudSyncBtn" class="top-pill-btn sync-pill" title="Cihaz Eşleme Kodu ve Bulut Senkronizasyonu">
+          <span class="sync-dot synced" id="topSyncDot"></span>
+          <strong id="syncCodeDisplay" class="mono-text">...</strong>
+        </button>
+
+        <button id="themeToggleBtn" class="top-icon-btn" title="Açık / Koyu Tema Değiştir" aria-label="Tema Değiştir">
+          <svg id="themeIconMoon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg id="themeIconSun" class="hidden" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+
+        <button id="openRightDrawerTopBtn" class="top-icon-btn" title="Sıfırlama Paneli" aria-label="Sıfırlama Paneli">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- ANA İÇERİK -->
     <main class="main-content">
 
-      <!-- GÖRÜNÜM 1: GENEL İLERLEME PANELİ (DASHBOARD) -->
+      <!-- GÖRÜNÜM 1: BASİT VE DÜZENLİ ANA MENÜ (DASHBOARD) -->
       <section id="dashboardView" class="view-section">
-        <div class="section-header">
-          <h2>Genel İlerleme ve Ders Tablosu</h2>
-          <p class="muted-text">İşaretlenmeyen veya sadece cevabına bakılan sorular "Çözüldü" olarak sayılmaz.</p>
-        </div>
-
-        <div id="dashboardCards" class="dashboard-cards-grid"></div>
-
-        <div class="section-header" style="margin-top: 32px;">
-          <h3>Geçmiş Deneme Sınavı Sonuçları (Baraj: 70 Puan)</h3>
-          <button id="clearExamHistoryBtn" class="btn-subtle">Geçmişi Temizle</button>
-        </div>
-        <div class="table-wrapper">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>Tarih</th>
-                <th>Ders</th>
-                <th>Sınav Tipi</th>
-                <th>Doğru / Yanlış / Boş</th>
-                <th>Puan</th>
-                <th>Durum</th>
-              </tr>
-            </thead>
-            <tbody id="examHistoryBody"></tbody>
-          </table>
-        </div>
-      </section>
-
-      <!-- GÖRÜNÜM 2: SORU LİSTESİ (SERBEST ÇALIŞMA / HATA HAVUZU / YILDIZLILAR) -->
-      <section id="questionsView" class="view-section hidden">
-        <div class="questions-toolbar">
+        <div class="page-head">
           <div>
-            <h2 id="viewHeading">Serbest Çalışma</h2>
-            <span id="viewSubheading" class="muted-text">Sorular sabit sırayla listelenmektedir.</span>
+            <h2>Ana Menü</h2>
+            <p class="muted-text">Ders bazlı ilerleme, hata havuzu ve geçmiş deneme sonuçların tek tabloda.</p>
           </div>
-          <span id="questionCountBadge" class="count-badge">0 Soru</span>
+          <div class="page-head-actions">
+            <button id="quickResumeStudyBtn" class="btn-primary">Çalışmaya Devam Et</button>
+          </div>
         </div>
 
-        <!-- Arama ve Filtreleme Çubuğu -->
-        <div class="search-bar-container">
-          <input type="text" id="searchInput" class="search-input" placeholder="🔍 Soru metni, şık kelimesi veya soru numarası yazarak anında bul (Örn: 45 veya MARPOL)...">
-          <button id="clearSearchBtn" class="btn-subtle hidden">Temizle</button>
+        <!-- ÖZET METRİK ŞERİDİ -->
+        <div class="kpi-strip" id="dashboardKpis"></div>
+
+        <!-- DERS İLERLEME TABLOSU -->
+        <div class="panel-card">
+          <div class="panel-card-header">
+            <h3>Ders İlerleme Tablosu</h3>
+            <span class="panel-hint">Yalnızca şık işaretlenen sorular "Çözülen" sayılır</span>
+          </div>
+          <div class="table-scroll">
+            <table class="clean-table">
+              <thead>
+                <tr>
+                  <th>Ders Adı</th>
+                  <th>Test</th>
+                  <th>Havuz</th>
+                  <th>Çözülen</th>
+                  <th>Doğru</th>
+                  <th>Yanlış</th>
+                  <th>Yıldız</th>
+                  <th>Başarı</th>
+                  <th class="col-actions">İşlem</th>
+                </tr>
+              </thead>
+              <tbody id="dashboardCourseTableBody"></tbody>
+            </table>
+          </div>
         </div>
 
-        <div id="questionsContainer" class="questions-list"></div>
+        <!-- DENEME SINAVI GEÇMİŞİ TABLOSU -->
+        <div class="panel-card" style="margin-top: 20px;">
+          <div class="panel-card-header">
+            <h3>Geçmiş Deneme Sınavları (Baraj: 70)</h3>
+            <button id="clearExamHistoryBtn" class="btn-ghost-sm">Geçmişi Temizle</button>
+          </div>
+          <div class="table-scroll">
+            <table class="clean-table">
+              <thead>
+                <tr>
+                  <th>Tarih</th>
+                  <th>Ders</th>
+                  <th>Sınav Tipi</th>
+                  <th>D / Y / B</th>
+                  <th>Puan</th>
+                  <th>Durum</th>
+                </tr>
+              </thead>
+              <tbody id="examHistoryBody"></tbody>
+            </table>
+          </div>
+        </div>
       </section>
 
-      <!-- GÖRÜNÜM 3: SÜRELİ DENEME SINAVI -->
+      <!-- GÖRÜNÜM 2: SORU ÇÖZÜM EKRANI (SERBEST / HATA / YILDIZLI) -->
+      <section id="questionsView" class="view-section hidden">
+        <!-- ÜST KONTROL BANDI (SON KALDIĞIN SORUYA GİT + YILDIZLI SIFIRLAMA + SORU EKLE) -->
+        <div class="study-header-card">
+          <div class="study-title-row">
+            <div>
+              <h2 id="viewHeading">Serbest Çözüm</h2>
+              <p id="viewSubheading" class="muted-text"></p>
+            </div>
+            <span id="questionCountBadge" class="count-pill mono-text">0 Soru</span>
+          </div>
+
+          <div class="study-actions-bar">
+            <button id="goToLastQuestionBtn" class="btn-primary btn-resume" title="Bu görünümde en son işaretlediğin soruya anında git">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 10 20 15 15 20"/><path d="M4 4v7a4 4 0 0 0 4 4h12"/></svg>
+              <span id="goToLastBtnLabel">Son Kaldığın Soruya Git</span>
+            </button>
+
+            <button id="resetStarredTopBtn" class="btn-outline warn hidden" title="Yıldızları koruyarak yalnızca yıldızlı soruların şık işaretlerini sıfırla">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+              <span>İşaretleri Sıfırla</span>
+            </button>
+
+            <button id="clearStarredTopBtn" class="btn-danger-outline hidden" title="Bu görünümdeki yıldız işaretlerini kaldır (cevaplar korunur)">
+              <span>Yıldızları Kaldır</span>
+            </button>
+
+            <button id="toolbarAddQuestionBtn" class="btn-outline" title="Bu testin içine yeni soru ekle">
+              <span>+ Teste Soru Ekle</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- ARAMA + SAYFA BOYUTU (1-10 / 1-50 / 1-100) + ÜST SAYFALAMA -->
+        <div class="filter-toolbar">
+          <div class="search-box">
+            <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="searchInput" class="search-input" placeholder="Soru no, kelime veya şık ara...">
+            <button id="clearSearchBtn" class="search-clear-btn hidden" aria-label="Aramayı Temizle">✕</button>
+          </div>
+
+          <div class="page-size-group" role="group" aria-label="Sayfa Başına Soru Sayısı">
+            <span class="page-size-label">Gösterim:</span>
+            <div class="segmented-control">
+              <button class="seg-btn" data-pagesize="10">1-10</button>
+              <button class="seg-btn active" data-pagesize="50">1-50</button>
+              <button class="seg-btn" data-pagesize="100">1-100</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ÜST SAYFALAMA BARI -->
+        <div id="paginationTop" class="pagination-bar"></div>
+
+        <!-- SORU KARTLARI LİSTESİ -->
+        <div id="questionsContainer" class="questions-list"></div>
+
+        <!-- ALT SAYFALAMA BARI -->
+        <div id="paginationBottom" class="pagination-bar bottom"></div>
+      </section>
+
+      <!-- GÖRÜNÜM 3: SÜRELİ GOSS DENEME SINAVI -->
       <section id="examView" class="view-section hidden">
-        
-        <!-- Sınav Başlangıç Kurulumu -->
-        <div id="examSetupBox" class="exam-setup-card">
-          <h2>⏱️ Gerçekçi GOSS Deneme Sınavı</h2>
-          <p class="muted-text" id="examCourseRulesText">Seçili ders kuralları yükleniyor...</p>
+        <div id="examSetupBox" class="panel-card exam-setup-card">
+          <h2>Süreli GOSS Deneme Sınavı</h2>
+          <p class="muted-text" id="examCourseRulesText" style="margin-top:6px;">Kurallar yükleniyor...</p>
 
           <div class="exam-type-options">
             <label class="radio-card">
               <input type="radio" name="examType" value="standard" checked>
               <div>
-                <strong>1. Standart Karma Sınav (%100 Rastgele)</strong>
-                <p>Bu dersteki tüm testlerin içinden sınav soru sayısı kadar rastgele soru çekilir.</p>
+                <strong>Standart Karma Sınav (%100 Rastgele)</strong>
+                <p>Seçili dersteki tüm testlerden sınav soru sayısı kadar rastgele soru seçilir.</p>
               </div>
             </label>
-
             <label class="radio-card">
               <input type="radio" name="examType" value="smart">
               <div>
-                <strong>2. Hata Takviyeli Akıllı Sınav (%35 Hata Havuzu + %65 Karma)</strong>
-                <p>Sınav sorularının %35'i daha önce yanlış yaptığın sorulardan, kalanı tüm havuzdan rastgele çekilir.</p>
+                <strong>Hata Takviyeli Akıllı Sınav (%35 Hata Havuzu + %65 Karma)</strong>
+                <p>Soruların %35'i hata havuzundan, kalanı genel havuzdan rastgele çekilir.</p>
               </div>
             </label>
           </div>
 
-          <button id="startExamNowBtn" class="btn-primary-large">Sınavı Başlat</button>
+          <button id="startExamNowBtn" class="btn-primary btn-lg">Sınavı Başlat</button>
         </div>
 
-        <!-- Aktif Sınav Ekranı -->
         <div id="examActiveBox" class="hidden">
           <div class="exam-sticky-bar">
-            <div>
-              <strong id="examRunningTitle">Deniz Hukuku Sınavı</strong>
-              <span id="examAnsweredCounter" class="count-badge" style="margin-left:10px;">0 / 40 İşaretlendi</span>
+            <div class="exam-bar-info">
+              <strong id="examRunningTitle">Sınav</strong>
+              <span id="examAnsweredCounter" class="count-pill mono-text">0 / 40</span>
             </div>
-            <div class="exam-timer-box">
-              <span>Kalan Süre:</span>
+            <div class="exam-timer-box mono-text">
+              <span class="timer-label">Süre:</span>
               <strong id="examTimerDisplay">40:00</strong>
             </div>
-            <button id="finishExamBtn" class="btn-finish-exam">Sınavı Bitir ve Puanla</button>
+            <button id="finishExamBtn" class="btn-primary">Sınavı Bitir</button>
           </div>
-
           <div id="examQuestionsContainer" class="questions-list"></div>
         </div>
 
-        <!-- Sınav Sonuç Raporu -->
-        <div id="examResultBox" class="exam-result-card hidden"></div>
+        <div id="examResultBox" class="panel-card exam-result-card hidden"></div>
       </section>
 
     </main>
   </div>
 
-  <!-- MODAL 1: YENİ JSON TEST EKLEME PENCERESİ -->
+  <!-- MODAL 1: YENİ TEST EKLEME (JSON) -->
   <div id="uploadModal" class="modal-overlay hidden">
     <div class="modal-card">
       <div class="modal-header">
-        <h3>📁 Uygulama İçinden Yeni Test Ekle (JSON)</h3>
-        <button id="closeUploadModalBtn" class="close-btn">✕</button>
+        <h3>Yeni Test Ekle (JSON)</h3>
+        <button id="closeUploadModalBtn" class="icon-close-btn">✕</button>
       </div>
       <div class="modal-body">
+        <p class="muted-text modal-note">Eklediğin test kişisel bulut profiline kaydedilir; eşlediğin telefon ve bilgisayarında otomatik görünür.</p>
         <div class="form-field">
-          <label>Eklenecek Ders</label>
-          <select id="uploadCourseSelect" class="ui-select"></select>
+          <label for="uploadCourseSelect">Eklenecek Ders</label>
+          <select id="uploadCourseSelect" class="sr-only-select" aria-hidden="true" tabindex="-1"></select>
+          <div class="custom-select light" data-for="uploadCourseSelect">
+            <button type="button" class="custom-select-trigger" aria-haspopup="listbox" aria-expanded="false">
+              <span class="custom-select-label">Ders Seçin...</span>
+              <svg class="custom-select-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="custom-select-menu hidden" role="listbox"></div>
+          </div>
         </div>
         <div class="form-field">
-          <label>Test Adı (Listede Görünecek İsim)</label>
-          <input type="text" id="uploadTestName" class="ui-input" placeholder="Örn: Test 3 (270 Soru)">
+          <label for="uploadTestName">Test Adı</label>
+          <input type="text" id="uploadTestName" class="ui-input" placeholder="Örn: TEST 5">
         </div>
         <div class="form-field">
-          <label>JSON Dosyası Seç (.json)</label>
-          <input type="file" id="uploadJsonFile" accept=".json" class="ui-input">
+          <label for="uploadJsonFile">JSON / TXT Dosyası Seç</label>
+          <input type="file" id="uploadJsonFile" accept=".json,.txt" class="ui-input">
         </div>
         <div class="form-field">
-          <label>Veya JSON Metnini Doğrudan Buraya Yapıştır (İsteğe Bağlı)</label>
-          <textarea id="uploadJsonTextarea" rows="5" class="ui-textarea" placeholder='[{"id": 1, "soru": "...", "secenekler": ["A) ..."], "dogru": "A", "aciklama": "..."}]'></textarea>
+          <label for="uploadJsonTextarea">Veya JSON Metnini Yapıştır</label>
+          <textarea id="uploadJsonTextarea" rows="5" class="ui-textarea" placeholder='[{"id": 1, "soru": "...", "secenekler": ["A) ...", "B) ..."], "dogru": "A", "aciklama": "..."}]'></textarea>
         </div>
       </div>
       <div class="modal-footer">
-        <button id="cancelUploadBtn" class="btn-subtle">İptal</button>
-        <button id="confirmUploadBtn" class="btn-primary">Testi Sisteme Ekle</button>
+        <button id="cancelUploadBtn" class="btn-outline">İptal</button>
+        <button id="confirmUploadBtn" class="btn-primary">Testi Ekle ve Eşitle</button>
       </div>
     </div>
   </div>
 
-  <!-- MODAL 2: CANLI SORU DÜZENLEME / GÜNCELLEME PENCERESİ -->
+  <!-- MODAL 2: MEVCUT TESTE SORU EKLEME (TEKLİ FORM VEYA TOPLU JSON) -->
+  <div id="addQuestionModal" class="modal-overlay hidden">
+    <div class="modal-card large">
+      <div class="modal-header">
+        <h3 id="addQuestionModalTitle">Teste Soru Ekle</h3>
+        <button id="closeAddQuestionModalBtn" class="icon-close-btn">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-tabs">
+          <button class="modal-tab active" data-tab="single">Tek Soru Ekle</button>
+          <button class="modal-tab" data-tab="bulk">Toplu JSON Ekle</button>
+        </div>
+
+        <div id="addQSinglePane">
+          <div class="form-field">
+            <label for="addQText">Soru Metni</label>
+            <textarea id="addQText" rows="3" class="ui-textarea" placeholder="Soru metnini yazın..."></textarea>
+          </div>
+          <div class="form-grid-2">
+            <div class="form-field"><label for="addOptA">A Şıkkı</label><input type="text" id="addOptA" class="ui-input"></div>
+            <div class="form-field"><label for="addOptB">B Şıkkı</label><input type="text" id="addOptB" class="ui-input"></div>
+            <div class="form-field"><label for="addOptC">C Şıkkı</label><input type="text" id="addOptC" class="ui-input"></div>
+            <div class="form-field"><label for="addOptD">D Şıkkı</label><input type="text" id="addOptD" class="ui-input"></div>
+            <div class="form-field"><label for="addOptE">E Şıkkı (Opsiyonel)</label><input type="text" id="addOptE" class="ui-input" placeholder="4 şıklıysa boş bırakın"></div>
+            <div class="form-field">
+              <label for="addCorrectOpt">Doğru Cevap</label>
+              <select id="addCorrectOpt" class="ui-select">
+                <option value="A">A Şıkkı</option>
+                <option value="B">B Şıkkı</option>
+                <option value="C">C Şıkkı</option>
+                <option value="D">D Şıkkı</option>
+                <option value="E">E Şıkkı</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="addExplanation">Çözüm / Açıklama</label>
+            <textarea id="addExplanation" rows="2" class="ui-textarea" placeholder="İsteğe bağlı açıklama..."></textarea>
+          </div>
+        </div>
+
+        <div id="addQBulkPane" class="hidden">
+          <p class="muted-text modal-note">Seçili testin sonuna mevcut sorular bozulmadan yeni sorular eklenir ve otomatik numaralandırılır.</p>
+          <div class="form-field">
+            <label for="addBulkFile">JSON / TXT Dosyası Seç</label>
+            <input type="file" id="addBulkFile" accept=".json,.txt" class="ui-input">
+          </div>
+          <div class="form-field">
+            <label for="addBulkTextarea">Veya JSON Dizisini Yapıştır</label>
+            <textarea id="addBulkTextarea" rows="7" class="ui-textarea" placeholder='[{"soru": "...", "secenekler": ["A) ...", "B) ..."], "dogru": "B", "aciklama": "..."}]'></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="cancelAddQuestionBtn" class="btn-outline">İptal</button>
+        <button id="confirmAddQuestionBtn" class="btn-primary">Soruyu Teste Ekle</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: CANLI SORU DÜZENLEME -->
   <div id="editQuestionModal" class="modal-overlay hidden">
     <div class="modal-card large">
       <div class="modal-header">
-        <h3 id="editModalTitle">✏️ Soruyu Düzenle / Güncelle</h3>
-        <button id="closeEditModalBtn" class="close-btn">✕</button>
+        <h3 id="editModalTitle">Soruyu Düzenle</h3>
+        <button id="closeEditModalBtn" class="icon-close-btn">✕</button>
       </div>
       <div class="modal-body">
-        <p class="muted-text" style="margin-bottom: 12px;">
-          Burada yaptığın değişiklik anında kaydedilir. Sorunun geçmiş doğru/yanlış istatistiği veya hata havuzu durumu bozulmaz.
-        </p>
+        <p class="muted-text modal-note">Düzenleme kişisel bulut profiline kaydedilir; sorunun mevcut çözüm istatistikleri korunur.</p>
         <div class="form-field">
-          <label>Soru Metni</label>
+          <label for="editQText">Soru Metni</label>
           <textarea id="editQText" rows="3" class="ui-textarea"></textarea>
         </div>
         <div class="form-grid-2">
+          <div class="form-field"><label for="editOptA">A Şıkkı</label><input type="text" id="editOptA" class="ui-input"></div>
+          <div class="form-field"><label for="editOptB">B Şıkkı</label><input type="text" id="editOptB" class="ui-input"></div>
+          <div class="form-field"><label for="editOptC">C Şıkkı</label><input type="text" id="editOptC" class="ui-input"></div>
+          <div class="form-field"><label for="editOptD">D Şıkkı</label><input type="text" id="editOptD" class="ui-input"></div>
+          <div class="form-field"><label for="editOptE">E Şıkkı (Varsa)</label><input type="text" id="editOptE" class="ui-input"></div>
           <div class="form-field">
-            <label>A Şıkkı</label>
-            <input type="text" id="editOptA" class="ui-input">
-          </div>
-          <div class="form-field">
-            <label>B Şıkkı</label>
-            <input type="text" id="editOptB" class="ui-input">
-          </div>
-          <div class="form-field">
-            <label>C Şıkkı</label>
-            <input type="text" id="editOptC" class="ui-input">
-          </div>
-          <div class="form-field">
-            <label>D Şıkkı</label>
-            <input type="text" id="editOptD" class="ui-input">
-          </div>
-          <div class="form-field">
-            <label>E Şıkkı (Varsa)</label>
-            <input type="text" id="editOptE" class="ui-input" placeholder="4 şıklıysa boş bırakabilirsin">
-          </div>
-          <div class="form-field">
-            <label>Doğru Cevap</label>
+            <label for="editCorrectOpt">Doğru Cevap</label>
             <select id="editCorrectOpt" class="ui-select">
               <option value="A">A Şıkkı</option>
               <option value="B">B Şıkkı</option>
@@ -296,18 +624,96 @@
           </div>
         </div>
         <div class="form-field">
-          <label>Çözüm / Açıklama Notu</label>
+          <label for="editExplanation">Çözüm / Açıklama</label>
           <textarea id="editExplanation" rows="2" class="ui-textarea"></textarea>
         </div>
       </div>
-      <div class="modal-footer">
-        <button id="cancelEditBtn" class="btn-subtle">Vazgeç</button>
-        <button id="saveEditQuestionBtn" class="btn-primary">💾 Değişiklikleri Kaydet</button>
+      <div class="modal-footer space-between">
+        <button id="deleteEditedQuestionBtn" class="btn-danger-outline">Bu Soruyu Testten Sil</button>
+        <div class="modal-footer-right">
+          <button id="cancelEditBtn" class="btn-outline">Vazgeç</button>
+          <button id="saveEditQuestionBtn" class="btn-primary">Değişiklikleri Kaydet</button>
+        </div>
       </div>
     </div>
   </div>
 
-  <script src="database.js"></script>
-  <script src="app.js?v=3"></script>
+  <!-- MODAL 4: CİHAZ EŞLEME & BULUT SENKRONİZASYON -->
+  <div id="syncModal" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Cihaz Eşleme & Bulut Senkronizasyonu</h3>
+        <button id="closeSyncModalBtn" class="icon-close-btn">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="muted-text modal-note">Çözdüğün sorular, yıldızların, hata havuzun ve eklediğin tüm test/sorular bu kod üzerinden telefonun ile bilgisayarın arasında otomatik eşitlenir.</p>
+        <div class="sync-code-box">
+          <span class="sync-box-label">Aktif Eşleme Kodun</span>
+          <div class="sync-code-row">
+            <strong id="modalCurrentSyncCode" class="mono-text">GOSS-....</strong>
+            <button id="copySyncCodeBtn" class="btn-outline">Kopyala</button>
+          </div>
+        </div>
+        <div class="form-field" style="margin-top:16px;">
+          <label for="syncCodeInput">Başka Cihazın Kodunu Bağla</label>
+          <div class="input-action-row">
+            <input type="text" id="syncCodeInput" class="ui-input mono-text" placeholder="Örn: GOSS-4K9A">
+            <button id="applySyncCodeBtn" class="btn-primary">Bağla & Çek</button>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer space-between">
+        <button id="forcePushSyncBtn" class="btn-outline">Bu Cihazı Buluta Zorla Yaz</button>
+        <button id="forcePullSyncBtn" class="btn-primary">Şimdi Eşitle</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 5: JSON PROMPT ÖNİZLEME & KOPYALA -->
+  <div id="promptModal" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>JSON Dönüştürme Promptu</h3>
+        <button id="closePromptModalBtn" class="icon-close-btn">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="muted-text modal-note">Elindeki soruları (PDF, metin veya fotoğraf) herhangi bir yapay zekaya atarken başına bu promptu yapıştır. Çıkan JSON'u doğrudan "+ Test" veya "+ Soru" ekranına yapıştırabilirsin.</p>
+        <textarea id="jsonPromptPreview" rows="9" class="ui-textarea mono-text" readonly></textarea>
+      </div>
+      <div class="modal-footer">
+        <button id="closePromptFooterBtn" class="btn-outline">Kapat</button>
+        <button id="copyPromptAgainBtn" class="btn-primary">Promptu Kopyala</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- MODAL 6: VERİTABANI YÜKLEME (database.js / .json) -->
+  <div id="importDbModal" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Veritabanı Yükle (database.js / .json)</h3>
+        <button id="closeImportDbModalBtn" class="icon-close-btn">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="muted-text modal-note">Daha önce indirdiğin veya başka bir yerden aldığın <strong>database.js</strong> / <strong>.json</strong> dosyasını yükleyebilirsin. Mevcut çözümlerin ve yıldızların korunur; eklenen test ve sorular yalnızca senin kişisel bulut profiline kaydedilir.</p>
+        <div class="form-field">
+          <label for="importDbFile">Veritabanı Dosyası Seç (.js veya .json)</label>
+          <input type="file" id="importDbFile" accept=".js,.json,.txt" class="ui-input">
+        </div>
+        <div id="importDbPreviewBox" class="import-preview-box hidden"></div>
+      </div>
+      <div class="modal-footer">
+        <button id="cancelImportDbBtn" class="btn-outline">İptal</button>
+        <button id="confirmImportDbBtn" class="btn-primary" disabled>Veritabanını Yükle ve Eşitle</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST BİLDİRİM ALANI -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script src="database.js?v=8"></script>
+  <script src="app.js?v=8"></script>
 </body>
 </html>

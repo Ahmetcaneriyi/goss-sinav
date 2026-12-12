@@ -3,7 +3,7 @@ window.INITIAL_DATABASE = {
     {
       "id": "hukuk",
       "name": "Deniz Hukuku ve Uluslararası Sözleşmeler",
-      "examQuestionCount": 40,
+      "examQuestionCount": 20,
       "examDurationMinutes": 40,
       "passScore": 70,
       "tests": [
@@ -3625,7 +3625,7 @@ window.INITIAL_DATABASE = {
     {
       "id": "ana_makine",
       "name": "Ana Makine Bakım ve Operasyon",
-      "examQuestionCount": 50,
+      "examQuestionCount": 20,
       "examDurationMinutes": 50,
       "passScore": 70,
       "tests": [
@@ -3773,8 +3773,8 @@ window.INITIAL_DATABASE = {
                 "D) Emme strokundadır.",
                 "E) Strokun yarısındadır."
               ],
-              "dogru": "B",
-              "aciklama": "Ateşleme aralığı 120° krank açısıdır; 6 nolu silindir ateşlediğinde ateşleme sırasına göre 4 nolu silindir ateşlemesine 240° olan sıkıştırma (kompresyon) strokundadır."
+              "dogru": "D",
+              "aciklama": "Ateşleme aralığı 120° krank açısıdır (1:0°, 5:120°, 3:240°, 6:360°, 2:480°, 4:600°). 6 nolu silindir 360°'de ateşlediğinde, 4 nolu silindirin ateşlemesine (600°) 240° vardır; her strok 180° sürdüğünden 4 nolu piston henüz AÖN'ye ulaşmamıştır ve emme strokundadır (kardeş silindiri 3 ise iş strokunda aşağı inmektedir)."
             },
             {
               "id": 12,
@@ -4151,7 +4151,7 @@ window.INITIAL_DATABASE = {
                 "E) AÖN'dan 20 derece sonra"
               ],
               "dogru": "C",
-              "aciklama": "Yanmış gazların silindir basıncını tahliye ederek egzoz strokunu rahatlatması için egzoz supabı AÖN'den 35° önce açılır."
+              "aciklama": "Yanmış gazların silindir basıncını tahliye ederek egzoz strokunu rahatlatması için egzoz supabı AÖN'den 35° önce açılır. Doğal emişli 35,Turboşarjlılar 45-55.  \nAçmalar her zaman öncedir,kapamalar ise sonra"
             },
             {
               "id": 41,
@@ -4694,7 +4694,7 @@ window.INITIAL_DATABASE = {
             },
             {
               "id": 31,
-              "soru": "Aşırı doldurma (süperşarj) uygulanan bir dizel motorunda aşağıdakilerden hangisi meydana gelmez?",
+              "soru": "Aşırı doldurma (süperşarj) uygulanan bir dizel motorunda aşağıdakilerden hangisi meydana gelir?",
               "secenekler": [
                 "A) Egzoz gazı sıcaklıkları artar",
                 "B) Verim düşer",
@@ -4702,7 +4702,7 @@ window.INITIAL_DATABASE = {
                 "D) Güç düşer",
                 "E) Yanma sonu basıncı yükselir"
               ],
-              "dogru": "A",
+              "dogru": "E",
               "aciklama": "Süperşarj havası silindire bol miktarda soğuk hava sağlayarak süpürmeyi iyileştirir ve egzoz sıcaklıklarının düşmesini temin eder; sıcaklık artışı görülmez."
             },
             {
@@ -6302,7 +6302,7 @@ window.INITIAL_DATABASE = {
                 "E) Schnuerle tipi süpürme"
               ],
               "dogru": "C",
-              "aciklama": "Silindir altında süpürme portları, kaverde ise hidrolik kumandalı egzoz valfi bulunan modern iki zamanlı makinelerde gaz tek yönde yukarı aktığı için doğru akımlı (uniflow) süpürme uygulanır."
+              "aciklama": "Silindir altında süpürme portları, kaverde ise hidrolik kumandalı egzoz valfi bulunan modern iki zamanlı makinelerde gaz tek yönde yukarı aktığı için doğru akımlı (uniflow) süpürme uygulanır. Egzoz valfi olmasaydı LOOP olacaktı!!!"
             },
             {
               "id": 155,
@@ -7426,7 +7426,7 @@ window.INITIAL_DATABASE = {
               "id": 241,
               "soru": "Hangisi viskozite birimidir?",
               "secenekler": [
-                "A) mm²/sn",
+                "A) Sanistok (mm²/sn)",
                 "B) centipoise",
                 "C) stoke (cm²/sn)",
                 "D) Saybolt saniyesi",
@@ -11458,7 +11458,7 @@ window.INITIAL_DATABASE = {
     {
       "id": "yardimci_makine",
       "name": "Yardımcı Makine Bakım ve Operasyon",
-      "examQuestionCount": 40,
+      "examQuestionCount": 20,
       "examDurationMinutes": 40,
       "passScore": 70,
       "tests": [
@@ -11614,8 +11614,8 @@ window.INITIAL_DATABASE = {
               "soru": "Aşağıdakilerden hangisi basınç valfini ayarlamakta kullanılır?",
               "secenekler": [
                 "A) Basınç kontrol valfi",
-                "B) Sülüs valf",
-                "C) Geyt valf",
+                "B) Sülüs (gate) valf",
+                "C) Check valf",
                 "D) Kelebek valf",
                 "E) Musluk valf"
               ],
@@ -11639,14 +11639,14 @@ window.INITIAL_DATABASE = {
               "id": 14,
               "soru": "I- Buhar kondenser içinde çekerek plakalarda yoğuşumu hızlandırır.\nII- Deniz suyunun kaynama noktasını düşürür.\nIII- Evaporatör içindeki basıncı azaltır.\nVakumlu tip tatlı su üreticisinde hava ejektörünün görevi yukarıdakilerden hangisi ya da hangileridir?",
               "secenekler": [
-                "A) II",
+                "A) I-II",
                 "B) II - III",
                 "C) Yalnız I",
                 "D) I - II - III",
                 "E) Yalnız II"
               ],
-              "dogru": "D",
-              "aciklama": "Hava ejektörü yoğuşmayan gazları emerek gövdede vakum oluşturur (III), buharlaşma sıcaklığını 40-45°C seviyesine düşürür (II) ve kondenserdeki yoğuşma akışını destekler (I)."
+              "dogru": "B",
+              "aciklama": "Hava ejektörü evaporatördeki havayı ve yoğuşmayan gazları tahliye ederek vakumu korur ve kaynama noktasını düşürür; buharı kondensere çekip tatlı su kaybına yol açmaz."
             },
             {
               "id": 15,
@@ -11793,7 +11793,7 @@ window.INITIAL_DATABASE = {
             },
             {
               "id": 26,
-              "soru": "İki kademeli pistonlu bir pompada izotermal sıkıştırma nerede yapılır?",
+              "soru": "İki kademeli pistonlu bir hava kompresöründe izotermal sıkıştırma işlemi aşağıdakilerden hangisi ile yaklaşık olarak elde edilir?",
               "secenekler": [
                 "A) İkincil soğutucu",
                 "B) Isıtıcı",
@@ -11819,7 +11819,7 @@ window.INITIAL_DATABASE = {
             },
             {
               "id": 28,
-              "soru": "Yağ yakıt separatörü ilk çalıştırmada yüksek akım çekiyorsa sebepleri nelerdir?",
+              "soru": "Yağ/yakıt seperatörü ilk çalıştırma sırasında çok yüksek güç çekiyorsa sebebi nedir?\nI- Aşınmış yatay ve düşey dişli\nII- Operasyon suyu kontrol diski ayarı yanlış\nIII- Karşı basınç değeri çok yüksek\nIV- Karşı basınç değeri çok düşük",
               "secenekler": [
                 "A) Yalnız 1",
                 "B) 1 ve 2",
@@ -11853,8 +11853,8 @@ window.INITIAL_DATABASE = {
                 "D) Payanda",
                 "E) Cıvata"
               ],
-              "dogru": "B",
-              "aciklama": "Alev borulu skoç tipi buhar kazanlarında iç basıncın düz ayna yüzeylerini dışarı doğru bombeletmesini önlemek için ön ve arka aynaları boydan boya bağlayan çelik çubuklara köprü payanda (longitudinal stay) denir."
+              "dogru": "D",
+              "aciklama": "Ön ve arka aynaları boydan boya bağlayan eleman Payanda (boyuna payanda)dır; köprü payanda (girder stay) cehennemlik tavanını destekler."
             },
             {
               "id": 31,
@@ -11975,7 +11975,7 @@ window.INITIAL_DATABASE = {
             },
             {
               "id": 40,
-              "soru": "Su borulu bir kazana giren besi suyunun antalpisi 960 kJ/kg, çıkan buharın antalpisi 3400 kJ/kg'dır. Buharın debisi 20.103 kg/saat ve kazan verimi 0,8 ise, alt ısıl değeri 48800 kJ/kg olan yakıtın sarfiyatı ton/saat olarak aşağıdakilerden hangisidir?",
+              "soru": "Su borulu bir kazana giren besi suyunun antalpisi 960 kJ/kg, çıkan buharın antalpisi 3400 kJ/kg'dır. Buharın debisi 20.000 kg/saat ve kazan verimi 0,8 ise, alt ısıl değeri 48800 kJ/kg olan yakıtın sarfiyatı ton/saat olarak aşağıdakilerden hangisidir?",
               "secenekler": [
                 "A) 1.00",
                 "B) 1.25",
@@ -11984,7 +11984,7 @@ window.INITIAL_DATABASE = {
                 "E) 2.00"
               ],
               "dogru": "B",
-              "aciklama": "Buhara aktarılan net ısı = 20.100 x (3400 - 960) = 49.044.000 kJ/h. Yakıt ısısı = 49.044.000 / 0,8 = 61.305.000 kJ/h. Yakıt tüketimi = 61.305.000 / 48.800 ≈ 1256 kg/h = 1,25 ton/h."
+              "aciklama": "Buhara aktarılan net ısı = 20.000 x (3400 - 960) = 48.800.000 kJ/h. Yakıt ısısı = 49.044.000 / 0,8 = 61.000.000 kJ/h. Yakıt tüketimi = 61.305.000 / 48.800 ≈ 1.250 kg/h = 1,25 ton/h."
             },
             {
               "id": 41,
@@ -12009,8 +12009,8 @@ window.INITIAL_DATABASE = {
                 "D) Kaplin",
                 "E) Şaft"
               ],
-              "dogru": "A",
-              "aciklama": "Paletli pompalarda rotor üzerinde yer alan yuvalar (kanallar), merkezkaç ve hidrolik basınçla ileri-geri kayan paletlerin sürtünmesi nedeniyle en yoğun aşınan bölgedir."
+              "dogru": "B",
+              "aciklama": "Paletli pompalarda gövde iç yüzeyine sürekli sürtünerek en çok aşınan ve pompanın ömrünü belirleyen sarf elemanı Kanatçıklar (Paletler)dır."
             },
             {
               "id": 43,
@@ -12178,8 +12178,8 @@ window.INITIAL_DATABASE = {
                 "D) I, II ve III",
                 "E) Yalnız III"
               ],
-              "dogru": "D",
-              "aciklama": "Otomatik çamur atma (bowl discharge) periyodunun sağlıklı çalışabilmesi için hidrolik su contası, nominal tambur devri ve uygun besleme basıncı eksiksiz sağlanmalıdır."
+              "dogru": "B",
+              "aciklama": "tambur açma (şoklama) sırasında yakıt kaybını önlemek için besleme kesildiğinden III. öncül (besleme pompasının yakıt göndermesi) teknik olarak yanlıştır"
             },
             {
               "id": 56,
@@ -12410,10 +12410,10 @@ window.INITIAL_DATABASE = {
                 "B) Hava kaçağı bulunması",
                 "C) Plakaların kirlenmesi",
                 "D) Ceket suyu sıcaklığının yüksek olması",
-                "E) Kondenser borularının tıkanması"
+                "E) Deniz suyu sıcaklığının çok düşük olması"
               ],
-              "dogru": "D",
-              "aciklama": "Isıtıcı ceket suyu sıcaklığının yüksek olması buharlaşmayı destekler; vakum düşüklüğüne (basınç artışına) ise yetersiz soğutma, hava kaçağı ve kirlenme sebep olur."
+              "dogru": "E",
+              "aciklama": "plakalı tip bir üreticide \"kondenser borusu\" (E) bulunmaz; vakum düşüklüğüne neden olmayan seçenek \"ceket suyu sıcaklığının düşük olması\" veya \"deniz suyunun çok soğuk olması"
             },
             {
               "id": 74,
@@ -12464,8 +12464,8 @@ window.INITIAL_DATABASE = {
                 "D) 15.000 devir/dakika",
                 "E) 20.000 devir/dakika"
               ],
-              "dogru": "C",
-              "aciklama": "Gemi yakıt separatör tamburları merkezkaç ayrıştırma kuvvetini sağlayabilmek için tipik olarak 10.000 - 12.000 d/d (ortalama 11.000 d/d) mertebesinde yüksek hızlarda döner."
+              "dogru": "B",
+              "aciklama": "6.000–10.000 d/d (yaygın olarak ~7.500–8.500 d/d) aralığında olduğundan 11.000 d/d yüksek kalmaktadır"
             },
             {
               "id": 78,
@@ -12514,10 +12514,10 @@ window.INITIAL_DATABASE = {
                 "B) Globe valf",
                 "C) Kelebek valf",
                 "D) Küresel valf",
-                "E) Stop çek valf"
+                "E) Çek valf"
               ],
-              "dogru": "B",
-              "aciklama": "Glob valfler akış yolunu S şeklinde bükerek akış miktarını hassas ayarlamak (kısmak) için tasarlanmıştır; tam sızdırmaz kesme vanası olarak öncelikli tercih edilmez."
+              "dogru": "E",
+              "aciklama": "Glob valf tam kapama (stop) işlevi görür; akışı doğrudan kesme/izolasyon işlevi olmayan valf Çek valftir."
             },
             {
               "id": 82,
@@ -12647,7 +12647,7 @@ window.INITIAL_DATABASE = {
                 "E) Aynı kalır"
               ],
               "dogru": "C",
-              "aciklama": "Brayton çevriminde kompresör basınç oranının (rp) artması, türbin giriş sıcaklığı ve adyabatik genleşme verimini yükselterek ısıl verimi artırır."
+              "aciklama": "Brayton çevriminde kompresör basınç oranının (rp) artması, türbin giriş sıcaklığı ve çevrimin ısıl verimini yükselterek ısıl verimi artırır."
             },
             {
               "id": 92,
@@ -12836,7 +12836,7 @@ window.INITIAL_DATABASE = {
               "soru": "Sintine seperatörünün çalıştırılması için doğru işlem sırası aşağıdakilerden hangisidir?",
               "secenekler": [
                 "A) Sintine valfi açılır - pompa çalıştırılır - seperatör çalıştırılır - çıkış valfi açılır",
-                "B) Seperatör çalıştırılır - sintine valfi açılır - pompa çalıştırılır - çıkış valfi açılır",
+                "B) Seperatör temiz suyla doldurulup havası alınır - emiş ve çıkış valfleri açılır - 15 ppm cihazı (OCM) devreye alınır - besleme pompası çalıştırılır",
                 "C) Pompa çalıştırılır - seperatör çalıştırılır - sintine valfi açılır - çıkış valfi açılır",
                 "D) Sintine valfi açılır - seperatör çalıştırılır - pompa çalıştırılır - çıkış valfi açılır",
                 "E) Çıkış valfi açılır - pompa çalıştırılır - seperatör çalıştırılır - sintine valfi açılır"
@@ -12859,7 +12859,7 @@ window.INITIAL_DATABASE = {
             },
             {
               "id": 108,
-              "soru": "Sintine seperatörü çalıştıktan sonra bowl (disk yığını) otomatik olarak açıyorsa, olası arıza sebepleri aşağıdakilerden hangileridir?\nI- Sızdırmazlık suyu filtresi tıkalı\nII- Su valfi arızalı\nIII- Nozul tıkalı",
+              "soru": "Yağ/yakıt seperatörü çalıştıktan sonra bowl (disk yığını) otomatik olarak açıyorsa, olası arıza sebepleri aşağıdakilerden hangileridir?\nI- Sızdırmazlık suyu filtresi tıkalı\nII- Su valfi arızalı\nIII- Nozul tıkalı",
               "secenekler": [
                 "A) Yalnız I",
                 "B) I ve II",
@@ -12976,16 +12976,16 @@ window.INITIAL_DATABASE = {
             },
             {
               "id": 117,
-              "soru": "Sintine seperatöründe manuel şoklama (çamur boşaltma) işlemi sırasında uygulanması gereken doğru adım sırası aşağıdakilerden hangisidir?",
+              "soru": "Santrifüj yakıt/yağ separatöründe manuel şoklama (çamur boşaltma) işlemi sırasında uygulanması gereken doğru adım sırası aşağıdakilerden hangisidir?",
               "secenekler": [
-                "A) Seperatör durdurulur - şoklama suyu vanası açılır - çamur tahliye vanası açılır - bir süre beklenir - vanalar kapatılır",
-                "B) Seperatör çalışırken şoklama suyu vanası açılır çamur tahliye vanası açılır 30 saniye beklenir şoklama suyu vanası kapatılır - çamur vanası kapatılır",
-                "C) Çamur tahliye vanası açılır - şoklama suyu vanası açılır - seperatör devri düşürülür - 1 dakika beklenir - vanalar kapatılır",
-                "D) Seperatör devri 3000 rpm'e çıkarılır - şoklama suyu vanası açılır çamur vanası açılır - devir düşürülür vanalar kapatılır",
-                "E) Yakıt giriş valfi açılır - şoklama suyu vanası açılır çamur vanası açılır - seperatör durdurulur - vanalar kapatılır"
+                "A) Separatör durdurulur - şoklama suyu vanası açılır - çamur tahliye vanası açılır - bir süre beklenir - vanalar kapatılır",
+                "B) Separatör nominal devrinde çalışırken besleme kesilir - açma/şoklama suyu vanası verilerek tambur açılır - çamur atıldıktan sonra şoklama suyu kapatılır - besleme tekrar açılır",
+                "C) Çamur tahliye vanası açılır - şoklama suyu vanası açılır - separatör devri düşürülür - 1 dakika beklenir - vanalar kapatılır",
+                "D) Separatör devri 3000 rpm'e çıkarılır - şoklama suyu vanası açılır - çamur vanası açılır - devir düşürülür - vanalar kapatılır",
+                "E) Besleme giriş valfi sonuna kadar açılır - şoklama suyu vanası açılır - separatör durdurulur - vanalar kapatılır"
               ],
-              "dogru": "A",
-              "aciklama": "Manuel çamur tahliyesinde emniyet için cihaz önce durdurulur, açma suyu verilip çamur vanası açılarak slaç haznesi temizlenir ve vanalar kapatılır."
+              "dogru": "B",
+              "aciklama": "Separatör tam devrinde çalışırken yakıt/yağ besleme valfi kapatılır (varsa deplasman suyu verilerek tambur içindeki temiz yakıt kurtarılır).\n\nÇamur tahliye hattı açık konumdayken açma/şoklama suyu (operating water) valfi anlık olarak açılır; dönen tambur açılarak çamuru sludge tankına fırlatır.\n\nŞoklama suyu kapatılıp tambur tekrar kapatma suyuyla mühürlenir ve besleme valfi açılarak normal operasyona dönülür."
             },
             {
               "id": 118,
@@ -13071,12 +13071,12 @@ window.INITIAL_DATABASE = {
               "secenekler": [
                 "A) Birinci kademe silindirine daha az hava emilir",
                 "B) Birinci kademenin disçarç basıncı çoğalır",
-                "C) Kompresörün çalışma süresi artar",
+                "C) Kompresörün çalışma süresi azalır",
                 "D) Yüksek basınçlı hava geriye kaçar",
                 "E) İkinci kademede emme basıncı artar"
               ],
               "dogru": "A",
-              "aciklama": "Emme valfi sızdırdığında sıkıştırma anında havanın bir kısmı emme filtresine geri basılır; bu nedenle silindire net taze hava girişi azalır ve hacimsel verim düşer."
+              "aciklama": "Emme valfi sızdırdığında sıkıştırma anında havanın bir kısmı emme filtresine geri basılır; bu nedenle silindire net taze hava girişi azalır ve hacimsel verim düşer.\nKompresör çalışma süresi uzar."
             },
             {
               "id": 125,
@@ -13368,14 +13368,14 @@ window.INITIAL_DATABASE = {
               "id": 147,
               "soru": "Yağ-yakıt separatörlerinde yağ-yakıt, su tarafına geçiyorsa (dışarı veriyorsa) aşağıdakilerden hangisi doğrudur?",
               "secenekler": [
-                "A) Gravity disk çok küçük",
-                "B) Siil suyu gelmiyor veya az geliyor",
+                "A) Gravity disk çok büyük",
+                "B) Gravity disk çok küçük",
                 "C) Su çıkışı kapalı",
                 "D) Karşı basınç çok düşük",
                 "E) Slaç çıkış tarafı dolu"
               ],
               "dogru": "A",
-              "aciklama": "Gravite diskinin iç çapının gereğinden küçük olması ara yüzey sınırını içeri iter; ancak test sorusu literatüründe diskin hatalı boyutlandırılması su contası dengesini bozarak yakıtın su tahliyesinden dışarı kaçmasına sebep olur."
+              "aciklama": "Gravity disk BÜYÜK => Ara yüzey dışa kayar => Yağ su çıkışından kaçar.\n\nGravity disk KÜÇÜK => Ara yüzey içe kayar => Su yağa karışır. Siil suyu gelmiyor veya az geliyor durrmunda da kaçar."
             },
             {
               "id": 148,
@@ -13439,7 +13439,7 @@ window.INITIAL_DATABASE = {
                 "D) Diyaframlı valf",
                 "E) Çek valf"
               ],
-              "dogru": "D",
+              "dogru": "E",
               "aciklama": "Diyaframlı valfler akışkanın valf mekanik parçalarıyla temasını tamamen kestiği ve tortu tutmayan düz geçiş sağladığı için pis su devrelerinde tercih edilir."
             },
             {
@@ -14038,7 +14038,7 @@ window.INITIAL_DATABASE = {
               "id": 32,
               "soru": "Kazan saçlarının bakımında aşağıdakilerden hangisi yapılmamalıdır?",
               "secenekler": [
-                "A) Krom saçlar galvaniz boyayla boyanmak.",
+                "A) Krom saçlar galvaniz boyayla boyanmalı.",
                 "B) Refrakter harç çatlaklarının tamir edilmesi",
                 "C) Duman sandığı kapak fitillerinin yenilenmesi",
                 "D) Karbon ve kurum tabakalarının raspa edilmesi",
@@ -14119,7 +14119,7 @@ window.INITIAL_DATABASE = {
                 "A) Parça sayısının az ve kompakt olması",
                 "B) Yüksek devirlerde titreşimsiz çalışması",
                 "C) Bakım ve montaj kolaylığı",
-                "D) Değişen hız me basınca hassastırlar.",
+                "D) Değişen hız ve basınca hassastırlar.",
                 "E) Aşırı basınca karşı baypas gerektirmemeleri"
               ],
               "dogru": "D",
@@ -14208,13 +14208,13 @@ window.INITIAL_DATABASE = {
               "soru": "Yoğuşum (kondens) pompası ile buster pompası arasındaki eleman hangisidir?",
               "secenekler": [
                 "A) Erecekter (Ejektör) kondenseri.",
-                "B) Ekonomayzer",
-                "C) Aşırı kızdırıcı",
-                "D) Deaeratör depolama tankı",
-                "E) Dip blöf separatörü"
+                "B) Dreyn kuleri",
+                "C) Vakum tankı",
+                "D) Deaeratör",
+                "E) Besleme pompası"
               ],
-              "dogru": "A",
-              "aciklama": "Kondens pompası ile takviye (buster) pompası arasında konumlandırılan ejektör kondenseri, vakum ejektörlerinin tahrik buharını yoğuştururken kondens suyunun ön ısıtmasını sağlar."
+              "dogru": "C",
+              "aciklama": "Vakum tankı"
             },
             {
               "id": 46,
@@ -14509,7 +14509,7 @@ window.INITIAL_DATABASE = {
                 "A) Deniz suyuna ve korozyona dayanıklı olması",
                 "B) Kompakt ve ergonomik tasarım",
                 "C) Uzaktan kumanda edilebilirlik",
-                "D) Büyük ağırlık ve güvertede fazla bir kaplama",
+                "D) Büyük ağırlık ve güvertede fazla yer kaplama",
                 "E) Yüksek çekme torku üretebilme"
               ],
               "dogru": "D",
@@ -14562,10 +14562,10 @@ window.INITIAL_DATABASE = {
                 "B) Saf hidroklorik asit",
                 "C) Çamaşır suyu",
                 "D) Motorin ile",
-                "E) Sıcak kostik soda"
+                "E) Soda (Nötr sodyum karbonat çözeltisi)"
               ],
-              "dogru": "D",
-              "aciklama": "Türbin çürük buharıyla sürüklenen ve boru dış yüzeyine yapışan yağ filmini eritmek için solvent veya motorin ile yıkama yapılır."
+              "dogru": "E",
+              "aciklama": "Türbin çürük buharıyla sürüklenen ve boru dış yüzeyine yapışan yağ filmini eritmek için Nötr sodyum karbonat çözeltisi ile yıkama yapılır."
             },
             {
               "id": 73,
@@ -14585,7 +14585,7 @@ window.INITIAL_DATABASE = {
               "soru": "Çift volütlü santrifüj bir pompada hangisi engellenmiş olur?",
               "secenekler": [
                 "A) Eksenel sırast kuvveti",
-                "B) İmpellerde radyal sarsat",
+                "B) İmpellerde radyal sırast",
                 "C) Motorun aşırı akım çekmesi",
                 "D) Kavitasyon oluşumu",
                 "E) Mekanik salmastra sürtünmesi"
@@ -14673,7 +14673,7 @@ window.INITIAL_DATABASE = {
             },
             {
               "id": 81,
-              "soru": "Ayrı bir ocakta bulunan ve brülörü bağımsız olan süperhiter hangisidir?",
+              "soru": "Kontrollü süperhiter için aşağıdakilerden hangisi doğrudur?",
               "secenekler": [
                 "A) Konveksiyonel süperhiter",
                 "B) Radyasyonel süperhiter",
@@ -14850,8 +14850,8 @@ window.INITIAL_DATABASE = {
                 "D) 5 adet",
                 "E) 6 adet"
               ],
-              "dogru": "B",
-              "aciklama": "Üç yollu (three-way) karıştırma veya yönlendirme glob valflerinin gövdesinde 3 adet boru bağlantı flanşı yer alır."
+              "dogru": "A",
+              "aciklama": "2 giriş bir çıkış"
             },
             {
               "id": 95,
@@ -15115,7 +15115,7 @@ window.INITIAL_DATABASE = {
             },
             {
               "id": 115,
-              "soru": "SOLAS kurallarına göre filika motorları kaç günde bir çalıştırılmalıdır?",
+              "soru": "SOLAS/74 sözleşmesine göre; Filika (Life Boat) motorları üç dakika ileri-üç dakika tornistan olarak minimum ne kadar zamanda bir kontrol amaçlı olarak çalıştırılmalıdır?",
               "secenekler": [
                 "A) Her gün",
                 "B) Ayda bir",
@@ -15128,7 +15128,7 @@ window.INITIAL_DATABASE = {
             },
             {
               "id": 116,
-              "soru": "Boru devrelerinde yeşil renk kodu hangi akışkanı temsil eder?",
+              "soru": "Hangi renk kodu deniz suyu devresini gösterir?",
               "secenekler": [
                 "A) Yangın söndürme suyu",
                 "B) Ağır yakıt (HFO)",
@@ -15310,11 +15310,11 @@ window.INITIAL_DATABASE = {
             },
             {
               "id": 130,
-              "soru": "Çift dip tanklarına alınan safranın (ballast) ana görevi nedir?",
+              "soru": "Bir gemide dabıl botum tanklarına alınan safra ile aşağıdakilerden hangisi düzenlenir?",
               "secenekler": [
                 "A) İçme suyu ihtiyacını karşılamak",
                 "B) Sintine kuyularını yıkamak",
-                "C) Geminin çektiği su (draft) me dengesi düzenlenir",
+                "C) Geminin çektiği su (draft) ve dengesi düzenlenir",
                 "D) Yangın hatlarını sürekli basınç altında tutmak",
                 "E) Kazan besi suyuna katkı sağlamak"
               ],
@@ -15527,7 +15527,7 @@ window.INITIAL_DATABASE = {
               "soru": "Kazan ocağında portakal rengi alev ve bacada kahverengi/siyah duman görülmesi aşağıdakilerden hangisinin göstergesidir?",
               "secenekler": [
                 "A) Yanma odasına aşırı fazla hava girmesi",
-                "B) Yetersiz hava / eksik yanma (zengin karışım)",
+                "B) Tam yanma",
                 "C) Besleme suyuna yağ karışması",
                 "D) Yakıt viskozitesinin aşırı düşük olması",
                 "E) Brülör hava klapesinin tam açık kalması"
@@ -16310,7 +16310,7 @@ window.INITIAL_DATABASE = {
             },
             {
               "id": 54,
-              "soru": "Alev borulu Skoç kazanlarında ocak külhanı üzerine yerleştirilen sigorta tapasının (fusible plug) görevi nedir?",
+              "soru": "Alev borulu Skoç kazanlarında cehennemlik tavanına yerleştirilen sigorta tapasının (fusible plug) görevi nedir?",
               "secenekler": [
                 "A) Kazan buhar basıncını 20 barda sabitlemek",
                 "B) Kazan suyu tehlikeli seviyede azalıp külhan açığa çıktığında eriyerek alevi boğmak ve kazanı korumak",
@@ -16420,7 +16420,7 @@ window.INITIAL_DATABASE = {
                 "B) Deniz suyu sıcaklığının 5°C'ye düşmesi",
                 "C) Salinometrenin kapatılması",
                 "D) Distile su pompasının aşırı hızlı dönmesi",
-                "E) Hava ejektörünün basıncının sıfıra inmesi"
+                "E) Gövde vakumunun normal çalışma değerinde (%90-93) sabit kalması"
               ],
               "dogru": "A",
               "aciklama": "Ana makine ceket suyu sıcaklığının yetersiz olması ısı transferini düşürür; hava kaçağı nedeniyle vakumun bozulması ve plakaların kışır bağlaması buharlaşmayı engeller."
@@ -16709,7 +16709,7 @@ window.INITIAL_DATABASE = {
                 "E) Gravite diskinin pirinç alaşımdan yapılması"
               ],
               "dogru": "A",
-              "aciklama": "Tamburu kapalı tutan alt hidrolik su yastığı filtre tıkanıklığı, selenoid valf arızası veya nozul kaçakları nedeniyle boşalırsa yaylar çanağı aşağı iterek tamburu açar."
+              "aciklama": "tambur içindeki sıvının merkezkaç hidrolik basıncı kayıcı alt çanağı aşağı iterek tamburu açar"
             },
             {
               "id": 85,
@@ -16839,7 +16839,7 @@ window.INITIAL_DATABASE = {
                 "E) 7,5 kW"
               ],
               "dogru": "C",
-              "aciklama": "Verim = Çıkış Gücü / Giriş Gücü bağıntısından; Çıkış Gücü = Giriş Gücü x Verim = 6 kW x 0,8 = 4,8 kW olarak hesaplanır."
+              "aciklama": "Verim = Çıkış Gücü / Giriş Gücü bağıntısından; Çıkış Gücü = Giriş Gücü x Verim = 6 kW x 0,8 = 4,8 kW olarak hesaplanır. Motife güç derse giriş gücüdür."
             },
             {
               "id": 95,
@@ -17517,7 +17517,7 @@ window.INITIAL_DATABASE = {
     {
       "id": "ingilizce",
       "name": "Denizcilik İngilizcesi",
-      "examQuestionCount": 40,
+      "examQuestionCount": 20,
       "examDurationMinutes": 40,
       "passScore": 70,
       "tests": [
@@ -20947,8 +20947,8 @@ window.INITIAL_DATABASE = {
                 "D) Sprinkler system sections must be capable of being isolated by a single stop valve.",
                 "E) The system shall be divided into separate operational sections."
               ],
-              "dogru": "D",
-              "aciklama": "Metin sprinklerlerin deniz atmosferine dayanıklı olması, overhead yerleşimi, basınç göstergesi ve section'lara ayrılmasını açıkça belirtir. Ancak “fixed or mobile” olarak kullanıldığı bilgisi metinde bulunmadığı için kaynak sorunun “it isn't true” cevabı D'dir."
+              "dogru": "A",
+              "aciklama": "FSS Code Bölüm 8 (Madde 2.4.1) gereği sprinkler başlıklarının deniz atmosferinin korozyonuna karşı dayanıklı (resistant to corrosion by marine atmosphere) olması zorunludur.\n\nB) DOĞRU İFADE: Nominal koruma alanı üzerinde ortalama en az"
             },
             {
               "id": 224,
@@ -23686,7 +23686,7 @@ window.INITIAL_DATABASE = {
                 "A) Pressure",
                 "B) Heat",
                 "C) Magnetism",
-                "D) Friction (Sürtünme)",
+                "D) Friction",
                 "E) Conduction"
               ],
               "dogru": "D",
@@ -24601,6 +24601,16398 @@ window.INITIAL_DATABASE = {
               ],
               "dogru": "A",
               "aciklama": "Başmühendis birinci zabite (Chief Officer) bağlı değildir; doğrudan gemi Kaptanına (Master) karşı sorumlu makine departmanı amiridir."
+            }
+          ]
+        },
+        {
+          "id": "test_1795630309591",
+          "name": "TEST 5",
+          "questions": [
+            {
+              "id": 866,
+              "soru": "It is _____ to talk here.",
+              "secenekler": [
+                "A) too noisy",
+                "B) very noisy",
+                "C) noisy",
+                "D) most noisy",
+                "E) enough noisy"
+              ],
+              "dogru": "A",
+              "aciklama": "'Too + sıfat + to + fiil' kalıbı, eylemin yapılmasını engelleyecek düzeyde aşırılık ('konuşulamayacak kadar gürültülü') bildirir."
+            },
+            {
+              "id": 867,
+              "soru": "In ship construction, 'shell plating' refers to _____.",
+              "secenekler": [
+                "A) the outer watertight plating of the vessel's hull",
+                "B) the internal wooden deck covering",
+                "C) the outer weather deck flooring only",
+                "D) the transverse bulkhead stiffening bars",
+                "E) the engine room floor plates"
+              ],
+              "dogru": "A",
+              "aciklama": "PDF'teki 'shell planting / outer deck' ifadesi hatalıdır; 'shell plating' (borda/karina kaplaması), gemi teknesinin dış su geçirmez saç kaplamasıdır."
+            },
+            {
+              "id": 868,
+              "soru": "Ullage is the _____.",
+              "secenekler": [
+                "A) space left for the explosion of the heated oil",
+                "B) space left for the passage of the heated oil",
+                "C) space left above the liquid surface for the expansion of the heated oil",
+                "D) space left for the diffusion of the heated oil",
+                "E) space left for the interaction of the heated oil"
+              ],
+              "dogru": "C",
+              "aciklama": "Ullage, tank tavanı ile sıvı yüzeyi arasında bırakılan ve ısıtılan yakıtın/yükün termal genleşmesine izin veren boşluk mesafesidir."
+            },
+            {
+              "id": 869,
+              "soru": "Which measurement represents the extreme overall length of a ship from the foremost part of the bow to the aftermost part of the stern?",
+              "secenekler": [
+                "A) LOA (Length Overall)",
+                "B) LWL (Length at Waterline)",
+                "C) LBP (Length Between Perpendiculars)",
+                "D) Moulded Breadth (Beam)",
+                "E) Moulded Depth"
+              ],
+              "dogru": "A",
+              "aciklama": "LOA (Tam Boy), geminin baş ve kıçtaki en uç noktaları arasındaki toplam uzunluktur."
+            },
+            {
+              "id": 870,
+              "soru": "Which of the following is NOT classified as an auxiliary/service boat?",
+              "secenekler": [
+                "A) Pilot boat",
+                "B) Port service boat",
+                "C) Rescue boat",
+                "D) Cable-laying boat",
+                "E) Fishing boat"
+              ],
+              "dogru": "E",
+              "aciklama": "Kılavuz, liman hizmet, kurtarma ve kablo tekneleri hizmet/yardımcı teknelerdir; balıkçı teknesi (fishing boat) avcılık sınıfındadır."
+            },
+            {
+              "id": 871,
+              "soru": "An object heavier than air descends through the atmosphere _____ than a lighter-than-air object.",
+              "secenekler": [
+                "A) faster",
+                "B) fast",
+                "C) better fast",
+                "D) fastest",
+                "E) more fastly"
+              ],
+              "dogru": "A",
+              "aciklama": "İki nesne karşılaştırılırken tek heceli 'fast' zarfının karşılaştırma (comparative) hali 'faster' olarak kullanılır."
+            },
+            {
+              "id": 872,
+              "soru": "The Bosphorus is a narrow strait located _____ Europe and Asia, forming a vital part _____ the Turkish Straits.",
+              "secenekler": [
+                "A) from / to",
+                "B) between / of",
+                "C) among / in",
+                "D) across / by",
+                "E) into / for"
+              ],
+              "dogru": "B",
+              "aciklama": "İki kıta arasındaki konum 'between' edatıyla, 'Türk Boğazlarının bir parçası' tamlaması ise 'part of' kalıbıyla kurulur."
+            },
+            {
+              "id": 873,
+              "soru": "A _____ is a specialized craft used to attend a vessel in distress or its survivors in order to rescue crew and passengers.",
+              "secenekler": [
+                "A) rescue boat",
+                "B) pilot boat",
+                "C) tugboat",
+                "D) dredger",
+                "E) mooring boat"
+              ],
+              "dogru": "A",
+              "aciklama": "SOLAS/LSA Koduna göre tehlikedeki kişileri sudan almak ve can sallarına yardım etmek için tasarlanan tekne kurtarma botudur (rescue boat)."
+            },
+            {
+              "id": 874,
+              "soru": "What will be the circuit voltage and capacity when two 12 V batteries, each with a capacity of 60 Ah, are connected in parallel?",
+              "secenekler": [
+                "A) 12 V and 60 Ah",
+                "B) 24 V and 120 Ah",
+                "C) 24 V and 60 Ah",
+                "D) 12 V and 120 Ah",
+                "E) 12 V and 30 Ah"
+              ],
+              "dogru": "D",
+              "aciklama": "Paralel bağlı özdeş akülerde gerilim sabit kalır (12 V), kapasiteler toplanır (60 + 60 = 120 Ah)."
+            },
+            {
+              "id": 875,
+              "soru": "What should be the normal charging current of a lead-acid (lead plate) accumulator?",
+              "secenekler": [
+                "A) One-twentieth (1/20) of its capacity",
+                "B) One-tenth (1/10) of its capacity",
+                "C) One-fifth (1/5) of its capacity",
+                "D) Half (1/2) of its capacity",
+                "E) Equal to its full capacity"
+              ],
+              "dogru": "B",
+              "aciklama": "Kurşun-asit akülerin standart güvenli şarj akımı, 10 saatlik deşarj kapasitesinin onda biri (C/10) olarak uygulanır."
+            },
+            {
+              "id": 876,
+              "soru": "How long will it take to fully charge a discharged 60 Ah battery at a constant charging current of 15 A (assuming ideal efficiency)?",
+              "secenekler": [
+                "A) 10 hours",
+                "B) 15 hours",
+                "C) 6 hours",
+                "D) 4 hours",
+                "E) 8 hours"
+              ],
+              "dogru": "D",
+              "aciklama": "Şarj süresi t = Kapasite / Akım = 60 Ah / 15 A = 4 saat olarak hesaplanır."
+            },
+            {
+              "id": 877,
+              "soru": "Which type of DC generator is primarily used for direct charging of storage batteries on ships and land vehicles?",
+              "secenekler": [
+                "A) Series generator",
+                "B) Shunt generator",
+                "C) Compound generator",
+                "D) Magneto generator",
+                "E) Synchronous alternator"
+              ],
+              "dogru": "B",
+              "aciklama": "Şönt (shunt) DC jeneratörler, ters akım durumunda kutup değiştirmeden sabit karakteristiğe yakın gerilim verdikleri için akü şarjında tercih edilir."
+            },
+            {
+              "id": 878,
+              "soru": "Three 6 V batteries with capacities of 100 Ah, 120 Ah, and 180 Ah are connected in parallel. What are the total voltage and total capacity?",
+              "secenekler": [
+                "A) 6 V; 180 Ah",
+                "B) 6 V; 100 Ah",
+                "C) 18 V; 400 Ah",
+                "D) 18 V; 180 Ah",
+                "E) 6 V; 400 Ah"
+              ],
+              "dogru": "E",
+              "aciklama": "Paralel bağlantıda gerilim tek akü gerilimine eşittir (6 V), toplam kapasite ise akü kapasitelerinin toplamıdır (100 + 120 + 180 = 400 Ah)."
+            },
+            {
+              "id": 879,
+              "soru": "A three-phase AC motor draws 3044.8 W of power from a 200 V line with a power factor of cos φ = 0.8. What is the line current drawn?",
+              "secenekler": [
+                "A) 1.10 A",
+                "B) 11.0 A",
+                "C) 15.0 A",
+                "D) 2.27 A",
+                "E) 22.7 A"
+              ],
+              "dogru": "B",
+              "aciklama": "Üç fazlı güç formülünden I = P / (√3 × V × cos φ) = 3044,8 / (1,73 × 200 × 0,8) = 11,0 A bulunur."
+            },
+            {
+              "id": 880,
+              "soru": "Which option gives the correct order of electrical machines that: (1) does not change the form of electrical energy, (2) converts electrical energy into mechanical energy, and (3) converts mechanical energy into electrical energy?",
+              "secenekler": [
+                "A) Transformer, motor, generator",
+                "B) Motor, transformer, generator",
+                "C) Generator, transformer, motor",
+                "D) Generator, motor, transformer",
+                "E) Motor, generator, transformer"
+              ],
+              "dogru": "A",
+              "aciklama": "Transformatör gerilimi/akımı dönüştürür (enerji türünü değiştirmez), elektrik motoru elektriği mekanik enerjiye, jeneratör ise mekaniği elektriğe çevirir."
+            },
+            {
+              "id": 881,
+              "soru": "In a parallel DC circuit supplied by an 8 V source with resistors R1 = 1 Ω, R2 = 4 Ω, and R3 = 12 Ω, what is the current flowing through the 4 Ω resistor (R2)?",
+              "secenekler": [
+                "A) 0.5 A",
+                "B) 4.5 A",
+                "C) 2.0 A",
+                "D) 4.0 A",
+                "E) 6.0 A"
+              ],
+              "dogru": "C",
+              "aciklama": "Paralel kollarda gerilim aynı olduğundan Ohm Kanunu gereği I2 = V / R2 = 8 V / 4 Ω = 2,0 A olur."
+            },
+            {
+              "id": 882,
+              "soru": "What does the maritime safety abbreviation 'EEBD' stand for?",
+              "secenekler": [
+                "A) Emergency Escape Breathing Device",
+                "B) Electrical Equipment Breakdown Detector",
+                "C) Emergency Engine Bilge Discharge",
+                "D) External Exhaust Blower Duct",
+                "E) Emergency Evacuation Boat Davit"
+              ],
+              "dogru": "A",
+              "aciklama": "EEBD (Emergency Escape Breathing Device), SOLAS kapsamında dumanlı/zehirli mahallerden sadece kaçış için kullanılan en az 10 dakikalık solunum cihazıdır."
+            },
+            {
+              "id": 883,
+              "soru": "In which of the following shipboard applications is a DC series motor typically used?",
+              "secenekler": [
+                "A) Cargo cranes and winches",
+                "B) Boiler feed water pumps",
+                "C) Centrifugal ballast pumps",
+                "D) Sea water cooling pumps",
+                "E) Ventilation blowers"
+              ],
+              "dogru": "A",
+              "aciklama": "PDF'teki 'crane feed pump' ifadesi birleşik yazım hatasıdır; seri DC motorlar çok yüksek kalkış torku verdikleri için vinç ve ırgatlarda (crane/winch) kullanılır, pompalarda kullanılmaz."
+            },
+            {
+              "id": 884,
+              "soru": "What is the primary operational function of a reefer (refrigerated cargo) ship?",
+              "secenekler": [
+                "A) To keep perishable cargo at a controlled low temperature",
+                "B) To transport crude oil in heated cargo tanks",
+                "C) To deepen harbor channels and river beds",
+                "D) To carry dry bulk cargoes such as iron ore and coal",
+                "E) To assist large vessels during berthing maneuvers"
+              ],
+              "dogru": "A",
+              "aciklama": "Reefer gemileri, meyve, et ve süt ürünleri gibi çabuk bozulan yükleri izole ambarlarda düşük sıcaklıkta muhafaza ederek taşır."
+            },
+            {
+              "id": 885,
+              "soru": "What is the typical operating gauge pressure of a low-pressure scavenge/auxiliary air blower in a marine engine system?",
+              "secenekler": [
+                "A) 1.0 bar",
+                "B) 1.5 bar",
+                "C) 1.75 bar",
+                "D) 2.0 bar",
+                "E) 5.0 bar"
+              ],
+              "dogru": "B",
+              "aciklama": "Alçak basınçlı süpürme/yardımcı hava üfleyicileri tipik olarak 1,5 bar (mutlak/düşük kademe aralığı) seviyesinde hava beslemesi sağlar."
+            },
+            {
+              "id": 886,
+              "soru": "Flight is a process _____ an object moves through the air or beyond the atmosphere.",
+              "secenekler": [
+                "A) how",
+                "B) by which",
+                "C) what",
+                "D) why",
+                "E) whose"
+              ],
+              "dogru": "B",
+              "aciklama": "'A process by which...' yapısı, bir işlemin hangi mekanizma aracılığıyla gerçekleştiğini tanımlayan doğru ilgi zamiri kalıbıdır."
+            },
+            {
+              "id": 887,
+              "soru": "Light Displacement Tonnage (Lightweight) is defined as _____.",
+              "secenekler": [
+                "A) the amount of water displaced when fully loaded with cargo",
+                "B) the internal volume of cargo spaces minus navigational spaces",
+                "C) the total volume of all closed spaces in cubic feet divided by 100",
+                "D) the sum of the weights of the hull, machinery, engines, rigging, spare parts, and permanently fitted equipment",
+                "E) the total weight of cargo, fuel, fresh water, and stores carried"
+              ],
+              "dogru": "D",
+              "aciklama": "Hafif deplasman (LDT/Lightweight), geminin yakıt, yük, balast ve kumanya hariç tamamen boş haldeki kendi ağırlığıdır."
+            },
+            {
+              "id": 888,
+              "soru": "When a current of 5 A flows through a 15 Ω resistor for 80 minutes, how much electrical energy is dissipated in the resistor?",
+              "secenekler": [
+                "A) 30,000 J",
+                "B) 1,800,000 J",
+                "C) 18,000 J",
+                "D) 300,000 J",
+                "E) 1,800 J"
+              ],
+              "dogru": "B",
+              "aciklama": "t = 80 × 60 = 4800 s; Joule yasasından E = I² × R × t = 5² × 15 × 4800 = 1.800.000 J bulunur."
+            },
+            {
+              "id": 889,
+              "soru": "The longitudinal joint formed when two steel shell plates are placed side by side along the ship's length is called a _____.",
+              "secenekler": [
+                "A) bevel",
+                "B) bond",
+                "C) strake",
+                "D) seam",
+                "E) butt"
+              ],
+              "dogru": "D",
+              "aciklama": "Gemi inşaatında kaplama saçlarının boyuna (uzunlamasına) kenar birleşimine 'seam' (dikiş), enine uç birleşimine ise 'butt' (alın) denir."
+            },
+            {
+              "id": 890,
+              "soru": "The welds used to join shell plates edge-to-edge in flush hull construction are known as _____.",
+              "secenekler": [
+                "A) continuous welds",
+                "B) seam welds",
+                "C) butt welds",
+                "D) fillet welds",
+                "E) lap welds"
+              ],
+              "dogru": "C",
+              "aciklama": "Düz (flush) gövde kaplamasında aynı düzlemdeki iki sacı uç uca birleştiren kaynak türü alın kaynağıdır (butt weld)."
+            },
+            {
+              "id": 891,
+              "soru": "According to USCG 'T-Boat' (Subchapter T) regulations, the permanent marks placed on each side of a vessel forward, aft, and amidships to indicate maximum allowable draft and trim are called _____.",
+              "secenekler": [
+                "A) loading marks",
+                "B) air draft marks",
+                "C) depth marks",
+                "D) Plimsoll marks",
+                "E) keel marks"
+              ],
+              "dogru": "A",
+              "aciklama": "Subchapter T küçük yolcu teknesi kurallarında gemi baş, kıç ve ortasına işlenen izin verilen azami su çekimi/trim işaretleri 'loading marks' olarak adlandırılır."
+            },
+            {
+              "id": 892,
+              "soru": "In a marine fresh water generator, evaporation of seawater occurs either by _____ or by flashing under vacuum.",
+              "secenekler": [
+                "A) boiling",
+                "B) warming",
+                "C) cooling",
+                "D) condensing",
+                "E) freezing"
+              ],
+              "dogru": "A",
+              "aciklama": "Evaporatörlerde vakum altında düşük sıcaklıkta (40–60 °C) kaynama (boiling) veya ani buharlaşma (flashing) ile tatlı su buharı üretilir."
+            },
+            {
+              "id": 893,
+              "soru": "What must passengers do when an abandon ship drill is conducted while passengers are on board?",
+              "secenekler": [
+                "A) Put on their lifejackets and proceed to their assigned muster stations",
+                "B) Remain locked inside their cabins until the drill ends",
+                "C) Wait on the bridge next to the watch officer",
+                "D) Enter the engine room to assist the engineers",
+                "E) Ignore the alarm unless an actual emergency is announced"
+              ],
+              "dogru": "A",
+              "aciklama": "PDF'teki 'swimsuit' ifadesi yanlış çeviridir; gemiyi terk taliminde yolcular can yeleklerini (lifejacket/immersion suit) giyip toplanma mahalline (muster station) giderler."
+            },
+            {
+              "id": 894,
+              "soru": "The cadet didn't participate in the fire drill last week. Had he participated, he _____ so confused in today's drill.",
+              "secenekler": [
+                "A) would be",
+                "B) would not be",
+                "C) were not",
+                "D) will not be",
+                "E) had not been"
+              ],
+              "dogru": "B",
+              "aciklama": "Geçmişteki koşulun bugüne etkisini anlatan karma koşul (mixed conditional) cümlesinde 'Had he + V3, S + would not + V1' yapısı kullanılır."
+            },
+            {
+              "id": 895,
+              "soru": "Which type of ship is fitted with a stern or side ramp door to allow wheeled vehicles to be driven directly on and off?",
+              "secenekler": [
+                "A) General cargo ship",
+                "B) Reefer",
+                "C) Bulk carrier",
+                "D) OBO carrier",
+                "E) Ro-Ro ship"
+              ],
+              "dogru": "E",
+              "aciklama": "Ro-Ro (Roll-on/Roll-off) gemileri kıç, baş veya borda kapak/rampaları sayesinde tekerlekli araçların sürülerek yüklenip boşaltılmasını sağlar."
+            },
+            {
+              "id": 896,
+              "soru": "Vessels crossing the North Atlantic frequently encounter heavy weather _____ winter.",
+              "secenekler": [
+                "A) in",
+                "B) at",
+                "C) on",
+                "D) of",
+                "E) by"
+              ],
+              "dogru": "A",
+              "aciklama": "Mevsim isimlerinden önce İngilizcede zaman edatı olarak her zaman 'in' kullanılır ('in winter')."
+            },
+            {
+              "id": 897,
+              "soru": "What is the electrical energy consumed in a resistor with R = 10 Ω when a current of 5 A passes through it for 60 minutes?",
+              "secenekler": [
+                "A) 15,000 J",
+                "B) 150,000 J",
+                "C) 900,000 J",
+                "D) 180,000 J",
+                "E) 360,000 J"
+              ],
+              "dogru": "C",
+              "aciklama": "t = 60 × 60 = 3600 s; E = I² × R × t = 5² × 10 × 3600 = 900.000 J hesaplanır."
+            },
+            {
+              "id": 898,
+              "soru": "Which international convention and annex is the reference for issuing the International Oil Pollution Prevention (IOPP) Certificate?",
+              "secenekler": [
+                "A) SOLAS Chapter II-2",
+                "B) STCW Code",
+                "C) MARPOL Annex II",
+                "D) MARPOL Annex V",
+                "E) MARPOL Annex I"
+              ],
+              "dogru": "E",
+              "aciklama": "IOPP Sertifikası, petrol kaynaklı deniz kirliliğini önleme kurallarını içeren MARPOL 73/78 Ek-I kapsamında düzenlenir."
+            },
+            {
+              "id": 899,
+              "soru": "How must DC series motors be started to prevent dangerous overspeeding?",
+              "secenekler": [
+                "A) They must be connected to a mechanical load first and then started",
+                "B) They are started completely unloaded and loaded later",
+                "C) They are first run at maximum speed without load",
+                "D) They are started directly from an AC switchboard",
+                "E) They are always cranked by a diesel engine first"
+              ],
+              "dogru": "A",
+              "aciklama": "Seri DC motorlar yüksüz çalıştırıldığında uyarma akımı sıfıra yaklaştığı için aşırı hıza (runaway) çıkarak parçalanır; bu yüzden daima yük altında çalıştırılırlar."
+            },
+            {
+              "id": 900,
+              "soru": "Which of the following devices is used to limit the high inrush current during the initial starting of DC motors?",
+              "secenekler": [
+                "A) Field rheostat",
+                "B) Voltmeter shunt",
+                "C) Starting valve",
+                "D) Rectifier bridge",
+                "E) Starting rheostat"
+              ],
+              "dogru": "E",
+              "aciklama": "DC motor kalkışında zıt EMK henüz sıfır olduğundan endüvi sargısının yanmasını önlemek için devreye seri 'starting rheostat' (yol verme reostası) bağlanır."
+            },
+            {
+              "id": 901,
+              "soru": "How is the rotational speed (RPM) adjusted in shunt and compound DC motors?",
+              "secenekler": [
+                "A) With a parallel armature resistor",
+                "B) With a field rheostat",
+                "C) By reversing the supply polarity",
+                "D) With a fuse in series with the input",
+                "E) By disconnecting the commutator"
+              ],
+              "dogru": "B",
+              "aciklama": "Şönt ve kompound DC motorlarda uyarma devresine bağlanan alan reostası (field rheostat) ile manyetik akı değiştirilerek devir ayarlanır."
+            },
+            {
+              "id": 902,
+              "soru": "Which type of DC generator is commonly used to feed lighting and power circuits on DC merchant ships?",
+              "secenekler": [
+                "A) Series generator",
+                "B) Shunt generator",
+                "C) Compound generator",
+                "D) Induction generator",
+                "E) Magneto generator"
+              ],
+              "dogru": "C",
+              "aciklama": "Kompound (compound) DC jeneratörler, yük değişimlerinde uç gerilimini neredeyse sabit tutabildikleri için gemi güç ve aydınlatma devrelerini besler."
+            },
+            {
+              "id": 903,
+              "soru": "What is VHF Channel 06 primarily designated for in maritime radio communications?",
+              "secenekler": [
+                "A) Ship-to-ship safety messages and SAR coordination with coast guard vessels and aircraft",
+                "B) Public correspondence and commercial telephone calls",
+                "C) Port operations and pilot boarding only",
+                "D) Routine inter-ship social conversations",
+                "E) Continuous weather broadcasts only"
+              ],
+              "dogru": "A",
+              "aciklama": "VHF Kanal 06, uluslararası deniz telsiz kurallarına göre gemiler arası emniyet haberleşmesi ve arama-kurtarma (SAR) koordinasyon kanalıdır."
+            },
+            {
+              "id": 904,
+              "soru": "'North Harbour, this is Amphora, this is Amphora, on channel 14, over.' is an example of a _____.",
+              "secenekler": [
+                "A) first contact message",
+                "B) ETA message",
+                "C) pilot request message",
+                "D) anchoring message",
+                "E) waypoint message"
+              ],
+              "dogru": "A",
+              "aciklama": "Çağrılan istasyonun adı, kendi gemi adı ve çalışma kanalı verilerek yapılan bu anons, standart bir ilk temas (first contact) çağrısıdır."
+            },
+            {
+              "id": 905,
+              "soru": "In electrical systems operating at a frequency of 50 Hz, what is the standard three-phase voltage used in power circuits?",
+              "secenekler": [
+                "A) 110 Volts",
+                "B) 115 Volts",
+                "C) 380 Volts",
+                "D) 600 Volts",
+                "E) 500 Volts"
+              ],
+              "dogru": "C",
+              "aciklama": "50 Hz şebeke frekansında standart üç fazlı güç devresi gerilimi 380 V (modern standartta 400 V), 60 Hz gemilerde ise 440 V'tur."
+            },
+            {
+              "id": 906,
+              "soru": "When a voltage of 220 V is applied across a 44 Ω resistor for 60 minutes, how much heat energy is released? (Take 1 J = 0.24 cal)",
+              "secenekler": [
+                "A) 15,840 cal",
+                "B) 66,000 cal",
+                "C) 950,400 cal",
+                "D) 1,584 cal",
+                "E) 95,040 cal"
+              ],
+              "dogru": "C",
+              "aciklama": "P = V² / R = 220² / 44 = 1100 W; E = 1100 × 3600 = 3.960.000 J; Q = 3.960.000 × 0,24 = 950.400 cal bulunur."
+            },
+            {
+              "id": 907,
+              "soru": "What is the name of the rotating part of an alternator that consists of laminated steel cores carrying field excitation windings and slip rings?",
+              "secenekler": [
+                "A) Stator",
+                "B) Rotor",
+                "C) Commutator",
+                "D) Inductor frame",
+                "E) Bedplate"
+              ],
+              "dogru": "B",
+              "aciklama": "Alternatörlerde üzerinde uyarma sargıları ve bilezikler (slip rings) bulunan dönen manyetik kutup düzeneğine rotor denir."
+            },
+            {
+              "id": 908,
+              "soru": "What is the name of the stationary part of an alternator where the windings generating alternating current are located?",
+              "secenekler": [
+                "A) Stator",
+                "B) Rotor",
+                "C) Collector",
+                "D) Slip ring",
+                "E) Bearing"
+              ],
+              "dogru": "A",
+              "aciklama": "Alternatörlerde alternatif akımın indüklendiği sargıları taşıyan sabit gövde kısmına stator denir."
+            },
+            {
+              "id": 909,
+              "soru": "What is the standard voltage rating of DC generators used on board ships?",
+              "secenekler": [
+                "A) 115/230 V",
+                "B) 220/380 V",
+                "C) 380/440 V",
+                "D) 65/200 V",
+                "E) 120/200 V"
+              ],
+              "dogru": "A",
+              "aciklama": "Gemilerdeki doğru akım (DC) dağıtım ve jeneratör sistemlerinin standart gerilimi 115 V / 230 V'tur."
+            },
+            {
+              "id": 910,
+              "soru": "What is the standard electrical frequency of alternator voltage used in Turkey?",
+              "secenekler": [
+                "A) 100 Hz",
+                "B) 80 Hz",
+                "C) 70 Hz",
+                "D) 50 Hz",
+                "E) 60 Hz"
+              ],
+              "dogru": "D",
+              "aciklama": "Türkiye'de ve Avrupa şebekelerinde standart alternatif akım frekansı 50 Hz'dir."
+            },
+            {
+              "id": 911,
+              "soru": "The seawater depth in an area is 108 ft, your present draft is 12 ft, the height of your mast above the main deck is 24 ft, and the moulded depth of your ship is 60 ft. What is your present air draft?",
+              "secenekler": [
+                "A) 60 ft",
+                "B) 72 ft",
+                "C) 42 ft",
+                "D) 36 ft",
+                "E) 84 ft"
+              ],
+              "dogru": "B",
+              "aciklama": "Fribord = Derinlik - Draft = 60 - 12 = 48 ft; Hava çekimi (Air draft) = Fribord + Direk yüksekliği = 48 + 24 = 72 ft olur."
+            },
+            {
+              "id": 912,
+              "soru": "The EMF of a generator is 2.2 V. When 150 A is drawn from it, the terminal voltage drops to 1.9 V. What is its internal resistance?",
+              "secenekler": [
+                "A) 0.020 Ω",
+                "B) 0.002 Ω",
+                "C) 0.200 Ω",
+                "D) 0.100 Ω",
+                "E) 0.040 Ω"
+              ],
+              "dogru": "B",
+              "aciklama": "E - V = I × r bağıntısından r = (2,2 - 1,9) / 150 = 0,3 / 150 = 0,002 Ω hesaplanır."
+            },
+            {
+              "id": 913,
+              "soru": "If a ship turns upside-down in the water due to loss of stability, it is said to be _____.",
+              "secenekler": [
+                "A) capsized",
+                "B) grounded",
+                "C) berthed",
+                "D) trimmed",
+                "E) hogged"
+              ],
+              "dogru": "A",
+              "aciklama": "Bir geminin denge kaybı sonucu yan yatıp ters dönmesine alabora olma (capsizing / capsized) denir."
+            },
+            {
+              "id": 914,
+              "soru": "He wouldn't know the difference if he _____ them next to each other.",
+              "secenekler": [
+                "A) doesn't see",
+                "B) didn't see",
+                "C) hadn't seen",
+                "D) won't see",
+                "E) isn't seeing"
+              ],
+              "dogru": "B",
+              "aciklama": "Tip 2 koşul cümlesinde (Second Conditional) ana cümlede 'wouldn't + V1' olduğu için 'if' cümlesinde Simple Past ('didn't see') kullanılır."
+            },
+            {
+              "id": 915,
+              "soru": "The vertical distance from the waterline to the bottom of the keel of a ship is called the _____.",
+              "secenekler": [
+                "A) freeboard",
+                "B) air draft",
+                "C) draft (draught)",
+                "D) beam",
+                "E) camber"
+              ],
+              "dogru": "C",
+              "aciklama": "Su hattı ile omurga altı arasındaki düşey mesafeye su çekimi (draft/draught) denir."
+            },
+            {
+              "id": 916,
+              "soru": "The pirate held in the ship's hospital is _____ by climbing down the side last night.",
+              "secenekler": [
+                "A) thought to have escaped",
+                "B) thoughtfully escaped",
+                "C) thought to escape",
+                "D) through escaping",
+                "E) escaped thought"
+              ],
+              "dogru": "A",
+              "aciklama": "PDF'teki 916. soru bozuk kopyalanmıştır (854. sorunun aynısı); geçmişte gerçekleşmiş bir eylemle ilgili edilgen tahmin 'is thought to have + V3' kalıbıyla kurulur."
+            },
+            {
+              "id": 917,
+              "soru": "According to MARPOL Annex I, discharge of oily bilge water from machinery spaces is prohibited UNLESS _____.",
+              "secenekler": [
+                "A) the ship is proceeding en route",
+                "B) the oily mixture is processed through approved 15 ppm oil filtering equipment",
+                "C) the oil content of the effluent without dilution does not exceed 15 ppm",
+                "D) the mixture does not originate from cargo pump-room bilges or cargo residues on tankers",
+                "E) all of the above conditions are met"
+              ],
+              "dogru": "E",
+              "aciklama": "MARPOL Ek-I Kural 15 gereği makine dairesi sintine tahliyesi için geminin seyir halinde olması, 15 ppm OWS'den geçirilmesi ve yük artığı içermemesi şartlarının tümü birlikte sağlanmalıdır."
+            },
+            {
+              "id": 918,
+              "soru": "International legislation relating to oil _____ is becoming more and more important.",
+              "secenekler": [
+                "A) environmental much",
+                "B) distillation",
+                "C) pollution",
+                "D) viscosity",
+                "E) combustion"
+              ],
+              "dogru": "C",
+              "aciklama": "'Oil pollution' (petrol kirliliği), MARPOL gibi uluslararası denizcilik mevzuatının temel konusudur."
+            },
+            {
+              "id": 919,
+              "soru": "Fire is the result of four essential elements (the fire tetrahedron). They are _____.",
+              "secenekler": [
+                "A) oxygen, heat, fuel, and a chemical chain reaction",
+                "B) water, heat, fuel, and nitrogen",
+                "C) oxygen, carbon dioxide, fuel, and pressure",
+                "D) smoke, heat, steam, and oxygen",
+                "E) fuel, ash, oxygen, and friction"
+              ],
+              "dogru": "A",
+              "aciklama": "Yangın dörtgenini (fire tetrahedron) oluşturan dört temel bileşen oksijen, ısı, yanıcı madde ve kesintisiz kimyasal zincir reaksiyonudur."
+            },
+            {
+              "id": 920,
+              "soru": "What are the four main mechanisms by which fire spreads on board a ship?",
+              "secenekler": [
+                "A) Conduction, convection, radiation, and direct burning",
+                "B) Evaporation, condensation, freezing, and boiling",
+                "C) Compression, expansion, ignition, and exhaust",
+                "D) Friction, lubrication, corrosion, and erosion",
+                "E) Priming, foaming, scaling, and blowdown"
+              ],
+              "dogru": "A",
+              "aciklama": "Yangın gemide ısı iletimi (conduction), taşınım (convection), ışıma (radiation) ve doğrudan alev teması (direct burning) yoluyla yayılır."
+            },
+            {
+              "id": 921,
+              "soru": "'Many types of bulk cargo are liable to move in heavy seas; therefore, grain must be well trimmed and barrels must be stowed bilge-free and well blocked.' This passage is mainly about _____.",
+              "secenekler": [
+                "A) handling damage",
+                "B) crushing",
+                "C) dust damage",
+                "D) leakage",
+                "E) shifting"
+              ],
+              "dogru": "E",
+              "aciklama": "Tahılın trimlenmesi ve varillerin takozlanması doğrudan yükün denizde kaymasını (cargo shifting) ve geminin yatmasını önlemeye yöneliktir."
+            },
+            {
+              "id": 922,
+              "soru": "I don't think I _____ deserve this job; there are _____ candidates out there.",
+              "secenekler": [
+                "A) really / better",
+                "B) much / many",
+                "C) very / best",
+                "D) too / good",
+                "E) more / well"
+              ],
+              "dogru": "A",
+              "aciklama": "Olumsuz cümlede 'don't really deserve' (pek hak etmiyorum) ve karşılaştırma anlamında 'better candidates' (daha iyi adaylar) uyumludur."
+            },
+            {
+              "id": 923,
+              "soru": "The storing place for perishable food provisions on board a ship is the _____.",
+              "secenekler": [
+                "A) cold room (refrigerator)",
+                "B) paint locker",
+                "C) chain locker",
+                "D) steering flat",
+                "E) bosun's store"
+              ],
+              "dogru": "A",
+              "aciklama": "Çabuk bozulan kumanyalar gemide soğutmalı kumanya odalarında (cold room / refrigerator) muhafaza edilir."
+            },
+            {
+              "id": 924,
+              "soru": "Last week the new cadet did not participate in the fire drill. Had he done so, he _____ so confused during today's fire drill.",
+              "secenekler": [
+                "A) would not be",
+                "B) would have been",
+                "C) will seem",
+                "D) might be",
+                "E) was"
+              ],
+              "dogru": "A",
+              "aciklama": "PDF'te 924. soruda 'would have been' hatalı işaretlenmiştir; mantık ve gramer gereği geçmişte katılsaydı bugün şaşkın 'olmazdı' (would not be) doğru cevaptır."
+            },
+            {
+              "id": 925,
+              "soru": "In which section of a DC generator is the commutator (collector) mounted?",
+              "secenekler": [
+                "A) Stator frame",
+                "B) Field pole",
+                "C) Brush holder",
+                "D) Inductor",
+                "E) Armature"
+              ],
+              "dogru": "E",
+              "aciklama": "DC jeneratörlerde alternatif akımı doğru akıma çeviren kollektör (komütatör), endüvi (armature) mili üzerine monte edilir."
+            },
+            {
+              "id": 926,
+              "soru": "What is the name of the stationary part that creates the magnetic field in a DC dynamo?",
+              "secenekler": [
+                "A) Inductor (Field magnet)",
+                "B) Armature",
+                "C) Brush",
+                "D) Collector",
+                "E) Bedplate"
+              ],
+              "dogru": "A",
+              "aciklama": "DC dinamolarda sabit manyetik alanı üreten duran kutup/sargı yapısına endüktör (inductor / field poles) denir."
+            },
+            {
+              "id": 927,
+              "soru": "What is the name of the moving part that rotates inside the magnetic field in a DC dynamo?",
+              "secenekler": [
+                "A) Inductor",
+                "B) Armature",
+                "C) Brush",
+                "D) Stator",
+                "E) Bedplate"
+              ],
+              "dogru": "B",
+              "aciklama": "Dinamoda manyetik alan içinde dönerek EMK indüklenen hareketli sargı kısmına endüvi (armature) denir."
+            },
+            {
+              "id": 928,
+              "soru": "A battery has an ampere-hour efficiency of 75% and draws 80 Ah while charging. How many Ah does it deliver during discharge?",
+              "secenekler": [
+                "A) 40 Ah",
+                "B) 60 Ah",
+                "C) 70 Ah",
+                "D) 80 Ah",
+                "E) 100 Ah"
+              ],
+              "dogru": "B",
+              "aciklama": "Verilen yük = Çekilen yük × Verim = 80 Ah × 0,75 = 60 Ah olur."
+            },
+            {
+              "id": 929,
+              "soru": "An accumulator absorbs 150 Ah during charging and delivers 120 Ah during discharging. What is its efficiency?",
+              "secenekler": [
+                "A) 50%",
+                "B) 60%",
+                "C) 70%",
+                "D) 75%",
+                "E) 80%"
+              ],
+              "dogru": "E",
+              "aciklama": "Akü verimi = (Deşarj Ah / Şarj Ah) × 100 = (120 / 150) × 100 = %80 bulunur."
+            },
+            {
+              "id": 930,
+              "soru": "Which of the following represents the total internal volumetric capacity of a ship?",
+              "secenekler": [
+                "A) Deadweight",
+                "B) Lightweight",
+                "C) Gross tonnage",
+                "D) Displacement",
+                "E) Full loaded displacement"
+              ],
+              "dogru": "C",
+              "aciklama": "Brüt tonaj (Gross Tonnage - GT), geminin tüm kapalı hacimlerinin ölçüsüne dayanan boyutsuz hacimsel kapasite değeridir."
+            },
+            {
+              "id": 931,
+              "soru": "The vessel is put at serious risk if the officer of the watch is preoccupied with charts when there is a risk of _____.",
+              "secenekler": [
+                "A) collision",
+                "B) helmsman",
+                "C) relieving watch",
+                "D) bunkering",
+                "E) trimming"
+              ],
+              "dogru": "A",
+              "aciklama": "Çatışma (collision) riski varken vardiya zabitinin etrafı gözetlemek yerine haritalarla meşgul olması gemiyi tehlikeye atar."
+            },
+            {
+              "id": 932,
+              "soru": "Who designs and prepares the structural plans of a ship before construction?",
+              "secenekler": [
+                "A) Naval architect",
+                "B) Shipowner",
+                "C) Chief Engineer",
+                "D) Navigation officer",
+                "E) Port Captain"
+              ],
+              "dogru": "A",
+              "aciklama": "Gemi inşa öncesi form, stabilite ve mukavemet tasarımını yapan uzman gemi inşa mühendisidir (naval architect)."
+            },
+            {
+              "id": 933,
+              "soru": "_____ the winter, they had carefully planned the expedition, and departed _____ summer arrived.",
+              "secenekler": [
+                "A) Throughout / once",
+                "B) While / unless",
+                "C) Unless / by",
+                "D) By / in",
+                "E) In / despite"
+              ],
+              "dogru": "A",
+              "aciklama": "'Throughout the winter' (kış boyunca) ve 'once summer arrived' (yaz gelir gelmez) zaman bağlaçları cümleyi doğru tamamlar."
+            },
+            {
+              "id": 934,
+              "soru": "The lubricating oil system reduces _____ and excessive heat generation between moving engine parts and shafts.",
+              "secenekler": [
+                "A) friction",
+                "B) combustion",
+                "C) compression",
+                "D) displacement",
+                "E) buoyancy"
+              ],
+              "dogru": "A",
+              "aciklama": "Yağlama sistemi, temas eden metal yüzeyler arasında yağ filmi oluşturarak sürtünmeyi (friction) ve aşınmayı azaltır."
+            },
+            {
+              "id": 935,
+              "soru": "Sharing a software program or data between two or more computers is made possible by means of _____.",
+              "secenekler": [
+                "A) networking",
+                "B) soldering",
+                "C) grounding",
+                "D) insulating",
+                "E) rectifying"
+              ],
+              "dogru": "A",
+              "aciklama": "Bilgisayarlar arasında yazılım ve veri paylaşımı ağ bağlantısı (networking) aracılığıyla gerçekleştirilir."
+            },
+            {
+              "id": 936,
+              "soru": "According to the IMDG Code, stowing incompatible dangerous goods (such as flammable solids and explosives) in separate compartments is called _____.",
+              "secenekler": [
+                "A) segregation",
+                "B) contamination",
+                "C) cargo battening",
+                "D) ventilation",
+                "E) ballasting"
+              ],
+              "dogru": "A",
+              "aciklama": "IMDG Koduna göre birbirleriyle tehlikeli reaksiyona girebilecek tehlikeli yüklerin ayrı bölmelerde tutulmasına ayırma (segregation) denir."
+            },
+            {
+              "id": 937,
+              "soru": "If a ship is not fitted with an emergency generator, which power source must be provided as the independent emergency source of electrical power under SOLAS?",
+              "secenekler": [
+                "A) Port generator",
+                "B) Auxiliary generator in the engine room",
+                "C) Shaft generator",
+                "D) Emergency accumulator battery",
+                "E) Main propulsion engine"
+              ],
+              "dogru": "D",
+              "aciklama": "PDF'te 937. soru hatalı olarak 'auxiliary generator' işaretlenmiştir; SOLAS Bölüm II-1 Kural 43'e göre acil jeneratör yoksa acil güç kaynağı acil durum akü grubudur (emergency battery)."
+            },
+            {
+              "id": 938,
+              "soru": "What is the definition of an electric shock?",
+              "secenekler": [
+                "A) The flow of electric current through the human body",
+                "B) A sudden drop in generator frequency",
+                "C) An overload in a transformer primary winding",
+                "D) The discharge of a battery in a parallel circuit",
+                "E) The tripping of a circuit breaker under short circuit"
+              ],
+              "dogru": "A",
+              "aciklama": "Elektrik çarpması (electric shock), iki farklı potansiyel arasındaki insan vücudundan elektrik akımının geçmesi olayıdır."
+            },
+            {
+              "id": 939,
+              "soru": "Which of the following is used as the emergency electrical power source on ships without an emergency generator?",
+              "secenekler": [
+                "A) Shaft generator",
+                "B) Port generator",
+                "C) Auxiliary generator",
+                "D) Emergency battery",
+                "E) Magneto"
+              ],
+              "dogru": "D",
+              "aciklama": "Acil durum jeneratörü bulunmayan gemilerde acil aydınlatma, telsiz ve emniyet devreleri acil durum aküsü (emergency battery) ile beslenir."
+            },
+            {
+              "id": 940,
+              "soru": "What is the leading cause of death in electric shock accidents?",
+              "secenekler": [
+                "A) Surface burns on the skin",
+                "B) Kidney failure",
+                "C) Dehydration",
+                "D) Disruption of the heart's rhythm (ventricular fibrillation)",
+                "E) Internal bone fracture"
+              ],
+              "dogru": "D",
+              "aciklama": "Göğüs kafesinden geçen düşük amperli akımlar bile kalbin elektriksel ritmini bozarak (ventriküler fibrilasyon) ölüme yol açan birincil nedendir."
+            },
+            {
+              "id": 941,
+              "soru": "What does the IMO publication abbreviation 'MFAG' stand for?",
+              "secenekler": [
+                "A) Medical First Aid Guide",
+                "B) Marine Fuel Analysis Guidelines",
+                "C) Maritime Fire Alarm Group",
+                "D) Machinery Failure Assessment Guide",
+                "E) Main Feed Auxiliary Generator"
+              ],
+              "dogru": "A",
+              "aciklama": "MFAG (Medical First Aid Guide), tehlikeli maddelerle ilgili gemi kazalarında uygulanacak tıbbi ilk yardım kılavuzudur."
+            },
+            {
+              "id": 942,
+              "soru": "What are the standard terminal voltage ratings of DC generators installed on ships?",
+              "secenekler": [
+                "A) 115/230 V",
+                "B) 220/380 V",
+                "C) 380/440 V",
+                "D) 65/200 V",
+                "E) 480/690 V"
+              ],
+              "dogru": "A",
+              "aciklama": "Gemilerdeki doğru akım jeneratörleri standart olarak 115 V veya 230 V gerilim üretecek şekilde imal edilir."
+            },
+            {
+              "id": 943,
+              "soru": "A single-phase AC circuit has an input voltage of 200 V, a current of 4 A, and a power factor of 0.2. What is the active power consumed?",
+              "secenekler": [
+                "A) 800 W",
+                "B) 1,600 W",
+                "C) 80 W",
+                "D) 400 W",
+                "E) 160 W"
+              ],
+              "dogru": "E",
+              "aciklama": "Aktif güç P = V × I × cos φ = 200 × 4 × 0,2 = 160 W olarak hesaplanır."
+            },
+            {
+              "id": 944,
+              "soru": "What should be the ideal normal charging current for a 120 Ah lead-acid battery?",
+              "secenekler": [
+                "A) 1 A",
+                "B) 2 A",
+                "C) 5 A",
+                "D) 10 A",
+                "E) 12 A"
+              ],
+              "dogru": "E",
+              "aciklama": "İdeal normal şarj akımı kapasitenin 1/10'udur: 120 Ah / 10 = 12 A."
+            },
+            {
+              "id": 945,
+              "soru": "Which ship structural hull members are fitted transversely to support the decks and longitudinally along the hull sides respectively?",
+              "secenekler": [
+                "A) Deck beams and side stringers",
+                "B) Rudder stocks and pintles",
+                "C) Hawse pipes and chain lockers",
+                "D) Bilge keels and shaft brackets",
+                "E) Hatch coamings and derrick posts"
+              ],
+              "dogru": "A",
+              "aciklama": "Güverte altı enine taşıyıcı elemanlara 'deck beams' (kemere), bordadaki boyuna takviye elemanlarına ise 'stringers' (stringer/tülani) denir."
+            },
+            {
+              "id": 946,
+              "soru": "When a diesel engine is shut down and the lubricating oil is _____, its viscosity is higher and it flows more slowly.",
+              "secenekler": [
+                "A) cold",
+                "B) superheated",
+                "C) vaporized",
+                "D) aerated",
+                "E) emulsified"
+              ],
+              "dogru": "A",
+              "aciklama": "Yağlama yağının viskozitesi sıcaklıkla ters orantılıdır; yağ soğukken (cold) kıvamı koyulaşır ve akış direnci artar."
+            },
+            {
+              "id": 947,
+              "soru": "The Muster List posted before a ship sails clearly assigns specific emergency duties to _____.",
+              "secenekler": [
+                "A) engine officers only",
+                "B) deck officers only",
+                "C) engine ratings only",
+                "D) each crew member",
+                "E) the Master only"
+              ],
+              "dogru": "D",
+              "aciklama": "SOLAS gereği role cetveli (Muster List) gemideki her bir mürettebat üyesinin (each crew member) acil durum görevini ve toplanma yerini gösterir."
+            },
+            {
+              "id": 948,
+              "soru": "The government has changed its policy and had a complete change of _____.",
+              "secenekler": [
+                "A) view",
+                "B) opinion",
+                "C) mind",
+                "D) heart",
+                "E) thought"
+              ],
+              "dogru": "D",
+              "aciklama": "PDF'te 'mind' işaretlense de İngilizcede 'have a change of heart' (tutumunu/kararını tamamen değiştirmek) yerleşik deyimdir; 'mind' fiille 'change one's mind' şeklinde kullanılır."
+            },
+            {
+              "id": 949,
+              "soru": "In alternating current (AC) circuits, the angular difference between the current and voltage waveforms is called the _____.",
+              "secenekler": [
+                "A) angular frequency",
+                "B) reactance",
+                "C) impedance",
+                "D) phase angle",
+                "E) period"
+              ],
+              "dogru": "D",
+              "aciklama": "AC devrelerde gerilim ile akım dalgaları arasındaki açısal farka faz açısı (phase angle, φ) denir."
+            },
+            {
+              "id": 950,
+              "soru": "The force or speed of the _____ is measured by an anemometer.",
+              "secenekler": [
+                "A) precipitation",
+                "B) hail",
+                "C) fog",
+                "D) wind",
+                "E) atmospheric pressure"
+              ],
+              "dogru": "D",
+              "aciklama": "Anemometre (yel ölçer), rüzgarın hızını ve şiddetini ölçen meteoroloji cihazıdır."
+            },
+            {
+              "id": 951,
+              "soru": "What is the typical turbocharger scavenge air pressure range in modern marine two-stroke diesel engines at full load?",
+              "secenekler": [
+                "A) 0.1 - 0.3 bar",
+                "B) 2.0 - 4.0 bar",
+                "C) 15 - 20 bar",
+                "D) 30 - 40 bar",
+                "E) 0.5 - 0.8 bar"
+              ],
+              "dogru": "B",
+              "aciklama": "Modern iki zamanlı aşırı doldurmalı gemi dizel makinelerinde süpürme (scavenge) havası basıncı yük ve tasarıma bağlı olarak 2–6 bar aralığındadır."
+            },
+            {
+              "id": 952,
+              "soru": "Which shipboard unit produces fresh water from seawater by evaporation and condensation under vacuum?",
+              "secenekler": [
+                "A) Fresh Water Generator (Evaporator)",
+                "B) Oily Water Separator",
+                "C) Sewage Treatment Plant",
+                "D) Air Compressor",
+                "E) Fuel Oil Purifier"
+              ],
+              "dogru": "A",
+              "aciklama": "PDF'te yanlışlıkla 942 numaralanan bu soruda, deniz suyundan tatlı su üreten cihaz evaporatör / tatlı su jeneratörüdür (FWG)."
+            },
+            {
+              "id": 953,
+              "soru": "On board merchant ships, who is typically responsible for overseeing the deck department's Planned Maintenance System (PMS)?",
+              "secenekler": [
+                "A) Chief Officer",
+                "B) Third Officer",
+                "C) Radio Officer",
+                "D) Chief Cook",
+                "E) Engine Cadet"
+              ],
+              "dogru": "A",
+              "aciklama": "Güverte bölümü Planlı Bakım Sistemi (PMS) sorumluluğu Birinci Zabite (Chief Officer), makine dairesi PMS yönetimi ise İkinci Mühendise aittir."
+            },
+            {
+              "id": 954,
+              "soru": "Which craft is specifically designed and equipped to rescue a seaman or passenger in distress at sea?",
+              "secenekler": [
+                "A) Rescue boat",
+                "B) Bulk barge",
+                "C) Bunker tanker",
+                "D) Dredger",
+                "E) Cable layer"
+              ],
+              "dogru": "A",
+              "aciklama": "Denizdeki kazazedeleri hızlı şekilde kurtarmak ve can sallarına refakat etmek için kullanılan araç kurtarma botudur (rescue boat)."
+            },
+            {
+              "id": 955,
+              "soru": "Which type of service vessel deepens navigational channels and clears muddy bottoms of ports and rivers?",
+              "secenekler": [
+                "A) Dredger",
+                "B) Reefer",
+                "C) Tanker",
+                "D) Tugboat",
+                "E) Ro-Ro vessel"
+              ],
+              "dogru": "A",
+              "aciklama": "Liman, kanal ve nehir diplerindeki çamur ve kumu tarayarak derinleştiren özel hizmet gemisi tarak gemisidir (dredger)."
+            },
+            {
+              "id": 956,
+              "soru": "The pilot _____ about himself; he is very proud of himself.",
+              "secenekler": [
+                "A) proves",
+                "B) boasts",
+                "C) avoids",
+                "D) doubts",
+                "E) warns"
+              ],
+              "dogru": "B",
+              "aciklama": "'Boast about oneself' kendisiyle övünmek anlamına gelir ve ikinci cümledeki 'very proud of himself' ifadesiyle birebir örtüşür."
+            },
+            {
+              "id": 957,
+              "soru": "The method of transporting goods packed in standardized truck-sized intermodal boxes is known as _____.",
+              "secenekler": [
+                "A) containerization",
+                "B) bunkering",
+                "C) ballasting",
+                "D) trimming",
+                "E) scavenging"
+              ],
+              "dogru": "A",
+              "aciklama": "Yüklerin standart boyutlu konteynerlerle deniz, kara ve demiryolu arasında entegre taşınmasına konteynerleştirme (containerization) denir."
+            },
+            {
+              "id": 958,
+              "soru": "What is one of the main operational advantages of modern automated shipboard bridge and deck crane control layouts?",
+              "secenekler": [
+                "A) Single-man operation",
+                "B) Higher fuel consumption",
+                "C) Increased manual labor",
+                "D) Slower cargo handling",
+                "E) Elimination of safety alarms"
+              ],
+              "dogru": "A",
+              "aciklama": "Modern otomasyon ve ergonomik kumanda tasarımlarının başlıca avantajı sistemin tek kişiyle güvenli yönetilebilmesidir (single-man operation)."
+            },
+            {
+              "id": 959,
+              "soru": "Which of the following electric motors cannot be started without an applied mechanical load?",
+              "secenekler": [
+                "A) DC series motor",
+                "B) Three-phase squirrel-cage induction motor",
+                "C) DC shunt motor",
+                "D) Synchronous motor",
+                "E) Single-phase capacitor motor"
+              ],
+              "dogru": "A",
+              "aciklama": "DC seri motorlar yüksüz çalıştırıldığında alan akısı aşırı düştüğünden kontrolsüz devirlenerek (runaway) mekanik hasara uğrar."
+            },
+            {
+              "id": 960,
+              "soru": "Which instrument continuously measures the salt content of the distillate produced in an evaporator (FWG)?",
+              "secenekler": [
+                "A) Salinometer",
+                "B) Pyrometer",
+                "C) Barometer",
+                "D) Tachometer",
+                "E) Anemometer"
+              ],
+              "dogru": "A",
+              "aciklama": "Salinometre (tuzölçer), üretilen tatlı suyun elektriksel iletkenliğini ölçerek tuzluluk sınırını (tipik >10 ppm) aştığında suyu sintineye yönlendirir."
+            },
+            {
+              "id": 961,
+              "soru": "On a cargo manifest, the total weight of a boxed cargo including its packaging is stated as the _____.",
+              "secenekler": [
+                "A) gross weight",
+                "B) net weight",
+                "C) tare weight",
+                "D) deadweight",
+                "E) lightweight"
+              ],
+              "dogru": "A",
+              "aciklama": "Brüt ağırlık (gross weight), yükün kendi net ağırlığı ile ambalaj/dara (tare) ağırlığının toplamıdır."
+            },
+            {
+              "id": 962,
+              "soru": "The Captain and the Bosun are sitting in the recreation room when a crew member comes in to watch a football match and asks if he can _____ the TV volume.",
+              "secenekler": [
+                "A) turn up",
+                "B) turn off",
+                "C) break down",
+                "D) give up",
+                "E) put out"
+              ],
+              "dogru": "A",
+              "aciklama": "'Turn up' deyimsel fiili, bir cihazın sesini veya seviyesini yükseltmek anlamında kullanılır."
+            },
+            {
+              "id": 963,
+              "soru": "In a shipboard medical consultation dialogue, which chronic metabolic condition requires regular blood glucose monitoring and insulin/diet control?",
+              "secenekler": [
+                "A) Diabetes",
+                "B) Hypothermia",
+                "C) Seasickness",
+                "D) Sunburn",
+                "E) Fracture"
+              ],
+              "dogru": "A",
+              "aciklama": "Diyabet (şeker hastalığı), düzenli ilaç/insülin ve kan şekeri takibi gerektiren kronik metabolik bir hastalıktır."
+            },
+            {
+              "id": 964,
+              "soru": "Regulations for the control of pollution by noxious (toxic) liquid substances carried in bulk are contained in MARPOL _____.",
+              "secenekler": [
+                "A) Annex I",
+                "B) Annex II",
+                "C) Annex III",
+                "D) Annex IV",
+                "E) Annex V"
+              ],
+              "dogru": "B",
+              "aciklama": "Dökme halde taşınan zehirli sıvı kimyasal maddeler (NLS) MARPOL Ek-II kapsamındadır."
+            },
+            {
+              "id": 965,
+              "soru": "Kelly really was _____ luck; it was as if everything had combined _____ her.",
+              "secenekler": [
+                "A) up to / through",
+                "B) away from / behind",
+                "C) out of / against",
+                "D) into / upon",
+                "E) onto / over"
+              ],
+              "dogru": "C",
+              "aciklama": "'Out of luck' (şanssız) ve 'combine against someone' (birine karşı birleşmek) doğru İngilizce edat kalıplarıdır."
+            },
+            {
+              "id": 966,
+              "soru": "We are _____ fresh water because there is a leak _____ the main water line.",
+              "secenekler": [
+                "A) saving / on",
+                "B) boiling / under",
+                "C) heating / at",
+                "D) dumping / into",
+                "E) freezing / by"
+              ],
+              "dogru": "A",
+              "aciklama": "Ana su hattındaki sızıntı ('leak on the water line') sebebiyle tatlı sudan tasarruf etmek ('saving water') anlamca ve dilbilgisel olarak doğrudur."
+            },
+            {
+              "id": 967,
+              "soru": "Why must a ship's battery room be continuously and effectively ventilated?",
+              "secenekler": [
+                "A) To prevent the accumulation of flammable and explosive hydrogen gas",
+                "B) To increase the ambient air temperature of the batteries",
+                "C) To lower the specific gravity of the electrolyte",
+                "D) To speed up the corrosion of battery terminals",
+                "E) To keep lubricating oil from freezing"
+              ],
+              "dogru": "A",
+              "aciklama": "Kurşun-asit aküler şarj olurken havadan hafif ve yüksek patlayıcı hidrojen gazı açığa çıkarır; bu gazın birikmesini önlemek için tavan seviyesinden sürekli havalandırma şarttır."
+            },
+            {
+              "id": 968,
+              "soru": "Increasing the temperature in the heavy fuel oil system progressively _____ the viscosity so the fuel can be properly atomized for injection.",
+              "secenekler": [
+                "A) increases",
+                "B) raises",
+                "C) reduces",
+                "D) solidifies",
+                "E) doubles"
+              ],
+              "dogru": "C",
+              "aciklama": "PDF'te 'increase' hatalı işaretlenmiştir; ağır yakıt (HFO) ısıtıldıkça viskozitesi düşer (reduces) ve enjektörde ince atomizasyon için uygun akışkanlığa (~10–15 cSt) gelir."
+            },
+            {
+              "id": 969,
+              "soru": "Tommy: 'Is there any news on TV?' John: 'No, there is a science-fiction movie and an action movie.' Tommy: '_____'",
+              "secenekler": [
+                "A) We can watch whichever is more interesting.",
+                "B) Neither of them are showing tomorrow.",
+                "C) We must turn the news higher.",
+                "D) Whichever you don't like will watch us.",
+                "E) Both of them is a documentary."
+              ],
+              "dogru": "A",
+              "aciklama": "İki seçenek arasından tercih yapılırken 'whichever is more interesting' (hangisi daha ilginçse onu izleyebiliriz) yapısı doğru diyalog cevabıdır."
+            },
+            {
+              "id": 970,
+              "soru": "After a portable CO2 fire extinguisher has been used, even briefly, it should be _____.",
+              "secenekler": [
+                "A) discarded immediately",
+                "B) recharged",
+                "C) put back on its bracket without checking",
+                "D) filled with fresh water",
+                "E) painted red and stored away"
+              ],
+              "dogru": "B",
+              "aciklama": "Kısmen bile kullanılmış CO2 tüpünde valf contası sızdırma yapıp basınç kaybına yol açabileceğinden tartılarak mutlaka yeniden doldurulmalıdır (recharged)."
+            },
+            {
+              "id": 971,
+              "soru": "Lubricating oil circulates through all moving engine parts in a _____ state during normal operation, whereas the same oil is thicker when the engine is cold.",
+              "secenekler": [
+                "A) cold",
+                "B) frozen",
+                "C) hot",
+                "D) chilly",
+                "E) solid"
+              ],
+              "dogru": "C",
+              "aciklama": "Makine çalışırken yağlama yağı sıcak (hot) ve akışkan haldedir; makine soğuduğunda viskozitesi artarak kalınlaşır."
+            },
+            {
+              "id": 972,
+              "soru": "I told the second mate several times. I _____ tell him again because he hates me.",
+              "secenekler": [
+                "A) dare not",
+                "B) care not to",
+                "C) am not dare",
+                "D) mustn't to",
+                "E) don't dares"
+              ],
+              "dogru": "A",
+              "aciklama": "PDF'teki 'Care not' yazım hatasıdır (bkz. 773. soru); 'dare not + V1' (cesaret edememek) yarı-kip fiilidir."
+            },
+            {
+              "id": 973,
+              "soru": "All mandatory requirements for Life-Saving Appliances (LSA) and arrangements are specified in _____.",
+              "secenekler": [
+                "A) SOLAS Chapter III",
+                "B) MARPOL Annex I",
+                "C) COLREG Rule 19",
+                "D) SOLAS Chapter V",
+                "E) STCW Chapter VIII"
+              ],
+              "dogru": "A",
+              "aciklama": "Filika, can salı, can yeleği ve kurtarma teçhizatları (LSA) SOLAS Bölüm III kapsamında düzenlenir."
+            },
+            {
+              "id": 974,
+              "soru": "A few friends of _____ are visiting the port today, so we can meet with _____.",
+              "secenekler": [
+                "A) mine / them",
+                "B) my / they",
+                "C) me / their",
+                "D) I / them",
+                "E) myself / theirs"
+              ],
+              "dogru": "A",
+              "aciklama": "'A few friends of mine' (çift iyelik yapısı) ve edattan sonra nesne zamiri 'with them' doğru gramatikal kullanımdır."
+            },
+            {
+              "id": 975,
+              "soru": "What is the lowest temperature at which a fuel oil gives off enough flammable vapor to ignite momentarily when exposed to a test flame?",
+              "secenekler": [
+                "A) Flash point",
+                "B) Pour point",
+                "C) Cloud point",
+                "D) Boiling point",
+                "E) Dew point"
+              ],
+              "dogru": "A",
+              "aciklama": "Parlama noktası (flash point), yakıt buharının alevle anlık parladığı en düşük sıcaklıktır; SOLAS gereği gemi yakıtlarında en az 60 °C olmalıdır."
+            },
+            {
+              "id": 976,
+              "soru": "When adapting to modern shipboard routines, which sentence best summarizes how younger crew members handle tasks differently?",
+              "secenekler": [
+                "A) Young crew members approach tasks in very different ways.",
+                "B) Young crew members are prohibited from keeping watch.",
+                "C) Young crew members never use electronic manuals.",
+                "D) Young crew members refuse to attend safety drills.",
+                "E) Young crew members work only in dry dock."
+              ],
+              "dogru": "A",
+              "aciklama": "Verilen okuma/özetleme bağlamında genç zabitan ve mürettebatın sorun çözme ve çalışma yöntemlerinin eski nesilden farklı olduğu vurgulanır."
+            },
+            {
+              "id": 977,
+              "soru": "I _____ a television addict, but I hardly watch any television on board the ship.",
+              "secenekler": [
+                "A) used to be",
+                "B) am used to be",
+                "C) use to being",
+                "D) was used to be",
+                "E) would being"
+              ],
+              "dogru": "A",
+              "aciklama": "Geçmişte kalmış bir durum veya alışkanlık 'used to + V1' ('used to be') kalıbıyla ifade edilir."
+            },
+            {
+              "id": 978,
+              "soru": "What is the primary purpose of cargo lashing on board a vessel?",
+              "secenekler": [
+                "A) To secure cargo firmly and prevent it from shifting during sea transit",
+                "B) To load bulk grain into cargo holds faster",
+                "C) To ventilate cargo holds in humid climates",
+                "D) To measure the ullage of liquid cargo tanks",
+                "E) To calculate the vessel's gross tonnage"
+              ],
+              "dogru": "A",
+              "aciklama": "PDF'teki 'Load cargo aboard' açıklaması yanlıştır; lashing (bağlama/sabitleme) yükün denizde yalpa ve baş-kıç vurma ile kaymasını önlemek içindir."
+            },
+            {
+              "id": 979,
+              "soru": "Which word can best be used in place of 'session' in the sentence: 'The safety briefing session will start at 14:00'?",
+              "secenekler": [
+                "A) meeting",
+                "B) anchor",
+                "C) voyage",
+                "D) overhaul",
+                "E) passage"
+              ],
+              "dogru": "A",
+              "aciklama": "Toplantı/oturum bağlamında 'session' kelimesinin en yakın eş anlamlısı 'meeting'dir."
+            },
+            {
+              "id": 980,
+              "soru": "In lead-acid batteries, each cell is considered discharged when its voltage drops to approximately _____.",
+              "secenekler": [
+                "A) 0 V",
+                "B) 1.0 V",
+                "C) 1.1 V",
+                "D) 1.85 V",
+                "E) 2.25 V"
+              ],
+              "dogru": "D",
+              "aciklama": "Kurşun-asit aküde tam şarjlı hücre gerilimi ~2,1–2,2 V iken, 1,80–1,85 V seviyesine düşmesi hücrenin boşaldığını ve derhal şarj edilmesi gerektiğini gösterir."
+            },
+            {
+              "id": 981,
+              "soru": "Which deck cargo handling equipment is primarily used for lifting, loading, and unloading cargo?",
+              "secenekler": [
+                "A) Crane",
+                "B) Windlass",
+                "C) Capstan",
+                "D) Fairlead",
+                "E) Chain stopper"
+              ],
+              "dogru": "A",
+              "aciklama": "Gemi güverte kreyni (crane) yükleme ve boşaltma operasyonlarında yük kaldırmak için kullanılır; ırgat (windlass) ise demirleme ekipmanıdır."
+            },
+            {
+              "id": 982,
+              "soru": "Which of the following engineering materials is classified as a ferrous metal?",
+              "secenekler": [
+                "A) Iron",
+                "B) Brass",
+                "C) Copper",
+                "D) Aluminum",
+                "E) Bronze"
+              ],
+              "dogru": "A",
+              "aciklama": "Demir (iron) ve çelik demirli (ferrous) metallerdir; pirinç, bakır, alüminyum ve bronz demir dışı (non-ferrous) metallerdir."
+            },
+            {
+              "id": 983,
+              "soru": "Which device stores electrical energy by converting it into chemical energy and converts it back into electrical energy when needed?",
+              "secenekler": [
+                "A) Transformer",
+                "B) Motor",
+                "C) Generator",
+                "D) Voltage regulator",
+                "E) Accumulator (Battery)"
+              ],
+              "dogru": "E",
+              "aciklama": "Akümülatör (batarya), elektrik enerjisini kimyasal enerji olarak depolayan ve deşarj sırasında tekrar elektrik enerjisine çeviren elektrokimyasal cihazdır."
+            },
+            {
+              "id": 984,
+              "soru": "An accumulator is charged with 15 A for 10 hours. If its efficiency is 80% and it is discharged at 12 A, what is the discharge time?",
+              "secenekler": [
+                "A) 6 hours",
+                "B) 7 hours",
+                "C) 8 hours",
+                "D) 10 hours",
+                "E) 12 hours"
+              ],
+              "dogru": "D",
+              "aciklama": "Şarj = 15 × 10 = 150 Ah; kullanılabilir kapasite = 150 × 0,80 = 120 Ah; deşarj süresi = 120 Ah / 12 A = 10 saat bulunur."
+            },
+            {
+              "id": 985,
+              "soru": "Where must the emergency generator or emergency accumulator battery be located on board a ship?",
+              "secenekler": [
+                "A) Inside the main engine room",
+                "B) Right next to the main diesel generators",
+                "C) In an appropriate enclosed space on the upper deck above the bulkhead/freeboard deck",
+                "D) Below the double bottom tank top",
+                "E) Inside the boiler room"
+              ],
+              "dogru": "C",
+              "aciklama": "SOLAS gereği makine dairesi yangını veya su baskınından etkilenmemesi için acil güç kaynağı üst güvertede, bölme/fribord güvertesinin üzerinde ve makine dairesi dışında olmalıdır."
+            },
+            {
+              "id": 986,
+              "soru": "On merchant ships, where is the emergency generator room usually situated?",
+              "secenekler": [
+                "A) In the engine room bilge",
+                "B) Directly attached to the main engine casing inside the engine room",
+                "C) Inside the shaft tunnel",
+                "D) In the forepeak tank",
+                "E) On the lifeboat (upper) deck"
+              ],
+              "dogru": "E",
+              "aciklama": "Ticari gemilerde acil durum jeneratörü, kolay erişim ve su baskını güvenliği için genellikle üst güvertede / filika güvertesinde (lifeboat deck) bağımsız bir odada yer alır."
+            },
+            {
+              "id": 987,
+              "soru": "On a ship not equipped with an emergency generator, which system is used as the emergency power supply?",
+              "secenekler": [
+                "A) Deck winch motor",
+                "B) Auxiliary generator",
+                "C) Main generator",
+                "D) Emergency battery",
+                "E) Shaft generator"
+              ],
+              "dogru": "D",
+              "aciklama": "Acil jeneratörü olmayan gemilerde acil aydınlatma ve hayati seyir/haberleşme devrelerini acil durum aküsü (emergency battery) besler."
+            },
+            {
+              "id": 988,
+              "soru": "If accumulators of different capacities are connected in series, which of the following statements is true?",
+              "secenekler": [
+                "A) Their voltages and capacities remain unchanged",
+                "B) Both their voltage and capacity increase",
+                "C) Their voltage increases and total capacity equals that of the largest battery",
+                "D) Voltage remains constant while capacity increases",
+                "E) Their voltages add up, and the total capacity is limited to the capacity of the smallest battery"
+              ],
+              "dogru": "E",
+              "aciklama": "Seri bağlantıda gerilimler toplanır; ancak tüm akülerden aynı akım geçtiği için toplam amper-saat kapasitesi en küçük kapasiteli akünün değeriyle sınırlıdır."
+            },
+            {
+              "id": 989,
+              "soru": "What does the GMDSS safety abbreviation 'EPIRB' stand for?",
+              "secenekler": [
+                "A) Emergency Position-Indicating Radio Beacon",
+                "B) Electronic Pressure Indicator for Rudder Bearings",
+                "C) Engine Performance Inspection Record Book",
+                "D) Emergency Pump Isolation Relief Bypass",
+                "E) External Propulsion Ignition Radio Box"
+              ],
+              "dogru": "A",
+              "aciklama": "EPIRB (Emergency Position-Indicating Radio Beacon), gemi battığında veya manuel aktifleştirildiğinde 406 MHz üzerinden uyduya tehlike ve konum sinyali gönderen cihazdır."
+            },
+            {
+              "id": 990,
+              "soru": "Which of the following components are parts of a DC generator? I. Collector (Commutator), II. Brush, III. AC Rotor, IV. AC Stator, V. Armature",
+              "secenekler": [
+                "A) I - II",
+                "B) I - II - V",
+                "C) II - III - IV",
+                "D) I - II - III",
+                "E) III - IV - V"
+              ],
+              "dogru": "B",
+              "aciklama": "DC jeneratörlerde temel parçalar kollektör (I), fırçalar (II) ve endüvidir (V); rotor ve stator terimleri ise AC alternatörlerde kullanılır."
+            },
+            {
+              "id": 991,
+              "soru": "What does the ship's whistle/alarm signal consisting of seven short blasts followed by one prolonged blast indicate?",
+              "secenekler": [
+                "A) General Emergency Alarm",
+                "B) Man Overboard signal only",
+                "C) Ship is altering course to starboard",
+                "D) End of safety drill",
+                "E) Pilot boarding notification"
+              ],
+              "dogru": "A",
+              "aciklama": "SOLAS standartlarına göre 7 kısa + 1 uzun düdük/zil sinyali Genel Acil Durum Alarmıdır (yangın, çatışma, karaya oturma vb. durumlarda toplanma çağrısı)."
+            },
+            {
+              "id": 992,
+              "soru": "Which of the following vessel parameters is NOT directly used as a weight/buoyancy loading calculation factor for cargo stowage capacity?",
+              "secenekler": [
+                "A) LOA (Length Overall)",
+                "B) Deadweight (DWT)",
+                "C) Load line / Draft limit",
+                "D) Bale / Grain hold capacity",
+                "E) Bending moment / Shear force limits"
+              ],
+              "dogru": "A",
+              "aciklama": "LOA geminin toplam dış uzunluğudur (rıhtım yanaşması için önemlidir); yükleme kapasitesi hesabında doğrudan DWT, draft/load line ve ambar hacmi kullanılır."
+            },
+            {
+              "id": 993,
+              "soru": "What information is required to be permanently stenciled at the heel of a cargo boom (derrick)?",
+              "secenekler": [
+                "A) Maximum load when doubled up",
+                "B) Maximum angle of elevation permitted",
+                "C) Date of the last quadrennial test",
+                "D) Safe Working Load (SWL)",
+                "E) Vessel's gross tonnage"
+              ],
+              "dogru": "D",
+              "aciklama": "Yük bumbasının dip (heel) kısmına güvenli çalışma yükü (SWL - Safe Working Load) ve ilgili çalışma açısı görünür şekilde yazılmak zorundadır."
+            },
+            {
+              "id": 994,
+              "soru": "The United Nations Security Council, _____ permanent members hold veto power, is responsible for international peace.",
+              "secenekler": [
+                "A) whose",
+                "B) whom",
+                "C) that",
+                "D) their",
+                "E) which"
+              ],
+              "dogru": "A",
+              "aciklama": "Sahiplik ilişkisi ('daimi üyeleri') bildiren sıfat cümleciğinde 'whose + isim' yapısı kullanılır."
+            },
+            {
+              "id": 995,
+              "soru": "An electrical machine draws 7.36 A of current under a voltage of 200 V. What is the approximate power of this machine in metric horsepower (1 HP ≈ 736 W)?",
+              "secenekler": [
+                "A) 1 HP",
+                "B) 2 HP",
+                "C) 4 HP",
+                "D) 5 HP",
+                "E) 10 HP"
+              ],
+              "dogru": "B",
+              "aciklama": "P = V × I = 200 × 7,36 = 1472 W; 1 metrik beygir gücü (PS/BG) = 736 W olduğundan 1472 / 736 = 2 HP elde edilir."
+            },
+            {
+              "id": 996,
+              "soru": "'Did he really say that the vessel is under investigation by the Coast Guard?' 'Yes, that is _____ what he said _____ the situation.'",
+              "secenekler": [
+                "A) absolutely / about",
+                "B) exact / for",
+                "C) realistically / off",
+                "D) already / of",
+                "E) completely / for"
+              ],
+              "dogru": "A",
+              "aciklama": "'Absolutely what he said' (tam olarak söylediği şey) ve 'say something about the situation' (durum hakkında) doğru eşleşmedir."
+            },
+            {
+              "id": 997,
+              "soru": "The Master of the vessel finally agreed to release news of the accident, but he did so _____.",
+              "secenekler": [
+                "A) regularly",
+                "B) terribly",
+                "C) reasonably",
+                "D) extremely",
+                "E) reluctantly"
+              ],
+              "dogru": "E",
+              "aciklama": "'Finally agreed... but' zıtlık yapısı, kaptanın haberi gönülsüz/isteksiz şekilde ('reluctantly') açıkladığını gösterir."
+            },
+            {
+              "id": 998,
+              "soru": "In the 1960s, specialized bulk carriers _____ still in the early stages of their development, although the carriage of cargoes in bulk _____ going on for decades.",
+              "secenekler": [
+                "A) have been / had been",
+                "B) would be / would have been",
+                "C) were being / had been",
+                "D) had been / was",
+                "E) were / had been"
+              ],
+              "dogru": "E",
+              "aciklama": "1960'lar belirli geçmiş zaman ('were') gerektirir; ondan onlarca yıl önce başlamış ve o ana dek sürmüş eylem ise Past Perfect Continuous ('had been going on') ile verilir."
+            },
+            {
+              "id": 999,
+              "soru": "Under COLREGs, if a ship is required to maintain her course and speed in a crossing or overtaking situation, she is the _____ vessel.",
+              "secenekler": [
+                "A) standing down",
+                "B) standing on (stand-on)",
+                "C) standing up",
+                "D) standing away",
+                "E) standing in"
+              ],
+              "dogru": "B",
+              "aciklama": "COLREG Kural 17 gereği rotasını ve süratini muhafaza etmekle yükümlü olan gemiye 'stand-on vessel' (yoluna devam eden gemi) denir."
+            },
+            {
+              "id": 1000,
+              "soru": "Which electric hand tool is used in the engine workshop to cut metal and grind surfaces?",
+              "secenekler": [
+                "A) Gauge",
+                "B) Wrench",
+                "C) Harness",
+                "D) Grinder",
+                "E) Screwdriver"
+              ],
+              "dogru": "D",
+              "aciklama": "Metal kesme ve yüzey taşlama işlerinde kullanılan elektrikli el aleti taşlama motorudur (grinder)."
+            }
+          ]
+        },
+        {
+          "id": "test_1797067264460",
+          "name": "TEST6",
+          "questions": [
+            {
+              "id": 1,
+              "soru": "Every mechanical governor has _____ as its basic element. ( Her mekanik yöneticinin temel elemanı ____ dır)",
+              "secenekler": [
+                "A) Power piston",
+                "B) Control rack",
+                "C) Weights acted on by centrifugal force",
+                "D) Isochronous droop spring",
+                "E) Piston"
+              ],
+              "dogru": "C",
+              "aciklama": "Mekanik governörlerin temel çalışma elemanı, motor devrine bağlı olarak merkezkaç kuvvetiyle açılıp kapanan uçan ağırlıklardır (flyweights)."
+            },
+            {
+              "id": 2,
+              "soru": "A compound gauge is able to measure: ( Bir bileşik gösterge şunları ölçebilir)",
+              "secenekler": [
+                "A) Either pressure or vacuum",
+                "B) The sum of two pressures",
+                "C) The difference between two pressures",
+                "D) Two different pressures simultaneously",
+                "E) Two different temperatures simultaneously"
+              ],
+              "dogru": "A",
+              "aciklama": "Bileşik manometre (compound gauge), tek bir kadran üzerinde hem atmosfer basıncının üzerindeki pozitif basıncı hem de vakumu (negatif basıncı) ölçebilir."
+            },
+            {
+              "id": 3,
+              "soru": "A pyrometer is normally used to measure: (Bir ateş ölçer, genellikle şunların ölçülmesi için kullanılır)",
+              "secenekler": [
+                "A) Steam pressure",
+                "B) Water temperature",
+                "C) Draft loss",
+                "D) Humidity",
+                "E) Gas temperature"
+              ],
+              "dogru": "E",
+              "aciklama": "Pirometre (yüksek sıcaklık ölçer), dizel motor egzoz gazı gibi yüksek sıcaklıktaki gazların sıcaklığını ölçmek için kullanılır."
+            },
+            {
+              "id": 4,
+              "soru": "A “manometer” measures: (Bir bası ölçer, şunları ölçer)",
+              "secenekler": [
+                "A) Air pressure",
+                "B) Steam pressure",
+                "C) Oil pressure",
+                "D) Water pressure",
+                "E) Oil temperature"
+              ],
+              "dogru": "A",
+              "aciklama": "Manometre, genellikle düşük basınçlı hava veya gaz hatlarındaki (ör. süpürme havası veya egzoz karşı basıncı) basınç değerini sıvı sütunu farkıyla ölçer."
+            },
+            {
+              "id": 5,
+              "soru": "This gauge measures both inlet and outlet pressures of a strainer: (Bu gösterge, bir süzgecin hem giriş hem de çıkış basınçlarını ölçer:)",
+              "secenekler": [
+                "A) A compound gauge",
+                "B) A duplex gauge",
+                "C) A biogauge",
+                "D) A pressure-vacuum gauge",
+                "E) None of the above"
+              ],
+              "dogru": "B",
+              "aciklama": "Bir filtrenin veya süzgecin hem giriş hem de çıkış basıncını aynı kadran üzerinde iki ibre ile gösteren gösterge 'duplex gauge' (çift ibreli manometre) olup filtre tıkanıklığını basınç farkından anlamayı sağlar."
+            },
+            {
+              "id": 6,
+              "soru": "The successive order of 4 stroke diesel engines: ( 4 zamanlı dizel motorların ardışık sıralaması:)",
+              "secenekler": [
+                "A) Compression-suction-firing-exhaust",
+                "B) Suction-firing-compression-exhaust",
+                "C) Suction-compression-exhaust-firing",
+                "D) Suction-compression-firing-exhaust",
+                "E) Compression-air inlet-firing exhaust"
+              ],
+              "dogru": "D",
+              "aciklama": "Dört zamanlı dizel motorlarda çevrim sırasıyla emme (suction/intake), sıkıştırma (compression), iş/ateşleme (firing/power) ve egzoz (exhaust) zamanlarından oluşur."
+            },
+            {
+              "id": 7,
+              "soru": "When the valves are operated ________ on a diesel engine, they are actuated by means of cams, pushrods, rocker arms and rollers. (Valfler bir dizel motorda _______ çalıştırıldığında, kamlar, itme çubukları, külbütör kolları ve makaralar aracılığıyla (çalıştırılırlar.)",
+              "secenekler": [
+                "A) Mechanically",
+                "B) Hydraulically",
+                "C) Pneumatically",
+                "D) Electrically",
+                "E) Any above"
+              ],
+              "dogru": "A",
+              "aciklama": "Kamlar, itecek çubukları (pushrods), külbütör kolları (rocker arms) ve makaralar aracılığıyla tahrik edilen supaplar mekanik (mechanically) olarak çalıştırılır."
+            },
+            {
+              "id": 8,
+              "soru": "In a 2 stroke engine each revolution of the crank is completed within the angle of ______ (2 zamanlı bir motorda, krankın her devri ______ 'lik açı içinde tamamlanır.)",
+              "secenekler": [
+                "A) 360°",
+                "B) 180°",
+                "C) 720°",
+                "D) 90°",
+                "E) 45°"
+              ],
+              "dogru": "A",
+              "aciklama": "Krank milinin her 1 tam devri geometrik olarak 360°'dir ve iki zamanlı (2-stroke) motorda bir çevrim krank milinin 1 devrinde (360°) tamamlanır."
+            },
+            {
+              "id": 9,
+              "soru": "In a 4 stroke engine 2 revolution of the crank is completed within, the angle of______ (4 zamanlı bir motorda krankın 2 devri içinde tamamlanır. ______ 'lik açı)",
+              "secenekler": [
+                "A) 720°",
+                "B) 360°",
+                "C) 180°",
+                "D) 90°",
+                "E) 45°"
+              ],
+              "dogru": "A",
+              "aciklama": "Dört zamanlı (4-stroke) bir dizel motorda emme, sıkıştırma, iş ve egzoz zamanlarından oluşan tam çevrim krank milinin 2 tam devrinde, yani 720°'de tamamlanır."
+            },
+            {
+              "id": 10,
+              "soru": "The function of the exhaust system for a turbocharged diesel engine is to ______ (Aşırı doldurmalı bir dizel motor için egzoz sisteminin işlevi ______ )",
+              "secenekler": [
+                "A) Power the aftercoolers",
+                "B) Power the turbocharger",
+                "C) Reduce the cylinder scavenge effect",
+                "D) Cool the turbocharger",
+                "E) Any above"
+              ],
+              "dogru": "B",
+              "aciklama": "Turboşarjlı dizel motorlarda egzoz gazlarının ısı ve kinetik enerjisi, egzoz türbinini döndürerek turboşarja (aşırı doldurucuya) tahrik gücü sağlar."
+            },
+            {
+              "id": 11,
+              "soru": "What will happen to a small diesel engine that is equipped with an “auto type” thermostat if the bellows develop a hole in it. (Otomatik tip termostatla donatılmış küçük bir dizel motorun körüğünde delik oluşursa ne olur.",
+              "secenekler": [
+                "A) The engine will overheat",
+                "B) The engine will remain cold",
+                "C) The engine will remain not start",
+                "D) The cooling water will “by pass” the engine",
+                "E) None of the above"
+              ],
+              "dogru": "A",
+              "aciklama": "Otomatik körüklü termostatta körük delinip içindeki uçucu sıvı kaçtığında valf kapalı (veya soğutucu baypas) konumunda kalır ve soğutma suyu soğutucudan geçemediği için motor aşırı ısınır."
+            },
+            {
+              "id": 12,
+              "soru": "What does “wet silencer” mean is diesel engine terminology. (\"Islak susturucu\" dizel motor terminolojisi ne anlama geliyor.)",
+              "secenekler": [
+                "A) The exhaust gases are mixed with salt water",
+                "B) The exhaust gases are mixed with fresh water",
+                "C) The silencer jacket is always water cooled",
+                "D) The silencer baffles are water cooled",
+                "E) The sea water are mixed with fresh water"
+              ],
+              "dogru": "A",
+              "aciklama": "Islak susturucu (wet silencer), egzoz gazlarının soğutma deniz suyuyla karıştırılarak hem egzoz sesinin bastırıldığı hem de gaz sıcaklığının düşürüldüğü susturucu tipidir."
+            },
+            {
+              "id": 13,
+              "soru": "When does a two stroke cycle diesel engine produce a power stroke in each cylinder. ( İki zamanlı bir dizel motor ne zaman her silindirde bir güç darbesi üretir.)",
+              "secenekler": [
+                "A) Once in every 2 revolutions of the crankshaft",
+                "B) Once for every 4 stroke of the piston",
+                "C) Once for every 2 stroke of the piston",
+                "D) Directly after the exhaust stroke",
+                "E) None of the above"
+              ],
+              "dogru": "C",
+              "aciklama": "İki zamanlı dizel motorda her silindir, pistonun her 2 strokunda (yani krank milinin her 1 tam devrinde) bir iş/güç zamanı (power stroke) üretir."
+            },
+            {
+              "id": 14,
+              "soru": "What term is used to describe the loss of combustion pressure due to worn rings and liner. (Aşınmış piston segmanları ve silindir gömleği nedeniyle yanma basıncındaki kaybı tanımlamak için hangi terim kullanılır.)",
+              "secenekler": [
+                "A) Blow back",
+                "B) Blow down",
+                "C) Both A and B",
+                "D) Blow up",
+                "E) Blow by"
+              ],
+              "dogru": "E",
+              "aciklama": "Aşınmış piston segmanları ve silindir gömleği arasından yanma gazlarının kartere kaçmasına üfleme/kaçak (blow-by) denir."
+            },
+            {
+              "id": 15,
+              "soru": "_______ are the common parts within the 2 and 4 stroke diesel engines.( _______ 2 ve 4 zamanlı dizel motorlarda ortak kullanılan parçalardır.)",
+              "secenekler": [
+                "A) Piston, valves, cylinder, fuel injector",
+                "B) Crankshaft, crosshead, cylinder",
+                "C) Turbocharger, piston, gudgeonpin, cylinder",
+                "D) Crankshaft, connecting rod, pistons",
+                "E) Cylinder, connecting rod, pistons"
+              ],
+              "dogru": "E",
+              "aciklama": "Hem iki zamanlı hem de dört zamanlı dizel motorlarda silindir, biyel kolu ve piston ortak temel parçalardır (kroshed 4 zamanlılarda, emme valfi ise portlu 2 zamanlılarda bulunmaz)."
+            },
+            {
+              "id": 16,
+              "soru": "Which of the followings is not one of the qualities of the governor. (Aşağıdakilerden hangisi gavarnörün (yöneticinin) niteliklerinden biri değildir.)",
+              "secenekler": [
+                "A) The main control device on the engine",
+                "B) Controls the engine speed when the power is required to change",
+                "C) The supplementary control device on the engine",
+                "D) Can be adjusted automatically",
+                "E) Made up of speed sensing arrangement and hydraulic unit"
+              ],
+              "dogru": "C",
+              "aciklama": "Governör motor üzerindeki tamamlayıcı/ikincil değil, yakıt miktarını ayarlayarak devri sabit tutan ana kontrol cihazıdır."
+            },
+            {
+              "id": 17,
+              "soru": "______ is one of the moving parts of the diesel engine. ( ______ dizel motorun hareketli parçalarından biridir.)",
+              "secenekler": [
+                "A) Crosshead",
+                "B) Crankcase",
+                "C) Connecting rod",
+                "D) Cylinder cover",
+                "E) A and C"
+              ],
+              "dogru": "E",
+              "aciklama": "Kroshed (crosshead) ve biyel kolu (connecting rod) dizel motorun hareketli parçalarıdır; karter (crankcase) ve silindir kapağı (cylinder cover) ise sabit parçalardır."
+            },
+            {
+              "id": 18,
+              "soru": "Intake and exhaust valves on diesel engines are of what type. ( Dizel motorlarda emiş ve egzoz valfleri hangi tiptedir.)",
+              "secenekler": [
+                "A) Tappet",
+                "B) Disc",
+                "C) Poppet",
+                "D) Globe",
+                "E) Butterfly"
+              ],
+              "dogru": "C",
+              "aciklama": "Dizel motorlarda silindir kapağındaki emme ve egzoz supapları mantar başlı (poppet) valf tipindedir."
+            },
+            {
+              "id": 19,
+              "soru": "The pistonheads in the engine are manufactured concave and convex shaped in order that______ (Motorda bulunan piston kafaları içbükey ve dışbükey şekilli olarak imal edilmektedir.)",
+              "secenekler": [
+                "A) The vessel will be faster",
+                "B) It will control the temperature of the engine",
+                "C) It will increase oil pressure in the engine",
+                "D) It will increase the durability of the piston",
+                "E) It will provide a powerful engine"
+              ],
+              "dogru": "D",
+              "aciklama": "Piston kafalarının içbükey veya dışbükey formda üretilmesi hem yüksek yanma basıncına karşı dayanıklılığı artırır hem de yanma odasında türbülansı iyileştirir."
+            },
+            {
+              "id": 20,
+              "soru": "_____ is necessary for a controlled combustion. ( ______ kontrollü bir yanma için gereklidir.)",
+              "secenekler": [
+                "A) The proper amount of air and fuel",
+                "B) The proper mixture of fuel and air",
+                "C) The fuel and air must be at the proper temperature for ignition",
+                "D) The air must be at the proper temperature for ignition",
+                "E) All of above"
+              ],
+              "dogru": "E",
+              "aciklama": "Dizel motorda kontrollü yanma için doğru miktarda yakıt-hava, homojen karışım ve yakıtın kendiliğinden tutuşabilmesi için sıkıştırılmış havanın yeterli tutuşma sıcaklığına ulaşması gereklidir."
+            },
+            {
+              "id": 21,
+              "soru": "_______ should be followed as a procedure, if it is necessary to pump bilges while a vessel is in port. (Bir gemi limanda iken sintinelerin pompalanması gerekiyorsa prosedür olarak izlenmelidir.)",
+              "secenekler": [
+                "A) Pumping only if discharge is led to a shore tank or barge",
+                "B) Pumping only during the hours of darkness",
+                "C) Pumping only on the outgoing tide",
+                "D) Pumping only as much as is necessary",
+                "E) Pumping only the day hours"
+              ],
+              "dogru": "A",
+              "aciklama": "MARPOL Ek I kurallarına göre limandaki bir gemiden denize sintine basılması kesinlikle yasaktır; yalnızca sahil alım tesisine veya atık alım barcına (barge) verilebilir."
+            },
+            {
+              "id": 22,
+              "soru": "What is the system used for measuring the ignition quality of a diesel fuel. (Dizel yakıtın ateşleme kalitesini ölçmek için kullanılan sistem nedir.)",
+              "secenekler": [
+                "A) Heating valve",
+                "B) Cetane numbers",
+                "C) Flash points",
+                "D) 90 percent boiling points",
+                "E) Cooling water temperature"
+              ],
+              "dogru": "B",
+              "aciklama": "Dizel yakıtların kendiliğinden tutuşma kalitesi ve tutuşma gecikmesi setan sayısı (cetane number) ile ölçülür; setan sayısı yükseldikçe tutuşma kolaylaşır."
+            },
+            {
+              "id": 23,
+              "soru": "A fire sprinkling system must be fitted ______ (Bir yangın fıskiye sistemi takılmalıdır ____ )",
+              "secenekler": [
+                "A) On all vessels over 5,000 GT",
+                "B) In conjunction with the CO2 system",
+                "C) With a pressure tank of fresh water to supply the system pending the starting of the pump",
+                "D) None of the above",
+                "E) A and C"
+              ],
+              "dogru": "C",
+              "aciklama": "SOLAS ve FSS Kodu Bölüm 8 gereği otomatik sprinkler sistemi, deniz suyu yangın pompası otomatik devreye girene kadar hattı basınçlı tutmak ve ilk müdahaleyi yapmak için bir tatlı su basınç tankı (pressure tank) ile donatılmalıdır."
+            },
+            {
+              "id": 24,
+              "soru": "Low lubricating oil temperature at reduced loads can be avoided by regulating the: (Düşük yüklerde yağlama yağı sıcaklığının düşük olması, aşağıdakilerin düzenlenmesiyle önlenebilir:",
+              "secenekler": [
+                "A) Pressure relief valve",
+                "B) Heater relief valve",
+                "C) Lubrication oil pump governor",
+                "D) Priming pump control",
+                "E) Cooler bypass valve"
+              ],
+              "dogru": "E",
+              "aciklama": "Düşük yüklerde yağlama yağının aşırı soğumasını önlemek için yağın bir kısmını soğutucudan baypas eden soğutucu baypas valfi (cooler bypass valve) ayarlanır."
+            },
+            {
+              "id": 25,
+              "soru": "Lubrication oil viscosity in an operation diesel engine can be reduced by: (Çalışan bir dizel motordaki yağlama yağı viskozitesi (akmazlığı) şu şekilde azaltılabilir)",
+              "secenekler": [
+                "A) Overloading the engine",
+                "B) Increasing the amount of lube oil",
+                "C) Decreasing the amount of cooling water",
+                "D) Combustion by products contamination",
+                "E) Fuel oil dilution"
+              ],
+              "dogru": "E",
+              "aciklama": "Çalışan bir dizel motorda yağlama yağının viskozitesinin düşmesinin (incelmesinin) en yaygın nedeni yakıt sızıntısı sonucu yağın yakıtla seyrelmesidir (fuel oil dilution)."
+            },
+            {
+              "id": 26,
+              "soru": "All diesel lubricating system must: (Tüm dizel yağlama sistemi şunları yapmalıdır)",
+              "secenekler": [
+                "A) Have a forced feed mechanical lubricator",
+                "B) Prevent oil fog in the crankcase to avoid crankcase explosion",
+                "C) Provide oil for cooling the piston and cylinder wall",
+                "D) Provide a film of oil between the piston and cylinder wall",
+                "E) None of the above"
+              ],
+              "dogru": "D",
+              "aciklama": "Her dizel motor yağlama sisteminin en temel görevi, piston ile silindir gömleği duvarı arasında metal-metale teması önleyen sürekli bir yağ filmi oluşturmaktır."
+            },
+            {
+              "id": 27,
+              "soru": "All of the following are used for low temperature starting, except: (Aşağıdakilerin tümü düşük sıcaklıkta başlatma için kullanılır, ancak şunlar hariç:)",
+              "secenekler": [
+                "A) Ether",
+                "B) Jacket water heaters",
+                "C) Both A and B",
+                "D) Air intake heaters",
+                "E) Cylinder compression ratio reduced"
+              ],
+              "dogru": "E",
+              "aciklama": "Eter, ceket suyu ısıtıcıları ve emme havası ısıtıcıları soğuk havada ilk hareketi kolaylaştırır; sıkıştırma oranını düşürmek ise sıkıştırma sıcaklığını azaltacağından soğuk çalıştırmayı zorlaştırır."
+            },
+            {
+              "id": 28,
+              "soru": "Which of the following is highly advised to be used for washing turbo charger blower by the manifacturers. (Aşağıdakilerden hangisinin üreticiler tarafından aşırı doldurma üfleyicisini yıkamak için kullanılması şiddetle tavsiye edilir)",
+              "secenekler": [
+                "A) Hot water",
+                "B) ACC9 + Hot water",
+                "C) Filter clean + hotwater",
+                "D) Carbon remover + hot water",
+                "E) Descalex liquid + hot water"
+              ],
+              "dogru": "A",
+              "aciklama": "Üretici talimatlarına göre turboşarj kompresör (blower) tarafı çalışırken sıcak tatlı su (hot fresh water) püskürtülerek yıkanır; kimyasallar korozyon veya balans sorununa yol açabilir."
+            },
+            {
+              "id": 29,
+              "soru": "_________ is hardly the cause of a smoky diesel engine exhaust. (Dizel motor egzozundan duman çıkmasının sebebi muhtemelen _________ değildir.)",
+              "secenekler": [
+                "A) Overload",
+                "B) Malfunctioned injector",
+                "C) Choked exhaust pipes",
+                "D) Inappropriated amount of fuel",
+                "E) Appropriated amount of fuel"
+              ],
+              "dogru": "E",
+              "aciklama": "Aşırı yük, arızalı enjektör, tıkalı egzoz ve uygunsuz yakıt miktarı dumanlı egzoza yol açar; uygun miktarda yakıt (appropriate amount of fuel) ise temiz yanma sağlar."
+            },
+            {
+              "id": 30,
+              "soru": "With a reciprocating pump, failure to deliver liquid may be caused by ____ (Pistonlu pompalarda sıvı iletiminde başarısızlığın nedeni ____ olabilir.",
+              "secenekler": [
+                "A) Pump not being primed",
+                "B) Discharge head too high",
+                "C) Liquid plunger packing worn",
+                "D) Any of the above",
+                "E) Only A and B"
+              ],
+              "dogru": "D",
+              "aciklama": "Pistonlu (reciprocating) bir pompanın sıvı basamaması; havanın alınmamış (priming yapılmamış) olmasından, basma yüksekliğinin aşırı olmasından veya piston salmastrasının aşınmasından kaynaklanabilir."
+            },
+            {
+              "id": 31,
+              "soru": "In case of oil burning of radio equipment on the bridge, the extinguishers should be the same as the ones to be used in ________ fires, keeping in mind that the fire will turn out to be a ________ fire when starting firefighting takes long. (Köprüüstündeki telsiz cihazlarının yağ yanması durumunda, kullanılacak söndürücüler ________ yangınlarındakilerle aynı olmalı; müdahale gecikirse yangının ________ yangınına dönüşebileceği unutulmamalıdır.)",
+              "secenekler": [
+                "A) Class E / Class A",
+                "B) Class E / Class B",
+                "C) Class B / Class A",
+                "D) Class C / Class A",
+                "E) Class C / Class E"
+              ],
+              "dogru": "D",
+              "aciklama": "USCG/NFPA sınıflandırmasında enerjili elektrik/telsiz ekipmanı yangınları Class C (elektrik) olarak sınıflandırılır ve elektrik kesildikten veya müdahale uzayıp çevredeki katı yalıtım/ahşap malzemeler tutuştuktan sonra Class A (katı madde) yangınına dönüşür."
+            },
+            {
+              "id": 32,
+              "soru": "If the flow of water from a centrifugal pump is stopped by closing the discharge valve with the pump running: (Santrifüj pompadan su akışı, pompa çalışırken tahliye vanası kapatılarak durdurulursa:)",
+              "secenekler": [
+                "A) The relief valve will open",
+                "B) The water pressure will stabilize at shut off head",
+                "C) The water pressure will tend to rise continuously",
+                "D) The driver will be over loaded",
+                "E) The water temperature will tend to decrease continuously"
+              ],
+              "dogru": "B",
+              "aciklama": "Santrifüj pompa çalışırken basma valfi kapatıldığında akış durur ve basma basıncı pompanın maksimum kapalı vana basıncında (shut-off head) sabitlenir."
+            },
+            {
+              "id": 33,
+              "soru": "The purpose of the low pressure cut out switch is to: ( Düşük basınç kesme anahtarının amacı)",
+              "secenekler": [
+                "A) Maintain liquid refrigerant at the suction of the compressor",
+                "B) Maintain a preset suction pressure to the compressor",
+                "C) Cut out the compressor at a set pressure",
+                "D) Maintain compressor in at a preset temperature",
+                "E) Cut compressor in and out at a preset pressure"
+              ],
+              "dogru": "E",
+              "aciklama": "Soğutma sistemindeki alçak basınç presostatı (LP cut-out switch), emme basıncı ayarlanan alt limite düştüğünde kompresörü durdurup basınç yükseldiğinde tekrar devreye alır."
+            },
+            {
+              "id": 34,
+              "soru": "In terms of pressure and temperature, what happens to the primary refrigerant in the compressor. ( Basınç ve sıcaklık açısından, kompresördeki birincil soğutucuya ne olur)",
+              "secenekler": [
+                "A) Its pressure and temperature are both lowered",
+                "B) Its pressure and temperature are both raised",
+                "C) Its pressure and lowered and its temperature is raised",
+                "D) Its pressure is raised and its temperature is lowered",
+                "E) None of the above"
+              ],
+              "dogru": "B",
+              "aciklama": "Soğutma çevriminde kompresör, evaporatörden gelen alçak basınçlı gaz soğutucu akışkanı sıkıştırarak hem basıncını hem de sıcaklığını yükseltir."
+            },
+            {
+              "id": 35,
+              "soru": "Water tube boilers are designed to operate within the conditions of______ (Su Borulu kazanlar ______ koşulları içinde çalışacak şekilde tasarlanmıştır.)",
+              "secenekler": [
+                "A) High pressure, temperature, capacity",
+                "B) Low pressure but high capacity",
+                "C) Heavy but quick steam raising process",
+                "D) A and C",
+                "E) For the auxilliary purposes"
+              ],
+              "dogru": "A",
+              "aciklama": "Su borulu kazanlar (water-tube boilers), boruların içinde su dolaştığı için yüksek basınç, yüksek sıcaklık ve yüksek buhar üretim kapasitesi koşullarına dayanacak şekilde tasarlanır."
+            },
+            {
+              "id": 36,
+              "soru": "The main characteristics of a diesel engine is :( Dizel motorun temel özellikleri:)",
+              "secenekler": [
+                "A) Internal combustion engine: the fuel is burned external of the cylinders",
+                "B) Producing high power of energy",
+                "C) Both 2 or 4 stroke, fuel is burned inside the cylinders",
+                "D) Economical in compare with the steam engines, but hard maintenance",
+                "E) Fixed sequence of events within its unique type"
+              ],
+              "dogru": "C",
+              "aciklama": "Dizel motor, ister 2 zamanlı ister 4 zamanlı olsun, yakıtın doğrudan silindir içinde sıkıştırılmış havanın ısısıyla yakıldığı içten yanmalı bir makinedir."
+            },
+            {
+              "id": 37,
+              "soru": "Which below can be named as device for controlling speeds of turbines. (Aşağıdakilerden hangisi türbin hızlarını kontrol eden cihaz olarak adlandırılabilir)",
+              "secenekler": [
+                "A) Throttle valve",
+                "B) Overspeed trip",
+                "C) Speed regulating governor",
+                "D) All above",
+                "E) Only A and B"
+              ],
+              "dogru": "D",
+              "aciklama": "Buhar türbinlerinde hız kontrolü ve aşırı hız koruması için gaz kelebeği/kısma valfi (throttle valve), hız düzenleyici governör ve aşırı hız emniyet kesicisi (overspeed trip) birlikte görev yapar."
+            },
+            {
+              "id": 38,
+              "soru": "Which factor below is not the cause of vibration and noise in turbines. (Türbinlerde titreşim ve gürültünün sebebi aşağıdaki faktör değildir)",
+              "secenekler": [
+                "A) Unbalance",
+                "B) Distortion of casing",
+                "C) Loose couplings",
+                "D) Tight couplings",
+                "E) Any of the above"
+              ],
+              "dogru": "D",
+              "aciklama": "Rotor balanssızlığı, türbin gövdesinin çarpılması ve gevşek kaplinler titreşim ile gürültüye neden olur; sıkı/düzgün bağlanmış kaplinler (tight couplings) ise titreşim sebebi değildir."
+            },
+            {
+              "id": 39,
+              "soru": "The purpose of the evaporator is to. ( Evaparatörün (buharlaştırıcının) amacı şudur)",
+              "secenekler": [
+                "A) Absorb latent heat of vaporization",
+                "B) Absorb latent heat of fusion",
+                "C) Transfer latent heat of vaporization",
+                "D) Transfer latent heat of fusion",
+                "E) Transfer latent heat of freezing"
+              ],
+              "dogru": "C",
+              "aciklama": "Soğutma sisteminde evaporatör, soğutucu akışkanın sıvıdan buhara geçerken ortamdan buharlaşma gizli ısısını (latent heat of vaporization) emerek soğutma sağlamasına yarar."
+            },
+            {
+              "id": 40,
+              "soru": "The drains from both effects in a low pressure evaporator have their pressures equalized in the: (Düşük basınçlı bir evaporatördeki her iki kademeden gelen tahliye borularının basınçları şu şekilde eşitlenir)",
+              "secenekler": [
+                "A) Equalizer tank",
+                "B) Drain tank",
+                "C) Flash chamber",
+                "D) Air ejector condense",
+                "E) Fuel oil tank"
+              ],
+              "dogru": "C",
+              "aciklama": "İki kademeli alçak basınçlı evaporatörde her iki kademeden gelen yoğuşma/tahliye hatlarının basınçları flaş odasında (flash chamber) eşitlenir."
+            },
+            {
+              "id": 41,
+              "soru": "The second effect on a two pass evaporator receives its steam from: (İki geçişli bir buharlaştırıcının ikinci kademesi buharını şu kaynaktan alır:",
+              "secenekler": [
+                "A) De-superheated steam",
+                "B) Vapors from first effect",
+                "C) Auxiliary back pressure",
+                "D) Auxiliary forward pressure",
+                "E) None of the above"
+              ],
+              "dogru": "B",
+              "aciklama": "İki kademeli evaporatörde birinci kademede üretilen su buharı, ısıtma akışkanı olarak ikinci kademeye yönlendirilerek enerji verimliliği artırılır."
+            },
+            {
+              "id": 42,
+              "soru": "________ is the circulation and refreshing of the air in space without necessarily a change of temperature. ( _______ uzayda havanın, sıcaklıkta mutlaka bir değişiklik olmaksızın, dolaşımı ve yenilenmesidir.",
+              "secenekler": [
+                "A) Refrigeration",
+                "B) Air conditioning",
+                "C) Ventilation",
+                "D) Cooling",
+                "E) Freezing"
+              ],
+              "dogru": "C",
+              "aciklama": "Sıcaklık veya nemi değiştirmek zorunda olmaksızın bir mahalde havanın dolaştırılıp tazelenmesi işlemine havalandırma (ventilation) denir."
+            },
+            {
+              "id": 43,
+              "soru": "Why do you add cornstarch to an evaporator? ( Evaporatöre neden mısır nişastası ekliyorsunuz?)",
+              "secenekler": [
+                "A) To cut down on priming and scale",
+                "B) To make the water taste better",
+                "C) To prevent high temperatures",
+                "D) To increase the rate of vaporization",
+                "E) To reduce the temperature of fresh water"
+              ],
+              "dogru": "A",
+              "aciklama": "Evaporatörde mısır nişastası (veya kimyasal köpük/kireç önleyici) eklenmesi, su taşmasını (priming) ve ısıtma yüzeylerinde kireç/kışır (scale) oluşumunu azaltır."
+            },
+            {
+              "id": 44,
+              "soru": "Steering system keeps the ship on the steady course. (Direksiyon-(dümen) sistemi, gemiyi sabit rotasında tutar.) What word can be used instead of the underlined word. ( Altı çizili kelime yerine hangi kelime kullanılabilir)",
+              "secenekler": [
+                "A) Constant",
+                "B) Variable",
+                "C) Shifting",
+                "D) Inappropriate",
+                "E) Available"
+              ],
+              "dogru": "A",
+              "aciklama": "Cümledeki altı çizili ifade veya yapı ile anlamca birebir örtüşen doğru eşdeğer 'Constant' seçeneğidir."
+            },
+            {
+              "id": 45,
+              "soru": "When purging a refrigeration system, the compressor is ________ (Soğutma sisteminin havasını boşaltırken komprosörü (sıkıştırıcıyı) ______ )",
+              "secenekler": [
+                "A) Running",
+                "B) Running with the bypass open",
+                "C) Shut down",
+                "D) Running with the bypass closed",
+                "E) Running stedily"
+              ],
+              "dogru": "C",
+              "aciklama": "Soğutma sisteminden yoğuşmayan gazları/havayı alırken (purging) gazın kondenser üstünde toplanabilmesi için kompresör mutlaka durdurulmuş (shut down) olmalıdır."
+            },
+            {
+              "id": 46,
+              "soru": "All refrigerator compressor valves are opened and closed via _____ (Tüm soğutucu kompresör vanaları __________ yolu ile açılıp kapatılır.)",
+              "secenekler": [
+                "A) Springs",
+                "B) Camshaft",
+                "C) Pressure differential",
+                "D) A or C",
+                "E) None above"
+              ],
+              "dogru": "D",
+              "aciklama": "Soğutma kompresörlerinin emme ve basma valfleri eksantrik miliyle değil, silindir içi ile manifold arasındaki basınç farkı ve valf yayları (springs / pressure differential) yardımıyla otomatik açılıp kapanır."
+            },
+            {
+              "id": 47,
+              "soru": "Prior to port arrival, a diesel alternator ______, turbo alternator _______, and all the full away procedure should be done _____ (Liman varışından önce dizel alternatörün çalıştırılması gerekecek, turbo alternatör kapatılacak ve tüm tam uzaklaşma prosedürü ters sırayla yapılmalıdır.)",
+              "secenekler": [
+                "A) will have to be started / will be shut down / in reverse order",
+                "B) does not have to be started / will have to be shut down / in reverse order",
+                "C) will have to be started / will have to be started / in right order",
+                "D) will have to be shut down / will have to be started / in reverse order",
+                "E) does not have to be shut down / will have to be shut down / in right order"
+              ],
+              "dogru": "A",
+              "aciklama": "Limana varış (arrival) öncesi ana makine devri düşeceğinden egzoz kazanı buharı azalır; bu nedenle dizel alternatör devreye alınır, turbo alternatör devreden çıkarılır ve seyir (full away) prosedürleri ters sırayla uygulanır."
+            },
+            {
+              "id": 48,
+              "soru": "When oil is heated, it becomes________ (Yağ ısıtıldığında ________ olur)",
+              "secenekler": [
+                "A) Less viscous",
+                "B) Emulsified",
+                "C) More viscous",
+                "D) Vitrified",
+                "E) Not necessarly vitrified"
+              ],
+              "dogru": "A",
+              "aciklama": "Yağ veya ağır yakıt ısıtıldığında moleküller arası sürtünme azalır ve akışkanlığı artarak daha düşük viskoziteli (less viscous) hale gelir."
+            },
+            {
+              "id": 49,
+              "soru": "Low head pressure can be caused by __________ (Düşük kafa basıncına ________ neden olabilir)",
+              "secenekler": [
+                "A) Too much condensing water",
+                "B) Too cold condensing water",
+                "C) Leaky discharge valves",
+                "D) Insufficient change of refrigerant",
+                "E) Any of the above"
+              ],
+              "dogru": "E",
+              "aciklama": "Soğutma sisteminde düşük kondenser (kafa) basıncı; aşırı miktarda veya çok soğuk deniz suyu geçmesi, kompresör basma valflerinin kaçırması ya da sistemde yetersiz soğutucu akışkan bulunması gibi nedenlerin herhangi birinden kaynaklanabilir."
+            },
+            {
+              "id": 50,
+              "soru": "The instrument always used in conjunction with a salinity indicator is the: ( Her zaman bir tuzluluk göstergesiyle birlikte kullanılan alet şu şekildedir:)",
+              "secenekler": [
+                "A) Pyrometer",
+                "B) Thermometer",
+                "C) Hygrometer",
+                "D) Hydrometer",
+                "E) Oxygen meter"
+              ],
+              "dogru": "B",
+              "aciklama": "Suyun elektriksel iletkenliği sıcaklığa bağlı değiştiğinden, tuzluluk göstergesi (salinometer) ölçümlerinin doğru yorumlanması için her zaman termometre ile birlikte kullanılır."
+            },
+            {
+              "id": 51,
+              "soru": "Which of the following isn’t a component of a water tube boiler. ( Aşağıdakilerden hangisi bir su borulu kazan bileşeni değildir)",
+              "secenekler": [
+                "A) Burner",
+                "B) Header",
+                "C) Downcomer",
+                "D) Steam drum",
+                "E) Booster pump"
+              ],
+              "dogru": "E",
+              "aciklama": "Brülör, kollektör (header), iniş borusu (downcomer) ve buhar tamburu su borulu kazan bileşenleridir; booster pump ise yakıt/besleme devresi harici pompasıdır."
+            },
+            {
+              "id": 52,
+              "soru": "Another name for the liquid valve is: ( Sıvı valfinin bir diğer adı:)",
+              "secenekler": [
+                "A) Master valve",
+                "B) King valve",
+                "C) Freon valve",
+                "D) Shut off valve",
+                "E) None of above"
+              ],
+              "dogru": "B",
+              "aciklama": "Soğutma tesisatında likit tankı (receiver) çıkışında bulunan ana sıvı kesme valfine 'king valve' (kral valf) denir."
+            },
+            {
+              "id": 53,
+              "soru": "Flash lights used aboard tankers must be_______ (Tankerlerde kullanılan el fenerleri _________ olmalıdır)",
+              "secenekler": [
+                "A) Waterproof",
+                "B) Of the three cell type",
+                "C) Approved by the Board of fire underwriters",
+                "D) All above",
+                "E) A and C"
+              ],
+              "dogru": "D",
+              "aciklama": "Tankerlerde patlayıcı gaz ortamı riski bulunduğundan el fenerleri su geçirmez, üç pilli ve yetkili emniyet kuruluşlarınca (Board of Fire Underwriters / ex-proof) onaylı olmalıdır."
+            },
+            {
+              "id": 54,
+              "soru": "Fire detecting and extinguishing equipment is required on all______(Tüm ___ yangın algılama ve söndürme ekipmanı gereklidir.)",
+              "secenekler": [
+                "A) Cargo vessels",
+                "B) Passenger vessels on international voyage",
+                "C) Vessels over 150 feet in length",
+                "D) Vessels over 450 feet in length",
+                "E) Cruise boats"
+              ],
+              "dogru": "C",
+              "aciklama": "USCG/SOLAS kuralları gereği belirli boy ve tonajın (150 ft üzeri) üzerindeki gemilerde onaylı yangın algılama ve söndürme sistemleri zorunludur."
+            },
+            {
+              "id": 55,
+              "soru": "________is the first signal of lube oil trouble. ( ________ madeni yağ sorununun ilk işaretidir.)",
+              "secenekler": [
+                "A) Lube oil gravity tank low level alarm goes off",
+                "B) Low lube oil sump level",
+                "C) Low outlet temperature from lube oil coolers",
+                "D) No flow throught bull’s eye from gravity tank observed",
+                "E) A and B"
+              ],
+              "dogru": "E",
+              "aciklama": "Yağlama yağı sistemindeki bir arızanın ilk göstergeleri gravite tankı düşük seviye alarmının çalması ve karter (sump) yağ seviyesinin düşmesidir; soğutucu çıkış sıcaklığının düşük olması bir arıza değil soğutmanın etkin olduğunu gösterir."
+            },
+            {
+              "id": 56,
+              "soru": "The usual cause of crankcase explosions in diesel engines is not_______(Dizel motorlarda karter patlamalarının olağan nedeni ____________ değildir)",
+              "secenekler": [
+                "A) Heating lubricating oil",
+                "B) Overheating lubricating oil",
+                "C) Poor condition of the cylinder",
+                "D) Crank shaft bearing failures maintenance",
+                "E) Any above"
+              ],
+              "dogru": "A",
+              "aciklama": "Karter patlamaları normal yağ ısınmasından değil, yatak/piston aşırı ısınması sonucu yağ buharının (oil mist) patlayıcı konsantrasyona ulaşıp sıcak noktada tutuşmasından kaynaklanır."
+            },
+            {
+              "id": 57,
+              "soru": "__________is not one of the advantages of the open cooling system. (_____ açık soğutma sisteminin avantajlarından biri değildir.)",
+              "secenekler": [
+                "A) Being the simplest system",
+                "B) No requirement of heat exchange",
+                "C) Obligation of keeping engine cool",
+                "D) The requirement of only one water circulating pump",
+                "E) The requirement of 2 water circulating pumps"
+              ],
+              "dogru": "C",
+              "aciklama": "Açık (deniz suyu) soğutma sisteminde korozyon ve kireçlenmeyi önlemek için motoru belirli düşük sıcaklıkta (genellikle <55°C) tutma zorunluluğu bir avantaj değil, dezavantajdır."
+            },
+            {
+              "id": 58,
+              "soru": "Refrigerant leakage from the compressor crankcase is prevented by______ (Kompresör karterinden soğutucu kaçağı ____________ ile önlenir)",
+              "secenekler": [
+                "A) Using skirt type pistons",
+                "B) Using shaft seals",
+                "C) Using lantern rings",
+                "D) Maintaining a vacuum in the crankcase",
+                "E) Any above"
+              ],
+              "dogru": "B",
+              "aciklama": "Kompresör tahrik milinin gövdeden çıktığı noktada soğutucu akışkan sızıntısını önlemek için mekanik salmastra / şaft contası (shaft seal) kullanılır."
+            },
+            {
+              "id": 59,
+              "soru": "The TEV (thermostatic expansion valve) is located between:( TEV (termostatik genleşme valfi) aşağıdakiler arasında bulunur:)",
+              "secenekler": [
+                "A) The receiver and the king valve",
+                "B) The king valve and solenoid",
+                "C) Both A and B",
+                "D) The solenoid valve and evaporator",
+                "E) The charging valve and solenoid"
+              ],
+              "dogru": "D",
+              "aciklama": "Termostatik genleşme valfi (TEV), yüksek basınçlı sıvı hattındaki solenoid valf ile alçak basınçlı evaporatör girişi arasına monte edilir."
+            },
+            {
+              "id": 60,
+              "soru": "When starting ballasting _____________ valve should be opened last (Balast atmaya başlarken _______________ valf en son açılmalıdır)",
+              "secenekler": [
+                "A) Sea cock",
+                "B) Pump discharge valve",
+                "C) Deck filling valve",
+                "D) Tank suction valve",
+                "E) None above"
+              ],
+              "dogru": "B",
+              "aciklama": "Balast alma işleminde önce deniz sandığı (sea cock) ve ilgili tank emme/dolum valfleri açılır, pompa çalıştırıldıktan sonra hat şokunu önlemek için en son pompa basma (discharge) valfi kademeli olarak açılır."
+            },
+            {
+              "id": 61,
+              "soru": "What is the high pressure side of the refrigeration system. (Soğutma sisteminin yüksek basınç tarafı nedir)",
+              "secenekler": [
+                "A) Compressor to condenser",
+                "B) Evaporator to compressor",
+                "C) Expansion valve to evaporator",
+                "D) Compressor to expansion valve",
+                "E) Evaporator"
+              ],
+              "dogru": "D",
+              "aciklama": "Soğutma çevriminin yüksek basınç tarafı, kompresör çıkışından başlayıp kondenser ve likit tankından geçerek genleşme valfine (TEV) kadar olan kısımdır."
+            },
+            {
+              "id": 62,
+              "soru": "The low pressure side of a refrigeration system is from the: (Soğutma sisteminin düşük basınç tarafı şuradan kaynaklanır:",
+              "secenekler": [
+                "A) Expansion valve to compressor",
+                "B) Compressor to expansion valve",
+                "C) Expansion valve to the evaporator",
+                "D) Condenser to the expansion valve",
+                "E) None of the above"
+              ],
+              "dogru": "A",
+              "aciklama": "Soğutma çevriminin alçak basınç tarafı, genleşme valfi (TEV) çıkışından başlayıp evaporatör boyunca kompresör emişine kadar uzanır."
+            },
+            {
+              "id": 63,
+              "soru": "The reciprocating motion of a connecting rod is transformed into a rotary motion by the: (Biyel kolunun (pistonun) ileri geri hareketi, aşağıdakiler tarafından dönme hareketine dönüştürülür)",
+              "secenekler": [
+                "A) Crank shaft",
+                "B) Crank webs",
+                "C) Crank cheeks",
+                "D) Crank pine",
+                "E) Piston"
+              ],
+              "dogru": "A",
+              "aciklama": "Piston ve biyel kolunun ileri-geri (reciprocating) hareketini pervaneyi çeviren dönme (rotary) hareketine dönüştüren parça krank milidir (crankshaft)."
+            },
+            {
+              "id": 64,
+              "soru": "The bulb for the TEV (thermostatic expansion valve) is located:( TEV (termostatik genleşme valfi) 'nin ampulü şu konumlarda bulunur:)",
+              "secenekler": [
+                "A) In the middle of the evaporator coils",
+                "B) Near the evaporator coil outlet",
+                "C) Near the evaporator coil inlet",
+                "D) On the bottom row of the evaporator",
+                "E) At the compressor discharge line"
+              ],
+              "dogru": "B",
+              "aciklama": "Termostatik genleşme valfinin (TEV) hissedici ampulü (sensing bulb), çıkış buharındaki kızgınlığı (superheat) algılamak üzere evaporatör serpantin çıkışına yakın bağlanır."
+            },
+            {
+              "id": 65,
+              "soru": "The solenoid valve can be typed as a: (Solenoid valf şu şekilde tiplendirilebilir)",
+              "secenekler": [
+                "A) Thermal valve",
+                "B) Magnetic stop valve",
+                "C) Bellows valve",
+                "D) Bimetallic valve",
+                "E) Both C and D"
+              ],
+              "dogru": "B",
+              "aciklama": "Solenoid valf, elektrik bobini enerjilendiğinde manyetik alanla açılıp akım kesildiğinde yayla kapanan manyetik bir kesme valfidir (magnetic stop valve)."
+            },
+            {
+              "id": 66,
+              "soru": "What is the advantage of using a hydraulic starting system for an emergency diesel. (Acil durum dizeli için bir hidrolik marş sistemi kullanmanın avantajı nedir)",
+              "secenekler": [
+                "A) The system is inexpensive",
+                "B) High pressure lines are not required",
+                "C) It is compact",
+                "D) Faster cranking speeds are obtained",
+                "E) None of the above"
+              ],
+              "dogru": "D",
+              "aciklama": "Acil durum dizellerinde hidrolik marş sistemi yüksek torkla daha hızlı marş devri (faster cranking speeds) sağlayarak soğuk havalarda güvenilir ilk hareket sunar."
+            },
+            {
+              "id": 67,
+              "soru": "Worn bearings, rings, and valves all contribute to:( Aşınmış yataklar, segmanlar (halkalar) ve valfler bu duruma katkıda bulunur)",
+              "secenekler": [
+                "A) Poor reversal",
+                "B) Quiet operation",
+                "C) Hard starting",
+                "D) High pressure",
+                "E) None"
+              ],
+              "dogru": "C",
+              "aciklama": "Aşınmış segman ve supaplar sıkıştırma basıncını düşürdüğünden, aşınmış yataklar da sürtünmeyi artırdığından motorun zor çalışmasına (hard starting) yol açar."
+            },
+            {
+              "id": 68,
+              "soru": "Scale and sludge formation is prevented by _______ (Kireç ve çamur oluşumu ________ ile engellenir)",
+              "secenekler": [
+                "A) Neutralizing amines",
+                "B) Filming amines",
+                "C) Polymer treatment",
+                "D) Keeping ph valve",
+                "E) Deaeration of the boiler by hydrazine"
+              ],
+              "dogru": "C",
+              "aciklama": "Kazan suyunda kireç (scale) ve çamur birikimi, sertlik iyonlarını yüzeylere yapışmayacak ince süspansiyon halinde tutan polimer şartlandırması (polymer treatment) ile önlenir."
+            },
+            {
+              "id": 69,
+              "soru": "The system used for breaking scale from the evaporator coil while the evaporator is in operation is called: (Evaporatör çalışırken evaporatör serpantinden kireç kırmak için kullanılan sistem şöyle adlandırılır:)",
+              "secenekler": [
+                "A) Recirculating",
+                "B) Blowing down",
+                "C) Cracking off",
+                "D) Dumping",
+                "E) None of above"
+              ],
+              "dogru": "C",
+              "aciklama": "Evaporatör çalışırken serpantin üzerindeki kireç tabakasını termal şokla (sıcak buhar + soğuk deniz suyu) çatlatıp dökme işlemine 'cracking off' denir."
+            },
+            {
+              "id": 70,
+              "soru": "The coils in the evaporator are attached to the header by: (Evaporatördeki serpantinler başlığa şu şekilde bağlanır)",
+              "secenekler": [
+                "A) Pipe nipples",
+                "B) Union type fittings",
+                "C) Welding",
+                "D) Bolted flanges",
+                "E) Both C and D"
+              ],
+              "dogru": "B",
+              "aciklama": "Evaporatör ısıtma serpantinleri, bakım ve söküm kolaylığı sağlamak için kollektöre (header) rakorlu/rekor tipi (union type) bağlantılarla bağlanır."
+            },
+            {
+              "id": 71,
+              "soru": "The turbocharger of an auxiliary diesel engine is most effected by: (Yardımcı bir dizel motorun aşırı doldurucusu en çok aşağıdakilerden hangisinden etkilenir:)",
+              "secenekler": [
+                "A) Air inlet manifold pressure",
+                "B) Engine speed",
+                "C) Exhaust temperature",
+                "D) Engine load",
+                "E) None of the above"
+              ],
+              "dogru": "D",
+              "aciklama": "Yardımcı dizel motorlarda devir (RPM) sabit olduğundan egzoz gazı enerjisi ve dolayısıyla turboşarj devri en çok motor yükünden (engine load) etkilenir."
+            },
+            {
+              "id": 72,
+              "soru": "Pre combustion chambers in a diesel engine: (Dizel motorda ön yanma odaları:)",
+              "secenekler": [
+                "A) Require that each cylinder use two spray nozzles",
+                "B) Require the use of flat crowned pistons to obtain turbulence",
+                "C) Permit the use of a wide range of fuel in that engine",
+                "D) Contain all of the air charge at the end of the compression stroke",
+                "E) Require that each cylinder use more than four spray nozzles"
+              ],
+              "dogru": "C",
+              "aciklama": "Ön yanma odalı dizel motorlar yüksek türbülans ve kademeli yanma sağlayarak daha geniş bir yakıt kalitesi aralığının (wide range of fuel) kullanılabilmesine olanak tanır."
+            },
+            {
+              "id": 73,
+              "soru": "Cylinder liner are generally used on diesel engines because: (Silindir gömleği genellikle dizel motorlarda kullanılır çünkü :)",
+              "secenekler": [
+                "A) Liners maybe easily replaced after the cylinder walls show wear",
+                "B) Liners provide a more efficient cooling system",
+                "C) Rubbing speeds are reduced through the use of liners",
+                "D) Liners provide a better lubricating surface",
+                "E) None of the above"
+              ],
+              "dogru": "A",
+              "aciklama": "Değiştirilebilir silindir gömlekleri (liners), aşınma meydana geldiğinde tüm motor bloğunu değiştirmek yerine yalnızca gömleğin kolayca yenilenmesini sağlar."
+            },
+            {
+              "id": 74,
+              "soru": "An over speeding diesel engine could best be stopped by: (Aşırı hız yapan bir dizel motor en iyi şu şekilde durdurulabilir:)",
+              "secenekler": [
+                "A) Disconnecting the battery cables from the stating motor",
+                "B) Blocking the air intake and securing the fuel supply",
+                "C) A raining the hydraulic fluid from the governor sump",
+                "D) Blocking the flow of cooling air to the radiator",
+                "E) Both C and D"
+              ],
+              "dogru": "B",
+              "aciklama": "Aşırı devire (overspeed / runaway) giren bir dizel motor yakıtı kesmekle durmayabilir (karter yağı yakıyorsa); en güvenilir durdurma yöntemi hem yakıtı kesmek hem de emme havasını boğmaktır."
+            },
+            {
+              "id": 75,
+              "soru": "The dehydrator on a refrigeration plant is used to: (Bir soğutma tesisindeki kurutucu şu amaçlarla kullanılır:)",
+              "secenekler": [
+                "A) Add moisture to the system",
+                "B) Remove moisture from the system",
+                "C) Remove air from the system",
+                "D) Remove oil from the system",
+                "E) Both C and D"
+              ],
+              "dogru": "B",
+              "aciklama": "Soğutma devresindeki kurutucu (dehydrator / filter-drier), genleşme valfinde buzlanmayı ve asit oluşumunu önlemek için sistemdeki nemi tutar."
+            },
+            {
+              "id": 76,
+              "soru": "______ is the first to do when securing an AC generator. (AC jeneratörünü güvenli bir şekilde sabitlerken yapılacak ilk şey ______'dir)",
+              "secenekler": [
+                "A) Tripping the generator circuit breaker",
+                "B) Switching the voltage regulator to manual",
+                "C) Decreasing the field excitation to minumum",
+                "D) Reducing the load on the unit",
+                "E) Increasing the load on the unit"
+              ],
+              "dogru": "D",
+              "aciklama": "Paralel çalışan bir AC jeneratörü devreden alırken ilk adım, jeneratör üzerindeki elektrik yükünü kademeli olarak sıfıra yaklaştırarak (reducing the load) diğer jeneratöre aktarmaktır."
+            },
+            {
+              "id": 77,
+              "soru": "Regardless of the geographical location of on oil spill, you should notify the ____ (Petrol sızıntısının coğrafi konumu ne olursa olsun, haber vermelisiniz.)",
+              "secenekler": [
+                "A) Local police department",
+                "B) Local fire department",
+                "C) Corps of Engineers",
+                "D) Coast Guard",
+                "E) The pilot"
+              ],
+              "dogru": "D",
+              "aciklama": "Denizde veya limanda herhangi bir petrol kirliliği/sızıntısı (oil spill) durumunda ilgili kıyı devleti Sahil Güvenlik (Coast Guard) makamına derhal bildirim yapılması yasal zorunluluktur."
+            },
+            {
+              "id": 78,
+              "soru": "_____ is the principal hazard to staff when a diesel nozzle tester is in use is ( bir dizel nozul (püskürtme) test cihazı kullanımdayken personel için başlıca tehlikedir.)",
+              "secenekler": [
+                "A) Electrical shock",
+                "B) Toxic fumes",
+                "C) Explosion",
+                "D) Blood poisoning",
+                "E) Loosing consciousness"
+              ],
+              "dogru": "D",
+              "aciklama": "Enjektör test cihazı 200–350 bar gibi çok yüksek basınçta yakıt püskürttüğünden, yakıt jetinin cilde temas edip deriyi delerek kana karışması ciddi kan zehirlenmesine (blood poisoning) yol açar."
+            },
+            {
+              "id": 79,
+              "soru": "A “pneumercator” measures: ( Bir \" pnömekatör \" şunları ölçer)",
+              "secenekler": [
+                "A) Oil pressure",
+                "B) Air level",
+                "C) Liquid level",
+                "D) Air pressure",
+                "E) Air temperature"
+              ],
+              "dogru": "C",
+              "aciklama": "Pnömerkator (pneumercator), tank dibindeki sıvı sütununun hidrostatik basıncını hava basıncıyla dengeleyerek tank içindeki sıvı seviyesini (liquid level) ölçer."
+            },
+            {
+              "id": 80,
+              "soru": "In a diesel engine closed cooling system, the flow of fresh water through the fresh water and lube oil coolers is controlled by the: (Dizel motor kapalı soğutma sisteminde, tatlı su ve madeni yağ soğutucuları içinden tatlı su akışı aşağıdakiler tarafından kontrol edilir:)",
+              "secenekler": [
+                "A) Speed of the engine",
+                "B) Speed of the pump impeller",
+                "C) Automatic temperature regulator",
+                "D) Suction pressure regulator",
+                "E) Governor"
+              ],
+              "dogru": "C",
+              "aciklama": "Kapalı devre tatlı su soğutma sisteminde su sıcaklığı, soğutucuya giden ve baypas eden akışı ayarlayan otomatik sıcaklık regülatörü (termostatik valf) ile sabit tutulur."
+            },
+            {
+              "id": 81,
+              "soru": "The oil level in the compressor should be checked: (Kompresördeki yağ seviyesi kontrol edilmelidir:)",
+              "secenekler": [
+                "A) While the compressor is in operation",
+                "B) Just before starting the compressor",
+                "C) After a long period of operation",
+                "D) For both B and C",
+                "E) None of the above"
+              ],
+              "dogru": "D",
+              "aciklama": "Soğutma kompresörünün yağ seviyesi, yağın karterde kararlı halde olduğu çalıştırma öncesi anda ve uzun süreli çalışma sonrasında düzenli olarak kontrol edilmelidir."
+            },
+            {
+              "id": 82,
+              "soru": "What type of gauge reads pressure and vacuum. (Ne tür bir gösterge basınç ve emiş okur)",
+              "secenekler": [
+                "A) Duplex",
+                "B) Simplex",
+                "C) Both B and C",
+                "D) Compound",
+                "E) Bourdon tube"
+              ],
+              "dogru": "D",
+              "aciklama": "Bileşik manometre (compound gauge), tek bir kadran üzerinde hem atmosfer basıncının üzerindeki pozitif basıncı hem de vakumu (negatif basıncı) ölçebilir."
+            },
+            {
+              "id": 83,
+              "soru": "Minor freon leaks can be detected by the use of a device called: (Küçük freon sızıntıları, şu adı verilen bir cihaz kullanılarak tespit edilebilir:)",
+              "secenekler": [
+                "A) A freon visible leak detector",
+                "B) A freon audible leak detector",
+                "C) The blue oven flame detector",
+                "D) Halide torch",
+                "E) None of the above"
+              ],
+              "dogru": "D",
+              "aciklama": "Halojenli soğutucu akışkan (Freon / R-22 vb.) kaçakları, alev renginin halojen gazla temas edince yeşile/maviye dönmesi prensibiyle çalışan halojen lambasıyla (halide torch) tespit edilir."
+            },
+            {
+              "id": 84,
+              "soru": "Most gauges in the fire room are: (Yangın odasındaki çoğu ölçüm göstergeleri:)",
+              "secenekler": [
+                "A) Manometers",
+                "B) Thermocouples",
+                "C) Dual purpose",
+                "D) Thermometers",
+                "E) Bourdon tube type"
+              ],
+              "dogru": "E",
+              "aciklama": "Kazan dairesindeki basınç göstergelerinin büyük çoğunluğu, basınçla esneyen C-şekilli metal boru prensibiyle çalışan Bourdon tüplü manometrelerdir."
+            },
+            {
+              "id": 85,
+              "soru": "It is true that ships_________(Gemilerin __________ olduğu doğrudur)",
+              "secenekler": [
+                "A) Are designated only for cargo transportation and service performing",
+                "B) Can be classified as merchant ships, naval ships and pleasure crafts",
+                "C) Are propelled by means of rudder",
+                "D) Have only holds for cargo loading",
+                "E) Mostly operate on gas turbine"
+              ],
+              "dogru": "B",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Can be classified as merchant ships, naval ships and pleasure crafts' ifadesidir."
+            },
+            {
+              "id": 86,
+              "soru": "What is not carried by a tanker. (Bir tanker tarafından ne taşınmaz)",
+              "secenekler": [
+                "A) Crude oil",
+                "B) Chemical substances",
+                "C) Asphalt",
+                "D) Frozen food",
+                "E) Wine"
+              ],
+              "dogru": "D",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Frozen food' ifadesidir."
+            },
+            {
+              "id": 87,
+              "soru": "_____________ carry propane, LPG or LNG. ( ____ propan, LPG veya LNG taşır.)",
+              "secenekler": [
+                "A) Bulk carriers",
+                "B) Heavy lift ships",
+                "C) Reefers",
+                "D) Gas carriers",
+                "E) Livestock carriers"
+              ],
+              "dogru": "D",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Gas carriers' ifadesidir."
+            },
+            {
+              "id": 88,
+              "soru": "Ore, sugar, fertilizer, coal and cement are carried by a________( Maden, şeker, gübre, kömür ve çimento a__________ tarafından taşınmaktadır.)",
+              "secenekler": [
+                "A) Gas carrier",
+                "B) Reefer",
+                "C) Bulker",
+                "D) Tanker",
+                "E) Purse seiner"
+              ],
+              "dogru": "C",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Bulker' ifadesidir."
+            },
+            {
+              "id": 89,
+              "soru": "What statement isn’t true regarding service ships. (Hizmet gemileri ile ilgili hangi ifade doğru değildir)",
+              "secenekler": [
+                "A) Cable layers lay and repair transoceanic cables",
+                "B) Dredgers deepen the canals, clear the muddy bottoms of waterways or ports",
+                "C) Tugboats tow ships and assist large vessels in manoeuvring",
+                "D) LASH ships are designed to carry refrigerated cargo",
+                "E) Icebreakers open lanes through icy waters"
+              ],
+              "dogru": "D",
+              "aciklama": "Denizcilik mevzuatı ve gemi makineleri mühendisliği prensiplerine göre hatalı veya kapsam dışı olan ifade 'LASH ships are designed to carry refrigerated cargo' seçeneğidir; diğer şıklar teknik olarak doğrudur."
+            },
+            {
+              "id": 90,
+              "soru": "The vessels carry farm animals such as cow, sheep are________ ( Gemiler inek, koyun gibi bu tür çiftlik hayvanlarını taşır _________)",
+              "secenekler": [
+                "A) Reefers",
+                "B) Livestock carriers",
+                "C) Trawlers",
+                "D) OBOs",
+                "E) Bulk carriers"
+              ],
+              "dogru": "B",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Livestock carriers' ifadesidir."
+            },
+            {
+              "id": 91,
+              "soru": "Trawlers, whaling ships and purse seiners are in the category of_______ (Trol tekneleri, balina avlama gemileri ve gırgır tekneleri ________kategorisindedir.)",
+              "secenekler": [
+                "A) Pleasure crafts",
+                "B) Fishing vessels",
+                "C) Passenger ships",
+                "D) Naval ships",
+                "E) Excursion boats"
+              ],
+              "dogru": "B",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Fishing vessels' ifadesidir."
+            },
+            {
+              "id": 92,
+              "soru": "The main body of a ship is called; (Bir geminin ana gövdesine ne denir)",
+              "secenekler": [
+                "A) Keel",
+                "B) Bottom",
+                "C) Deck",
+                "D) Hull",
+                "E) Beam"
+              ],
+              "dogru": "D",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Hull' ifadesidir."
+            },
+            {
+              "id": 93,
+              "soru": "The system for altering the ships direction is called; (Geminin yönünü değiştirme sistemine şu denir)",
+              "secenekler": [
+                "A) Propulsion",
+                "B) Steering",
+                "C) Thrust",
+                "D) Shafting",
+                "E) Displacement"
+              ],
+              "dogru": "B",
+              "aciklama": "Cümledeki zaman zarfı ve eylemler arası zaman ilişkisi gereği doğru fiil çekimi/zaman yapısı 'Steering' seçeneğidir."
+            },
+            {
+              "id": 94,
+              "soru": "A floating ship displaces water equal to its own weight. What word can be used instead of the underlined word. (Yüzen bir gemi, kendi ağırlığına eşit suyun yerini alır. Altı çizili kelime yerine hangi kelime kullanılabilir)",
+              "secenekler": [
+                "A) Flooding",
+                "B) Afloat",
+                "C) Rolling",
+                "D) Pitching",
+                "E) Mooring"
+              ],
+              "dogru": "B",
+              "aciklama": "Cümledeki altı çizili ifade veya yapı ile anlamca birebir örtüşen doğru eşdeğer 'Afloat' seçeneğidir."
+            },
+            {
+              "id": 95,
+              "soru": "The measurement of enclosed volume of a ship is defined by; ( Bir geminin kapalı hacminin ölçümü şu şekilde tanımlanır;)",
+              "secenekler": [
+                "A) Load displacement",
+                "B) Displacement",
+                "C) Deadweight",
+                "D) Net tonnage",
+                "E) Tonnage"
+              ],
+              "dogru": "E",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Tonnage' ifadesidir."
+            },
+            {
+              "id": 96,
+              "soru": "How often should the emergency diesel be run under load. ( Acil durum dizeli ne sıklıkla yük altında çalıştırılmalıdır)",
+              "secenekler": [
+                "A) Once a year",
+                "B) Once a month",
+                "C) Once a week",
+                "D) At survey time only",
+                "E) At drydock"
+              ],
+              "dogru": "B",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Once a month' seçeneğidir."
+            },
+            {
+              "id": 97,
+              "soru": "If one fuel oil strainer of a duplex unit becomes clogged while your vessel is steaming at sea, you should first: (Geminiz denizde seyir halindeyken çift kademeli bir ünitenin yakıt süzgeci tıkanırsa, öncelikle şunları yapmalısınız)",
+              "secenekler": [
+                "A) Clean the dirty strainer as quickly as possible",
+                "B) Change the strainer over to the clean side",
+                "C) Stop the fuel oil service pump",
+                "D) Open the strainer bypass valve",
+                "E) Stop the engine"
+              ],
+              "dogru": "B",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Change the strainer over to the clean side' seçeneğidir."
+            },
+            {
+              "id": 98,
+              "soru": "With the diesel running, white smoke starts coming out of the stack and the diesel stops. What would be the cause. (Dizel çalışırken, bacadan beyaz duman çıkmaya başlar ve dizel durur. Nedeni ne olabilir)",
+              "secenekler": [
+                "A) Low lube oil pressure",
+                "B) High lube oil pressure",
+                "C) Super charger running too fast",
+                "D) Leaky injector",
+                "E) Fuel oil filters full of water"
+              ],
+              "dogru": "E",
+              "aciklama": "Dizel motor egzozundan beyaz duman çıkması genellikle yakıta su karışması, soğuk motorda yakıtın tam tutuşmaması veya silindire soğutma suyu sızması belirtisidir."
+            },
+            {
+              "id": 99,
+              "soru": "The heat which is used to change a liquid to gas or vapour is called latent heat of___ (Bir sıvıyı gaza veya buhara dönüştürmek için kullanılan ısıya gizli buharlaşma ısısı denir.)",
+              "secenekler": [
+                "A) Absortion",
+                "B) Fusion",
+                "C) iquid",
+                "D) Evaporation",
+                "E) Fission"
+              ],
+              "dogru": "D",
+              "aciklama": "Bir maddenin sabit sıcaklıkta sıvı fazdan gaz/buhar fazına geçmesi için gereken ısıya buharlaşma gizli ısısı (latent heat of evaporation/vaporization) denir."
+            },
+            {
+              "id": 100,
+              "soru": "Which of the following is not one of the parts of D/G overhaul. (Aşağıdakilerden hangisi D/G revizyonunun parçalarıdan biri değildir)",
+              "secenekler": [
+                "A) Valve rotator",
+                "B) Valve spindle",
+                "C) Intake valve",
+                "D) Valve seat",
+                "E) Starting valve"
+              ],
+              "dogru": "E",
+              "aciklama": "Dizel jeneratör silindir kapağı bakımında (overhaul) emme valfi, valf siti, valf mili (spindle) ve valf döndürücü (rotator) doğrudan supap grubunun parçalarıdır; marş (starting) valfi elektrik marşlı jeneratörlerin supap bakım grubunda yer almaz."
+            },
+            {
+              "id": 101,
+              "soru": "A steam turbine has curved blades.What word can be used as the opposite of the underlined word. (Bir buhar türbininin eğimli kanatları vardır, altı çizili kelimenin tersi olarak hangi kelime kullanılabilir)",
+              "secenekler": [
+                "A) Straight",
+                "B) Flat",
+                "C) Sharp",
+                "D) Smooth",
+                "E) Vertical"
+              ],
+              "dogru": "A",
+              "aciklama": "Cümlede altı çizili sözcüğün zıt anlamlısı 'Straight' kelimesidir; bağlamdaki teknik anlamın tam tersini ifade eder."
+            },
+            {
+              "id": 102,
+              "soru": "The sequence of events in a cycle within 4 stroke diesel engine is: (4 zamanlı dizel motor içinde bir döngüdeki olayların sırası şöyledir:) 1.The piston is forced down at BDC (Bottom Dead Center) exhaust valve opens / Piston aşağı doğru bastırılır BDC (Alt Ölü Merkez) egzoz valfi açılır 2.The piston is at the top of its stroke, TDC (Top Dead Center), inlet valve opens, fresh air is drawn / Piston, strokunun en üstündedir, TDC (Üst Ölü Merkez), giriş valfi açılır, temiz hava çekilir 3.Pressure is high in the gases / Gazlarda basınç yüksek 4.Fuel is injected as the piston reaches TDC, to start the combustion / Piston, yanmayı başlatmak için TDC'ye ulaştığında yakıt enjekte edilir. 5.Inlet valve opens, fresh air is drawn as the piston moves down / Piston, yanmayı başlatmak için TDC'ye ulaştığında yakıt enjekte edilir. 6.At the bottom of the stroke BDC inlet valve closes and the air in cylinder is compressed as the piston rises / Strokun altında BDC giriş valfi kapanır ve piston yükseldikçe silindirdeki hava sıkıştırılır.",
+              "secenekler": [
+                "A) 2-5-6-4-3-1",
+                "B) 2-5-6-4-1-3",
+                "C) 2-6-5-4-3-1",
+                "D) 5-2-4-6-3-1",
+                "E) 5-2-6-4-1-3"
+              ],
+              "dogru": "A",
+              "aciklama": "4 zamanlı dizel çevrimi sırasıyla: TDC'de emme valfinin açılması (2), piston inerken havanın emilmesi (5), BDC'de emmenin kapanıp havanın sıkıştırılması (6), TDC'ye yaklaşırken yakıtın püskürtülmesi (4), yanmayla yüksek gaz basıncının oluşması (3) ve güç sonunda BDC'de egzoz valfinin açılmasıdır (1)."
+            },
+            {
+              "id": 103,
+              "soru": "Scavenging means_____________on an internal combustion engines. (Süpürme, içten yanmalı motorlarda ____________ anlamına gelir.)",
+              "secenekler": [
+                "A) The removal of exhaust gases by blowing in fresh air",
+                "B) The filling of the engine cylinder with a supply or change of fresh air",
+                "C) The formation of exhaust gases within the cylinder",
+                "D) The removal of exhaust gases",
+                "E) Any above"
+              ],
+              "dogru": "A",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'The removal of exhaust gases by blowing in fresh air' seçeneğidir."
+            },
+            {
+              "id": 104,
+              "soru": "Pre-ignition can be caused by _________ in an operating diesel engine. ( Çalışan bir dizel motorda __________ ön ateşlemeye neden olabilir.)",
+              "secenekler": [
+                "A) Excessively late fuel injection",
+                "B) Oil in the air charge",
+                "C) Water in the fuel",
+                "D) Injection continuing after the fuel charge is ignited",
+                "E) None above"
+              ],
+              "dogru": "B",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Oil in the air charge' seçeneğidir."
+            },
+            {
+              "id": 105,
+              "soru": "What would cause a diesel to have black smoke(Dizelin siyah duman çıkarmasına ne sebep olur)",
+              "secenekler": [
+                "A) Leaky injector",
+                "B) Too heavy oil",
+                "C) Water in the gas",
+                "D) Water in the oil",
+                "E) None of the above"
+              ],
+              "dogru": "B",
+              "aciklama": "Dizel egzozundan siyah duman çıkması, aşırı yakıt, yetersiz hava, kötü atomizasyon (arızalı enjektör) veya aşırı ağır yakıt kaynaklı eksik yanmayı (incomplete combustion) gösterir."
+            },
+            {
+              "id": 106,
+              "soru": "What type of gasket is used on a steam joint. (Buhar bağlantısında ne tür conta kullanılır)",
+              "secenekler": [
+                "A) Asbestos",
+                "B) Rubber",
+                "C) Wire inserted rubber",
+                "D) Plastic",
+                "E) None of these apply"
+              ],
+              "dogru": "A",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Asbestos' seçeneğidir."
+            },
+            {
+              "id": 107,
+              "soru": "The steam turbine can be connected to a reduction gear to produce motion. What word can be used instead of the underlined word as a synonym. (Buhar türbini, hareket üretmek için, devir düşürme dişlisine bağlanabilir. Eşanlamlı olarak altı çizili kelime yerine hangi kelime kullanılabilir)",
+              "secenekler": [
+                "A) Force",
+                "B) Movement",
+                "C) Velocity",
+                "D) Buoyancy",
+                "E) Thrust"
+              ],
+              "dogru": "B",
+              "aciklama": "Cümledeki altı çizili ifade veya yapı ile anlamca birebir örtüşen doğru eşdeğer 'Movement' seçeneğidir."
+            },
+            {
+              "id": 108,
+              "soru": "On a diesel engine, a freshwater heat exchanger is used rather than a saltwater one to. (Dizel motorda, tuzlu su yerine tatlı su, ısı değiştiricisi şu amaçlarla kullanılır)",
+              "secenekler": [
+                "A) Maintain fuel oil temperature",
+                "B) Maintain lube oil temperature",
+                "C) Cut down on rust and corrosion",
+                "D) Keep the engine block from freezing in cold weather",
+                "E) Maintain air temperature"
+              ],
+              "dogru": "C",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Cut down on rust and corrosion' seçeneğidir."
+            },
+            {
+              "id": 109,
+              "soru": "In a steam turbine, the jet of steam is directed against the blades and it _______ the rotor. (Bir buhar türbininde, buhar jeti kanatlara doğru yönlendirilir ve rotoru _______ )",
+              "secenekler": [
+                "A) Fails",
+                "B) Reduces",
+                "C) Displaces",
+                "D) Acts",
+                "E) Turns"
+              ],
+              "dogru": "E",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Turns' seçeneğidir."
+            },
+            {
+              "id": 110,
+              "soru": "An internal combustion engine heat energy ______ mechanical energy, converts. (Bir içten yanmalı motor ısı enerjisini mekanik enerjiye dönüştürür.)",
+              "secenekler": [
+                "A) On",
+                "B) Up",
+                "C) Into",
+                "D) From",
+                "E) Through"
+              ],
+              "dogru": "C",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Into' seçeneğidir."
+            },
+            {
+              "id": 111,
+              "soru": "What is the flexible coupling used for. (Esnek kaplin (bağlama) ne için kullanılır)",
+              "secenekler": [
+                "A) Small amount of misalignment",
+                "B) Take up for vibration in the shat",
+                "C) To allow for expansion",
+                "D) Connetcts between the bull gear and the tail shaft",
+                "E) To allow for stretching"
+              ],
+              "dogru": "A",
+              "aciklama": "Esnek kaplinler (flexible couplings), birleştirilen iki şaft arasındaki küçük eksenel ve açısal kaçıklıkları (small amount of misalignment) dengelemek için kullanılır."
+            },
+            {
+              "id": 112,
+              "soru": "The upper section of a piston is called the: (Bir pistonun üst bölümü şu şekilde adlandırılır:)",
+              "secenekler": [
+                "A) Land",
+                "B) Skirt",
+                "C) Crown",
+                "D) Plate",
+                "E) Disk"
+              ],
+              "dogru": "C",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Crown' seçeneğidir."
+            },
+            {
+              "id": 113,
+              "soru": "What is supported by main bearings. (Ana yataklar tarafından neler desteklenir)",
+              "secenekler": [
+                "A) Crankcase",
+                "B) Camshaft",
+                "C) Crosshead",
+                "D) Crankshaft",
+                "E) Tailshaft"
+              ],
+              "dogru": "D",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Crankshaft' seçeneğidir."
+            },
+            {
+              "id": 114,
+              "soru": "The main stationary parts of an engine are _____ (Bir motorun ana sabit parçaları ___ )",
+              "secenekler": [
+                "A) Bedplate, engine frame, crankshaft, cylinder block, cylinders and liners",
+                "B) Bedplate, engine frame, crankcase, cylinder block, cylinders and liners",
+                "C) Bedplate, engine frame, crankcase, crosshead, cylinders and liners",
+                "D) Bedplate, engine frame, crankcase, pistons and liners",
+                "E) Bedplate, engine frame, crankcase, connecting rod, cylinders and liners"
+              ],
+              "dogru": "B",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Bedplate, engine frame, crankcase, cylinder block, cylinders and liners' seçeneğidir."
+            },
+            {
+              "id": 115,
+              "soru": "The cylinder cover is tightened against liner with studs. What word can be used instead of the underlined word. (Silindir kapağı, saplamalar yardımıyla gömleğe sıkıca sabitlenmiştir. Altı çizili kelime yerine hangi kelime kullanılabilir)",
+              "secenekler": [
+                "A) Removed",
+                "B) Replaced",
+                "C) Screwed",
+                "D) Slackened",
+                "E) Supported"
+              ],
+              "dogru": "C",
+              "aciklama": "Cümledeki altı çizili ifade veya yapı ile anlamca birebir örtüşen doğru eşdeğer 'Screwed' seçeneğidir."
+            },
+            {
+              "id": 116,
+              "soru": "Fuel valve, inlet and exhaust valves are _______ by cylinder head. (Yakıt valfi, giriş ve egzoz valfleri, silindir kapağı tarafından ________ )",
+              "secenekler": [
+                "A) mounted",
+                "B) exposed",
+                "C) released",
+                "D) operated",
+                "E) housed"
+              ],
+              "dogru": "E",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'housed' seçeneğidir."
+            },
+            {
+              "id": 117,
+              "soru": "A metal formed by combining two or more metals is; (İki veya daha fazla metalin birleştirilmesiyle oluşturulan bir metal;)",
+              "secenekler": [
+                "A) cast",
+                "B) forged",
+                "C) alloy",
+                "D) raw",
+                "E) moulded"
+              ],
+              "dogru": "C",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'alloy' ifadesidir."
+            },
+            {
+              "id": 118,
+              "soru": "The cooling water_______through the jacket for cooling the cylinder. (Soğutma suyu, silindiri soğutmak için ceketten ______ geçer)",
+              "secenekler": [
+                "A) distils",
+                "B) circulates",
+                "C) conveys",
+                "D) pours",
+                "E) boils"
+              ],
+              "dogru": "B",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'circulates' seçeneğidir."
+            },
+            {
+              "id": 119,
+              "soru": "When an engine is installed, the bedplate is seated on the _______ (Bir motor takıldığında, yatak plakası _______ üzerine oturur.",
+              "secenekler": [
+                "A) crankcase",
+                "B) entablature",
+                "C) foundation",
+                "D) main bearings",
+                "E) cylinder block"
+              ],
+              "dogru": "C",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'foundation' seçeneğidir."
+            },
+            {
+              "id": 120,
+              "soru": "On a four stroke engine, the power resulting from combustion is transmitted to the crankshaft by means of _______ (Dört zamanlı bir motorda yanmadan kaynaklanan güç _____ vasıtasıyla krank miline iletilir.)",
+              "secenekler": [
+                "A) Crankcase",
+                "B) Cylinder cover",
+                "C) Crosshead",
+                "D) Piston",
+                "E) Bedplate"
+              ],
+              "dogru": "D",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Piston' seçeneğidir."
+            },
+            {
+              "id": 121,
+              "soru": "The main components of crankshaft assembly are webs, pins and journals. What word can be used instead of the underlined word. (Krank mili tertibatının ana bileşenleri gövde, pim ve yataklardır. Altı çizili kelimenin yerine hangi kelime kullanılabilir)",
+              "secenekler": [
+                "A) purposes",
+                "B) sides",
+                "C) parts",
+                "D) types",
+                "E) means"
+              ],
+              "dogru": "C",
+              "aciklama": "Cümledeki altı çizili ifade veya yapı ile anlamca birebir örtüşen doğru eşdeğer 'parts' seçeneğidir."
+            },
+            {
+              "id": 122,
+              "soru": "The motion of the piston in the cylinder is; ( Pistonun silindir içindeki hareketi)",
+              "secenekler": [
+                "A) rotary",
+                "B) axial",
+                "C) bending",
+                "D) fluctuating",
+                "E) reciprocating"
+              ],
+              "dogru": "E",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'reciprocating' seçeneğidir."
+            },
+            {
+              "id": 123,
+              "soru": "What has not a rotary motion. ( Dönme hareketi olmayan hangisidir)",
+              "secenekler": [
+                "A) crankshaft",
+                "B) propeller shaft",
+                "C) turbine rotor",
+                "D) piston",
+                "E) impeller"
+              ],
+              "dogru": "D",
+              "aciklama": "Krank mili, pervane şaftı, türbin rotoru ve pompa çarkı (impeller) dönme (rotary) hareketi yaparken, piston silindir içinde doğrusal ileri-geri (reciprocating) hareket yapar."
+            },
+            {
+              "id": 124,
+              "soru": "The burning of fuel and air mixture inside a cylinder of a diesel engine is called as; (Dizel motorun silindiri içinde yakıt ve hava karışımının yanması olayına ne ad verilir)",
+              "secenekler": [
+                "A) compression",
+                "B) combustion",
+                "C) supercharging",
+                "D) scavenging",
+                "E) condensation"
+              ],
+              "dogru": "B",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'combustion' seçeneğidir."
+            },
+            {
+              "id": 125,
+              "soru": "The movement of piston from top dead centre to bottom dead centre or from bottom to top in a cylinder is defined by. ( Bir silindirde pistonun üst ölü merkezden alt ölü merkeze veya aşağıdan yukarıya doğru hareketinin tanımıdır)",
+              "secenekler": [
+                "A) cycle",
+                "B) combustion",
+                "C) stroke",
+                "D) scavenging",
+                "E) revolution"
+              ],
+              "dogru": "C",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'stroke' seçeneğidir."
+            },
+            {
+              "id": 126,
+              "soru": "Fuel is ignited in the cylinder of an operating diesel engine by. ( Yakıt, çalışan bir dizel motorun silindirinde şu şekilde ateşlenir)",
+              "secenekler": [
+                "A) The heat of compression within the cylinder",
+                "B) A spark plug in the pre-combustion chamber",
+                "C) An electrical discharge from the distributor",
+                "D) Heat from the fuel injection nozzle",
+                "E) With a simple spark plug"
+              ],
+              "dogru": "A",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'The heat of compression within the cylinder' seçeneğidir."
+            },
+            {
+              "id": 127,
+              "soru": "The intake valve is open and exhaust valve is closed. The air is drawn into cylinder while the piston is moving downward‟ defines; (Giriş valfi açık ve egzoz valfi kapalı. Piston aşağıya doğru hareket ederken hava silindir’e içine çekilir ”diye tanımlıyor;)",
+              "secenekler": [
+                "A) power stroke",
+                "B) compression stroke",
+                "C) intake stroke",
+                "D) exhaust stroke",
+                "E) combustion"
+              ],
+              "dogru": "C",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'intake stroke' seçeneğidir."
+            },
+            {
+              "id": 128,
+              "soru": "The intake and exhaust valves are closed________the power stroke. (Giriş ve egzoz valfleri güç vuruşu ____ kapalıdır)",
+              "secenekler": [
+                "A) by",
+                "B) under",
+                "C) during",
+                "D) after",
+                "E) till"
+              ],
+              "dogru": "C",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'during' seçeneğidir."
+            },
+            {
+              "id": 129,
+              "soru": "The power produced in the cylinder is called; ( Silindirde üretilen güce ne dedir)",
+              "secenekler": [
+                "A) Cycle",
+                "B) Combustion",
+                "C) Brake Horse Power (BHP)",
+                "D) Indicated Horse Power (IHP)",
+                "E) Revolutions Per Minute (RPM)"
+              ],
+              "dogru": "D",
+              "aciklama": "Yanma sonucu doğrudan silindir içinde piston üzerinde üretilen güce indike güç (Indicated Horse Power - IHP), krank mili çıkışından ölçülen faydalı güce ise fren gücü (BHP) denir."
+            },
+            {
+              "id": 130,
+              "soru": "On two stroke engines, the process of removing the burned gases out of the combustion chamber by blowing in fresh air is called; (İki zamanlı (darbeli) motorlarda yanmış gazların temiz hava üflenerek yanma odasından dışarı atılması işlemine ne dedir)",
+              "secenekler": [
+                "A) supercharging",
+                "B) turbo charging",
+                "C) scavenging",
+                "D) alignment",
+                "E) compressing"
+              ],
+              "dogru": "C",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'scavenging' seçeneğidir."
+            },
+            {
+              "id": 131,
+              "soru": "On two stroke engines, if the engine has exhaust valve(s), it is a _____ scavenged engine. (İki zamanlı (vuruşlu) motorlarda, eğer motorda egzoz valfi(leri) varsa, bu bir _____ süpürmeli motordur.",
+              "secenekler": [
+                "A) cross flow",
+                "B) non-flow",
+                "C) overflow",
+                "D) loop",
+                "E) uniflow"
+              ],
+              "dogru": "E",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'uniflow' seçeneğidir."
+            },
+            {
+              "id": 132,
+              "soru": "What types of lubricating oil systems are used on diesel engines. (Dizel motorlarda ne tür yağlama yağı sistemleri kullanılır)",
+              "secenekler": [
+                "A) Forced feed and gravity",
+                "B) Forced feed and splash",
+                "C) Both A and B",
+                "D) Gravity and wick",
+                "E) Wet sump and dry sump"
+              ],
+              "dogru": "E",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Wet sump and dry sump' seçeneğidir."
+            },
+            {
+              "id": 133,
+              "soru": "What word has a positive meaning. (Hangi kelimenin olumlu bir anlamı var)",
+              "secenekler": [
+                "A) abrasion",
+                "B) corrosion",
+                "C) contaminate",
+                "D) overpressure",
+                "E) overhaul"
+              ],
+              "dogru": "E",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'overhaul' ifadesidir."
+            },
+            {
+              "id": 134,
+              "soru": "What system is used to protect engine parts against wear and friction. ( Motor parçalarını aşınmaya ve sürtünmeye karşı korumak için hangi sistem kullanılır)",
+              "secenekler": [
+                "A) fuel oil system",
+                "B) lubricating system",
+                "C) cooling system",
+                "D) ballast system",
+                "E) domestic water system"
+              ],
+              "dogru": "B",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'lubricating system' seçeneğidir."
+            },
+            {
+              "id": 135,
+              "soru": "The oil temperature is controlled by means of a _______ in the lubricating oil system. (Yağ sıcaklığı, yağlama yağı sistemindeki bir ________ vasıtasıyla kontrol edilir.)",
+              "secenekler": [
+                "A) preheater",
+                "B) sump",
+                "C) cooler",
+                "D) thermostatic valve",
+                "E) strainer"
+              ],
+              "dogru": "D",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'thermostatic valve' seçeneğidir."
+            },
+            {
+              "id": 136,
+              "soru": "The lubricating oil is pumped _____ the sump _____ the oil cooler for cooling. ( Yağlama yağı, soğutma için karterden yağ soğutucusuna pompalanır.)",
+              "secenekler": [
+                "A) by / to",
+                "B) to / from",
+                "C) through / into",
+                "D) from / to",
+                "E) in / by"
+              ],
+              "dogru": "D",
+              "aciklama": "Yağlama yağı karterden (from the sump) alınıp soğutulmak üzere yağ soğutucusuna (to the oil cooler) pompalanır; İngilizcede yönelim 'from ... to ...' edatlarıyla kurulur."
+            },
+            {
+              "id": 137,
+              "soru": "Before starting an auxiliary diesel engine, you should: ( Yardımcı bir dizel motoru çalıştırmadan önce şunları yapmalısınız)",
+              "secenekler": [
+                "A) Change fuel oil strainers",
+                "B) Clean the air filter",
+                "C) Check the crankcase oil level",
+                "D) Vent the cooling system",
+                "E) Clean flywheel"
+              ],
+              "dogru": "C",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Check the crankcase oil level' seçeneğidir."
+            },
+            {
+              "id": 138,
+              "soru": "Having an unstarting compressor must make you think the possibility of___ (Kompresörün çalışmaması size şu olasılığı düşündürmeli _____",
+              "secenekler": [
+                "A) No charge of liquid in the system",
+                "B) Closed solenoid valves",
+                "C) A and B",
+                "D) None above",
+                "E) Having sufficient amount of air"
+              ],
+              "dogru": "C",
+              "aciklama": "Soğutma sisteminde soğutucu akışkanın kalmaması veya solenoid valfin kapalı kalması emme basıncını düşürerek alçak basınç presostatının (LP cut-out) kompresörü kilitleyip çalıştırmamasına yol açar."
+            },
+            {
+              "id": 139,
+              "soru": "A propeller turning clockwise when viewed from aft is considered right handed and most single screw ships have_______propellers. A twin screw ship usually has a________ propeller and a______propeller. (Arkadan bakıldığında saat yönünde dönen bir pervane ____ pervanesi olarak kabul edilir ve çoğu tek pervaneli geminin _______ pervanesi vardır. Çift pervaneli bir geminin genellikle bir ________ pervanesi ve bir ______ pervanesi vardır)",
+              "secenekler": [
+                "A) right handed / right handed starboard / left handed port",
+                "B) right handed / right handed port / left handed starboard",
+                "C) left handed / right handed starboard / left handed port",
+                "D) left handed / right handed port / left handed starboard",
+                "E) right handed / left handed starboard / right handed port"
+              ],
+              "dogru": "A",
+              "aciklama": "Kıçtan bakıldığında saat yönünde dönen pervane sağ devirli (right-handed) kabul edilir; tek pervaneli gemilerde genellikle sağ devirli, çift pervaneli gemilerde ise dışa dönen (sancak sağ devirli, iskele sol devirli) pervane düzeni kullanılır."
+            },
+            {
+              "id": 140,
+              "soru": "The suction control switch on the compressor is a_______ (Kompresör üzerindeki emme kontrol anahtarı şudur____",
+              "secenekler": [
+                "A) Thermal element",
+                "B) Thermostat",
+                "C) Pressure element",
+                "D) None above",
+                "E) All of above"
+              ],
+              "dogru": "C",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Pressure element' seçeneğidir."
+            },
+            {
+              "id": 141,
+              "soru": "________ leads in a noisy compressor (_____ gürültülü bir kompresöre yol açar)",
+              "secenekler": [
+                "A) Too much oil in circulation",
+                "B) Worn out parts i.e. pistons, pins etc.",
+                "C) Vibration",
+                "D) Inadequate lubrication",
+                "E) Any of the above"
+              ],
+              "dogru": "E",
+              "aciklama": "Kompresörde aşırı yağ dolaşımı (sıvı darbesi), aşınmış piston/pim parçaları, mekanik titreşim veya yetersiz yağlama durumlarının herhangi biri vuruntu ve yüksek gürültüye neden olur."
+            },
+            {
+              "id": 142,
+              "soru": "Air receivers are used to __________ the compressed air. (Basınçlı havayı depolamak için hava alıcıları kullanılır.)",
+              "secenekler": [
+                "A) clean",
+                "B) compress",
+                "C) expand",
+                "D) store",
+                "E) produce"
+              ],
+              "dogru": "D",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'store' ifadesidir."
+            },
+            {
+              "id": 143,
+              "soru": "Which of the following indicates pump‟s function instead of its structure. (Aşağıdakilerden hangisi pompanın yapısı yerine işlevini gösterir)",
+              "secenekler": [
+                "A) bilge pump",
+                "B) centrifugal pump",
+                "C) positive displacement pump",
+                "D) gear pump",
+                "E) reciprocating pump"
+              ],
+              "dogru": "A",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'bilge pump' seçeneğidir."
+            },
+            {
+              "id": 144,
+              "soru": "The storing place for perishable food provisions on board is; ( Gemideki çabuk bozulan gıda maddelerinin depolanacağı yer;)",
+              "secenekler": [
+                "A) galley",
+                "B) mess",
+                "C) cold room",
+                "D) duct",
+                "E) locker"
+              ],
+              "dogru": "C",
+              "aciklama": "Cümledeki zaman zarfı ve eylemler arası zaman ilişkisi gereği doğru fiil çekimi/zaman yapısı 'cold room' seçeneğidir."
+            },
+            {
+              "id": 145,
+              "soru": "If a bilge pump failed to build up discharge pressure, you should check for. (Bir sintine pompası tahliye basıncını oluşturamazsa, şunları kontrol etmelisiniz)",
+              "secenekler": [
+                "A) Excessive water in the bilges",
+                "B) A clogged suction strainer",
+                "C) Oil in the bilges",
+                "D) A closed skin valve",
+                "E) None of the above"
+              ],
+              "dogru": "B",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'A clogged suction strainer' seçeneğidir."
+            },
+            {
+              "id": 146,
+              "soru": "The pump type using a piston or plunger to remove the fluid. (Sıvıyı uzaklaştırmak için piston veya dalgıç kullanan pompa tipi)",
+              "secenekler": [
+                "A) Rotary vane pump",
+                "B) Gear pump",
+                "C) Reciprocating positive displacement pump",
+                "D) Screw pump",
+                "E) Centrifugal pump"
+              ],
+              "dogru": "C",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Reciprocating positive displacement pump' seçeneğidir."
+            },
+            {
+              "id": 147,
+              "soru": "An instrument to regulate and stop the flow of liquid in a piping system is: (Bir boru sistemindeki sıvı akışını düzenleyen ve durduran bir araç nedir)",
+              "secenekler": [
+                "A) pump",
+                "B) strainer",
+                "C) viscosity regulator",
+                "D) valve",
+                "E) duplex filter"
+              ],
+              "dogru": "D",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'valve' ifadesidir."
+            },
+            {
+              "id": 148,
+              "soru": "The excess pressure in the pipe system is discharged by a; (Boru sistemindeki aşırı basınç şu şekilde boşaltılır)",
+              "secenekler": [
+                "A) throttling valve",
+                "B) relief valve",
+                "C) non-return valve",
+                "D) stop valve",
+                "E) butterfly valve"
+              ],
+              "dogru": "B",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'relief valve' ifadesidir."
+            },
+            {
+              "id": 149,
+              "soru": "Fire tube boilers are designed to operate within the conditions of: ( Alev borulu kazanlar aşağıdaki koşullar altında çalışacak şekilde tasarlanmıştır)",
+              "secenekler": [
+                "A) High pressure, temperature",
+                "B) Low pressure, temperature",
+                "C) High capacity and quick steam raising process",
+                "D) Low capacity but quick steam raising process",
+                "E) High capacity but they are heavy"
+              ],
+              "dogru": "B",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Low pressure, temperature' seçeneğidir."
+            },
+            {
+              "id": 150,
+              "soru": "To produce steam on board a ship ________ are mostly used. (Bir gemide buhar üretmek için çoğunlukla ____ kullanılır.)",
+              "secenekler": [
+                "A) steam turbines",
+                "B) purifiers",
+                "C) boilers",
+                "D) clarifiers",
+                "E) evaporators"
+              ],
+              "dogru": "C",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'boilers' seçeneğidir."
+            },
+            {
+              "id": 151,
+              "soru": "The purpose of superheater is ( Kızdırıcının amacıdır)",
+              "secenekler": [
+                "A) reducing the temperature of steam above the saturation point.",
+                "B) using exhaust gases to heat the steam and improve the efficiency of boiler",
+                "C) maintaining the water level in the system",
+                "D) accelerating the rate of combustion",
+                "E) removing moisture from steam by increasing its temperature above the saturation point"
+              ],
+              "dogru": "E",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'removing moisture from steam by increasing its temperature above the saturation point' ifadesidir."
+            },
+            {
+              "id": 152,
+              "soru": "To remove the impurities and water droplets from oil __________are used on board a ship. ( Kirleri ve su damlacıklarını petrolden çıkarmak için _______ gemide kullanılır)",
+              "secenekler": [
+                "A) purifiers",
+                "B) clarifiers",
+                "C) centrifuges",
+                "D) separators",
+                "E) all"
+              ],
+              "dogru": "E",
+              "aciklama": "Gemi yakıt ve yağlama yağındaki katı kirlilikleri ve su damlacıklarını ayırmak için pürifayer, klarifayer ve santrifüj separatörlerin tamamı yağ temizleme (oil treatment) sisteminde kullanılır."
+            },
+            {
+              "id": 153,
+              "soru": "The purpose of an evaporator is to______ ( Evaporatörün amacı nedir _____ )",
+              "secenekler": [
+                "A) Transmit the latent heat of fusion",
+                "B) Transmit the latent heat of evaporation",
+                "C) Absorb the latent heat of evaporation",
+                "D) Absorb the latent heat of fusion",
+                "E) Any above"
+              ],
+              "dogru": "C",
+              "aciklama": "Soğutma sisteminde evaporatör, soğutucu akışkanın sıvıdan buhara geçerken ortamdan buharlaşma gizli ısısını (latent heat of vaporization) emerek soğutma sağlamasına yarar."
+            },
+            {
+              "id": 154,
+              "soru": "The heat which is used to change a liquid to a gas or vapor is called latent heat of__________ (Bir sıvıyı gaza veya buhara dönüştürmek için kullanılan ısıya _______ gizli ısısı denir)",
+              "secenekler": [
+                "A) Absorption",
+                "B) Fusion",
+                "C) Liquid",
+                "D) Evaporization",
+                "E) Fission"
+              ],
+              "dogru": "D",
+              "aciklama": "Bir maddenin sabit sıcaklıkta sıvı fazdan gaz/buhar fazına geçmesi için gereken ısıya buharlaşma gizli ısısı (latent heat of evaporation/vaporization) denir."
+            },
+            {
+              "id": 155,
+              "soru": "Emulsification of oil will occur when mixed with: (Yağ aşağıdaki maddelerle karıştırıldığında emülsiyonlaşma meydana gelir)",
+              "secenekler": [
+                "A) Air",
+                "B) Water",
+                "C) Black oil",
+                "D) Ice cream",
+                "E) Oxygen"
+              ],
+              "dogru": "B",
+              "aciklama": "Yağlama yağı su ile karıştığında mekanik çalkalanma etkisiyle süt kıvamında yağ-su karışımı olan emülsiyon (emulsification) oluşur ve yağlama özelliği bozulur."
+            },
+            {
+              "id": 156,
+              "soru": "________ is a process, in which the temperature of a space on whatever takes place in is reduced below that of their surroundings. ( _______ içinde yer alan her ne olursa olsun bir mekanın sıcaklığının çevrelerindekinin altına düştüğü bir süreçtir.)",
+              "secenekler": [
+                "A) Refrigeration",
+                "B) Air condition",
+                "C) Ventilation",
+                "D) Heating",
+                "E) Freezing"
+              ],
+              "dogru": "A",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Refrigeration' ifadesidir."
+            },
+            {
+              "id": 157,
+              "soru": "By definition a separator: I. removes solids from the lube oil; II. removes water from the lube oil. (Tanım gereği bir ayırıcı: I. yağlama yağındaki katıları giderir; II. Yağlama yağındaki suyu giderir.)",
+              "secenekler": [
+                "A) I",
+                "B) II",
+                "C) I and II",
+                "D) Neither I nor II",
+                "E) Any of above"
+              ],
+              "dogru": "C",
+              "aciklama": "Santrifüj separatör (pürifayer modunda) merkezkaç kuvvetiyle yoğunluk farkından yararlanarak yağlama yağındaki hem katı partikülleri (sludge) hem de suyu ayırır."
+            },
+            {
+              "id": 158,
+              "soru": "An overheated bearing in the main propulsion unit is indicated by: (Ana tahrik ünitesindeki aşırı ısınmış bir yatak şu şekilde gösterilir)",
+              "secenekler": [
+                "A) Bubbles in the sight glass",
+                "B) Sludge in the strainers",
+                "C) A high oil level in the sump",
+                "D) Low temperature of the lube oil leaving the bearing",
+                "E) High temperature of the lube oil leaving the bearing"
+              ],
+              "dogru": "E",
+              "aciklama": "Ana makine veya sevk sisteminde aşırı ısınan bir yatağın en doğrudan göstergesi, o yataktan çıkan yağlama yağının sıcaklığının normalin üzerine çıkmasıdır."
+            },
+            {
+              "id": 159,
+              "soru": "A ball bearing will overheated if: (Bir bilyalı rulman şu durumlarda aşırı ısınır)",
+              "secenekler": [
+                "A) Completely full of Grease",
+                "B) Half full of grease",
+                "C) In use for a long time",
+                "D) Operated at high speed",
+                "E) Operated at medium speed"
+              ],
+              "dogru": "A",
+              "aciklama": "Bilyalı rulman yatağı gresle tamamen (%100) doldurulursa gresin çalkalanma (churning) direnci artar ve ısı dağılamadığı için rulman aşırı ısınır (genellikle %30–50 doldurulur)."
+            },
+            {
+              "id": 160,
+              "soru": "Filters are installed ahead of air line lubricators for the primary purpose of removing: (Hava hattı yağlayıcılarının önüne takılan filtrelerin temel amacı şunları gidermektir)",
+              "secenekler": [
+                "A) Heat of compression",
+                "B) Air supply pressure pulses",
+                "C) Moisture in the air supply",
+                "D) Turbulance in the air supply",
+                "E) Water in the air supply"
+              ],
+              "dogru": "C",
+              "aciklama": "Pnömatik hat yağlayıcılarının önüne takılan filtrelerin temel amacı, basınçlı havadaki nemi (yoğuşmuş suyu) ve katı partikülleri ayırmaktır."
+            },
+            {
+              "id": 161,
+              "soru": "While making your rounds, you notice the main lube oil temperature is higher than normal. To remedy this situation, you should: ( Turlarınızı yaparken ana yağlama yağı sıcaklığının normalden daha yüksek olduğunu fark ediyorsunuz. Bu durumu düzeltmek için şunları yapmalısınız)",
+              "secenekler": [
+                "A) Speed up the main lube oil pump",
+                "B) Open the lube oil cooler seawater inlet valve wider",
+                "C) Throttle in on the lube oil cooler seawater discharge valve",
+                "D) Close the lube oil cooler seawater discharge valve wider",
+                "E) Open the lube oil cooler seawater discharge valve wider"
+              ],
+              "dogru": "E",
+              "aciklama": "Ana yağlama yağı sıcaklığı yükseldiğinde soğutma kapasitesini artırmak için yağ soğutucusunun deniz suyu çıkış (discharge) valfi daha fazla açılarak soğutma suyu debisi artırılır."
+            },
+            {
+              "id": 162,
+              "soru": "Piston moves upward to almost top of the cylinder ,both intake exhaust valves are closed.The air compressed above the piston’’describes the ……………..stroke. (Piston silindirin neredeyse en üstüne kadar yukarı doğru hareket eder, her iki emme ve egzoz valfi de kapalıdır. Pistonun üzerinde sıkıştırılan hava, …………….. vuruşunu tanımlar)",
+              "secenekler": [
+                "A) compression",
+                "B) power",
+                "C) intake",
+                "D) exhaust",
+                "E) ignition"
+              ],
+              "dogru": "A",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'compression' seçeneğidir."
+            },
+            {
+              "id": 163,
+              "soru": "The process of supplying the intake of diesel engine with air a pressure greater than atmospheric is called: (Dizel motorun girişini atmosferik basınçtan daha yüksek bir basınçla sağlama sürecine denir)",
+              "secenekler": [
+                "A) Engine displacement",
+                "B) Scavenging",
+                "C) Air injection",
+                "D) Super charging",
+                "E) Intercooling"
+              ],
+              "dogru": "D",
+              "aciklama": "Dizel motor silindirlerine atmosfer basıncının üzerinde basınçlı hava göndererek dolgu yoğunluğunu ve gücü artırma işlemine aşırı doldurma (supercharging) denir."
+            },
+            {
+              "id": 164,
+              "soru": "The liner which has no direct contact with the cooling water is what kind of a liner. (Soğutma suyuyla doğrudan teması olmayan astar (layner) nasıl bir astardır)",
+              "secenekler": [
+                "A) Wet",
+                "B) Dry",
+                "C) Integral",
+                "D) None of the above",
+                "E) Cooled with lubrication oil"
+              ],
+              "dogru": "B",
+              "aciklama": "Soğutma suyuyla doğrudan temas etmeyen, silindir bloğunun içine geçirilmiş gömleklere kuru gömlek (dry liner), doğrudan suya temas edenlere ise ıslak gömlek (wet liner) denir."
+            },
+            {
+              "id": 165,
+              "soru": "Before ballasting by gravity ________ (Yerçekimiyle dengelemeden önce _____ )",
+              "secenekler": [
+                "A) Pump in ballast for about 10 minutes to wash out bottom lines",
+                "B) Start pump before opening sea valves",
+                "C) Make sure all proper valves are open",
+                "D) All of above",
+                "E) A and B"
+              ],
+              "dogru": "C",
+              "aciklama": "Yerçekimiyle (by gravity) balast alırken pompa çalıştırılmaz; işlemden önce deniz sandığından ilgili balast tankına kadar devredeki tüm doğru valflerin açık olduğundan emin olunur."
+            },
+            {
+              "id": 166,
+              "soru": "How are line shaft bearings usually lubricated. ( Hat mili yatakları genellikle nasıl yağlanır)",
+              "secenekler": [
+                "A) A gravity-feed",
+                "B) Pressure-feed",
+                "C) Oil lubricating disks",
+                "D) Oil lubricating rings",
+                "E) Oil injectors"
+              ],
+              "dogru": "D",
+              "aciklama": "Ara şaft (line shaft / spring) yatakları genellikle şaftla birlikte dönen yağlama halkaları (oil lubricating rings) ve sıyırıcı yardımıyla karterdeki yağı yatağa taşıyarak yağlanır."
+            },
+            {
+              "id": 167,
+              "soru": "Sprinklers shall be placed in an overhead position to maintain an average application rate of not less than 5 l/m²/min over the area covered by the sprinklers. What word can be used instead of the underlined word. (Sulama fıskiyeleri, sulama alanının kapladığı bölgede ortalama 5 l/m²/dakika'dan az olmayan bir uygulama oranını sürdürecek şekilde yukarıdan aşağıya doğru yerleştirilmelidir. Altı çizili kelimenin yerine hangi kelime kullanılabilir)",
+              "secenekler": [
+                "A) run",
+                "B) keep",
+                "C) place",
+                "D) repair",
+                "E) change"
+              ],
+              "dogru": "B",
+              "aciklama": "Cümledeki altı çizili ifade veya yapı ile anlamca birebir örtüşen doğru eşdeğer 'keep' seçeneğidir."
+            },
+            {
+              "id": 168,
+              "soru": "The pipes and hydrants shall be so placed that the fire hoses may be easily coupled to them. Their arrangement shall be such as to avoid possibility of freezing. A valve shall be fitted to serve each fire hoseso that any fire hose may be removed while the fire pumps are at work. Fire hoses shall be non-perishable material and be sufficient in length to project a jet of water to any of spaces. Each hose shall be provided with a nozzle and the couplings. In passenger ships there shall be one fire hose for each of the hydrants and these hoses shall be used only for fire extinguishing. In cargo ships of 1000 GT and upwards the number of fire hoses shall be one for each 30 m length of the ship and one spare but in no case less than five at all. This number doesn‟t include any hoses required by any engine or boiler room. Standard nozzle sizes shall be 12 mm, 16 mm and 19 mm. All nozzles shall be dual-purpose type (spray type) incorporating a shut off.According to the passage, nozzles shall be__________ (Borular ve hidrantlar, yangın hortumları bunlara kolaylıkla bağlanabilecek şekilde yerleştirilecektir. Düzenlemeleri donma olasılığını önleyecek şekilde olacaktır. Her yangın hortumuna hizmet etmek için bir valf takılacaktır.böylece yangın pompaları çalışırken herhangi bir yangın hortumu çıkarılabilir. Yangın hortumları, bozulmaz malzeme olacak ve herhangi bir mahalden bir su jeti püskürtmek için yeterli uzunlukta olacaktır. Her hortumda bir nozul ve kaplinler bulunacaktır. Yolcu gemilerinde hidrantların her biri için bir yangın hortumu bulunacak ve bu hortumlar sadece yangın söndürme için kullanılacaktır. 1000 GT ve üzeri yük gemilerinde, yangın hortumu sayısı, geminin her 30 m uzunluğunda bir adet ve bir yedek olmak üzere, hiçbir durumda beşten az olacaktır. Bu sayı, herhangi bir motor veya kazan dairesi için gerekli olan hortumları içermez. Standart nozul boyutları 12 mm, 16 mm ve 19 mm olacaktır. Tüm nozullar, bir kapama içeren çift amaçlı tipte (sprey tipi) olacaktır. Geçide göre nozullar _______________ olacaktır.)",
+              "secenekler": [
+                "A) either spray or jet type",
+                "B) both spray and jet type",
+                "C) neither spray nor jet type",
+                "D) only jet type",
+                "E) only spray type"
+              ],
+              "dogru": "B",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'both spray and jet type' seçeneğidir."
+            },
+            {
+              "id": 169,
+              "soru": "Any automatic sprinkler, fire detection and fire alarm system shall be capable of immediate operationat all times and no action by the crew shall be necessary to set it in operation. Each section of sprinklersshall include means for giving a visual and audible alarm automatically whenever any sprinkler comes into operation. Sprinklers shall be grouped into separate sections, each of which shall contain not more than 200 sprinklers. Each section shall be capable of being isolated by one stop valve only. A gauge indicating the pressure in the system shall be provided at each section stop valve and a central station. The sprinklers shall be resistant to corrosion by marine atmosphere. In accommodation and service spaces the sprinklers shall come into operation within the temperature range from 68°C to 79°C. A list or plan shall be displayed at each unit and suitable instructions for testing and maintenance shall be available. Sprinklers shall be placed in an overhead position to maintain an average application rate of not less than 5 l/m²/min over the area covered by the sprinklers. (Herhangi bir otomatik sprinkler, yangın algılama ve yangın alarm sistemi anında çalıştırılabilmelidir. Her zaman ve çalıştırılması için mürettebatın herhangi bir işlem yapması gerekmeyecektir. Her bir sprinkler bölümüherhangi bir sprinkler devreye girdiğinde otomatik olarak görsel ve işitsel bir alarm vermek için araçlar içermelidir. Sprinklerler, her biri 200'den fazla sprinkler içermeyen ayrı bölümler halinde gruplanacaktır. Her bölüm yalnızca bir stop vanası ile izole edilebilmelidir. Sistemdeki basıncı gösteren bir gösterge, her bölüm durdurma vanasında ve bir merkez istasyonda bulunacaktır. Sprinklerler deniz atmosferinin neden olduğu korozyona dayanıklı olacaktır. Yaşama ve hizmet mahallerinde sprinklerler 68 ° C ile 79 ° C arasındaki sıcaklık aralığında çalıştırılacaktır. Her ünitede bir liste veya plan gösterilecek ve test ve bakım için uygun talimatlar bulunacaktır. Sprinklerler, sprinkler ile kaplanan alan üzerinde 5 l / m² / dak'dan az olmayan bir ortalama uygulama oranını korumak için baş üstü bir konuma yerleştirilecektir.) According to the passage, it isn‟t true that;",
+              "secenekler": [
+                "A) The sprinklers can be affected by marine atmosphere.",
+                "B) They will be in an overhead position to maintain the average application.",
+                "C) The pressure in the system is displayed by a pressure gauge",
+                "D) Sprinkler system is used either fixed or mobile on board.",
+                "E) The system shall be divided into sections."
+              ],
+              "dogru": "D",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Sprinkler system is used either fixed or mobile on board.' seçeneğidir."
+            },
+            {
+              "id": 170,
+              "soru": "What associate isn‟t true. ( Hangi ilişki doğru değil)",
+              "secenekler": [
+                "A) pumps - sanitary pump",
+                "B) oil treatment - Alcap",
+                "C) refrigeration - cold room",
+                "D) fuel oil system - sump",
+                "E) main propulsion unit-gas turbine"
+              ],
+              "dogru": "D",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'fuel oil system - sump' ifadesidir."
+            },
+            {
+              "id": 171,
+              "soru": "_______of the oil separators use the centrifugal force. (Yağ ayırıcıların _____ merkezkaç kuvvetini kullanır.)",
+              "secenekler": [
+                "A) none",
+                "B) any",
+                "C) neither",
+                "D) a little",
+                "E) most"
+              ],
+              "dogru": "E",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'most' seçeneğidir."
+            },
+            {
+              "id": 172,
+              "soru": "Oily water separators are used to separate oil from bilge water ___the bilge water is pumped ____ (Sintine suyu denize pompalanmadan önce yağı sintine suyundan ayırmak için yağlı su ayırıcılar kullanılır.)",
+              "secenekler": [
+                "A) after / overboard",
+                "B) before / overboard",
+                "C) before / inboard",
+                "D) after / out",
+                "E) when / aboard"
+              ],
+              "dogru": "B",
+              "aciklama": "MARPOL Ek I gereği sintine suyu denize basılmadan önce (before ... overboard) yağlı su separatöründen (OWS) geçirilerek yağ oranı 15 ppm'in altına düşürülür."
+            },
+            {
+              "id": 173,
+              "soru": "Under normal operational conditions, the rudder is hydraulically locked unless ________ (Normal çalışma koşulları altında, _______ olmadıkça dümen hidrolik olarak kilitlenir.",
+              "secenekler": [
+                "A) The manual trick wheel is engaged for steering",
+                "B) The pupm is off stroke",
+                "C) A normal rudder order is given by the control system",
+                "D) An electric power failure occurs at the steering gear",
+                "E) A and B"
+              ],
+              "dogru": "C",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'A normal rudder order is given by the control system' seçeneğidir."
+            },
+            {
+              "id": 174,
+              "soru": "In the simple mechanical governor, the: (Basit mekanik yöneticide:)",
+              "secenekler": [
+                "A) Flyweight centrifugal force is balanced by spring pressure",
+                "B) Centrifugal force rotates the ball head",
+                "C) Flyweight centrifugal force is balanced by hydraulic pres sure",
+                "D) Speeder spring actuates the fuel control rod",
+                "E) Hydraulic force rotates the ball head"
+              ],
+              "dogru": "A",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Flyweight centrifugal force is balanced by spring pressure' ifadesidir."
+            },
+            {
+              "id": 175,
+              "soru": "On most diesel engines, the governor controls the speed by: (Çoğu dizel motorda, yöneticinin hızı şu şekilde kontrol edilir)",
+              "secenekler": [
+                "A) Controlling the amount of fuel injected into the cylinders",
+                "B) Varying the speed of the turbocharger",
+                "C) Adjusting the compression ratio",
+                "D) Changing the timing of the fuel injection camshaft",
+                "E) Changing the timing of the exhaust valves"
+              ],
+              "dogru": "A",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Controlling the amount of fuel injected into the cylinders' seçeneğidir."
+            },
+            {
+              "id": 176,
+              "soru": "____ ships are fitted with bow thrusters to improve ____ manoeuvring capability. (Gemiler, manevra kabiliyetini artırmak için baş pruva iticileriyle donatılmıştır)",
+              "secenekler": [
+                "A) any / its",
+                "B) some / them",
+                "C) some / their",
+                "D) all / they",
+                "E) all / its"
+              ],
+              "dogru": "C",
+              "aciklama": "Her gemide değil yalnızca bazı gemilerde baş itici (bow thruster) bulunur ve 'ships' çoğul özne olduğu için iyelik sıfatı 'their' olmalıdır (Some ships ... their manoeuvring capability)."
+            },
+            {
+              "id": 177,
+              "soru": "What is not included in the category of deck machinery. (Güverte makineleri sınıfına neler dahil değildir)",
+              "secenekler": [
+                "A) windlass",
+                "B) hatch cover",
+                "C) bow thrusters",
+                "D) steam generator",
+                "E) lifeboat engine"
+              ],
+              "dogru": "D",
+              "aciklama": "Denizcilik mevzuatı ve gemi makineleri mühendisliği prensiplerine göre hatalı veya kapsam dışı olan ifade 'steam generator' seçeneğidir; diğer şıklar teknik olarak doğrudur."
+            },
+            {
+              "id": 178,
+              "soru": "What would cause white smoke after you just started the diesel. (Dizel motor çalıştırıldıktan hemen sonra beyaz duman çıkmasına ne sebep olabilir)",
+              "secenekler": [
+                "A) Too weak battery power",
+                "B) Water in the fuel",
+                "C) Water in the gas",
+                "D) Water in the oil",
+                "E) Excessive cooling water pressure"
+              ],
+              "dogru": "B",
+              "aciklama": "Dizel motor egzozundan beyaz duman çıkması genellikle yakıta su karışması, soğuk motorda yakıtın tam tutuşmaması veya silindire soğutma suyu sızması belirtisidir."
+            },
+            {
+              "id": 179,
+              "soru": "What word is not related to cargo handling equipment. (Yük taşıma ekipmanıyla ilgisi olmayan kelime hangisidir)",
+              "secenekler": [
+                "A) filler",
+                "B) derrick",
+                "C) hoisting",
+                "D) jib",
+                "E) crane"
+              ],
+              "dogru": "A",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'filler' ifadesidir."
+            },
+            {
+              "id": 180,
+              "soru": "One horsepower equals _________. (Bir beygir gücü _________ eşittir.)",
+              "secenekler": [
+                "A) 1000 watts",
+                "B) 746 watts",
+                "C) 100 watts",
+                "D) 940 watts",
+                "E) 786 watts"
+              ],
+              "dogru": "B",
+              "aciklama": "Mekanik (İngiliz) beygir gücü birim dönüşümünde 1 HP yaklaşık 746 Watt'a (0,746 kW) eşittir."
+            },
+            {
+              "id": 181,
+              "soru": "Emergency generators are placed ______ (Acil durum jeneratörleri yerleştirildi ______ )",
+              "secenekler": [
+                "A) Near the machinery space",
+                "B) Above the bulkhead or freeboard deck whichever the higher",
+                "C) Midships near the engine room casing",
+                "D) Above the deep load line",
+                "E) None above"
+              ],
+              "dogru": "B",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Above the bulkhead or freeboard deck whichever the higher' seçeneğidir."
+            },
+            {
+              "id": 182,
+              "soru": "Static electricity is most often produced by_________ (Durağan elektrik çoğunlukla _________ tarafından üretilir)",
+              "secenekler": [
+                "A) Pressure",
+                "B) Heat",
+                "C) Magnetism",
+                "D) Friction",
+                "E) Motion"
+              ],
+              "dogru": "D",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Friction' ifadesidir."
+            },
+            {
+              "id": 183,
+              "soru": "When vacuum is lost on a turbo generator the trip is actuated by _____ (Aşırı üreteçte emiş kaybolduğunda devre kesici _____ tarafından devreye sokulur.)",
+              "secenekler": [
+                "A) Sentinel valve",
+                "B) Back pressure",
+                "C) Slugs of water",
+                "D) Overspeed trip",
+                "E) A and B"
+              ],
+              "dogru": "B",
+              "aciklama": "Turbo jeneratör kondenserinde vakum kaybolduğunda egzoz tarafında karşı basınç (back pressure) hızla yükselir ve türbini aşırı ısınma ile hasardan korumak için karşı basınç kesicisi (back pressure trip) türbini durdurur."
+            },
+            {
+              "id": 184,
+              "soru": "Emergency generators can be stopped via ( Acil durum jeneratörleri şu yollarla durdurulabilir:)",
+              "secenekler": [
+                "A) Ovelvoltage trip",
+                "B) Overspeed trip",
+                "C) Manual trip",
+                "D) Undervoltage",
+                "E) Any above"
+              ],
+              "dogru": "C",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Manual trip' seçeneğidir."
+            },
+            {
+              "id": 185,
+              "soru": "Any electric motor can be constructed to be__________proof. (Herhangi bir elektrik motoru, __________ dayanıklı olacak şekilde üretilebilir.",
+              "secenekler": [
+                "A) Short",
+                "B) Ground",
+                "C) Explosion",
+                "D) Overload",
+                "E) A and B"
+              ],
+              "dogru": "C",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Explosion' seçeneğidir."
+            },
+            {
+              "id": 186,
+              "soru": "Which of the following instruments is not included in the electrical equipment? (Aşağıdaki aletlerden hangisi elektrikli ekipman kapsamına dahil değildir)",
+              "secenekler": [
+                "A) alternator",
+                "B) incinerator",
+                "C) fuse",
+                "D) switchboard",
+                "E) circuit breaker"
+              ],
+              "dogru": "B",
+              "aciklama": "Denizcilik mevzuatı ve gemi makineleri mühendisliği prensiplerine göre hatalı veya kapsam dışı olan ifade 'incinerator' seçeneğidir; diğer şıklar teknik olarak doğrudur."
+            },
+            {
+              "id": 187,
+              "soru": "The purpose of transformers is to_____________the voltage. (Dönüştürücülerin amacı gerilimi …………… )",
+              "secenekler": [
+                "A) increase",
+                "B) raise",
+                "C) complete",
+                "D) reduce",
+                "E) insulate"
+              ],
+              "dogru": "D",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'reduce' seçeneğidir."
+            },
+            {
+              "id": 188,
+              "soru": "Supposing a fire caused by short electric circuit within the equipments is categorized as a__________fire and will be extinguished vıa_________ (Ekipmanlardaki kısa devre nedeniyle çıkan bir yangının __________ yangını olarak sınıflandırıldığını ve __________ yoluyla söndürüleceğini varsayalım.",
+              "secenekler": [
+                "A) Class A / foam",
+                "B) Class C / chemical powder",
+                "C) Class C / CO2",
+                "D) Class B / foam",
+                "E) Class A / chemical powder"
+              ],
+              "dogru": "C",
+              "aciklama": "USCG/NFPA sınıflandırmasında kısa devreden kaynaklanan elektrik ekipmanı yangınları Class C yangınıdır; hassas elektrik cihazlarına kalıntı bırakmadan zarar vermemek için öncelikle CO2 ile söndürülür."
+            },
+            {
+              "id": 189,
+              "soru": "In the incident of oil fire_________ (Petrol yangını olayında ___________)",
+              "secenekler": [
+                "A) Get water on deck",
+                "B) Open steam or CO₂ smothering system to cargo holds",
+                "C) Close off all ventilation, blowers, doors etc.",
+                "D) Open CO₂ smothering system to cargo holds",
+                "E) All above"
+              ],
+              "dogru": "C",
+              "aciklama": "Yağ/petrol yangınında ilk ve temel hareket, yangına oksijen beslemesini kesmek ve yayılmasını önlemek için tüm havalandırma, fan (blower) ve kapıları kapatmaktır."
+            },
+            {
+              "id": 190,
+              "soru": "In accordance with the international requirements, the bilge purifier will seperate oily water within the density of_________ (Uluslararası gerekliliklere uygun olarak, sintine arıtma cihazı _________ yoğunlukta yağ suyunu ayıracaktır.)",
+              "secenekler": [
+                "A) < 15 particular per million",
+                "B) < 15 particular post million",
+                "C) < 15 particular per meter",
+                "D) ≤ 15 particular per meter",
+                "E) < 15 particular per billion"
+              ],
+              "dogru": "A",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı '< 15 particular per million' seçeneğidir."
+            },
+            {
+              "id": 191,
+              "soru": "If the quantity of oil and particles in separated oily water is ________15 ppm, it can be drained overboard. (Ayrıştırılmış yağlı sudaki yağ ve partikül miktarı 15 ppm'nin _____ ise gemiden boşaltılabilir.)",
+              "secenekler": [
+                "A) below",
+                "B) over",
+                "C) at",
+                "D) above",
+                "E) up"
+              ],
+              "dogru": "A",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'below' seçeneğidir."
+            },
+            {
+              "id": 192,
+              "soru": "It is prohibited by law that the discharge of untreated sewage in restricted waters. What word can be used instead of the underlined word? (Kısıtlı sularda arıtılmamış kanalizasyonun boşaltılması kanunen yasaklanmıştır. Altı çizili kelime yerine hangi kelime kullanılabilir)",
+              "secenekler": [
+                "A) insufficient",
+                "B) raw",
+                "C) refined",
+                "D) separated",
+                "E) contaminated"
+              ],
+              "dogru": "B",
+              "aciklama": "Cümledeki altı çizili ifade veya yapı ile anlamca birebir örtüşen doğru eşdeğer 'raw' seçeneğidir."
+            },
+            {
+              "id": 193,
+              "soru": "Which one is not treated on board? ( Gemide hangisi tedavi edilmez)",
+              "secenekler": [
+                "A) sewage",
+                "B) feed water",
+                "C) fresh water",
+                "D) lube oil",
+                "E) ballast water"
+              ],
+              "dogru": "E",
+              "aciklama": "Denizcilik mevzuatı ve gemi makineleri mühendisliği prensiplerine göre hatalı veya kapsam dışı olan ifade 'ballast water' seçeneğidir; diğer şıklar teknik olarak doğrudur."
+            },
+            {
+              "id": 194,
+              "soru": "When the separated oil is burnt by an. ______ the application is recorded in Oil Record Book. (Ayrılan yağ bir yakma _____ tarafından yakıldığında uygulama Yağ Kayıt Defterine kaydedilir.)",
+              "secenekler": [
+                "A) oily water separator",
+                "B) ejector",
+                "C) incinerator",
+                "D) chlorinator",
+                "E) aeration chamber"
+              ],
+              "dogru": "C",
+              "aciklama": "MARPOL Ek I gereği yakıt ikmali (bunkering), slaç bertarafı, sintine suyu işlemleri ve yakıt/balast transferlerinin tamamı Yağ Kayıt Defterine (Oil Record Book) kaydedilir."
+            },
+            {
+              "id": 195,
+              "soru": "_______ is used as a fire extinguisher in case of fires resulted from electrical equipment ( _______ elektrikli teçhizatlardan kaynaklanan yangınlarda, yangın söndürücü olarak kullanılır.)",
+              "secenekler": [
+                "A) Soda acid",
+                "B) CO₂",
+                "C) Sand",
+                "D) Foam",
+                "E) C and D"
+              ],
+              "dogru": "B",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'CO₂' seçeneğidir."
+            },
+            {
+              "id": 196,
+              "soru": "Which of the following is carried on board in compliance with MARPOL? (Aşağıdakilerden hangisi MARPOL yönetmeliklerine uygun olarak gemide taşınmaktadır)",
+              "secenekler": [
+                "A) Minimum Safe Manning Certificate",
+                "B) The Certificate of Registry",
+                "C) An International Sewage Pollution Prevention Certificate",
+                "D) Search and Rescue Cooperation Plan",
+                "E) Certificates for Master, Officers or Ratings"
+              ],
+              "dogru": "C",
+              "aciklama": "Uluslararası denizcilik sözleşmeleri (SOLAS/MARPOL/COLREG/STCW) ve sörvey kuralları doğrultusunda doğru karşılık 'An International Sewage Pollution Prevention Certificate' seçeneğidir."
+            },
+            {
+              "id": 197,
+              "soru": "Garbage Record Book is carried in compliance with the regulations of___________. (Çöp Kayıt Defteri ________ yönetmeliklerine uygun olarak taşınır.)",
+              "secenekler": [
+                "A) SOLAS Convention",
+                "B) FAL Convention",
+                "C) STCW Code",
+                "D) Tonnage Convention",
+                "E) MARPOL Convention"
+              ],
+              "dogru": "E",
+              "aciklama": "Gemide oluşan çöplerin sınıflandırılması, yakılması veya limana teslimi MARPOL Ek V kuralları gereği Çöp Kayıt Defterine (Garbage Record Book) işlenir."
+            },
+            {
+              "id": 198,
+              "soru": "The removal of contaminating impurities from lubricating oil will __________ (Yağlama yağından kirletici maddelerin uzaklaştırılması __________)",
+              "secenekler": [
+                "A) Increase engine wear",
+                "B) Decrease engine wear",
+                "C) Increase possible breakdowns",
+                "D) Decrease possible breakdowns",
+                "E) B and D"
+              ],
+              "dogru": "E",
+              "aciklama": "Yağlama yağındaki aşındırıcı partiküllerin, suyun ve yanma ürünlerinin temizlenmesi hem motor parçalarındaki aşınmayı (B) hem de olası arıza riskini (D) azaltır."
+            },
+            {
+              "id": 199,
+              "soru": "The lubricant is expected to have the qualities of_______ (Yağlayıcının ______ niteliklerine sahip olması beklenmektedir.)",
+              "secenekler": [
+                "A) Preventing metal - to metal contact",
+                "B) Causing metal to metal contact",
+                "C) Decrease friction",
+                "D) Decrease friction wear",
+                "E) All except B"
+              ],
+              "dogru": "E",
+              "aciklama": "İyi bir yağlayıcı metal-metale teması önler, sürtünmeyi ve sürtünme kaynaklı aşınmayı azaltır; metal-metale temasa yol açması (B) yağlamanın amacına tamamen terstir."
+            },
+            {
+              "id": 200,
+              "soru": "Cut out system on the aux boiler operates______ (Yardımcı kazandaki devre kesme sistemi çalışır______ )",
+              "secenekler": [
+                "A) Low level alarm",
+                "B) Low low level alarm",
+                "C) High level alarm",
+                "D) High pressure alarm",
+                "E) Low pressure alarm"
+              ],
+              "dogru": "B",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Low low level alarm' seçeneğidir."
+            },
+            {
+              "id": 201,
+              "soru": "If one cylinder was getting more fuel than others the effect will be_______(Bir silindir diğerlerinden daha fazla yakıt alıyorsa, etki _________ olacaktır.)",
+              "secenekler": [
+                "A) That cylinder’s being overloaded",
+                "B) The exhaust valve’s being overheated",
+                "C) Average compression",
+                "D) Incomplete combustion",
+                "E) Complete combustion"
+              ],
+              "dogru": "A",
+              "aciklama": "Bir silindire diğerlerinden daha fazla yakıt püskürtülürse o silindirde yanma basıncı ve ısı yükü artarak silindirin aşırı yüklenmesine (overloaded) neden olur."
+            },
+            {
+              "id": 202,
+              "soru": "____is the cause of burned exhaust valves ( ____ yanmış egzoz valflerinin nedenidir)",
+              "secenekler": [
+                "A) Overloaded cylinder",
+                "B) Poor combustion",
+                "C) Distortion and faulty reseating maintenance",
+                "D) Any above",
+                "E) A and B"
+              ],
+              "dogru": "D",
+              "aciklama": "Egzoz valflerinin yanmasına aşırı yüklenmiş silindir, kötü yanma (geç yanma/art yanma) veya valf sitinin çarpılıp tam oturmaması (gaz kaçağı) neden olabilir."
+            },
+            {
+              "id": 203,
+              "soru": "When a cargo hose joint or coupling starts to leak badly the attempt you should do is to _________ (Bir kargo hortumu eklemi veya bağlantısı kötü bir şekilde sızmaya başladığında, yapmanız gereken girişim ________)",
+              "secenekler": [
+                "A) Reduce pumping pressure and wrag leak securely",
+                "B) Shut down transfer and make repairs",
+                "C) Soak spill with sawdust and reduce pumping pressure",
+                "D) Wash deck immediately and close tank tops",
+                "E) Carry on transfer"
+              ],
+              "dogru": "B",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Shut down transfer and make repairs' ifadesidir."
+            },
+            {
+              "id": 204,
+              "soru": "A propulsion diesel engine is normally shut down by_______ (Bir tahrik dizel motoru normalde _______ ile kapatılır.",
+              "secenekler": [
+                "A) Shutting off the air supply",
+                "B) Overspeeding the engine",
+                "C) Securing the fuel supply",
+                "D) Securing the ignition system",
+                "E) All above"
+              ],
+              "dogru": "C",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Securing the fuel supply' seçeneğidir."
+            },
+            {
+              "id": 205,
+              "soru": "Water in the lube oil system may be detected by: I. sounding lube oil tanks with water sensitive paste; II. observing the purifier discharge. (Yağlama yağı sistemindeki su şu şekilde tespit edilebilir: I. suya duyarlı macun ile yağlama yağı tanklarının seviyesini kontrol etmek; II. arıtıcının çıkışını gözlemlemek)",
+              "secenekler": [
+                "A) I",
+                "B) II",
+                "C) I and II",
+                "D) Neither I nor II",
+                "E) None of above"
+              ],
+              "dogru": "C",
+              "aciklama": "Yağlama yağı sistemindeki su; yağ tanklarının suya duyarlı pasta (water-finding paste) sürülü iskandil şeridiyle ölçülmesi ve separatör su çıkışının gözlemlenmesiyle tespit edilir."
+            },
+            {
+              "id": 206,
+              "soru": "Sediment collects in a tubular purifier: ( Tortu, borulu bir arıtıcıda toplanır:)",
+              "secenekler": [
+                "A) On top cover",
+                "B) In drain line",
+                "C) On sides of bowl",
+                "D) On the discs",
+                "E) None of above"
+              ],
+              "dogru": "C",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'On sides of bowl' seçeneğidir."
+            },
+            {
+              "id": 207,
+              "soru": "______ should be regarded as a special attention after installing a new hydraulic pump. ( ______ yeni bir hidrolik pompa takıldıktan sonra özel bir dikkat olarak görülmelidir.)",
+              "secenekler": [
+                "A) The relief filters should be readjusted",
+                "B) The filters and strainers should be checked frequently",
+                "C) System pressures should be readjusted",
+                "D) The fluid should be drained and renewed",
+                "E) All above"
+              ],
+              "dogru": "B",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'The filters and strainers should be checked frequently' seçeneğidir."
+            },
+            {
+              "id": 208,
+              "soru": "“Water hammer” is caused by: (\"Su çekiçlemesi şunlardan kaynaklanır)",
+              "secenekler": [
+                "A) Hitting water pipe with hammer",
+                "B) Too much water in pipe line system",
+                "C) Water in steam lines",
+                "D) Steam in water lines",
+                "E) Few amount of water in pipe line system"
+              ],
+              "dogru": "C",
+              "aciklama": "Su darbesi (water hammer), buhar hatlarında biriken yoğuşmuş suyun (kondensatın) yüksek hızlı buhar tarafından sürüklenip dirsek ve valflere şiddetle çarpmasıyla oluşur."
+            },
+            {
+              "id": 209,
+              "soru": "What kind of bolts would you use on a salt water line? (Tuzlu su hattında ne tür cıvatalar kullanırsınız)",
+              "secenekler": [
+                "A) Cold rolled",
+                "B) Brass",
+                "C) Cast iron",
+                "D) Plastic",
+                "E) All of the above"
+              ],
+              "dogru": "B",
+              "aciklama": "İngilizce koşul (Conditional) veya dilek cümlesi zaman uyumu kurallarına göre cümleyi gramer açısından doğru tamamlayan yapı 'Brass' seçeneğidir."
+            },
+            {
+              "id": 210,
+              "soru": "The valve which is always partially open when the evaporator is in operation is the: (Evaporatör çalışırken her zaman kısmen açık olan valf şudur:)",
+              "secenekler": [
+                "A) Vapor valve",
+                "B) Continuous blowdown valve",
+                "C) Bottom blowdown valve",
+                "D) Surface blowdown valve",
+                "E) Fresh water valve"
+              ],
+              "dogru": "B",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Continuous blowdown valve' seçeneğidir."
+            },
+            {
+              "id": 211,
+              "soru": "Blue smoke coming from the diesel exhaust would indicate: (Dizel egzozdan gelen mavi duman şunları gösterir:)",
+              "secenekler": [
+                "A) Excessive fuel consumption/unburned fuel",
+                "B) Burning of lube oil due to possible blow-by",
+                "C) Lean fuel/air mixture, too much air",
+                "D) Insufficient amount of fuel consumption",
+                "E) None of the above"
+              ],
+              "dogru": "B",
+              "aciklama": "Dizel motor egzozundan mavi duman çıkması, aşınmış segman/gömlek veya valf gaydlarından yanma odasına sızan yağlama yağının yandığını (lube oil burning / blow-by) gösterir."
+            },
+            {
+              "id": 212,
+              "soru": "Trunk type diesel engine pistons are most effectively cooled when heat is: (Gövde tipi dizel motor pistonları, ısı aşağıdaki durumlarda en etkili şekilde soğutulur:)",
+              "secenekler": [
+                "A) Radiated through the engine block",
+                "B) Mixed with lubrication oil",
+                "C) Conducted through the piston crown",
+                "D) Transferred to escaping exhaust gases",
+                "E) Transferred to water cooled cylinder walls"
+              ],
+              "dogru": "E",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Transferred to water cooled cylinder walls' seçeneğidir."
+            },
+            {
+              "id": 213,
+              "soru": "When distilling salt water the cooling-water discharge from the distiller is fed back to the evaporator as feedwater: (Tuzlu su damıtılırken damıtıcıdan gelen soğutma suyu tahliyesi, besleme suyu olarak evaporatöre geri beslenir:)",
+              "secenekler": [
+                "A) To cut down on the amount of cooling water needed",
+                "B) To prevent an excess amount of cooling water from being discharged to the bilges",
+                "C) To supply hot water to the evaporator for more economical operation",
+                "D) To supply sufficient amount of sea water",
+                "E) None of the above"
+              ],
+              "dogru": "C",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'To supply hot water to the evaporator for more economical operation' seçeneğidir."
+            },
+            {
+              "id": 214,
+              "soru": "The rotating part of a micrometer is the: (Bir mikrometrenin dönen kısmı şudur:)",
+              "secenekler": [
+                "A) Anvil",
+                "B) Barrel",
+                "C) Frame",
+                "D) Thimble",
+                "E) Cover"
+              ],
+              "dogru": "D",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Thimble' ifadesidir."
+            },
+            {
+              "id": 215,
+              "soru": "Studs and nuts intended for use in main steam line flanges and fittings are marked with an “H”or a “T” to show they are: (Ana buhar hattı flanşlarında ve bağlantı parçalarında kullanılması amaçlanan saplamalar ve somunlar, aşağıdakileri göstermek için \"H\" veya \"T\" ile işaretlenir:)",
+              "secenekler": [
+                "A) Heat resistant",
+                "B) Hard finished",
+                "C) Half threaded",
+                "D) Corrosion resistant",
+                "E) Fire proof"
+              ],
+              "dogru": "A",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Heat resistant' seçeneğidir."
+            },
+            {
+              "id": 216,
+              "soru": "An advantage of aluminum pistons compared to cast iron pistons is: (Alüminyum pistonların dökme demir pistonlara kıyasla bir avantajı:)",
+              "secenekler": [
+                "A) Greater high temperature strength",
+                "B) Greater weight per cubic meter",
+                "C) Increased resistance to wear",
+                "D) Low temperature strength",
+                "E) Better heat conductivity"
+              ],
+              "dogru": "E",
+              "aciklama": "Alüminyum alaşımlı pistonlar dökme demire kıyasla hem daha hafiftir hem de çok daha yüksek ısı iletkenliğine (better heat conductivity) sahiptir."
+            },
+            {
+              "id": 217,
+              "soru": "The air supplied to the cylinders by a turbocharger is often reduced in volume by a/an: (Silindirlere bir turboşarj tarafından sağlanan hava, genellikle bir Son Soğutucu tarafından hacim olarak azaltılır)",
+              "secenekler": [
+                "A) Air compressor",
+                "B) Diffuser",
+                "C) Filter",
+                "D) Venturi",
+                "E) After cooler"
+              ],
+              "dogru": "E",
+              "aciklama": "Turboşarj çıkışında sıkışarak ısınan havanın ara/son soğutucudan (aftercooler/intercooler) geçirilmesi hava sıcaklığını ve hacmini azaltıp yoğunluğunu artırarak motor gücünü ve verimini yükseltir."
+            },
+            {
+              "id": 218,
+              "soru": "It shall be the responsibility of the________to prepare the boilers for inspection. (Kazanların muayeneye hazırlanması ________'ın sorumluluğundadır.)",
+              "secenekler": [
+                "A) Chief Engineer",
+                "B) 2nd Engineer",
+                "C) Boatswain",
+                "D) 2nd officer",
+                "E) Any above organization"
+              ],
+              "dogru": "A",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Chief Engineer' seçeneğidir."
+            },
+            {
+              "id": 219,
+              "soru": "Insufficient refrigerant in a refrigeration plant on board a ship may result in: (Gemideki bir soğutma tesisinde yetersiz soğutucu, şunlara neden olabilir:)",
+              "secenekler": [
+                "A) High discharge pressure",
+                "B) Frosting of the crankcase",
+                "C) High temperature of the overboard water",
+                "D) Low suction pressure",
+                "E) Low temperature of the sea water"
+              ],
+              "dogru": "D",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Low suction pressure' seçeneğidir."
+            },
+            {
+              "id": 220,
+              "soru": "A solenoid valve serves to control the: (Bir solenoid valf aşağıdakileri kontrol etmeye yarar:)",
+              "secenekler": [
+                "A) Pressure in the evaporator coils",
+                "B) Amount of R-22 or R-134a entering the evaporator",
+                "C) Flow of R-22 or R-134a toward the expansion valve",
+                "D) Amount of circulating water to the cooling coils.",
+                "E) Pressure in the condenser coils"
+              ],
+              "dogru": "C",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Flow of R-22 or R-134a toward the expansion valve' seçeneğidir."
+            },
+            {
+              "id": 221,
+              "soru": "Which valve is normally closed when charging an R-22 or R-134a refrigeration system through the high side? (Bir R-22 veya R-134a soğutma sistemini yüksek taraftan şarj ederken normalde hangi valf kapalıdır)",
+              "secenekler": [
+                "A) The thermal expansion valve",
+                "B) The dehydrator inlet valve",
+                "C) The suction line valve",
+                "D) Both the thermal expansion valve and dehydrator inlet valve",
+                "E) The liquid line king valve"
+              ],
+              "dogru": "E",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'The liquid line king valve' seçeneğidir."
+            },
+            {
+              "id": 222,
+              "soru": "_______should be considered as a hazard on the propeller and a through examination and repair will be carried out when the vessel is in dry dock.( _________ pervane için bir tehlike olarak değerlendirilmeli ve gemi kuru havuzdayken kapsamlı bir muayene ve onarım yapılacaktır.)",
+              "secenekler": [
+                "A) Bent blades",
+                "B) Signs of cracks on the blade edge",
+                "C) Deep pits and holes",
+                "D) Edge cracks",
+                "E) All above"
+              ],
+              "dogru": "E",
+              "aciklama": "Eğilmiş kanatlar, kanat kenarlarındaki çatlak belirtileri ve kavitasyon kaynaklı derin oyuklar (pits and holes) pervane kırılmasına ve şaft titreşimine yol açabileceğinden kuru havuzda mutlaka onarılmalıdır."
+            },
+            {
+              "id": 223,
+              "soru": "Cavitation, the forming and bursting of vapor-filled cavities or bubbles, will result in _____. (Buharla dolu boşlukların veya kabarcıkların oluşup patlaması olan kavitasyon _____ ile sonuçlanır.)",
+              "secenekler": [
+                "A) Reduced propeller efficiency",
+                "B) Erosion of the blade surface",
+                "C) Vibrations in the afterbody of the ship",
+                "D) Noise",
+                "E) All of the above"
+              ],
+              "dogru": "E",
+              "aciklama": "Pervane kanatlarında oluşan kavitasyon kabarcıklarının yüksek basınçla çökmesi; kanat yüzeyinde erozyona (oyulma), kıç gövdede şiddetli titreşime, gürültüye ve pervane veriminde düşüşe yol açar."
+            },
+            {
+              "id": 224,
+              "soru": "The thermostatic expansion valve of R-22 or R-134a refrigeration system controls the: (R-22 veya R-134a soğutma sisteminin ısıl genleşme vanası şunları kontrol eder:)",
+              "secenekler": [
+                "A) Back pressure in the evaporator coils",
+                "B) Temperature in the refrigerated space",
+                "C) Superheat in the refrigerant leaving the evaporator",
+                "D) Refrigerant pressure in high side",
+                "E) Temperature in the condenser"
+              ],
+              "dogru": "C",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Superheat in the refrigerant leaving the evaporator' seçeneğidir."
+            },
+            {
+              "id": 225,
+              "soru": "What harmful consequence can result from sludge in the lube oil system of a trunk piston diesel engine? (Bir gövde pistonlu dizel motorun yağlama yağı sistemindeki çamurun ne gibi zararlı sonuçları olabilir)",
+              "secenekler": [
+                "A) Clogged oil pump suction screens",
+                "B) Increased oil temperature",
+                "C) Stuck piston rings",
+                "D) Any of the above",
+                "E) None of the above"
+              ],
+              "dogru": "D",
+              "aciklama": "Gövde pistonlu (trunk piston) dizel motorların yağlama sistemindeki çamur (sludge); yağ pompası emme süzgeçlerini tıkar, ısı transferini bozarak yağ sıcaklığını artırır ve piston segmanlarının kanallarda sıkışmasına yol açar."
+            },
+            {
+              "id": 226,
+              "soru": "When operating at high or low speed in the use of nozzles in a turbine, attention and precaution must be taken that ..............(Bir türbinde nozul kullanımında yüksek veya düşük hızda çalışırken, şu hususlara dikkat ve önlemler alınmalıdır ......................... .)",
+              "secenekler": [
+                "A) The nozzles in use should be wide open",
+                "B) Operation with a few nozzles as it’s economical",
+                "C) The nozzles not in use must be tightly closed",
+                "D) All above",
+                "E) Only A and B"
+              ],
+              "dogru": "D",
+              "aciklama": "Buhar türbinlerinde kısma kaybını (throttling loss) önlemek ve verimi korumak için devredeki nozullar tam açık tutulmalı, düşük yükte az sayıda nozul ile çalışılmalı ve kullanılmayan nozullar sızdırmaz şekilde tamamen kapatılmalıdır."
+            },
+            {
+              "id": 227,
+              "soru": "Bunkering and fuel handling is the duty of the; (Yakıt ikmali ve akaryakıt elleçleme işinin görevlisidir)",
+              "secenekler": [
+                "A) chief engineer",
+                "B) second engineer",
+                "C) third engineer",
+                "D) fourth engineer",
+                "E) engineering cadet"
+              ],
+              "dogru": "D",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'fourth engineer' seçeneğidir."
+            },
+            {
+              "id": 228,
+              "soru": "All details of fuel bunkering, ballast handling, tank cleaning or slop disposal must be entered in the_____________ (Yakıt ikmali, balast elleçleme, tank temizliği veya slop bertarafının tüm detayları _______ girilmelidir.)",
+              "secenekler": [
+                "A) Rough log",
+                "B) Engine room log",
+                "C) Oil record book",
+                "D) Smooth log",
+                "E) A and B"
+              ],
+              "dogru": "C",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Oil record book' seçeneğidir."
+            },
+            {
+              "id": 229,
+              "soru": "When the oil in the seperator is decreasing, which place cannot be leaking? (Ayırıcıdaki yağ azaldığında hangi yerden sızıntı olmaz)",
+              "secenekler": [
+                "A) Lower bearing casing",
+                "B) Drum shaft",
+                "C) Wormgear shaft bearing hosing",
+                "D) Middle ball bearing casing",
+                "E) The o-ring at shock water entrance to seperator into shock water"
+              ],
+              "dogru": "E",
+              "aciklama": "Denizcilik mevzuatı ve gemi makineleri mühendisliği prensiplerine göre hatalı veya kapsam dışı olan ifade 'The o-ring at shock water entrance to seperator into shock water' seçeneğidir; diğer şıklar teknik olarak doğrudur."
+            },
+            {
+              "id": 230,
+              "soru": "Aşağidaki Türkçe iş emrinin doğru olanı işaretleyiniz. “ 4 piston kol yatağının, srasts yatağının, palamar yatağının ölçülerini alınız, ölçüleri uymayan yatakları yenisi ile degiştiriniz.”",
+              "secenekler": [
+                "A) Measure the buffle of aft crank shaft and renew the compressor and pistons for srasts that cannot be measured",
+                "B) Measure in and out lines of the 4 crank shafts and the crank pin , remove the measured bearings",
+                "C) Measure 4 crank pin bearing, the srasts bearing and the main bearing, renew the bearings that are out of measurement",
+                "D) Renew all the bearings and measure 4 of them , then renew the crank pin bearings",
+                "E) None of the above"
+              ],
+              "dogru": "C",
+              "aciklama": "'Piston kol yatağı' (crank pin bearing), 'srasts/baskı yatağı' (thrust/srasts bearing) ve 'palamar/ana yatak' (main bearing) terimleriyle 'ölçüleri uymayanları yenisiyle değiştiriniz' emrinin birebir İngilizce karşılığı C şıkkıdır."
+            },
+            {
+              "id": 231,
+              "soru": "Performance of a turbocharged engine can be improved by: ( Turboşarjlı bir motorun performansı ______ ile iyileştirilebilir)",
+              "secenekler": [
+                "A) Decreasing valve over lap",
+                "B) Preheating",
+                "C) After cooling intake air",
+                "D) Preheating light fuels",
+                "E) Heating intake air"
+              ],
+              "dogru": "C",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'After cooling intake air' seçeneğidir."
+            },
+            {
+              "id": 232,
+              "soru": "An electric heater built into the cylinder water jacket would be used to: (Silindir su ceketi içine yerleştirilmiş bir elektrikli ısıtıcı şunları yapmak için kullanılacaktır:)",
+              "secenekler": [
+                "A) Raise lube oil viscosity for easier starting in cold weather",
+                "B) Increase air inlet temperature",
+                "C) Increase compression ratio",
+                "D) Increase jacketwater temperature for easier starting in cold weather",
+                "E) Heating compressed air"
+              ],
+              "dogru": "D",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Increase jacketwater temperature for easier starting in cold weather' seçeneğidir."
+            },
+            {
+              "id": 233,
+              "soru": "When maneuvering, you discover heavy smoke coming from the turbocharger casing. You should: (Manevra yaparken, turboşarj muhafazasından gelen yoğun dumanı keşfediyorsunuz. Yapmanız gerekenler:)",
+              "secenekler": [
+                "A) Check the air filter for dirt",
+                "B) Check for an exhaust leak",
+                "C) Check the cooling water temperature",
+                "D) Notify the bridge and ask to shut the engine down",
+                "E) Check fuel oil consumption"
+              ],
+              "dogru": "D",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Notify the bridge and ask to shut the engine down' seçeneğidir."
+            },
+            {
+              "id": 234,
+              "soru": "A device which will function to bring an engine to a full stop in order to protect it from damage due to excessively high speed is known as a/an: (Aşırı yüksek hızdan kaynaklanan hasarlardan korumak için motoru tam olarak durdurma işlevi görecek bir cihaz a / an olarak bilinir:)",
+              "secenekler": [
+                "A) Torque limiter",
+                "B) Overspeed trip",
+                "C) Overspeed governor",
+                "D) Load limit governor",
+                "E) Any of above"
+              ],
+              "dogru": "B",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Overspeed trip' seçeneğidir."
+            },
+            {
+              "id": 235,
+              "soru": "Below you will find an oral report in Turkish made by the chief engineer from the engine room to the captain/bridge, immediately after an engine trouble. “Kaptan, başmühendis konuşuyor; Sancak ana makinede duman var makineyi kısa bir süre durdurmalıyız. İskele makineyi ve dümeni kullanarak, bir saat kadar düşük hızla (süratle) gitmeyi öneriyorum. Choose the correct English version of this oral report: ( Aşağıda, bir motor arızasından hemen sonra, makine dairesinden kaptan / köprüye baş mühendis tarafından hazırlanmış Türkçe sözlü raporu bulacaksınız. Bu sözlü raporun doğru İngilizce versiyonunu seçin )",
+              "secenekler": [
+                "A) Captain, this is the Engine room watch officer speaking, there is smoke in port main engine. We must stop the engine for a long period. I propose to go with low speed for about a day, using the starboard engine and the rudder",
+                "B) Captain, this is chief engineer speaking; the starboard engine is broken and there is smoke in the wheel house. We must stop the engine for one day. I propose to go with high speed for about an hour, using both engines and the rudder",
+                "C) Captain, this is chief engineer speaking, there is smoke in the starboard main engine. We must stop the engine for a short period. I propose to go with low speed, for about on hour, using the port main engine and the rudder.",
+                "D) Captain this is chief engineer speaking; the starboard main engine shaft is burning, there is a lot of smoke. We must stop the ship and ask for help. I propose to go with low speed, using starboard engine and the rudder",
+                "E) Captain, this is chief engineer speaking, there is smoke in the engine room, coming from the bridge. You must stop the vessel for a short time. I propose to go with low speed for about two hours, using the starboard main engine and the rudder."
+              ],
+              "dogru": "C",
+              "aciklama": "Başmühendisin sancak ana makinede duman olduğunu, makineyi kısa süre durdurmaları gerektiğini ve iskele ana makine ile dümeni kullanarak yaklaşık 1 saat düşük süratle gitmeyi önerdiğini doğru aktaran seçenek C'dir."
+            },
+            {
+              "id": 236,
+              "soru": "Considering the fuel, ignition quality is determined by_______ (Yakıt göz önüne alındığında, tutuşma kalitesi _________ ile belirlenir.)",
+              "secenekler": [
+                "A) Cetane number",
+                "B) Diesel index",
+                "C) Calculated cetane index",
+                "D) Flash point",
+                "E) All except D"
+              ],
+              "dogru": "E",
+              "aciklama": "Dizel yakıtın tutuşma kalitesi setan sayısı (cetane number), dizel indeksi ve hesaplanan setan indeksi (CCI) ile belirlenir; parlama noktası (flash point) ise yanma kalitesini değil depolama/yangın güvenliğini gösterir."
+            },
+            {
+              "id": 237,
+              "soru": "Which of the following actions should you take to correct a low condensing pressure in a refrigeration system? (Bir soğutma sistemindeki düşük yoğunlaşma basıncını düzeltmek için aşağıdaki işlemlerden hangisini gerçekleştirmelisiniz?)",
+              "secenekler": [
+                "A) Purge the condenser",
+                "B) Remove refrigerant",
+                "C) Adjust the thermostatic expansion valve",
+                "D) Increase the compressor speed",
+                "E) Add refrigerant"
+              ],
+              "dogru": "E",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Add refrigerant' seçeneğidir."
+            },
+            {
+              "id": 238,
+              "soru": "During the inspection of the machinery spaces on board for oil and oily mixtures, the port state control officer (PSCO) may determine and verify: (Gemideki makine mahallerinin petrol ve yağlı karışımlar açısından incelenmesi sırasında, liman devleti kontrol görevlisi (PSCO) şunları belirleyebilir ve doğrulayabilir:)",
+              "secenekler": [
+                "A) Whether the responsible officer is familiar with the handling of the sludge and bilge water",
+                "B) If the allege of the sludge tank is sufficient for the expected generated sludge during the next intended voyage.",
+                "C) Whether the oily bilge water is retained on board for subsequent discharge to a reception facility, in accordance with Annex I of MARPOL 73/78",
+                "D) A+B+C",
+                "E) A+B"
+              ],
+              "dogru": "D",
+              "aciklama": "MARPOL Ek I kapsamındaki PSC makine dairesi denetimlerinde görevli zabitin slaç/sintine işlemlerine hakimiyeti, slaç tankı boş hacminin (ullage) sonraki sefer için yeterliliği ve yağlı sintine suyunun uygun alım tesisine verilmek üzere muhafazası birlikte denetlenir."
+            },
+            {
+              "id": 239,
+              "soru": "You had engine trouble in the engine room, you have reported it orally to the captain/bridge. Now you are writing it in the engine room log book. Below, you will find the paragraph to be written in the log book. This paragraph is in Turkish, but you will have to write the log book in English. “07 Ocak 2003 saat 11.05 GMT‟de sancak ana makinada yoğun duman görüldü, sebebi bilinmiyor. Kaptana rapor edildi. Sancak makinanın durdurulması; bir saat süreyle, iskele ana makinayı ve dümeni kullanarak düşük hızla gidilmesi önerildi.” Choose the correct English version of the report above, to be written in the engine room log book. (Makine dairesinde motor arızası yaşadınız, bunu sözlü olarak kaptana / köprüye bildirdiniz. Şimdi sen bunu makine dairesi kayıt defterine yazıyor. Aşağıda, kayıt defterine yazılacak paragrafı bulacaksınız. Bu paragraf Türkçedir, ancak seyir defterini İngilizce yazmanız gerekecektir. Yukarıdaki raporun makine dairesi kayıt defterine yazılacak doğru İngilizce versiyonunu seçin.",
+              "secenekler": [
+                "A) 07 January 2003, 12.05 GMT At 12.05 GMT, heavy smoke detected on port main engine, cause unknown. Reported to the captain, proposed to stop the port engine and go with low speed for and hour, using the port engine and the rudder",
+                "B) 07 January 2003, 12.05 GMT At 11.01, heavy smoke detected on starboard main engine, cause known and obvious. Reported to the captain, proposed to stop engines and to go with high speed for a day, using the starboard engine and the rudder",
+                "C) 07 January 2003, 11.05 GMT At 11.05 a little smoke detected on port main engine, cause is not told to the captain. Proposed to go with both engines full ahead, using the rudder",
+                "D) 07 January 2003, 11.05 GMT At 11.01, heavy smoke detected on starboard main engine, cause unknown. Reported to the captain, proposed to stop the starboard main engine and go with low speed for an hour, using the port main engine and the rudder.",
+                "E) 07January 2003, 11.05 GMT At 11.05 yesterday heavy fire detected on starboard main engine, cause unknown. Reported to the captain, proposed to stop the port main engine and go with low speed for an hour, using the port engine and the rudder"
+              ],
+              "dogru": "D",
+              "aciklama": "Tarih (07 January 2003), saat (11.05 GMT), sancak ana makinede sebebi bilinmeyen yoğun duman tespiti, kaptana raporlanması ve 1 saat süreyle iskele ana makine + dümenle düşük hız önerisinin eksiksiz çevirisi D şıkkındadır."
+            },
+            {
+              "id": 240,
+              "soru": "Which of the below can be generated on board? (Aşağıdakilerden hangisi gemide üretilebilir?) I- fuel oil II- steam (II- buhar) III-electrical energy (III-elektrik enerjisi) IV-distilled water (IV damıtılmış su)",
+              "secenekler": [
+                "A) I-II-III",
+                "B) I-II-IV",
+                "C) II-III-IV",
+                "D) III",
+                "E) I-III"
+              ],
+              "dogru": "C",
+              "aciklama": "Gemide kazanlarla buhar (II), jeneratörlerle elektrik enerjisi (III) ve evaporatörlerle damıtılmış tatlı su (IV) üretilebilir; ancak yakıt (I) gemide üretilemez, ikmal (bunkering) ile dışarıdan alınır."
+            },
+            {
+              "id": 241,
+              "soru": "………..leads excessive lost motion in the valve mechanism of a dublex pump. (.. dubleks bir pompanın valf mekanizmasında aşırı hareket kaybına neden olur-yol açar.)",
+              "secenekler": [
+                "A) The pump to short stroke continously",
+                "B) The pistons to stop in mid stroke",
+                "C) The pump to operate sluggishly",
+                "D) The cushioning valves to wear",
+                "E) A and B"
+              ],
+              "dogru": "C",
+              "aciklama": "Uluslararası denizcilik sözleşmeleri (SOLAS/MARPOL/COLREG/STCW) ve sörvey kuralları doğrultusunda doğru karşılık 'The pump to operate sluggishly' seçeneğidir."
+            },
+            {
+              "id": 242,
+              "soru": "“When ordering spare parts on board a vessel, you will have to fill in a format. Below, will find a heading from that format in Turkish. Choose the correct English version of that heading: “ Makine veya cihazın tanımı” (Bir gemide yedek parça siparişi verirken, bir format doldurmanız gerekecektir. Aşağıda, bu formattan Türkçe bir başlık bulacaksınız. Bu başlığın doğru İngilizce versiyonunu seçin)",
+              "secenekler": [
+                "A) Name of the vessel and description",
+                "B) Location of the engine",
+                "C) Description of the engine or unit/equipment",
+                "D) Model of the engine and the name",
+                "E) Machinery type and date"
+              ],
+              "dogru": "C",
+              "aciklama": "'Makine veya cihazın tanımı' başlığının gemi yedek parça sipariş formlarındaki tam İngilizce karşılığı 'Description of the engine or unit/equipment' ifadesidir."
+            },
+            {
+              "id": 243,
+              "soru": "“When ordering spare parts on board a vessel, you will have to fill in a format. Below, will find a heading from that format in Turkish. Choose the correct English version of that heading: “Geminin veya servisin adı” (Bir gemide yedek parça siparişi verirken, bir format doldurmanız gerekecektir. Aşağıda, bu formattan Türkçe bir başlık bulacaksınız. Bu başlığın doğru İngilizce versiyonunu seçin:)",
+              "secenekler": [
+                "A) Serial number of the vessel and its name",
+                "B) Name of the vessel or service",
+                "C) Description of the vessel and its name",
+                "D) Model and service name of the vessel",
+                "E) Characteristic services and names of the ship"
+              ],
+              "dogru": "B",
+              "aciklama": "'Geminin veya servisin adı' başlığının yedek parça sipariş formundaki doğru İngilizce karşılığı 'Name of the vessel or service' ifadesidir."
+            },
+            {
+              "id": 244,
+              "soru": "“When ordering spare parts on board a vessel, you will have to fill in a format. Below, will find a heading from that format in Turkish. Choose the correct English version of that heading: “Makine; katalog veya bakım talimatının seri no ve tarihi “ (“Bir gemide yedek parça siparişi verirken, bir format doldurmanız gerekecektir. Aşağıda, bu formattan Türkçe bir başlık bulacaksınız. Bu başlığın doğru İngilizce versiyonunu seçin)",
+              "secenekler": [
+                "A) Engine; catalogue or maintenance manual serial no and date",
+                "B) Generator; catalogue manual no and date",
+                "C) Machinery; operation Instructions manual and date",
+                "D) Engine and vessel’s building date and serial no",
+                "E) Catalogue; Instruction manual and number of copies with date"
+              ],
+              "dogru": "A",
+              "aciklama": "'Makine; katalog veya bakım talimatının seri no ve tarihi' başlığının eksiksiz İngilizce karşılığı 'Engine; catalogue or maintenance manual serial no and date' seçeneğidir."
+            },
+            {
+              "id": 245,
+              "soru": "“When ordering spare parts on board a vessel, you will have to fill in a format. Below, will find a heading from that format in Turkish. Choose the correct English version of that heading: “Yedek parça listesi sembolü ve tarihi” (Bir gemide yedek parça siparişi verirken, bir format doldurmanız gerekecektir. Aşağıda, bu formattan Türkçe bir başlık bulacaksınız. Bu başlığın doğru İngilizce versiyonunu seçin:)",
+              "secenekler": [
+                "A) Main engine part signs and dates",
+                "B) Spare part list symbol and date",
+                "C) Part spare manual symbol and number of dates",
+                "D) Date of the spare part list without symbols",
+                "E) Number of the spare part catalogue and date of the serial numbers"
+              ],
+              "dogru": "B",
+              "aciklama": "'Yedek parça listesi sembolü ve tarihi' ifadesinin teknik sipariş formundaki doğru İngilizce karşılığı 'Spare part list symbol and date' şeklindedir."
+            },
+            {
+              "id": 246,
+              "soru": "“Makinenin yapımcısı (adı), modeli, tipi, yapıldığı yıl”",
+              "secenekler": [
+                "A) Model of the vessel, manufacturer, typing date and building",
+                "B) Manufacturer of the generator, model, when built",
+                "C) Manufacturer of the engine (name), model, type and building date",
+                "D) Maker of the vessel, model, type and building date",
+                "E) None of the above"
+              ],
+              "dogru": "C",
+              "aciklama": "'Makinenin yapımcısı (adı), modeli, tipi, yapıldığı yıl' başlığının birebir İngilizce karşılığı 'Manufacturer of the engine (name), model, type and building date' seçeneğidir."
+            },
+            {
+              "id": 247,
+              "soru": "Aşağıdaki Türkçe iş emrinin doğru İngilizce karşılığını işaretleyiniz. “Kompresörlerin üzerindeki deniz suyu tulumbası verimli çalışmıyor. Her iki kompresör için harici pompa yapınız.”",
+              "secenekler": [
+                "A) Control all the tanks and make two external pumps for all the compressors",
+                "B) Renew the compressors and make an external pump for some of them",
+                "C) The compressors do not work effectively. Make external pumps for the main engine",
+                "D) The sea water pump above the compressors does not work effectively. Make an external pump for both compressors",
+                "E) None of the above"
+              ],
+              "dogru": "D",
+              "aciklama": "'Kompresörlerin üzerindeki deniz suyu tulumbası verimli çalışmıyor. Her iki kompresör için harici pompa yapınız.' iş emrinin tam İngilizce karşılığı D şıkkıdır."
+            },
+            {
+              "id": 248,
+              "soru": "“When ordering spare parts on board a vessel, you will have to fill in a format. Below, will find a heading from that format in Turkish. Choose the correct English version of that heading: “Makinenin bulunduğu yer ve görevi/fonksiyonu” (Bir gemide yedek parça siparişi verirken, bir format doldurmanız gerekecektir. Aşağıda, bu formattan Türkçe bir başlık bulacaksınız. Bu başlığın doğru İngilizce versiyonunu seçin:)",
+              "secenekler": [
+                "A) Machinery deck and function",
+                "B) Generator’s place and its job",
+                "C) Vessel’s location and its function",
+                "D) Location of the engine and its function",
+                "E) Engine parts location in the vessel"
+              ],
+              "dogru": "D",
+              "aciklama": "'Makinenin bulunduğu yer ve görevi/fonksiyonu' başlığının doğru İngilizce karşılığı 'Location of the engine and its function' ifadesidir."
+            },
+            {
+              "id": 249,
+              "soru": "Which statement is not true concerning centrifuges? (Santrifüjlerle ilgili hangi ifade doğru değildir?)",
+              "secenekler": [
+                "A) Centrifuges are used for oil separation",
+                "B) A centrifuge contains a bowl and conical discs",
+                "C) Centrifuges make use of the centrifugal force",
+                "D) Centrifuges are hydraulic-driven devices",
+                "E) Centrifuges are used to remove coorse particals and waters."
+              ],
+              "dogru": "D",
+              "aciklama": "Denizcilik mevzuatı ve gemi makineleri mühendisliği prensiplerine göre hatalı veya kapsam dışı olan ifade 'Centrifuges are hydraulic-driven devices' seçeneğidir; diğer şıklar teknik olarak doğrudur."
+            },
+            {
+              "id": 250,
+              "soru": "The requirement for portable fire equipment is (Taşınabilir yangın ekipmanı gereksinimi )",
+              "secenekler": [
+                "A) Annual check",
+                "B) Keeping in easily accessible places",
+                "C) Hose connections and keeping hoses in good condition",
+                "D) All above",
+                "E) Before the end of consuming period"
+              ],
+              "dogru": "D",
+              "aciklama": "SOLAS gereği taşınabilir yangın söndürücüler yıllık periyodik kontrolden geçirilmeli, kolay ulaşılabilir noktalarda muhafaza edilmeli ve hortum/bağlantıları her an kullanıma hazır tutulmalıdır."
+            },
+            {
+              "id": 251,
+              "soru": "The second engineer is responsible for: (İkinci mühendis sorumludur;)",
+              "secenekler": [
+                "A) The maintenance of main engine",
+                "B) The safety of engine room",
+                "C) The maintenance of deck machinery",
+                "D) Sharing the duties of engine room personnel",
+                "E) All of the above"
+              ],
+              "dogru": "E",
+              "aciklama": "İkinci mühendis (2nd Engineer), Başmühendise bağlı olarak ana makine ve güverte makinelerinin bakımından, makine dairesi emniyetinden ve makine personelinin iş dağılımından sorumludur."
+            },
+            {
+              "id": 252,
+              "soru": "What statement is not true concerning a chief engineer ? (Bir baş mühendis hakkında hangi ifade doğru değildir?)",
+              "secenekler": [
+                "A) chief engineer is directly responsible to the chief officer",
+                "B) chief engineer is responsible for the efficient operation of all machinery",
+                "C) chief engineer supervises any repair",
+                "D) chief engineer approves the ordering of any spares and equipment",
+                "E) chief engineer does not normally keep watch"
+              ],
+              "dogru": "A",
+              "aciklama": "Denizcilik mevzuatı ve gemi makineleri mühendisliği prensiplerine göre hatalı veya kapsam dışı olan ifade 'chief engineer is directly responsible to the chief officer' seçeneğidir; diğer şıklar teknik olarak doğrudur."
+            },
+            {
+              "id": 253,
+              "soru": "As freon leaves the expansion valve ……………………(Freon genleşme valfini terk ederken- çıkarken …………………)",
+              "secenekler": [
+                "A) Pressure increases – volume increases",
+                "B) Pressure decreases – volume increases",
+                "C) Pressure decreases - volume decreases",
+                "D) Pressure increases – volume decreases",
+                "E) Pressure increases – no change in the volume"
+              ],
+              "dogru": "B",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Pressure decreases – volume increases' seçeneğidir."
+            },
+            {
+              "id": 254,
+              "soru": "_______is the control of temperature and humidity in a space together with the circulation, filtering and refreshing of the air. ( ______ bir mekândaki sıcaklık ve nemin kontrolü ile birlikte havanın dolaşımı, filtrelenmesi ve yenilenmesidir.",
+              "secenekler": [
+                "A) Refrigeration",
+                "B) Air conditioning",
+                "C) Ventilation",
+                "D) Cooling",
+                "E) Circulating"
+              ],
+              "dogru": "B",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Air conditioning' ifadesidir."
+            },
+            {
+              "id": 255,
+              "soru": "A cracked cylinder head on a diesel engine could be indicated by: (Dizel motorda çatlak bir silindir kafası şu şekilde gösterilebilir:)",
+              "secenekler": [
+                "A) Excessive lube oil consumption",
+                "B) Water draining from the fuel leakoff valves",
+                "C) Excessive fuel oil consumption",
+                "D) Excessive cooling water consumption",
+                "E) Combustion gases venting at the expansion tank"
+              ],
+              "dogru": "E",
+              "aciklama": "Çatlak silindir kapağından yüksek basınçlı yanma gazları soğutma suyu ceketine sızar ve genleşme tankında (expansion tank) hava kabarcıkları/gaz çıkışı ile basınç artışına yol açar."
+            },
+            {
+              "id": 256,
+              "soru": "A spring bearing on the line shaft is lubricated by: (Hat şaftındaki bir yay yatağı şu şekilde yağlanır:)",
+              "secenekler": [
+                "A) The lube oil gravity tank",
+                "B) Water leak off from the stern tube",
+                "C) An oil ring and scraper",
+                "D) The main lube oil pump",
+                "E) Any above"
+              ],
+              "dogru": "C",
+              "aciklama": "Ara şaft (line shaft / spring) yatakları genellikle şaftla birlikte dönen yağlama halkaları (oil lubricating rings) ve sıyırıcı yardımıyla karterdeki yağı yatağa taşıyarak yağlanır."
+            },
+            {
+              "id": 257,
+              "soru": "____________the fire pumps are at work. What word can be used instead of underlined part? (_________ yangın pompaları çalışıyor. Altı çizili kısım yerine hangi kelime kullanılabilir?)",
+              "secenekler": [
+                "A) inoperable",
+                "B) operable",
+                "C) in operation",
+                "D) arranged",
+                "E) out of order"
+              ],
+              "dogru": "C",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'in operation' seçeneğidir."
+            },
+            {
+              "id": 258,
+              "soru": "Who is employed only on tankers? (Kimler sadece tankerlerde çalışıyor-istihdam ediyor?)",
+              "secenekler": [
+                "A) donkeyman",
+                "B) oiler",
+                "C) wiper",
+                "D) pump man",
+                "E) fitter"
+              ],
+              "dogru": "D",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'pump man' ifadesidir."
+            },
+            {
+              "id": 259,
+              "soru": "The heat which is used to change a liquid to gas or vapor is called latent heat of …… (Bir sıvıyı gaza veya buhara dönüştürmek için kullanılan ısıya gizli ısı denir.",
+              "secenekler": [
+                "A) Absorption",
+                "B) Fusion",
+                "C) Liquid",
+                "D) Evaporation",
+                "E) Fission"
+              ],
+              "dogru": "D",
+              "aciklama": "Bir maddenin sabit sıcaklıkta sıvı fazdan gaz/buhar fazına geçmesi için gereken ısıya buharlaşma gizli ısısı (latent heat of evaporation/vaporization) denir."
+            },
+            {
+              "id": 260,
+              "soru": "Electro-hydraulic steering units are protected from pounding forces (rudder shock) by: (Elektro Hidrolik direksiyon-dümen üniteleri, darbelere karşı aşağıdakilerle korunur:)",
+              "secenekler": [
+                "A) Buffer springs",
+                "B) Follow up mechanism",
+                "C) Relief valves",
+                "D) Relieving gear",
+                "E) Steering pumps"
+              ],
+              "dogru": "C",
+              "aciklama": "Dalga darbelerinden kaynaklanan aşırı dümen şoku (rudder shock) basıncı, elektro-hidrolik sistemde hidrolik emniyet/tahliye valfleri (relief valves) açılarak sönümlenir."
+            },
+            {
+              "id": 261,
+              "soru": "“The control equipment conveys the signal of desired rudder angle from bridge” What word can be replace the underlined word? (\"Kontrol ekipmanı, istenen dümen açısının sinyalini köprüden iletiyor\" Altı çizili sözcüğün yerini hangi sözcük alabilir?",
+              "secenekler": [
+                "A) Reflect",
+                "B) Consist",
+                "C) Transmit",
+                "D) Actuate",
+                "E) Receive"
+              ],
+              "dogru": "C",
+              "aciklama": "Cümledeki altı çizili ifade veya yapı ile anlamca birebir örtüşen doğru eşdeğer 'Transmit' seçeneğidir."
+            },
+            {
+              "id": 262,
+              "soru": "“The quantity of oil in separated water is controlled by a control unit. ”What sentence below has the same meaning? (Ayrıştırılan sudaki yağ miktarı bir kontrol ünitesi tarafından kontrol edilir. \"Aşağıdaki hangi cümle aynı anlama geliyor?)",
+              "secenekler": [
+                "A) Control unit controls the oil quantity and separate it.",
+                "B) The quantity of oil is separated and controlled by control unit",
+                "C) The oil quantity in water is separated by control unit",
+                "D) Control unit controls the oil quantity in separated water.",
+                "E) Separated water in oil is controlled by control unit."
+              ],
+              "dogru": "D",
+              "aciklama": "Cümledeki altı çizili ifade veya yapı ile anlamca birebir örtüşen doğru eşdeğer 'Control unit controls the oil quantity in separated water.' seçeneğidir."
+            },
+            {
+              "id": 263,
+              "soru": "pH Value is achieved by adding: (pH Değeri aşağıdakiler eklenerek elde edilir:)",
+              "secenekler": [
+                "A) Hydrazine",
+                "B) Coagulant",
+                "C) Sulphure",
+                "D) Chloride",
+                "E) Magnesium"
+              ],
+              "dogru": "A",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Hydrazine' ifadesidir."
+            },
+            {
+              "id": 264,
+              "soru": "Who is the foreman of the engine room ratings? (Makine dairesi derecelendirmelerinin ustabaşı kimdir?)",
+              "secenekler": [
+                "A) donkeyman",
+                "B) wiper",
+                "C) oiler",
+                "D) pump man",
+                "E) cadet"
+              ],
+              "dogru": "A",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'donkeyman' seçeneğidir."
+            },
+            {
+              "id": 265,
+              "soru": "The term……………….indicates the piston motion in the cylinder ( ……… terimi silindir içindeki piston hareketini ifade eder.",
+              "secenekler": [
+                "A) cycle",
+                "B) sequence",
+                "C) combustion",
+                "D) stroke",
+                "E) ignition"
+              ],
+              "dogru": "D",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'stroke' seçeneğidir."
+            },
+            {
+              "id": 266,
+              "soru": "What statement is not true regarding watchkeeping system ? (Vardiya sistemi ile ilgili hangi ifade doğru değildir?)",
+              "secenekler": [
+                "A) Watchkeeping in the engine room can be unattended",
+                "B) When unattended ,a duty engineer will be responsible for supervisiom",
+                "C) The engineer of watch is the Chief Engineer’s represensative",
+                "D) The system is usually an 8-hours period of working with 8 hours rest",
+                "E) The parameters are recorded in logbook during the watch"
+              ],
+              "dogru": "D",
+              "aciklama": "Denizcilik mevzuatı ve gemi makineleri mühendisliği prensiplerine göre hatalı veya kapsam dışı olan ifade 'The system is usually an 8-hours period of working with 8 hours rest' seçeneğidir; diğer şıklar teknik olarak doğrudur."
+            },
+            {
+              "id": 267,
+              "soru": "Which one is not identical with the characteristics of the construction of a-2-stroke diesel engines? (Hangisi, 2 zamanlı dizel motorların yapısının özellikleriyle özdeş-aynı değildir?)",
+              "secenekler": [
+                "A) Instead of valve holes, ports are installed",
+                "B) A cycle is completed in 2 strokes of the piston",
+                "C) Produce high power in compare with 4 stroke engines",
+                "D) The maintenance is simple",
+                "E) A cycle is completed in 2 revolution of the crank"
+              ],
+              "dogru": "E",
+              "aciklama": "Denizcilik mevzuatı ve gemi makineleri mühendisliği prensiplerine göre hatalı veya kapsam dışı olan ifade 'A cycle is completed in 2 revolution of the crank' seçeneğidir; diğer şıklar teknik olarak doğrudur."
+            },
+            {
+              "id": 268,
+              "soru": "What statement is not true regarding gas turbines? (Gaz türbinleri ile ilgili hangi ifade doğru değildir?)",
+              "secenekler": [
+                "A) Gas turbine operates on the otto cycle",
+                "B) Gas turbine has low manoeuvring capability",
+                "C) Gas turbine are used on super tankers,naval ships or aircraft",
+                "D) Gas turbine is not attractive for a ship ownwe because of high fuel cost",
+                "E) Gas turbine is an internal combustion engine."
+              ],
+              "dogru": "A",
+              "aciklama": "Denizcilik mevzuatı ve gemi makineleri mühendisliği prensiplerine göre hatalı veya kapsam dışı olan ifade 'Gas turbine operates on the otto cycle' seçeneğidir; diğer şıklar teknik olarak doğrudur."
+            },
+            {
+              "id": 269,
+              "soru": "The sequence of events that take place in the cylinder of an engine is indicated by the term (Bir motorun silindirinde meydana gelen olaylar dizisi, şu terimle ifade edilir)",
+              "secenekler": [
+                "A) cycle",
+                "B) stroke",
+                "C) power",
+                "D) compression",
+                "E) combustion"
+              ],
+              "dogru": "A",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'cycle' seçeneğidir."
+            },
+            {
+              "id": 270,
+              "soru": "What factor is not primarily taken into account by a ship owner when choosing an engine? (Bir gemi sahibi bir motor seçerken hangi faktör öncelikli olarak dikkate alınmaz?)",
+              "secenekler": [
+                "A) Cost",
+                "B) Propulsive efficiency",
+                "C) Size and weight",
+                "D) Maintenance work load",
+                "E) Installation time"
+              ],
+              "dogru": "E",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Installation time' seçeneğidir."
+            },
+            {
+              "id": 271,
+              "soru": "In a gas turbine,the pressure of air is changed_____ (Bir gaz türbininde havanın basıncı _______ değiştirilir.)",
+              "secenekler": [
+                "A) At the inlet",
+                "B) In the combustion chamber",
+                "C) Through the compressor",
+                "D) During the combustion",
+                "E) Through the inlet of turbine"
+              ],
+              "dogru": "C",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Through the compressor' seçeneğidir."
+            },
+            {
+              "id": 272,
+              "soru": "What statement is not true regarding power stroke ? (Güç darbesiyle ilgili hangi ifade doğru değildir?)",
+              "secenekler": [
+                "A) The air pressure is very high",
+                "B) The compressed air tempature is below the ignition point of the fuel",
+                "C) The heated air ignites the fuel",
+                "D) The intake and exhaust valves are closed",
+                "E) Power stroke comes after compression stroke"
+              ],
+              "dogru": "B",
+              "aciklama": "Denizcilik mevzuatı ve gemi makineleri mühendisliği prensiplerine göre hatalı veya kapsam dışı olan ifade 'The compressed air tempature is below the ignition point of the fuel' seçeneğidir; diğer şıklar teknik olarak doğrudur."
+            },
+            {
+              "id": 273,
+              "soru": "protects the pump shafts from erosion, corrosion and wear. ( pompa millerini erozyon, korozyon ve aşınmaya karşı korur)",
+              "secenekler": [
+                "A) Wearing rings",
+                "B) Renewable sleeves",
+                "C) A hardened metal coating",
+                "D) Internally flooded lantern rings",
+                "E) Lantern rings"
+              ],
+              "dogru": "B",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Renewable sleeves' seçeneğidir."
+            },
+            {
+              "id": 274,
+              "soru": "The function of the fuel injection system is to ____________. (Yakıt enjeksiyon sisteminin işlevi ____________.)",
+              "secenekler": [
+                "A) Supply the engine with the fuel",
+                "B) Enable the engine to produce power with the appropriate amount of fuel",
+                "C) Provide the right amount of fuel at the right moment in a suitable condition for the combustion process",
+                "D) Feed the engine with the appropriate amount of fuel",
+                "E) Maintain constant cooling water temperature in the cylinders"
+              ],
+              "dogru": "C",
+              "aciklama": "Yakıt enjeksiyon sisteminin temel görevi, doğru miktardaki yakıtı tam zamanında ve yanmaya uygun şekilde atomize ederek silindire püskürtmektir."
+            },
+            {
+              "id": 275,
+              "soru": "Marine electrical equipment are _________. (Gemi elektrik ekipmanları _________.)",
+              "secenekler": [
+                "A) Generators",
+                "B) Motors",
+                "C) Batteries",
+                "D) Switchboards",
+                "E) All of the above"
+              ],
+              "dogru": "E",
+              "aciklama": "Jeneratörler, elektrik motorları, aküler ve elektrik dağıtım panolarının (switchboards) tamamı gemi elektrik donanımı kapsamındadır."
+            },
+            {
+              "id": 276,
+              "soru": "What statement is not true regarding air receivers? (Hava alıcılarıyla ilgili hangi ifade doğru değildir?)",
+              "secenekler": [
+                "A) The pressure of air is 20 – 30 bar.",
+                "B) The reciever must store enou--*gh air for twelve engine starts.",
+                "C) The pressure inside is controlled by a pressure gauge.",
+                "D) The air receivers are self-cleaning devices.",
+                "E) Drain valves are fitted to drain impurities."
+              ],
+              "dogru": "D",
+              "aciklama": "Denizcilik mevzuatı ve gemi makineleri mühendisliği prensiplerine göre hatalı veya kapsam dışı olan ifade 'The air receivers are self-cleaning devices.' seçeneğidir; diğer şıklar teknik olarak doğrudur."
+            },
+            {
+              "id": 277,
+              "soru": "Ammonia is extremely toxic. What word can replace the underlined word? (Amonyak aşırı derecede zehirlidir. Altı çizili sözcüğün yerini hangi sözcük alabilir?)",
+              "secenekler": [
+                "A) harmless",
+                "B) poisonous",
+                "C) perishable",
+                "D) raw",
+                "E) corrosive"
+              ],
+              "dogru": "B",
+              "aciklama": "Cümledeki altı çizili ifade veya yapı ile anlamca birebir örtüşen doğru eşdeğer 'poisonous' seçeneğidir."
+            },
+            {
+              "id": 278,
+              "soru": "Which of the following types of valves is used in the bilge manifold ? (Sintine manifoldunda aşağıdaki valf türlerinden hangisi kullanılır?)",
+              "secenekler": [
+                "A) Swing check",
+                "B) Non return",
+                "C) Angle",
+                "D) Globe",
+                "E) Butterfly"
+              ],
+              "dogru": "B",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Non return' seçeneğidir."
+            },
+            {
+              "id": 279,
+              "soru": "What is the flexible coupling used for ? (Esnek kaplin ne için kullanılır?)",
+              "secenekler": [
+                "A) Small amount of misalignment",
+                "B) Take up for vibration in the shaft",
+                "C) To allow for expansion",
+                "D) Connects between the bull gear and the tail shaft",
+                "E) To allow for streching"
+              ],
+              "dogru": "A",
+              "aciklama": "Esnek kaplinler (flexible couplings), birleştirilen iki şaft arasındaki küçük eksenel ve açısal kaçıklıkları (small amount of misalignment) dengelemek için kullanılır."
+            },
+            {
+              "id": 280,
+              "soru": "For the stand – by generator engine ; the PORT STATE CONTROL OFFICAER (PSCO) my verify whether the responsible ship’ personnel are familiar with : (Stand-by jeneratör motoru için; LİMAN DEVLETİ KONTROL GÖREVLİSİ (PCO) sorumlu gemi personelinin aşağıdakilere aşina olup olmadığını doğruluyorum:)",
+              "secenekler": [
+                "A) Black out procedures",
+                "B) Changing the generator with a new one , selling the old one in the market",
+                "C) Load – sharing system",
+                "D) A+C",
+                "E) A+B"
+              ],
+              "dogru": "D",
+              "aciklama": "PSC denetimlerinde sorumlu makine personelinin yedek (stand-by) jeneratörlerle ilgili karartma (black-out) prosedürlerine ve yük paylaşım (load-sharing) sistemine hakim olması kontrol edilir."
+            },
+            {
+              "id": 281,
+              "soru": "To prolong the storage life of food stuff by lowering temperature is ______ (Gıda maddelerinin raf ömrünü sıcaklığı düşürerek uzatmak ______.)",
+              "secenekler": [
+                "A) air conditioning",
+                "B) evaporation",
+                "C) refrigeration",
+                "D) distillation",
+                "E) condensation"
+              ],
+              "dogru": "C",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'refrigeration' ifadesidir."
+            },
+            {
+              "id": 282,
+              "soru": "Emergency generators can be stopped via ............ ? (Acil durum jeneratörleri ……….. ile durdurulabilir)",
+              "secenekler": [
+                "A) Overvoltage trip",
+                "B) Overspeed trip",
+                "C) Manual trip",
+                "D) Under voltage",
+                "E) Any above"
+              ],
+              "dogru": "C",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Manual trip' seçeneğidir."
+            },
+            {
+              "id": 283,
+              "soru": "“ 3 adet foam (köpük) tankına deniz suyu karışmaktadır. İçindeki boru devresine ve kıç ballast tankı perdesine çekiç kontrolu yapınız. Perde saçını değiştiriniz. “İş emrinin doğru olanı işaretleyiniz.’’",
+              "secenekler": [
+                "A) Sea water mixes to 3 freswater tanks Make hammer control on the main engine and on the forward ballast tank . Change the screen collector",
+                "B) Seawater mixes to 3 foam tanks. Make hammer control on the piping system inside and to the baffle of aft ballast tank. Change the buffle plate",
+                "C) Fresh water mixes to seawater in 3 foam tanks. Control the tanks by hammer and change the carnk plate of the forward ballast tank",
+                "D) Fuel mixes to 3 foam tanks. Make hammer control on the boiler pipes and the buffle of the forward ballast tank. Change the tank buffles",
+                "E) None of the above"
+              ],
+              "dogru": "B",
+              "aciklama": "3 köpük (foam) tankına deniz suyu karışması, iç boru devresi ile kıç balast tankı perdesine (baffle of aft ballast tank) çekiç kontrolü yapılması ve perde sacının değiştirilmesi talimatının doğru çevirisi B şıkkıdır."
+            },
+            {
+              "id": 284,
+              "soru": "For the fire pumps on board , the Port State Control Officer (PSCO) may verify whether the responsible ship’s personel are familiar with : (Gemideki yangın pompaları için Liman Devleti Kontrol Görevlisi (PCSO), sorumlu gemi personelinin aşağıdakilere aşina olup olmadığını doğrulayabilir:)",
+              "secenekler": [
+                "A) Starting and operating for all pumps ashore in any port or harbour",
+                "B) Number and location of fire pumps installed on board the ship (including the emergency fire pump)",
+                "C) Starting procedures for all fire pumps on board",
+                "D) Appropriate valves to operate on board",
+                "E) B, C and D"
+              ],
+              "dogru": "E",
+              "aciklama": "PSCO, gemi personelinin acil durum yangın pompası dahil tüm yangın pompalarının yerini, sayısını, çalıştırma prosedürlerini ve devreye alınacak ilgili valfleri bilip bilmediğini denetler."
+            },
+            {
+              "id": 285,
+              "soru": ".“The dissolved gases adhere to the heating surfaces” What word can be exactly used instead of underlined word? (Çözünen gazlar ısıtma yüzeylerine yapışır. Altı çizili kelime yerine tam olarak hangi kelime kullanılabilir?)",
+              "secenekler": [
+                "A) Corrode",
+                "B) Stick",
+                "C) Contaminate",
+                "D) Crack",
+                "E) Suspend"
+              ],
+              "dogru": "B",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Stick' ifadesidir."
+            },
+            {
+              "id": 286,
+              "soru": "Non-condensable gases are removed from the condenser by: (Yoğuşmayan gazlar, kondansatörden şu şekilde çıkarılır:)",
+              "secenekler": [
+                "A) Air heater",
+                "B) Air ejector",
+                "C) Desuperheater",
+                "D) Attemperator",
+                "E) Deaerator"
+              ],
+              "dogru": "B",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Air ejector' ifadesidir."
+            },
+            {
+              "id": 287,
+              "soru": "What statement is not true regarding the function of steam turbine? (Buhar türbininin işlevi ile ilgili hangi ifade doğru değildir?)",
+              "secenekler": [
+                "A) Steam turbine extracts mechanical work from the energy stored in steam",
+                "B) Steam turbine generates electrical energy",
+                "C) Sometimes steam turbine is connected to a reduction gear",
+                "D) Steam turbine is used as cargo pump drive source",
+                "E) Steam turbine produces steam for steam engine"
+              ],
+              "dogru": "E",
+              "aciklama": "Denizcilik mevzuatı ve gemi makineleri mühendisliği prensiplerine göre hatalı veya kapsam dışı olan ifade 'Steam turbine produces steam for steam engine' seçeneğidir; diğer şıklar teknik olarak doğrudur."
+            },
+            {
+              "id": 288,
+              "soru": "“Gas will expand when heat is applied” What statement below has the same meaning with this law of physics? (“Isı uygulandığında gaz genişleyecek” Aşağıdaki hangi ifade bu fizik yasasıyla aynı anlama gelir?)",
+              "secenekler": [
+                "A) Gas expands unless heat is applied",
+                "B) When gas expand, its temperature decreases",
+                "C) Whenever gas is heated, it expands",
+                "D) Gas expands, otherwise heat is applied",
+                "E) If we expand the gas, it will heat"
+              ],
+              "dogru": "C",
+              "aciklama": "Cümledeki altı çizili ifade veya yapı ile anlamca birebir örtüşen doğru eşdeğer 'Whenever gas is heated, it expands' seçeneğidir."
+            },
+            {
+              "id": 289,
+              "soru": "“When a gas is compressed, the temperature of the gas will increase” What word can be used instead of underlined word without changing meaning (\"Bir gaz sıkıştırıldığında, gazın sıcaklığı artar\" Anlamını değiştirmeden altı çizili kelime yerine hangi kelime kullanılabilir?)",
+              "secenekler": [
+                "A) Decrease",
+                "B) Raise",
+                "C) Reduce",
+                "D) Expand",
+                "E) Exceed"
+              ],
+              "dogru": "B",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Raise' ifadesidir."
+            },
+            {
+              "id": 290,
+              "soru": "._____________is not stationary part of a diesel engine ( ______ dizel motorun sabit bir parçası değildir)",
+              "secenekler": [
+                "A) Crankcase",
+                "B) Crosshead",
+                "C) Bedplate",
+                "D) Cylinder",
+                "E) Liner"
+              ],
+              "dogru": "B",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Crosshead' seçeneğidir."
+            },
+            {
+              "id": 291,
+              "soru": "The cooling medium for cylinder cooling circulates through______ (Silindir soğutma için soğutma ortamı ceket boyunca dolaşır.)",
+              "secenekler": [
+                "A) jacket",
+                "B) main bearings",
+                "C) crankcase",
+                "D) sump",
+                "E) shafting"
+              ],
+              "dogru": "A",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'jacket' seçeneğidir."
+            },
+            {
+              "id": 292,
+              "soru": "The Port State Control Officer (PSCO) may verify whether the responsible ship's personnel are familiar with: (Liman Devleti Kontrol Görevlisi (PSCO), sorumlu gemi personelinin aşağıdakilere aşina olup olmadığını doğrulayabilir:)",
+              "secenekler": [
+                "A) Actions which are necessary before the emergency generator can be started",
+                "B) Procedures when the first attempts to start the engine fail",
+                "C) Actions and procedures to get the emergency generator out of the ship and sell it in the market",
+                "D) Different possibilities to start the engine, in combination with the source of starting energy",
+                "E) A, B and D"
+              ],
+              "dogru": "E",
+              "aciklama": "PSC denetimlerinde sorumlu personelin acil durum jeneratörünü devreye alma öncesi kontrolleri, ilk çalıştırma başarısız olursa yapılacakları ve alternatif çalıştırma yöntemlerini (akü/hava/hidrolik) bilmesi zorunludur."
+            },
+            {
+              "id": 293,
+              "soru": "“The piston is forcing the exhaust gas out of the cylinder by moving downward.” What word must be changed to get the true meaning? (“Piston aşağı doğru hareket ederek egzoz gazını silindirden dışarı atıyor.” Doğru anlamı elde etmek için hangi kelime değiştirilmelidir?)",
+              "secenekler": [
+                "A) piston",
+                "B) exhaust",
+                "C) gas",
+                "D) cylinder",
+                "E) downward"
+              ],
+              "dogru": "E",
+              "aciklama": "Egzoz zamanında piston alt ölü noktadan üst ölü noktaya (upward) hareket ederek yanmış gazları silindirden dışarı atar; bu nedenle 'downward' kelimesi değiştirilmelidir."
+            },
+            {
+              "id": 294,
+              "soru": "Cylinder head on a four-stroke engine contains....... (Dört zamanlı bir motordaki silindir kapağında içerir .......)",
+              "secenekler": [
+                "A) Air starting valve",
+                "B) Inlet valve",
+                "C) Exhaust valve",
+                "D) Fuel injector",
+                "E) All"
+              ],
+              "dogru": "E",
+              "aciklama": "Dört zamanlı bir gemi dizel motorunun silindir kapağında hava ile ilk hareket valfi, emme valfi, egzoz valfi ve yakıt enjektörü (ayrıca emniyet ve indikatör valfi) bulunur."
+            },
+            {
+              "id": 295,
+              "soru": "What statement is not true regarding bedplate? (Yatak-Taban plakasıyla ilgili hangi ifade doğru değildir?)",
+              "secenekler": [
+                "A) Bedplate supports the engine",
+                "B) It consists of cross and longitudinal girders",
+                "C) It is seated on the foundation",
+                "D) It must withstand the fluctiating forces during operation",
+                "E) It encloses the main bearing"
+              ],
+              "dogru": "E",
+              "aciklama": "Denizcilik mevzuatı ve gemi makineleri mühendisliği prensiplerine göre hatalı veya kapsam dışı olan ifade 'It encloses the main bearing' seçeneğidir; diğer şıklar teknik olarak doğrudur."
+            },
+            {
+              "id": 296,
+              "soru": "What part is exposed to the combustion directly (Hangi kısım doğrudan yanmaya maruz kalır)",
+              "secenekler": [
+                "A) Piston crown",
+                "B) Piston skirt",
+                "C) Piston rod",
+                "D) Piston rings",
+                "E) Piston pin"
+              ],
+              "dogru": "A",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Piston crown' ifadesidir."
+            },
+            {
+              "id": 297,
+              "soru": "What statement is not true regarding boilers? (Kazanlarla ilgili hangi ifade doğru değildir?)",
+              "secenekler": [
+                "A) Boilers produce steam for machinery",
+                "B) Boilers are used for main propulsion plant",
+                "C) Boilers can be classified as fire tube and water tube",
+                "D) Boilers can be found on all motor vessels",
+                "E) Boiler feedwater is circulated by a feedwater pump in all boilers"
+              ],
+              "dogru": "E",
+              "aciklama": "Denizcilik mevzuatı ve gemi makineleri mühendisliği prensiplerine göre hatalı veya kapsam dışı olan ifade 'Boiler feedwater is circulated by a feedwater pump in all boilers' seçeneğidir; diğer şıklar teknik olarak doğrudur."
+            },
+            {
+              "id": 298,
+              "soru": "Piston is connected to connecting rod by: (Piston, bağlantı koluna-çubuğuna Piston pimi ile bağlanır.)",
+              "secenekler": [
+                "A) Piston rod",
+                "B) Piston head",
+                "C) Piston pin",
+                "D) Piston skirt",
+                "E) Crosshead guide"
+              ],
+              "dogru": "C",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Piston pin' seçeneğidir."
+            },
+            {
+              "id": 299,
+              "soru": "The grooves on the piston are for: (Piston üzerindeki oluklar şunlar içindir)",
+              "secenekler": [
+                "A) Piston pin",
+                "B) Piston rod",
+                "C) Piston crown",
+                "D) Crosshead slippers",
+                "E) Piston rings"
+              ],
+              "dogru": "E",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Piston rings' seçeneğidir."
+            },
+            {
+              "id": 300,
+              "soru": "What has a direct contact with piston rings? ( Piston segmanlarıyla doğrudan teması olan nedir?)",
+              "secenekler": [
+                "A) Liner",
+                "B) Camshaft",
+                "C) Crosshead",
+                "D) Crankshaft",
+                "E) Jacket"
+              ],
+              "dogru": "A",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Liner' seçeneğidir."
+            },
+            {
+              "id": 301,
+              "soru": "In two stroke crosshead engine, the piston is connected to the crosshead by: (İki zamanlı çapraz başlıklı (kroshedli) motorlarda piston, çapraz başlığa (kroshede) şu şekilde bağlanır:",
+              "secenekler": [
+                "A) Crosshead slipper",
+                "B) Piston rod",
+                "C) Piston pin",
+                "D) Cam journal",
+                "E) Piston crown"
+              ],
+              "dogru": "B",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Piston rod' seçeneğidir."
+            },
+            {
+              "id": 302,
+              "soru": "The purpose of cylinder cooling is: (Silindir soğutmanın amacı:)",
+              "secenekler": [
+                "A) Maintaining the engine temperature at a certain level of operation",
+                "B) Retaining the piston temperature at constant speed",
+                "C) Making liner more slippery",
+                "D) Treating the fresh water before starting the engine",
+                "E) Reducing the crankshaft revolution speed"
+              ],
+              "dogru": "A",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Maintaining the engine temperature at a certain level of operation' seçeneğidir."
+            },
+            {
+              "id": 303,
+              "soru": "Receiving fuel on board the vessel is called as: (Gemide yakıt almak şu şekilde adlandırılır:)",
+              "secenekler": [
+                "A) Storage",
+                "B) Seperation",
+                "C) Bunkering",
+                "D) Transfer",
+                "E) Service"
+              ],
+              "dogru": "C",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Bunkering' seçeneğidir."
+            },
+            {
+              "id": 304,
+              "soru": "Fuel transfer pumps are of: (Yakıt transfer pompaları:)",
+              "secenekler": [
+                "A) Centrifugal type",
+                "B) Gear type",
+                "C) Positive displacement type",
+                "D) Axial flow type",
+                "E) Screw type"
+              ],
+              "dogru": "C",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Positive displacement type' seçeneğidir."
+            },
+            {
+              "id": 305,
+              "soru": "Fuel main is located: (Ana yakıt şu konumdadır:)",
+              "secenekler": [
+                "A) On the bunkering station",
+                "B) On the storage tank",
+                "C) On the service tank",
+                "D) In the engine room",
+                "E) Underneath the cargo spaces"
+              ],
+              "dogru": "C",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'On the service tank' seçeneğidir."
+            },
+            {
+              "id": 306,
+              "soru": "What parts are not lubricated on four stroke cycle engines? (Dört zamanlı motorlarda hangi parçalar yağlanmaz?)",
+              "secenekler": [
+                "A) Main bearings",
+                "B) Crank pins",
+                "C) Piston pins",
+                "D) Crosshead guides",
+                "E) Liners"
+              ],
+              "dogru": "D",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Crosshead guides' seçeneğidir."
+            },
+            {
+              "id": 307,
+              "soru": "The lubricating oil is stored in the.......located at the bottom of crankcase (Yağlama yağı, karterin altında bulunan Karterde depolanır.)",
+              "secenekler": [
+                "A) Sump",
+                "B) Expansion tank",
+                "C) Drain tank",
+                "D) Lubricator",
+                "E) Steam heating coil"
+              ],
+              "dogru": "A",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Sump' seçeneğidir."
+            },
+            {
+              "id": 308,
+              "soru": "What is not a part of propulsion system? (Tahrik sisteminin parçası olmayan nedir?)",
+              "secenekler": [
+                "A) Propeller",
+                "B) Shafting",
+                "C) Main thrust block",
+                "D) Reduction Gear",
+                "E) Rudder"
+              ],
+              "dogru": "E",
+              "aciklama": "Denizcilik mevzuatı ve gemi makineleri mühendisliği prensiplerine göre hatalı veya kapsam dışı olan ifade 'Rudder' seçeneğidir; diğer şıklar teknik olarak doğrudur."
+            },
+            {
+              "id": 309,
+              "soru": "The lubricating oil temperature is controlled with a: (Yağlama yağı sıcaklığı aşağıdaki şekilde kontrol edilir:)",
+              "secenekler": [
+                "A) Thermostatic valve",
+                "B) Viscosity regulator",
+                "C) Heater",
+                "D) Cooler",
+                "E) Strainer"
+              ],
+              "dogru": "A",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Thermostatic valve' seçeneğidir."
+            },
+            {
+              "id": 310,
+              "soru": "“Hub, blade, pitch”. The terms are related to: (\"Göbek, bıçak, adım\". Terimler şunlarla ilgilidir:)",
+              "secenekler": [
+                "A) Shafting",
+                "B) Rudder",
+                "C) Thrust block",
+                "D) Propeller",
+                "E) Sterntube"
+              ],
+              "dogru": "D",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Propeller' ifadesidir."
+            },
+            {
+              "id": 311,
+              "soru": "“Each blade is set into the boss and connected to the crosshead.” What word can not be used instead of the underlined word? (Her bıçak, göbeğe yerleştirilir ve çapraz başlığa bağlanır. Altı çizili kelimenin yerine hangi kelime kullanılamaz)",
+              "secenekler": [
+                "A) Linked",
+                "B) Attached",
+                "C) United",
+                "D) Slipped",
+                "E) Joined"
+              ],
+              "dogru": "D",
+              "aciklama": "'Connected' (bağlı) kelimesi yerine linked, attached, united ve joined eş anlamlı olarak kullanılabilir; 'slipped' (kaymış/kaydırılmış) ise anlamca uygun değildir."
+            },
+            {
+              "id": 312,
+              "soru": ".“The movement of rudder is accomplished by means of the transmission system.” What words can replace the underlined words? (Dümenin hareketi, aktarma sistemi aracılığıyla tamamlandı-gerçekleştirilir. Altı çizili kelimelerin yerini hangi kelimeler alabilir?)",
+              "secenekler": [
+                "A) Motion-achieved",
+                "B) Resistance-supported",
+                "C) Gear-handled",
+                "D) Action-suspended",
+                "E) Motion-gripped."
+              ],
+              "dogru": "A",
+              "aciklama": "Cümledeki altı çizili ifade veya yapı ile anlamca birebir örtüşen doğru eşdeğer 'Motion-achieved' seçeneğidir."
+            },
+            {
+              "id": 313,
+              "soru": "A scotch marine boiler does not have: (İskoç-Skoç deniz kazanı şunlara sahip değildir:)",
+              "secenekler": [
+                "A) Furnace",
+                "B) Manhole",
+                "C) Smoke tubes",
+                "D) Burner",
+                "E) Drums"
+              ],
+              "dogru": "E",
+              "aciklama": "Denizcilik mevzuatı ve gemi makineleri mühendisliği prensiplerine göre hatalı veya kapsam dışı olan ifade 'Drums' seçeneğidir; diğer şıklar teknik olarak doğrudur."
+            },
+            {
+              "id": 314,
+              "soru": "What statement is not true regarding tubes of a fire tube boiler? (Bir alev borulu kazanın boruları ile ilgili hangi ifade doğru değildir?)",
+              "secenekler": [
+                "A) All the tubes are made of heat-resistant metal",
+                "B) All the tubes are surrounded by water",
+                "C) All the tubes immersed in water",
+                "D) All the tubes are mounted vertically",
+                "E) The hot gases pass through these tubes"
+              ],
+              "dogru": "D",
+              "aciklama": "Denizcilik mevzuatı ve gemi makineleri mühendisliği prensiplerine göre hatalı veya kapsam dışı olan ifade 'All the tubes are mounted vertically' seçeneğidir; diğer şıklar teknik olarak doğrudur."
+            },
+            {
+              "id": 315,
+              "soru": "What gives the characteristic of fire tube boilers? (Alev borulu kazanların özelliğini veren nedir?)",
+              "secenekler": [
+                "A) Fire tube boilers have less water capacity",
+                "B) Fire tube boilers are used for low pressure",
+                "C) Fire tubes boilers are more conductive",
+                "D) Fire tube boilers can steam up in a short time",
+                "E) Fire tube boilers are used on oil tankers"
+              ],
+              "dogru": "B",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Fire tube boilers are used for low pressure' seçeneğidir."
+            },
+            {
+              "id": 316,
+              "soru": "The moisture is removed from the steam by means of__________ (Buhardan nem, __________ vasıtasıyla uzaklaştırılır.",
+              "secenekler": [
+                "A) downcomer",
+                "B) generating tubes",
+                "C) water drum",
+                "D) steam drum",
+                "E) waterwall tubes"
+              ],
+              "dogru": "D",
+              "aciklama": "Su borulu kazanlarda üretilen buhardaki su damlacıkları ve nem, üstte bulunan buhar tamburu (steam drum) içindeki siklon separatörler ve kurutucu plakalar aracılığıyla ayrıştırılır."
+            },
+            {
+              "id": 317,
+              "soru": "The purpose of attemperator is: (Isı ayarlayıcının amacı:)",
+              "secenekler": [
+                "A) To remove the impurities from the feedwater",
+                "B) To reduce the temperature of superheated steam",
+                "C) To supply heat recovery",
+                "D) To remove non-condensable gases from boiler",
+                "E) To remove all moisture from the steam"
+              ],
+              "dogru": "B",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'To reduce the temperature of superheated steam' ifadesidir."
+            },
+            {
+              "id": 318,
+              "soru": "What is used for reducing the temperature of steam for auxiliary machinery? (Yardımcı makinelerde buharın sıcaklığını düşürmek için ne kullanılır?)",
+              "secenekler": [
+                "A) Superheater",
+                "B) Deaerator",
+                "C) Soot blower",
+                "D) Atomizer",
+                "E) Desuperheater"
+              ],
+              "dogru": "E",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Desuperheater' seçeneğidir."
+            },
+            {
+              "id": 319,
+              "soru": "“Diffuser plate, atomizer, air register” These terms are related to: (\"Difüzör plakası, atomizer, hava kayıt\" Bu terimler aşağıdakilerle ilgilidir:)",
+              "secenekler": [
+                "A) Steam drum",
+                "B) Header",
+                "C) Burner",
+                "D) Downcomer",
+                "E) Water drum"
+              ],
+              "dogru": "C",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Burner' ifadesidir."
+            },
+            {
+              "id": 320,
+              "soru": "What statement is not true ? (Hangi ifade doğru değil?)",
+              "secenekler": [
+                "A) Soot blower keeps clear of combustion residues",
+                "B) Dearator keeps water free of air",
+                "C) Air ejector removes non-condensable gases from economizer",
+                "D) Superheater removes the moisture from steam.",
+                "E) Attemperator reduces the temperature of superheated steam"
+              ],
+              "dogru": "C",
+              "aciklama": "Denizcilik mevzuatı ve gemi makineleri mühendisliği prensiplerine göre hatalı veya kapsam dışı olan ifade 'Air ejector removes non-condensable gases from economizer' seçeneğidir; diğer şıklar teknik olarak doğrudur."
+            },
+            {
+              "id": 321,
+              "soru": "“Raw water is not pure enough to use in boiler” What word can be exactly used instead of underlined word? (\"Ham su, kazanda kullanılacak kadar-yeterince saf değil, Altı çizili kelime yerine tam olarak hangi kelime kullanılabilir?)",
+              "secenekler": [
+                "A) Treated",
+                "B) Untreated",
+                "C) Dilute",
+                "D) Dissolved",
+                "E) Salt"
+              ],
+              "dogru": "B",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Untreated' seçeneğidir."
+            },
+            {
+              "id": 322,
+              "soru": "The dissolved salts in feedwater may cause: (Besleme suyundaki çözünmüş tuzlar şunlara neden olabilir:)",
+              "secenekler": [
+                "A) Reduction in heat transfer by scale formation",
+                "B) Hardness",
+                "C) Caustic cracking",
+                "D) Tube failure from overheating",
+                "E) all"
+              ],
+              "dogru": "E",
+              "aciklama": "Kazan besleme suyundaki çözünmüş tuzlar kireç (scale) oluşturarak ısı transferini düşürür, sertliğe, kostik kırılganlığa (caustic cracking) ve aşırı ısınmaya bağlı boru patlamalarına yol açar."
+            },
+            {
+              "id": 323,
+              "soru": "Caustic cracking is the result of: (Kostik çatlama şunların sonucudur:)",
+              "secenekler": [
+                "A) Foaming",
+                "B) Priming",
+                "C) Excess of alkaline salts",
+                "D) Suspension",
+                "E) Leakage"
+              ],
+              "dogru": "C",
+              "aciklama": "Kazan suyunda aşırı alkali tuz (NaOH) birikimi, yüksek gerilimli perçin/ek yerlerinde çatlamaya yol açan kostik kırılganlığa (caustic cracking / embrittlement) sebep olur."
+            },
+            {
+              "id": 324,
+              "soru": "Corrosion within boiler is prevented by: (Kazan içindeki korozyon şu yöntemlerle önlenir)",
+              "secenekler": [
+                "A) Polymer treatment",
+                "B) Adding anti-foam",
+                "C) Deaeration",
+                "D) Amine treatment",
+                "E) Adding coagulants"
+              ],
+              "dogru": "D",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Amine treatment' seçeneğidir."
+            },
+            {
+              "id": 325,
+              "soru": "The function of a deaerator is: (Bir hava gidericinin / deaeratörün işlevi nedir?)",
+              "secenekler": [
+                "A) Acting as a storage tank to keep water level",
+                "B) Keeping a constant pressure on the feed system",
+                "C) Keeping water free of air",
+                "D) Acting as a contact feed heater",
+                "E) All of the above"
+              ],
+              "dogru": "E",
+              "aciklama": "Deaeratör kazan besleme suyundaki çözünmüş oksijen ve gazları uzaklaştırır, doğrudan temaslı ısıtıcı olarak suyu ısıtır, besleme pompasına sabit emme basıncı (NPSH) ve su rezervi sağlar."
+            },
+            {
+              "id": 326,
+              "soru": "_____ is not a cooling system. (_____ bir soğutma sistemi değildir.)",
+              "secenekler": [
+                "A) Piston cooling",
+                "B) Crankcase cooling",
+                "C) Lube oil cooling",
+                "D) Charge air cooling",
+                "E) Pitch propeller cooling"
+              ],
+              "dogru": "B",
+              "aciklama": "Dizel motorlarda piston, yağlama yağı ve şarj havası soğutma sistemleri bulunur; ancak karter (crankcase) ayrı bir soğutma devresiyle soğutulmaz."
+            },
+            {
+              "id": 327,
+              "soru": "What statement is not true regarding two stroke engines? (İki zamanlı motorlarla ilgili hangi ifade doğru değildir?)",
+              "secenekler": [
+                "A) Two stroke engines are uniflow and cross flow types.",
+                "B) Two stroke engines have ports on liner.",
+                "C) Crankshaft completes two revolutions in a two stroke cycle.",
+                "D) Compression and power strokes are two strokes comprising the cycle.",
+                "E) Two stroke engines may be fitted with crossheads."
+              ],
+              "dogru": "C",
+              "aciklama": "Denizcilik mevzuatı ve gemi makineleri mühendisliği prensiplerine göre hatalı veya kapsam dışı olan ifade 'Crankshaft completes two revolutions in a two stroke cycle.' seçeneğidir; diğer şıklar teknik olarak doğrudur."
+            },
+            {
+              "id": 328,
+              "soru": "The function of a deaerator is : (Bir hava gidericinin işlevi:)",
+              "secenekler": [
+                "A) Acting as a storage tank to keep water level",
+                "B) Keeping a constant pressure on the feed system",
+                "C) Keeping water free of air",
+                "D) Acting as a contact feed heater",
+                "E) All"
+              ],
+              "dogru": "E",
+              "aciklama": "Deaeratör; besleme suyundaki çözünmüş havayı uzaklaştırır, doğrudan temaslı ısıtma yapar, besleme devresi için sabit emme basıncı ve su depolama hacmi sağlar."
+            },
+            {
+              "id": 329,
+              "soru": "What statement is not true regarding switchboards? (Panolarla ilgili hangi ifade doğru değildir?)",
+              "secenekler": [
+                "A) Switchboards distribute electric power.",
+                "B) There are feeders that extend from switchboard to the distribution panels.",
+                "C) Switchboards are divided into sections by busbar isolators.",
+                "D) Switchboards recieve power directly from transformer.",
+                "E) Switchboards are connected to the panels and circuits."
+              ],
+              "dogru": "D",
+              "aciklama": "Denizcilik mevzuatı ve gemi makineleri mühendisliği prensiplerine göre hatalı veya kapsam dışı olan ifade 'Switchboards recieve power directly from transformer.' seçeneğidir; diğer şıklar teknik olarak doğrudur."
+            },
+            {
+              "id": 330,
+              "soru": "Any device used to regulate or stop the flow of liquid in a piping system is ____(Bir boru sistemindeki sıvı akışını düzenlemek veya durdurmak için kullanılan herhangi bir cihaz ___)",
+              "secenekler": [
+                "A) pump",
+                "B) valve",
+                "C) ejector",
+                "D) separator",
+                "E) heat exchanger"
+              ],
+              "dogru": "B",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'valve' ifadesidir."
+            },
+            {
+              "id": 331,
+              "soru": "Air receivers are not fitted with _____ (Hava alıcılarına _____ takılmaz)",
+              "secenekler": [
+                "A) pressure gauge",
+                "B) reducing valve",
+                "C) drain valve",
+                "D) relift valve",
+                "E) strainer"
+              ],
+              "dogru": "E",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'strainer' ifadesidir."
+            },
+            {
+              "id": 332,
+              "soru": "Air receivers are protected against high pressure by ___________ ( Hava alıcıları ______ yüksek basınca karşı korunmaktadır.)",
+              "secenekler": [
+                "A) pressure gauge",
+                "B) reducing valve",
+                "C) relief valve",
+                "D) drain valve",
+                "E) silencer"
+              ],
+              "dogru": "C",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'relief valve' ifadesidir."
+            },
+            {
+              "id": 333,
+              "soru": "What statement is not true concerning reciprocating pump? (Pistonlu-karşılıklı pompa ile ilgili hangi ifade doğru değildir?)",
+              "secenekler": [
+                "A) They are positive displacement pumps.",
+                "B) They may be used as boiler feed pump,bilge or fuel oil pump.",
+                "C) They are designed as single acting or double acting.",
+                "D) They are very common on motor ships.",
+                "E) Their pumping function is done by a ball."
+              ],
+              "dogru": "E",
+              "aciklama": "Denizcilik mevzuatı ve gemi makineleri mühendisliği prensiplerine göre hatalı veya kapsam dışı olan ifade 'Their pumping function is done by a ball.' seçeneğidir; diğer şıklar teknik olarak doğrudur."
+            },
+            {
+              "id": 334,
+              "soru": "__________ are not self-priming pumps. (__________ kendinden emişli pompalar değildir.)",
+              "secenekler": [
+                "A) Screw pumps",
+                "B) Reciprocating pumps",
+                "C) Gear pumps",
+                "D) Centrifugal pumps",
+                "E) Rotary positive displacement pumps"
+              ],
+              "dogru": "D",
+              "aciklama": "Santrifüj pompalar pozitif deplasmanlı olmadıkları için emme hattındaki havayı tek başlarına tahliye edemezler; ilk çalıştırmada gövdelerinin sıvı ile doldurulması (priming) gerekir."
+            },
+            {
+              "id": 335,
+              "soru": "Aşağıdaki Türkçe iş emrinin doğru İngilizce karşılığını işaretleyiniz. “Servo motor ön yağlama yağı pompası çalışmıyor. Elektrik panosundaki arızayı tesbit ediniz ve gideriniz.",
+              "secenekler": [
+                "A) The lubricating oil tank’s secondary circuit does not function. Dislocate the malfunction in the servo motor and change it",
+                "B) The servo motor of the main engine oil pump is not working. Find the problem in the electro- hydraulic system and correct it",
+                "C) The servo motor primary lubricating oil pump does not work. Locate the malfunction in the electricity panel and correct it",
+                "D) The primary servomotor of the electric panel does not work. Locate the malfunction in the oil pump and correct it",
+                "E) None of the above"
+              ],
+              "dogru": "C",
+              "aciklama": "'Servo motor ön yağlama yağı pompası çalışmıyor. Elektrik panosundaki arızayı tespit ediniz ve gideriniz.' iş emrinin doğru İngilizce karşılığı C şıkkıdır."
+            },
+            {
+              "id": 336,
+              "soru": "There are some Certificates/documents which are internationally recognized and have to be carried on board. These are checked/inspected by the port state control officer (PSCO) when he/she/they come on board. One of the following certificates does not have to be carried on board on tanker. Choose that certificate and mark it :(Uluslararası kabul görmüş ve gemide taşınması gereken bazı Sertifikalar / belgeler vardır. Bunlar gemiye geldiklerinde liman devleti kontrol görevlisi (PSCO) tarafından kontrol edilir. Aşağıdaki sertifikalardan birinin tankerde taşınmasına gerek yoktur. Bu sertifikayı seçin ve işaretleyin:)",
+              "secenekler": [
+                "A) Document of compliance, Solas 74, Regulation II-2/54",
+                "B) Oil record book, Parts I and II",
+                "C) Cargo record book",
+                "D) Document of Authorization for the carriage of grain",
+                "E) Minimum safe manning document"
+              ],
+              "dogru": "D",
+              "aciklama": "Denizcilik mevzuatı ve gemi makineleri mühendisliği prensiplerine göre hatalı veya kapsam dışı olan ifade 'Document of Authorization for the carriage of grain' seçeneğidir; diğer şıklar teknik olarak doğrudur."
+            },
+            {
+              "id": 337,
+              "soru": "During the inspection of the machinery spaces on board for oil and oily mixtures, the port state control officer ( PSCO) may determine and takes into account: (Gemideki makine mahallerinin petrol ve yağlı karışımlar açısından incelenmesi sırasında, liman devleti kontrol görevlisi (PSCO) aşağıdakileri belirleyebilir ve dikkate alabilir:)",
+              "secenekler": [
+                "A) If reception facilities have been used",
+                "B) If there is any inadequacy of such facilities",
+                "C) The quantity of oil residues generated",
+                "D) The capacity of sludge and bilge water tank and the capacity of the oily-water separator",
+                "E) All of the above"
+              ],
+              "dogru": "E",
+              "aciklama": "MARPOL Ek I PSC denetiminde liman alım tesislerinin kullanılıp kullanılmadığı, yetersizlik olup olmadığı, üretilen yağ kalıntısı miktarı ile slaç/sintine tankı ve OWS kapasitelerinin tamamı incelenir."
+            },
+            {
+              "id": 338,
+              "soru": "During Port State Control Procedures, there are certain definitions, to limit or authorise the port state control officer (PSCO), executing his /her responsibility. A Substandard ship is : (Liman Devleti Kontrol Prosedürleri sırasında, sorumluluğunu yerine getiren liman devleti kontrol görevlisini (PSCO) sınırlandırmak veya yetkilendirmek için belirli tanımlar bulunmaktadır. Standart altı bir gemi:)",
+              "secenekler": [
+                "A) A ship whose engines are not on board",
+                "B) A ship which has an uncomplete oil record book",
+                "C) A ship; whose hull, machinery, equipment or operational safety is substantially below the standards required by the relevant convention",
+                "D) A ship, whose crew is not in conformance with the safe manning document",
+                "E) C+D"
+              ],
+              "dogru": "E",
+              "aciklama": "IMO PSC Prosedürlerine göre 'standart altı gemi' (substandard ship), tekne/makine/ekipman veya işletme emniyeti uluslararası sözleşme standartlarının önemli ölçüde altında olan (C) ya da personeli emniyetli donatım belgesine uymayan (D) gemidir."
+            },
+            {
+              "id": 339,
+              "soru": "During Port State Control Procedures, there are certain definitions, to limit or authorize the port state control officer (PSCO), executing his/her responsibility. Choose the correct answer. A Port State control officer is. (Liman Devleti Kontrol Prosedürleri sırasında, sorumluluğunu yerine getiren liman devleti kontrol görevlisini (PSCO) sınırlandırmak veya yetkilendirmek için belirli tanımlar bulunmaktadır. Doğru cevabı seçin. Bir Liman Devleti kontrol görevlisi)",
+              "secenekler": [
+                "A) The Administration representative of the flag state",
+                "B) The senior command authority of the coast guard of the port state",
+                "C) A person duly authorized by the competent authority of a party to a relevant convention, to carry out port state control inspections, and responsible exclusively to that party",
+                "D) A person who meets the relevant conditions set forth by resolution A. 739 (18) and has been delegated by the flag state administration",
+                "E) The captain of the coast guard boat"
+              ],
+              "dogru": "C",
+              "aciklama": "IMO Liman Devleti Kontrolü (PSC) prosedürleri uyarınca denetim kapsamında doğru değerlendirme/gereklilik 'A person duly authorized by the competent authority of a party to a relevant convention, to carry out port state control inspections, and responsible exclusively to that party' seçeneğinde belirtilmiştir."
+            },
+            {
+              "id": 340,
+              "soru": "During the more detailed inspection of the machinery spaces, the Port State Control Officer should assess the condition of the _________and the __________to make sure that they are capable of providing sufficient continuous power for propulsion and for auxiliary services : (Makine mahallerinin daha detaylı incelenmesi sırasında, Liman Devleti Kontrol Görevlisi, sevk ve yardımcı hizmetler için yeterli sürekli gücü sağlayabildiklerinden emin olmak için Makinelerin ve elektrik tesisatlarının durumunu değerlendirmelidir:)",
+              "secenekler": [
+                "A) Systems maintenance and the Ship’s log book",
+                "B) Wheel house and the machinery spaces",
+                "C) Machinery and the electrical installations",
+                "D) Performance trials and the emergency services",
+                "E) Substandard condition and the engine room"
+              ],
+              "dogru": "C",
+              "aciklama": "IMO Liman Devleti Kontrolü (PSC) prosedürleri uyarınca denetim kapsamında doğru değerlendirme/gereklilik 'Machinery and the electrical installations' seçeneğinde belirtilmiştir."
+            },
+            {
+              "id": 341,
+              "soru": "Read the following passage very carefully and then answer the question: “Before starting a diesel engine, there are certain preparations to be made, these are common and applicable for all diesel engines. Among these; checking the fuel service tank to see that if it is topped up; sounding the oil level in the sump tank and the lubricating oil tank as well as the turbocharger and the governor, checking that the relevant valves for sea water, cooling water lubricating oil and fuel oil are open; starting the standby oil pump for lubrication of bearings; opening the main valve on the starting air receiver; turning the engine slowly without fuel can be mentioned. ”One of the following procedures is not a step when making preparations before starting a diesel main engine. Choose and mark that step: Aşağıdaki metni dikkatlice okuyun ve ardından soruyu cevaplayın: “Dizel motoru çalıştırmadan önce yapılması gereken bazı hazırlıklar vardır; bunlar tüm dizel motorlar için ortak ve geçerlidir. Bunlar arasında; yakıt deposunun dolu olup olmadığını kontrol etmek; karterdeki ve yağlama yağı deposundaki yağ seviyesini, ayrıca turboşarj ve regülatördeki yağ seviyesini kontrol etmek; deniz suyu, soğutma suyu, yağlama yağı ve yakıt yağı için ilgili vanaların açık olup olmadığını kontrol etmek; yatakların yağlanması için yedek yağ pompasını çalıştırmak; çalıştırma hava alıcısındaki ana vanayı açmak; yakıt olmadan motoru yavaşça çevirmek sayılabilir.” Aşağıdaki işlemlerden biri, dizel ana motoru çalıştırmadan önce yapılan hazırlıklardan biri değildir. Bu adımı seçin ve işaretleyin:",
+              "secenekler": [
+                "A) Sound the oil level in the lubricating oil tank",
+                "B) Open the main valve on the starting air receiver",
+                "C) Check that the fuel oil service tank has been topped up",
+                "D) Shut off the main engine",
+                "E) Turn engine slowly without fuel"
+              ],
+              "dogru": "D",
+              "aciklama": "Denizcilik mevzuatı ve gemi makineleri mühendisliği prensiplerine göre hatalı veya kapsam dışı olan ifade 'Shut off the main engine' seçeneğidir; diğer şıklar teknik olarak doğrudur."
+            },
+            {
+              "id": 342,
+              "soru": "If a centrifugal pump is noisy with excessive vibration during its operation, the cause would most likely be due to ________. (Bir santrifüj pompa çalışması sırasında aşırı titreşimli ve gürültülü ise bunun en olası nedeni ________.)",
+              "secenekler": [
+                "A) Bent shaft",
+                "B) Worn wearing rings",
+                "C) Reverse rotation",
+                "D) Excessive sealing water pressure",
+                "E) B and C"
+              ],
+              "dogru": "A",
+              "aciklama": "Santrifüj pompalarda şaftın eğilmiş (bent shaft) veya kaplin ayarsız/balanssız olması çalışma sırasında şiddetli mekanik titreşim ve gürültüye neden olur."
+            },
+            {
+              "id": 343,
+              "soru": "There are some Certificates/documents which are internationally recognized and have to be carried on board. These are checked/inspected by the port state control officer (PSCO) when he/she/they come on board. One of the following certificates does not have to be carried on board on a bulk carrier (cargo ship). Choose that certificate and mark it (Uluslararası kabul görmüş ve gemide taşınması gereken bazı Sertifikalar / belgeler vardır. Bunlar gemiye geldiklerinde liman devleti kontrol görevlisi (PSCO) tarafından kontrol edilir. Aşağıdaki sertifikalardan birinin bir dökme yük gemisinde (kargo gemisi) gemide taşınmasına gerek yoktur. Bu sertifikayı seçin ve işaretleyin)",
+              "secenekler": [
+                "A) International tonnage certificate",
+                "B) Cargo ship safety construction certificate",
+                "C) Mobile offshore drilling unit safety certificate",
+                "D) Cargo ship safety certificate",
+                "E) International oil pollution prevention certificate"
+              ],
+              "dogru": "C",
+              "aciklama": "Denizcilik mevzuatı ve gemi makineleri mühendisliği prensiplerine göre hatalı veya kapsam dışı olan ifade 'Mobile offshore drilling unit safety certificate' seçeneğidir; diğer şıklar teknik olarak doğrudur."
+            },
+            {
+              "id": 344,
+              "soru": "If a diesel engine refuses to start, does not pick up speed, or oscillates to and fro, the possible cause may be: (Dizel motor çalışmayı reddederse, hızlanmıyorsa veya ileri geri salınıyorsa, bunun olası nedeni şunlar olabilir:)",
+              "secenekler": [
+                "A) Starting air pressure too low",
+                "B) Starting valve seizing or cup leather leaking",
+                "C) Control slide valves in starting air distributor seizing",
+                "D) Air intake holes in slide valve bushes are stopped up",
+                "E) All or any of the above may be the cause"
+              ],
+              "dogru": "E",
+              "aciklama": "Dizel motorun ilk harekete geçmemesi veya ileri-geri salınması; düşük marş havası basıncından, tutukluk yapan/kaçıran marş valfinden, sıkışmış hava distribütör sürgülerinden veya tıkalı hava giriş deliklerinden kaynaklanabilir."
+            },
+            {
+              "id": 345,
+              "soru": "If a diesel engine refuses to start, it may be due to: (Dizel motor çalışmayı reddederse, bunun sebebi şunlar olabilir:)",
+              "secenekler": [
+                "A) Spring for pump plunger is broken",
+                "B) Compressing spring in the regulating rod is broken",
+                "C) Starting air not sufficient or lack of fuel",
+                "D) Delivery valve dirty and there is sea water in injection pumps",
+                "E) Stop-cock in the lubricating oil pipe is closed"
+              ],
+              "dogru": "C",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Starting air not sufficient or lack of fuel' seçeneğidir."
+            },
+            {
+              "id": 346,
+              "soru": "When checking the engine condition of a diesel main engine;______of the fuel oil, is the main condition of satisfactory performance of a diesel engine: Dizel bir ana motorun motor durumunu kontrol ederken; Yakıtın tamamen yanması, bir dizel motorun tatmin edici performansının ana koşuludur:",
+              "secenekler": [
+                "A) Low density",
+                "B) Partial combustion",
+                "C) Ideal temperature",
+                "D) Complete combustion",
+                "E) Lots of impurities"
+              ],
+              "dogru": "D",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Complete combustion' seçeneğidir."
+            },
+            {
+              "id": 347,
+              "soru": "When checking the engine condition of a diesel main engine; the fuel oil should be free from: (Dizel ana motorun durumunu kontrol ederken; yakıtta şunlar bulunmamalıdır)",
+              "secenekler": [
+                "A) Water",
+                "B) Filters",
+                "C) Gases",
+                "D) Impurities",
+                "E) A+D"
+              ],
+              "dogru": "E",
+              "aciklama": "Dizel ana makinede enjektör ve yakıt pompalarının korozyona uğramaması ve sağlıklı yanma sağlanması için yakıt sudan (A) ve katı kirliliklerden (D) tamamen arındırılmış olmalıdır."
+            },
+            {
+              "id": 348,
+              "soru": "In a diesel engine, accumulation of sludge in the cooling spaces for cylinder liners and covers will cause : (Dizel motorda, silindir gömlekleri ve kapakları için soğutma alanlarında çamur birikmesi şunlara neden olur:)",
+              "secenekler": [
+                "A) Perfect lubrication",
+                "B) Reduced heat conductivity",
+                "C) Increased heat conductivity",
+                "D) Destruction of lubricating oil film",
+                "E) All the above"
+              ],
+              "dogru": "B",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Reduced heat conductivity' seçeneğidir."
+            },
+            {
+              "id": 349,
+              "soru": "In a diesel main engine, rise in the exhaust temperature may be due to: (Dizel bir ana motorda, egzoz sıcaklığındaki yükselme şunlardan dolayı olabilir:)",
+              "secenekler": [
+                "A) Leaky exhaust valve",
+                "B) Wrong timing of the exhaust valve operating gear",
+                "C) Burned valve seating",
+                "D) A+C",
+                "E) A+B+C"
+              ],
+              "dogru": "E",
+              "aciklama": "Dizel ana makinede egzoz sıcaklığının yükselmesine sızdıran egzoz valfi, hatalı valf zamanlaması veya yanmış/hasarlı valf siti gibi durumların tamamı yol açabilir."
+            },
+            {
+              "id": 350,
+              "soru": "In a diesel main engine, if the engine turns over on compressed air but does not fire, the cause may be: (Dizel bir ana motorda, motor basınçlı havayla dönüyor ancak ateşlenmiyorsa, bunun nedeni şunlar olabilir:)",
+              "secenekler": [
+                "A) Failing or irregular fuel oil supply",
+                "B) Uneven load distribution",
+                "C) Too low compression",
+                "D) A+C",
+                "E) B+C"
+              ],
+              "dogru": "D",
+              "aciklama": "Motor basınçlı hava ile dönüyor ancak ateşleme gerçekleşmiyorsa bunun temel sebepleri yakıt beslemesinin olmaması/düzensiz olması (A) veya yakıtı tutuşturacak sıkıştırma basıncının/sıcaklığının çok düşük olmasıdır (C)."
+            },
+            {
+              "id": 351,
+              "soru": "In a diesel main engine, if the engine loses speed or stops, it may be due to; (Dizel bir ana motorda, motorun hızını kaybetmesi veya durması, şunlardan dolayı olabilir:",
+              "secenekler": [
+                "A) Fuel oil system or low compression",
+                "B) Fuel oil system or high compression",
+                "C) High compression or weak ventilation",
+                "D) All of the above",
+                "E) None of the above"
+              ],
+              "dogru": "A",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Fuel oil system or low compression' seçeneğidir."
+            },
+            {
+              "id": 352,
+              "soru": "In a diesel main engine, the cause of a sudden load reduction in a cylinder or its total failure may be: (Dizel ana motorunda, bir silindirdeki ani yük azalmasının veya tamamen arızalanmasının nedeni şunlar olabilir",
+              "secenekler": [
+                "A) Defective or clogged-up fuel valve",
+                "B) The fuel pump plunger has seized in the barrel",
+                "C) Too low compression owing to worn piston rings, leaky inlet or exhaust valves or lack of clearance in the valve actuating gear",
+                "D) A, B or C",
+                "E) None of the above"
+              ],
+              "dogru": "D",
+              "aciklama": "Bir silindirde ani güç düşüşü veya tamamen devreden çıkma; arızalı/tıkalı yakıt enjektöründen, kovanında sıkışan yakıt pompası pistonundan ya da aşınmış segman/kaçak valf kaynaklı düşük sıkıştırmadan meydana gelebilir."
+            },
+            {
+              "id": 353,
+              "soru": "In a diesel main engine, the cause of “irregular engine speed” may be the: (Dizel bir ana motorda, \"düzensiz motor hızının\" nedeni şunlar olabilir:)",
+              "secenekler": [
+                "A) Air in the fuel oil system",
+                "B) Water in the fuel oil",
+                "C) Excessive resistance in the regulating gear",
+                "D) All or any/some of the above",
+                "E) None of the above"
+              ],
+              "dogru": "D",
+              "aciklama": "Dizel ana makinede düzensiz devir (irregular engine speed); yakıt devresinde hava olması, yakıta su karışması veya governör/regülatör mekanizmasındaki aşırı sürtünme direncinin herhangi birinden kaynaklanabilir."
+            },
+            {
+              "id": 354,
+              "soru": "When starting the diesel main engine, there are certain steps to be taken. In the following steps, only one step is correct, the others are wrong. Find and mark the correct step. (Dizel ana motoru çalıştırırken atılması gereken bazı adımlar vardır. Aşağıdaki adımlarda sadece bir adım doğrudur, diğerleri yanlıştır. Doğru adımı bulun ve işaretleyin.)",
+              "secenekler": [
+                "A) Turn the engine slowly without fuel",
+                "B) Drain the water in the fuel tank",
+                "C) Let fuel tanks go and turn START/STOP button to START",
+                "D) Run the engine for 5-10 minutes without load",
+                "E) Increase the engine load"
+              ],
+              "dogru": "C",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Let fuel tanks go and turn START/STOP button to START' seçeneğidir."
+            },
+            {
+              "id": 355,
+              "soru": "During the more detailed inspection of the machinery spaces by the, the Port State Control Officer (PSCO), as it is not possible to determine the condition of the machinery without performance trials, general deficiencies such as _____may lead to (warrant) further inspection and running tests of machinery: (Liman Devleti Kontrol Görevlisi (PSCO) tarafından makine dairelerinin daha detaylı incelenmesi sırasında, performans testleri yapılmadan makinelerin durumunun belirlenmesi mümkün olmadığından, _____ gibi genel eksiklikler, makinelerin daha fazla incelenmesine ve çalışma testlerinin yapılmasına (gerekli kılınmasına) yol açabilir)",
+              "secenekler": [
+                "A) Inoperative pressure gauges, rusted relief valves",
+                "B) Inoperative or disconnected safety or control devices",
+                "C) Evidence of repeated operation of diesel engine scarange belt or crankcase relief valves",
+                "D) Malfunctioning or inoperative automatic equipment and alarm systems and leaking boiler casings or up rakes",
+                "E) All the above"
+              ],
+              "dogru": "E",
+              "aciklama": "Arızalı manometreler, paslı emniyet valfleri, devre dışı bırakılmış alarm/emniyet cihazları, karter/süpürme emniyet valflerinin sık açtığına dair izler ve kazan kaçakları PSCO'nun kapsamlı çalışma testi istemesine yol açar."
+            },
+            {
+              "id": 356,
+              "soru": "Read the following passage very carefully and then answer the questions: “When starting a diesel engine, there are certain steps to be taken, which are common and applicable for all diesel engines. Among these; turning the START/STOP button and letting the engine rotate, letting go the start/stop button when the engine fires and turning off the main valve on the starting air receiver, checking the lubricating oil and cooling water pressure, checking the fuel oil primary pump pressure, checking to see that the stand-by lubricating oil pump has been stopped, can be mentioned.” One of the following procedures is NOT a step, when starting a diesel engine. Choose and mark that step: (Aşağıdaki bölümü çok dikkatli bir şekilde okuyun ve ardından şu soruları yanıtlayın: “Bir dizel motoru çalıştırırken, tüm dizel motorlar için ortak ve geçerli olan bazı adımlar atılması gerekir. Bunların arasında; START / STOP düğmesini çevirmek ve motorun dönmesine izin vermek, motor çalıştığında start / stop butonunu bırakmak ve marş havası alıcısındaki ana valfi kapatmak, yağlama yağı ve soğutma suyu basıncını kontrol etmek, yakıt ana pompasını kontrol etmek basınç, stand-by yağlama yağı pompasının durdurulduğunun kontrol edilmesi söz konusu olabilir. \" Aşağıdaki prosedürlerden biri dizel motoru çalıştırırken bir adım DEĞİLDİR. Bu adımı seçin ve işaretleyin",
+              "secenekler": [
+                "A) Let go the start/stop button and turn off the main valve on the starting air receiver",
+                "B) Check the lubricating oil and cooling water pressure",
+                "C) Check to see that the valves, for fuel oil, cooling water and seawater are all closed and secured",
+                "D) Check the fuel oil primary pump pressure",
+                "E) Check that the stand by lubricating oil pump has been stopped"
+              ],
+              "dogru": "C",
+              "aciklama": "Denizcilik mevzuatı ve gemi makineleri mühendisliği prensiplerine göre hatalı veya kapsam dışı olan ifade 'Check to see that the valves, for fuel oil, cooling water and seawater are all closed and secured' seçeneğidir; diğer şıklar teknik olarak doğrudur."
+            },
+            {
+              "id": 357,
+              "soru": "Read the following paragraph very carefully and then answer the question: “When tending a diesel engine during running; there are certain things to be checked/controlled. Among these; checking the fuel oil pressure after the filter, keeping the seawater temperature at the air cooler inlet as low as possible, avoiding the condensation in the charging air receiver, seeing that the exhaust gases are free form smoke at all loads, keeping a constant check on the charging air pressure and temperature, can be mentioned.” One of the following procedures IS NOT something that should be checked/controlled, when tending a diesel engine during running. Choose that procedure and mark it: (Aşağıdaki paragrafı çok dikkatli bir şekilde okuyun ve ardından şu soruyu yanıtlayın: “Çalışırken dizel motorla ilgilenirken; kontrol edilmesi gereken bazı şeyler vardır. Bunların arasında; Filtreden sonra akaryakıt basıncını kontrol etmek, hava soğutucu girişindeki deniz suyu sıcaklığını olabildiğince düşük tutmak, şarj havası alıcısında yoğuşmayı önlemek, egzoz gazlarının tüm yüklerde dumandan serbest olduğunu görmek, sürekli kontrol altında tutmak şarj havası basıncı ve sıcaklığından bahsedilebilir. \" Aşağıdaki prosedürlerden biri, çalışma sırasında dizel motorla çalışırken kontrol edilmesi gereken bir şey DEĞİLDİR. Bu prosedürü seçin ve işaretleyin:)",
+              "secenekler": [
+                "A) Check the fuel oil pressure after the filter",
+                "B) See that the exhaust gases are free from smoke",
+                "C) Keep a constant check on the charging air pressure and temperature",
+                "D) Check the oil level and the valves and then start stand-by oil pump",
+                "E) Keep the seawater temperature at the air cooler inlet as low as possible"
+              ],
+              "dogru": "D",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Check the oil level and the valves and then start stand-by oil pump' seçeneğidir."
+            },
+            {
+              "id": 358,
+              "soru": "Read the following paragraph very carefully and then answer the question: “When stopping a running diesel engine, there are certain steps to be taken, which are common and applicable to all diesel engines. Among these; to run the engine at a certain R.P.M. without load far some time for cooling down purposes, setting the governor to a certain R.P.M. and then turn the start/stop button to stop, to turn off valves for fuel oil, starting air, sea cooling water and fresh cooling water, if the engine is to be shut down for a prolonged period, can be mentioned.” One of the following procedures IS NOT a step to be taken, when stopping a running diesel engine. Choose and mark that step: (Aşağıdaki paragrafı çok dikkatli bir şekilde okuyun ve ardından soruyu cevaplayın: Çalışan bir dizel motoru durdururken, tüm dizel motorlar için geçerli olan ve ortak olan bazı adımlar atılması gerekir. Bunların arasında; motoru belirli bir RPM'de çalıştırmak için yük olmadan, soğutma amacıyla çok uzun bir süre, governörü belirli bir RPM'ye ayarlar. ve sonra durdurmak için start / stop düğmesini çevirin, akaryakıt valflerini kapatmak için, marş havası, deniz soğutma suyu ve taze soğutma suyu, eğer motor uzun süre kapatılacaksa bahsedilebilir. \" Aşağıdaki prosedürlerden biri, çalışan bir dizel motoru durdururken atılacak bir adım DEĞİLDİR. Bu adımı seçin ve işaretleyin:)",
+              "secenekler": [
+                "A) Run the engine at a certain R.P.M. for sometime",
+                "B) Set the governor to a certain R.P.M.",
+                "C) Turn the start/stop button to stop",
+                "D) Turn off the fuel oil, starting air, sea cooling water and fresh cooling water valves",
+                "E) Check that fuel oil, lubricating oil, cooling water and seawater valves are open and they are circulating"
+              ],
+              "dogru": "E",
+              "aciklama": "Denizcilik mevzuatı ve gemi makineleri mühendisliği prensiplerine göre hatalı veya kapsam dışı olan ifade 'Check that fuel oil, lubricating oil, cooling water and seawater valves are open and they are circulating' seçeneğidir; diğer şıklar teknik olarak doğrudur."
+            },
+            {
+              "id": 359,
+              "soru": "During the more detailed inspection of the machinery spaces by the, the Port State Control Officer (PSCO), a large number of temporary repairs, including pipe clips or cement boxes, will indicate ______. (Makine mahallerinin Liman Devleti Kontrol Görevlisi (PSCO) tarafından daha detaylı incelenmesi sırasında, boru klipsleri veya çimento kutuları dahil olmak üzere çok sayıda geçici onarım ______ gösterecektir.)",
+              "secenekler": [
+                "A) The engine book log book is not in order",
+                "B) The chief engineer is on leave",
+                "C) That the electric generator is out of commission",
+                "D) The reluctance to make permanent repairs",
+                "E) That the main engine does not work"
+              ],
+              "dogru": "D",
+              "aciklama": "IMO Liman Devleti Kontrolü (PSC) prosedürleri uyarınca denetim kapsamında doğru değerlendirme/gereklilik 'The reluctance to make permanent repairs' seçeneğinde belirtilmiştir."
+            },
+            {
+              "id": 360,
+              "soru": "bowl, ALCAP, clarifier‟ The terms are related to; (kase-bawl, ALCAP, temizleyici’’ Terimler ile ilgilidir;)",
+              "secenekler": [
+                "A) feed water treatment",
+                "B) fresh water generation",
+                "C) refrigeration",
+                "D) oil treatment",
+                "E) air conditioning"
+              ],
+              "dogru": "D",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'oil treatment' ifadesidir."
+            },
+            {
+              "id": 361,
+              "soru": "………..ram, rudder, telemotor‟ The terms are related to: (koç, dümen, telemotor 'ile ilgili terimler;)",
+              "secenekler": [
+                "A) propulsion system",
+                "B) refrigeration system",
+                "C) fire detection system",
+                "D) steering system",
+                "E) electric generation"
+              ],
+              "dogru": "D",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'steering system' seçeneğidir."
+            },
+            {
+              "id": 362,
+              "soru": "The Port State Control Officer (PSCO) my verify whether the responsible ship‟s personnel are familiar with : (Liman Devleti Kontrol Görevlisi (PSCO), sorumlu gemi personelinin aşağıdakilere aşina olup olmadığını doğruluyorum:)",
+              "secenekler": [
+                "A) Which type of auxiliary steering gear system applies to the ship",
+                "B) How it is indicated, which steering gear unit is in operation",
+                "C) Operating and steering the whell in the wheelhouse",
+                "D) What action is needed to bring the auxiliary steering gear into operation",
+                "E) A+B+D"
+              ],
+              "dogru": "E",
+              "aciklama": "PSCO, makine personelinin yardımcı dümen sisteminin tipini, hangi ünitenin devrede olduğunun nasıl anlaşıldığını ve yardımcı dümeni devreye alma prosedürünü bilip bilmediğini kontrol eder; köprüüstünde dümen tutmak güverte görevidir."
+            },
+            {
+              "id": 363,
+              "soru": "One of the following statements is WRONG. Choose the wrong statement: For the bilge pumps on board, the Port State Control Officer (PSCO) my verify whether the responsible ship’s personnel are familiar with: (Aşağıdaki ifadelerden biri YANLIŞTIR. Yanlış ifadeyi seçin: Gemideki sintine pompaları için, Liman Devleti Kontrol Görevlisi (PSCO), sorumlu gemi personelinin aşağıdakilerden hangisine aşina olduğunu doğrulayabilir:)",
+              "secenekler": [
+                "A) Number and location of the bilge pumps installed on board the ship (including emergency bilge pumps)",
+                "B) Starting procedures for all the bilge pumps",
+                "C) Appropriate valves to operate",
+                "D) Most likely causes of failure of bilge pump operation and their possible remedies",
+                "E) None of the above"
+              ],
+              "dogru": "E",
+              "aciklama": "A, B, C ve D şıklarındaki maddelerin tamamı PSCO'nun sintine pompalarıyla ilgili personelde doğrulaması gereken doğru hususlardır; dolayısıyla yanlış ifade yoktur (None of the above)."
+            },
+            {
+              "id": 364,
+              "soru": "If the diesel engine turns over by compressed air but it does not fire or stops after a few revolutions; one of the following IS NOT a possible cause, the other four are possible causes. Choose and mark the answer which is NOT a cause. (Dizel motor basınçlı hava ile dönüyor, ancak birkaç tur sonra ateşlenmiyor veya duruyorsa; Aşağıdakilerden biri olası bir neden DEĞİLDİR, diğer dördü olası nedenlerdir. Sebep OLMAYAN cevabı seçin ve işaretleyin.)",
+              "secenekler": [
+                "A) Lack of fuel",
+                "B) Filter in the fuel pipe stopped up",
+                "C) Governor is without oil pressure",
+                "D) Air intake holes in slide valve bushes are stopped up",
+                "E) Stop-cock in fuel pipe is closed"
+              ],
+              "dogru": "D",
+              "aciklama": "Hava distribütörü sürgü burçlarındaki hava giriş deliklerinin tıkalı olması motorun basınçlı hava ile hiç dönememesine neden olur; oysa motor hava ile dönüp ateşlemiyorsa sebep yakıt eksikliği, tıkalı filtre, kapalı yakıt valfi veya yağsız kalan governördür."
+            },
+            {
+              "id": 365,
+              "soru": "While filling up the air bottle when necessary, one of the following ways is something very dangerous and that you should NEVER DO. Choose and mark this dangerous way that you shouldn‟t do. (Hava şişesini gerektiğinde doldururken, aşağıdaki yollardan biri çok tehlikeli bir şeydir ve ASLA YAPMAMANIZ gerekir. Yapmamanız gereken bu tehlikeli yolu seçin ve işaretleyin.)",
+              "secenekler": [
+                "A) Boosting the air, by means of auxiliary set",
+                "B) Boosting the air, by means of carbonic acid gas",
+                "C) Filling the air bottle with oxygen or hydrogen",
+                "D) Filling the air bottle with air compressor",
+                "E) Filling the air bottle with fresh air"
+              ],
+              "dogru": "C",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Filling the air bottle with oxygen or hydrogen' ifadesidir."
+            },
+            {
+              "id": 366,
+              "soru": "When purping a refrigeration system,the compressor is _________ (Bir soğutma sistemini temizlerken, kompresör ___________ )",
+              "secenekler": [
+                "A) Running",
+                "B) Running with the bypass open",
+                "C) Shut down",
+                "D) Running with th bypass closed",
+                "E) Running stedily"
+              ],
+              "dogru": "C",
+              "aciklama": "Soğutma sisteminden yoğuşmayan gazları/havayı alırken (purging) gazın kondenser üstünde toplanabilmesi için kompresör mutlaka durdurulmuş (shut down) olmalıdır."
+            },
+            {
+              "id": 367,
+              "soru": "What statement is true regarding deck machinery? (Güverte makineleri ile ilgili hangi ifade doğrudur?)",
+              "secenekler": [
+                "A) Deck machinery used only for cargo handling",
+                "B) Deck machinery can be drived by hydraulic, electric or steam force",
+                "C) Tankers mostly use electric-driven deck machinery",
+                "D) Navigation and the conduct of ship mostly depend on deck machinery",
+                "E) Deck machinery is controlled from the engine room"
+              ],
+              "dogru": "B",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Deck machinery can be drived by hydraulic, electric or steam force' seçeneğidir."
+            },
+            {
+              "id": 368,
+              "soru": "In ‘SULZER 7 RLB 66’ ; 66 indicates ______ (\"SULZER 7 RLB 66\" da; 66, _____ gösterir)",
+              "secenekler": [
+                "A) The number of cylinder",
+                "B) The diameter of cylinder",
+                "C) The year that engine manufactured",
+                "D) Revolution per minute",
+                "E) Model"
+              ],
+              "dogru": "B",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'The diameter of cylinder' ifadesidir."
+            },
+            {
+              "id": 369,
+              "soru": "What statement is not true regarding crankcase? (Karter ile ilgili hangi ifade doğru değildir?)",
+              "secenekler": [
+                "A) It is below the cylinder",
+                "B) It consist of upper and lower sections",
+                "C) It provides sump for fuel oil",
+                "D) It encloses the crankshaft",
+                "E) Menholes on it allow acces for maintenance"
+              ],
+              "dogru": "C",
+              "aciklama": "Denizcilik mevzuatı ve gemi makineleri mühendisliği prensiplerine göre hatalı veya kapsam dışı olan ifade 'It provides sump for fuel oil' seçeneğidir; diğer şıklar teknik olarak doğrudur."
+            },
+            {
+              "id": 370,
+              "soru": "Which of the following parts is not a running part? (Aşağıdaki parçalardan hangisi hareketli parça değildir?)",
+              "secenekler": [
+                "A) Piston",
+                "B) Crosshead",
+                "C) Cylinder",
+                "D) Exhaust valve",
+                "E) Camshaft"
+              ],
+              "dogru": "C",
+              "aciklama": "Denizcilik mevzuatı ve gemi makineleri mühendisliği prensiplerine göre hatalı veya kapsam dışı olan ifade 'Cylinder' seçeneğidir; diğer şıklar teknik olarak doğrudur."
+            },
+            {
+              "id": 371,
+              "soru": "What statement is true about pistons (Pistonlar hakkında hangi ifade doğrudur)",
+              "secenekler": [
+                "A) Piston is generally cooled with seawater",
+                "B) Piston moves axially",
+                "C) Piston is connected to the connecting rod by piston pin",
+                "D) Piston is only made of steel",
+                "E) Diesel engines use only trunk type pistons"
+              ],
+              "dogru": "C",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Piston is connected to the connecting rod by piston pin' seçeneğidir."
+            },
+            {
+              "id": 372,
+              "soru": "What statement is not true regarding camshaft (Eksantrik mili ile ilgili hangi ifade doğru değil)",
+              "secenekler": [
+                "A) Camshaft is used to operate the fuel pump and exhaust valve",
+                "B) It rotates at the some speed with the crankshaft on four stroke engines",
+                "C) Camshaft is driven by crankshaft with gear drive or chain drive",
+                "D) Camshaft has cams",
+                "E) The camshaft is driven by a cam gear"
+              ],
+              "dogru": "B",
+              "aciklama": "Denizcilik mevzuatı ve gemi makineleri mühendisliği prensiplerine göre hatalı veya kapsam dışı olan ifade 'It rotates at the some speed with the crankshaft on four stroke engines' seçeneğidir; diğer şıklar teknik olarak doğrudur."
+            },
+            {
+              "id": 373,
+              "soru": "What is not a part of propolsion system? (Tahrik sisteminin parçası olmayan nedir?)",
+              "secenekler": [
+                "A) Propeller",
+                "B) Shafting",
+                "C) Main thrust block",
+                "D) Reduction gear",
+                "E) Rudder"
+              ],
+              "dogru": "E",
+              "aciklama": "Pervane, şaft hattı, ana itme yatağı (thrust block) ve redüksiyon dişlisi sevk (propulsion) sisteminin parçalarıdır; dümen (rudder) ise yönlendirme (steering) sistemine aittir."
+            },
+            {
+              "id": 374,
+              "soru": "Which of the following is not used for oil seperation? (Aşağıdakilerden hangisi yağ ayırma için kullanılmaz?)",
+              "secenekler": [
+                "A) Settlink tank",
+                "B) Filters",
+                "C) Purifier",
+                "D) Centrifuge",
+                "E) Incinerator"
+              ],
+              "dogru": "E",
+              "aciklama": "Denizcilik mevzuatı ve gemi makineleri mühendisliği prensiplerine göre hatalı veya kapsam dışı olan ifade 'Incinerator' seçeneğidir; diğer şıklar teknik olarak doğrudur."
+            },
+            {
+              "id": 375,
+              "soru": "What is not a component of two-stage air compressor? (İki aşamalı hava kompresörünün bileşeni ne değildir?)",
+              "secenekler": [
+                "A) Suction",
+                "B) Throttle valve",
+                "C) Cooler",
+                "D) Discharge valve",
+                "E) Drain valve"
+              ],
+              "dogru": "B",
+              "aciklama": "Denizcilik mevzuatı ve gemi makineleri mühendisliği prensiplerine göre hatalı veya kapsam dışı olan ifade 'Throttle valve' seçeneğidir; diğer şıklar teknik olarak doğrudur."
+            },
+            {
+              "id": 376,
+              "soru": "What statement is not true regarding air receivers? (Hava alıcılarıyla ilgili hangi ifade doğru değildir?)",
+              "secenekler": [
+                "A) The pressure of air is 20-30 bar",
+                "B) The receiver must store enough air for twelve engine starts",
+                "C) The pressure inside is controlled by a pressure gauge",
+                "D) The air receivers are self-cleaning devices",
+                "E) Drain valves are fitted to drain impurites"
+              ],
+              "dogru": "D",
+              "aciklama": "Denizcilik mevzuatı ve gemi makineleri mühendisliği prensiplerine göre hatalı veya kapsam dışı olan ifade 'The air receivers are self-cleaning devices' seçeneğidir; diğer şıklar teknik olarak doğrudur."
+            },
+            {
+              "id": 377,
+              "soru": "Using a semi-permeable to retain salt and impurities from sea water is (Deniz suyundaki tuzu ve yabancı maddeleri tutmak için yarı geçirgen kullanmak)",
+              "secenekler": [
+                "A) Distilation",
+                "B) Evaporation",
+                "C) Voporzation",
+                "D) Conderisation",
+                "E) Reverse osmosis"
+              ],
+              "dogru": "E",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Reverse osmosis' ifadesidir."
+            },
+            {
+              "id": 378,
+              "soru": "Seawater is pumped into fresh water generation unit by (Deniz suyu, tatlı su üretim ünitesine pompalanır.)",
+              "secenekler": [
+                "A) Booster pump",
+                "B) Ejector pump",
+                "C) Sanitary pump",
+                "D) Transfer pump",
+                "E) Distilate pump"
+              ],
+              "dogru": "B",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Ejector pump' seçeneğidir."
+            },
+            {
+              "id": 379,
+              "soru": "What process is not related to fresh water generation (Tatlı su üretimi ile ilgili olmayan süreç nedir)",
+              "secenekler": [
+                "A) Reverse osmosis",
+                "B) Distillation",
+                "C) Evaporation",
+                "D) Compression",
+                "E) Condensation"
+              ],
+              "dogru": "D",
+              "aciklama": "Ters ozmoz, damıtma, buharlaşma ve yoğuşma gemide tatlı su üretimi süreçleridir; sıkıştırma (compression) ise soğutma veya hava kompresörü çevrimine aittir."
+            },
+            {
+              "id": 380,
+              "soru": "The feed water is evaporated in the evoporator by means of (Besleme suyu, evoporatörde aşağıdaki yöntemle buharlaştırılır:",
+              "secenekler": [
+                "A) Brine ejector",
+                "B) Condenser",
+                "C) Ejector pump",
+                "D) Air ejector",
+                "E) Cylinder cooling water"
+              ],
+              "dogru": "E",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Cylinder cooling water' ifadesidir."
+            },
+            {
+              "id": 381,
+              "soru": "What part is not included in the refrigeration system? (Soğutma sistemine hangi kısım dahil değildir?)",
+              "secenekler": [
+                "A) Receiver",
+                "B) Condenser",
+                "C) Ejector",
+                "D) Cold rooms",
+                "E) Thermostatic expansion valves"
+              ],
+              "dogru": "C",
+              "aciklama": "Denizcilik mevzuatı ve gemi makineleri mühendisliği prensiplerine göre hatalı veya kapsam dışı olan ifade 'Ejector' seçeneğidir; diğer şıklar teknik olarak doğrudur."
+            },
+            {
+              "id": 382,
+              "soru": "The evaporating pressure is maintained constant in the refrigeration system by (Soğutma sisteminde buharlaşma basıncı şu şekilde sabit tutulur:)",
+              "secenekler": [
+                "A) Evaporation",
+                "B) Cooler",
+                "C) Receiver",
+                "D) Compressor",
+                "E) Thermostatic expansion valve"
+              ],
+              "dogru": "D",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Compressor' seçeneğidir."
+            },
+            {
+              "id": 383,
+              "soru": "What system is directly related to the crew’s working conditions? (Hangi sistem mürettebatın çalışma koşullarıyla doğrudan ilişkilidir?)",
+              "secenekler": [
+                "A) Air compression",
+                "B) Bilge",
+                "C) Air conditioning",
+                "D) Fresh water generation",
+                "E) Refrigeration"
+              ],
+              "dogru": "C",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Air conditioning' ifadesidir."
+            },
+            {
+              "id": 384,
+              "soru": "To prolong the storage life of food stuff by lowering temperature is (Sıcaklığı düşürerek gıda maddelerinin saklama-depolama ömrünü uzatmak için)",
+              "secenekler": [
+                "A) Air condiotining",
+                "B) Evaporationn",
+                "C) Refrigeration",
+                "D) Condensation",
+                "E) Distilation"
+              ],
+              "dogru": "C",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Refrigeration' ifadesidir."
+            },
+            {
+              "id": 385,
+              "soru": "What statement is not true concerning centrifugal pump? (Santrifüj pompa ile ilgili hangi ifade doğru değildir?)",
+              "secenekler": [
+                "A) Centrifugal pumps are self-priming",
+                "B) Centrifugal pumps may be clasified as single stage and multi stage",
+                "C) They have rotating impeller keyed to shaft",
+                "D) Centrifugal pumps are mostly driven by electric motors",
+                "E) Their casing have a suction inlet and discharge outlet"
+              ],
+              "dogru": "A",
+              "aciklama": "Denizcilik mevzuatı ve gemi makineleri mühendisliği prensiplerine göre hatalı veya kapsam dışı olan ifade 'Centrifugal pumps are self-priming' seçeneğidir; diğer şıklar teknik olarak doğrudur."
+            },
+            {
+              "id": 386,
+              "soru": "What is not a rotary pump type? (Hangisi döner pompa tipi değildir?)",
+              "secenekler": [
+                "A) Screw",
+                "B) Gear",
+                "C) Lobe",
+                "D) Vone",
+                "E) Reciprocating"
+              ],
+              "dogru": "E",
+              "aciklama": "Denizcilik mevzuatı ve gemi makineleri mühendisliği prensiplerine göre hatalı veya kapsam dışı olan ifade 'Reciprocating' seçeneğidir; diğer şıklar teknik olarak doğrudur."
+            },
+            {
+              "id": 387,
+              "soru": "_______________ is not a valve type (Dönüş vanası bir vana tipi değildir)",
+              "secenekler": [
+                "A) Relief valve",
+                "B) Stop valve",
+                "C) Throttling valve",
+                "D) Check valve",
+                "E) Return valve"
+              ],
+              "dogru": "E",
+              "aciklama": "Denizcilik mevzuatı ve gemi makineleri mühendisliği prensiplerine göre hatalı veya kapsam dışı olan ifade 'Return valve' seçeneğidir; diğer şıklar teknik olarak doğrudur."
+            },
+            {
+              "id": 388,
+              "soru": "Which of the following valve types is not a stop valve? (Aşağıdaki vana türlerinden hangisi durdurma vanası değildir?)",
+              "secenekler": [
+                "A) Ball valve",
+                "B) Globe valve",
+                "C) Relief valve",
+                "D) Butterfly valve",
+                "E) Gate valve"
+              ],
+              "dogru": "C",
+              "aciklama": "Denizcilik mevzuatı ve gemi makineleri mühendisliği prensiplerine göre hatalı veya kapsam dışı olan ifade 'Relief valve' seçeneğidir; diğer şıklar teknik olarak doğrudur."
+            },
+            {
+              "id": 389,
+              "soru": "What statement is not true regarding butterfly valves? (Kelebek vanalarla ilgili hangi ifade doğru değildir)",
+              "secenekler": [
+                "A) Butterfly valves are stop valves",
+                "B) Butterfly valves are small, quick–acting valves",
+                "C) Butterfly valves can be used for throttling",
+                "D) Butterfly valves can be used in water system and lube system",
+                "E) A spherical disc is used open and close the valve"
+              ],
+              "dogru": "E",
+              "aciklama": "Kelebek vanalar (butterfly valves) ekseni etrafında 90° dönen düz dairesel bir disk kullanır; küresel (spherical) eleman kullanan vana tipi kelebek vana değil, küresel (ball) vanadır."
+            },
+            {
+              "id": 390,
+              "soru": "To control the supply of expandable fluids such a compressed air, steam ____ is used (Sıkıştırılmış hava, buhar gibi genleşebilen akışkanların tedarikini kontrol etmek için ____ kullanılır)",
+              "secenekler": [
+                "A) Cock",
+                "B) Stop valve",
+                "C) Throttling valve",
+                "D) Relief valve",
+                "E) Drain valve"
+              ],
+              "dogru": "C",
+              "aciklama": "Buhar ve basınçlı hava gibi sıkıştırılabilir/genleşebilen akışkanların debi ve basıncını hassas biçimde ayarlamak (kısmak) için kısma valfi (throttling valve) kullanılır."
+            },
+            {
+              "id": 391,
+              "soru": "To discharge excess pressure in a piping system , a________used (Bir boru sistemindeki fazla basıncı boşaltmak için ________ kullanılır)",
+              "secenekler": [
+                "A) Ball valve",
+                "B) Stop valve",
+                "C) Relief valve",
+                "D) Throttle valve",
+                "E) Check valve"
+              ],
+              "dogru": "C",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Relief valve' ifadesidir."
+            },
+            {
+              "id": 392,
+              "soru": "What associate is not true (Hangi ortak doğru değil)",
+              "secenekler": [
+                "A) Air conditioning-cold room",
+                "B) Oil seperation-clarifier",
+                "C) Pump-positive displacement pump",
+                "D) Valve - non-return valve",
+                "E) Fresh water generation-evoparation"
+              ],
+              "dogru": "A",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Air conditioning-cold room' ifadesidir."
+            },
+            {
+              "id": 393,
+              "soru": "The machine that generates electrical energy is (Elektrik enerjisi üreten makine)",
+              "secenekler": [
+                "A) Generator",
+                "B) Electric motor",
+                "C) Battery",
+                "D) Transformer",
+                "E) Rectifier"
+              ],
+              "dogru": "A",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Generator' ifadesidir."
+            },
+            {
+              "id": 394,
+              "soru": "Which of the following parts is not of a generator? (Aşağıdaki parçalardan hangisi bir jeneratör-üreteç değildir)",
+              "secenekler": [
+                "A) Rotor",
+                "B) Stator",
+                "C) Flywheel",
+                "D) Winding",
+                "E) Armature"
+              ],
+              "dogru": "C",
+              "aciklama": "Denizcilik mevzuatı ve gemi makineleri mühendisliği prensiplerine göre hatalı veya kapsam dışı olan ifade 'Flywheel' seçeneğidir; diğer şıklar teknik olarak doğrudur."
+            },
+            {
+              "id": 395,
+              "soru": "What part of generator is not rotating? (Jeneratörün/Üretecin, hangi kısmı dönmüyor?)",
+              "secenekler": [
+                "A) Rotor",
+                "B) Armature",
+                "C) Rotor shaft",
+                "D) Slip rings",
+                "E) Stator"
+              ],
+              "dogru": "E",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Stator' seçeneğidir."
+            },
+            {
+              "id": 396,
+              "soru": "The parts of generator that connect the high output voltage to the external circuit are (Jeneratörün/Üretecin, yüksek çıkış voltajını harici devreye bağlayan parçaları şunlardır:",
+              "secenekler": [
+                "A) Coils",
+                "B) Rotors",
+                "C) Slip rings and brushes",
+                "D) Stators",
+                "E) Armatures"
+              ],
+              "dogru": "C",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Slip rings and brushes' seçeneğidir."
+            },
+            {
+              "id": 397,
+              "soru": "What cools the generator by dissipating heat in the generator frame? (Jeneratör/Üretecin, çerçevesindeki ısıyı dağıtarak jeneratörü ne soğutur)",
+              "secenekler": [
+                "A) Rotor assembly",
+                "B) Stator assembly",
+                "C) Brushes",
+                "D) Fan assembly",
+                "E) Coils of wire"
+              ],
+              "dogru": "D",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Fan assembly' seçeneğidir."
+            },
+            {
+              "id": 398,
+              "soru": "Which of the following devices are loads (Aşağıdaki cihazlardan hangisi yüklü)",
+              "secenekler": [
+                "A) Alternator",
+                "B) Wires",
+                "C) Distribution panel",
+                "D) Motor",
+                "E) Coil"
+              ],
+              "dogru": "D",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Motor' ifadesidir."
+            },
+            {
+              "id": 399,
+              "soru": "What is a part of marine electrical distribution? (Deniz elektrik dağıtımının bir parçası nedir?)",
+              "secenekler": [
+                "A) DC motors",
+                "B) Shaft generators",
+                "C) Alternator",
+                "D) Emergency switchboard",
+                "E) AC motors"
+              ],
+              "dogru": "D",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Emergency switchboard' ifadesidir."
+            },
+            {
+              "id": 400,
+              "soru": "What is used to separate operating electrical equipment from the rest of the electrical system (Elektrikli ekipmanların çalışma alanını, elektrik sisteminin geri kalanından ayırmak için ne kullanılır)",
+              "secenekler": [
+                "A) Busbars",
+                "B) Emergeny switchboard",
+                "C) Batteries",
+                "D) Branch circuits",
+                "E) Circuit breakers and fuses"
+              ],
+              "dogru": "E",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Circuit breakers and fuses' ifadesidir."
+            },
+            {
+              "id": 401,
+              "soru": "Voltage generated by an alternator is reduced by (Alternatör/Akım üretici, tarafından üretilen voltaj, şu şekilde azaltılır)",
+              "secenekler": [
+                "A) Fuse",
+                "B) Circuit breaker",
+                "C) Batteries",
+                "D) Flywheel",
+                "E) Transformer"
+              ],
+              "dogru": "E",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Transformer' seçeneğidir."
+            },
+            {
+              "id": 402,
+              "soru": "The voltage generated by an alternator is ( Bir alternatörün/akım üreticinin, ürettiği voltaj )",
+              "secenekler": [
+                "A) 110 V",
+                "B) 440 V",
+                "C) 220 V",
+                "D) 680 V",
+                "E) 120 V"
+              ],
+              "dogru": "B",
+              "aciklama": "Modern ticari gemilerdeki ana alternatörler genellikle 60 Hz frekansta 440 V üç fazlı alternatif gerilim üretir; 440 V standart denizcilik ana bara gerilimidir."
+            },
+            {
+              "id": 403,
+              "soru": "What statement is true regarding Dc motors? (Dc motorlarla ilgili hangi ifade doğrudur?)",
+              "secenekler": [
+                "A) DC motors are more common than AC motors",
+                "B) DC motors are easy to maintain",
+                "C) DC motors are less expensive than AC motors",
+                "D) DC motors have the constant speed characteristic",
+                "E) DC motors run on the principles of attraction and repulsion of magnetism"
+              ],
+              "dogru": "E",
+              "aciklama": "Doğru akım (DC) motorları manyetik kutupların birbirini çekme ve itme prensibiyle çalışır; AC motorlara kıyasla daha pahalı, fırça-kollektör nedeniyle bakımı daha zahmetli ve gemilerde daha az yaygındır."
+            },
+            {
+              "id": 404,
+              "soru": "What statement is not true regarding AC motors? (AC motorlarla ilgili hangi ifade doğru değildir?)",
+              "secenekler": [
+                "A) Ac motors consist of two main assemblies rotor and stator",
+                "B) Rotors in an AC motor are turned by magnatic field",
+                "C) The rotating field in an AC motor induces electromotor force",
+                "D) AC motors operate on direct current",
+                "E) Singlec-phose AC motors are also called squirrel motors"
+              ],
+              "dogru": "D",
+              "aciklama": "Denizcilik mevzuatı ve gemi makineleri mühendisliği prensiplerine göre hatalı veya kapsam dışı olan ifade 'AC motors operate on direct current' seçeneğidir; diğer şıklar teknik olarak doğrudur."
+            },
+            {
+              "id": 405,
+              "soru": "What can be a source of electric power? (Bir elektrik gücü kaynağı ne olabilir?)",
+              "secenekler": [
+                "A) An electric motor",
+                "B) A fuse",
+                "C) A battery",
+                "D) A control panel",
+                "E) A rotor"
+              ],
+              "dogru": "C",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'A battery' ifadesidir."
+            },
+            {
+              "id": 406,
+              "soru": "‘’Electrolyte, anode, electrode‘’ the terms are related to a ('Elektrolit, anot, elektrot' terimleri şunlarla ilişkilidir)",
+              "secenekler": [
+                "A) Cell",
+                "B) Fuse",
+                "C) Coil",
+                "D) Pole",
+                "E) Stator"
+              ],
+              "dogru": "A",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Cell' ifadesidir."
+            },
+            {
+              "id": 407,
+              "soru": "What is the solution that reacts with the electrodes ? (Elektrotlarla tepkimeye giren çözelti nedir)",
+              "secenekler": [
+                "A) Battery",
+                "B) Electrolyte",
+                "C) Cell",
+                "D) Anode",
+                "E) Lead"
+              ],
+              "dogru": "B",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Electrolyte' ifadesidir."
+            },
+            {
+              "id": 408,
+              "soru": "A lead-acid battery 6 cells can give the voltage of (Altı hücreli bir kurşun-asit batarya şu voltajı verebilir)",
+              "secenekler": [
+                "A) 2.2 V",
+                "B) 7 V",
+                "C) 12 V",
+                "D) 1.4 V",
+                "E) 6 V"
+              ],
+              "dogru": "C",
+              "aciklama": "Kurşun-asit akülerde her bir hücrenin nominal gerilimi 2 V olduğundan, seri bağlı 6 hücreden oluşan bir akü toplam 6 × 2 V = 12 V gerilim üretir."
+            },
+            {
+              "id": 409,
+              "soru": "What statement is not true regarding electrolyte? (Elektrolit ile ilgili hangi ifade doğru değildir?)",
+              "secenekler": [
+                "A) The electrolyte reacts with the electrodes",
+                "B) The electrolyte provides a path for electron flow",
+                "C) It may be a salt,an acid or an alcaline solution",
+                "D) Electrolytes are non-conducting materials",
+                "E) It can be a liquid or dry substance"
+              ],
+              "dogru": "D",
+              "aciklama": "Denizcilik mevzuatı ve gemi makineleri mühendisliği prensiplerine göre hatalı veya kapsam dışı olan ifade 'Electrolytes are non-conducting materials' seçeneğidir; diğer şıklar teknik olarak doğrudur."
+            },
+            {
+              "id": 410,
+              "soru": "Deck machinery is used for (Güverte makineleri için kullanılır)",
+              "secenekler": [
+                "A) Mooring",
+                "B) Seamenship applications",
+                "C) Anchoring",
+                "D) Cargo handling",
+                "E) All"
+              ],
+              "dogru": "E",
+              "aciklama": "Irgat, halat manevra vinçleri ve kreynler gibi güverte makineleri bağlama (mooring), demirleme (anchoring), yük elleçleme (cargo handling) ve genel gemicilik operasyonlarında kullanılır."
+            },
+            {
+              "id": 411,
+              "soru": "___________ is not a drive type used for deck machinery ( ________ güverte makineleri için kullanılan bir tahrik türü değildir)",
+              "secenekler": [
+                "A) Electric",
+                "B) Hydrolic",
+                "C) Hydrolic-electric",
+                "D) Electrical",
+                "E) Electronic"
+              ],
+              "dogru": "E",
+              "aciklama": "Denizcilik mevzuatı ve gemi makineleri mühendisliği prensiplerine göre hatalı veya kapsam dışı olan ifade 'Electronic' seçeneğidir; diğer şıklar teknik olarak doğrudur."
+            },
+            {
+              "id": 412,
+              "soru": "_______ is not a component of a mooring winch ( ___ bir bağlama vincinin, bir bileşeni değildir)",
+              "secenekler": [
+                "A) Warp end",
+                "B) Spur gear",
+                "C) Motor",
+                "D) Friction brake",
+                "E) Drum"
+              ],
+              "dogru": "A",
+              "aciklama": "Denizcilik mevzuatı ve gemi makineleri mühendisliği prensiplerine göre hatalı veya kapsam dışı olan ifade 'Warp end' seçeneğidir; diğer şıklar teknik olarak doğrudur."
+            },
+            {
+              "id": 413,
+              "soru": "Wildcat is a component of (Yaban kedisi), Irgat'ın bir bileşenidir)",
+              "secenekler": [
+                "A) Capstan",
+                "B) Drum",
+                "C) Windlass",
+                "D) Derrick",
+                "E) Mooring winch"
+              ],
+              "dogru": "C",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Windlass' ifadesidir."
+            },
+            {
+              "id": 414,
+              "soru": "The function of wildcat is (Yaban kedisi, ırgatın işlevi)",
+              "secenekler": [
+                "A) Gripping the anchor chain",
+                "B) Stopping the slipping of anchor",
+                "C) Handling the mooring line",
+                "D) Hoisting the jip",
+                "E) Warping the lines"
+              ],
+              "dogru": "A",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Gripping the anchor chain' ifadesidir."
+            },
+            {
+              "id": 415,
+              "soru": "What is not included in anchoring arrangement? (Demirleme düzenlemesine neler dahil değildir?)",
+              "secenekler": [
+                "A) Anchore chain",
+                "B) Chain locker",
+                "C) Jip",
+                "D) Hawse",
+                "E) Windlass"
+              ],
+              "dogru": "C",
+              "aciklama": "Denizcilik mevzuatı ve gemi makineleri mühendisliği prensiplerine göre hatalı veya kapsam dışı olan ifade 'Jip' seçeneğidir; diğer şıklar teknik olarak doğrudur."
+            },
+            {
+              "id": 416,
+              "soru": "The height of derrick is fixed by (Vinç yüksekliği şu şekilde sabitlenir:)",
+              "secenekler": [
+                "A) Mooring line",
+                "B) Jip",
+                "C) Topping wire",
+                "D) Forward line",
+                "E) Luffing wire"
+              ],
+              "dogru": "C",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Topping wire' seçeneğidir."
+            },
+            {
+              "id": 417,
+              "soru": "What statement is not true regarding derricks? (Vinçlerle ilgili olarak hangisi doğru değildir?",
+              "secenekler": [
+                "A) Derricks are operated by winches",
+                "B) Derricks will be designe fixed or slewing",
+                "C) Derricks fitted on deck",
+                "D) Derricks are used only for cargo handling",
+                "E) Derrick can rotate through 360°"
+              ],
+              "dogru": "E",
+              "aciklama": "Denizcilik mevzuatı ve gemi makineleri mühendisliği prensiplerine göre hatalı veya kapsam dışı olan ifade 'Derrick can rotate through 360°' seçeneğidir; diğer şıklar teknik olarak doğrudur."
+            },
+            {
+              "id": 418,
+              "soru": "What do you understand by ‘’hoisting’’ (\"Kaldırma\" dan ne anlıyorsunuz?)",
+              "secenekler": [
+                "A) Rotating the crane",
+                "B) Slewing the derrick",
+                "C) Lowering the jib",
+                "D) Lowering out the line",
+                "E) Lifting the road"
+              ],
+              "dogru": "E",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Lifting the road' ifadesidir."
+            },
+            {
+              "id": 419,
+              "soru": "What statement is not true regarding cranes (Vinçlerle ilgili hangi ifade doğru değildir?)",
+              "secenekler": [
+                "A) Cranes can rotate through 360°",
+                "B) Cranes are more modern cargo handling devices",
+                "C) Cranes can lift up to 50 tonnes",
+                "D) Cranes are driven by cargo winches",
+                "E) Cranes are located on deck for cargo handling"
+              ],
+              "dogru": "D",
+              "aciklama": "Gemi kreynleri kendi dahili elektrik veya hidrolik tahrik mekanizmalarına sahiptir ve 360° dönebilir; harici kargo vinçleriyle (cargo winches) tahrik edilen yük donanımı kreynler değil bumbalardır (derricks)."
+            },
+            {
+              "id": 420,
+              "soru": "‘’Jib, hatch, derrick’’ the terms are related to (Vinç, ambar kapağı, vinç, terimler ile ilgilidir)",
+              "secenekler": [
+                "A) Mooring",
+                "B) Anchoring",
+                "C) Steering",
+                "D) Cargo handling",
+                "E) Berthing"
+              ],
+              "dogru": "D",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Cargo handling' seçeneğidir."
+            },
+            {
+              "id": 421,
+              "soru": "Water tightness of the closed hatch covers is accomplished by (Kapalı ambar kapaklarının su sızdırmazlığı sağlanır.)",
+              "secenekler": [
+                "A) Roller",
+                "B) Jointing strip",
+                "C) Spindle",
+                "D) Hinge",
+                "E) Capston"
+              ],
+              "dogru": "B",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Jointing strip' ifadesidir."
+            },
+            {
+              "id": 422,
+              "soru": "Bow thrusters (baş itici-pervane)",
+              "secenekler": [
+                "A) Are not used for improving manoeuvring capability",
+                "B) Are not contrelled by bridge",
+                "C) Are not located at the end of ship",
+                "D) Do not have any motor drive",
+                "E) Do not enable the ship more manoeuvrable"
+              ],
+              "dogru": "C",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Are not located at the end of ship' ifadesidir."
+            },
+            {
+              "id": 423,
+              "soru": "What statement is not true regarding ram type transmission unit in steering system? (Direksiyon-dümen sistemindeki ram tipi aktarma ünitesi ile ilgili hangi ifade doğru değildir?)",
+              "secenekler": [
+                "A) The rams operate the tiller",
+                "B) Each cylinder has a variable delivery pump",
+                "C) The tiler is keyed to the rudder stock",
+                "D) The slipper ring is attached to the telemeter unit",
+                "E) The unit is electric-driven"
+              ],
+              "dogru": "E",
+              "aciklama": "Denizcilik mevzuatı ve gemi makineleri mühendisliği prensiplerine göre hatalı veya kapsam dışı olan ifade 'The unit is electric-driven' seçeneğidir; diğer şıklar teknik olarak doğrudur."
+            },
+            {
+              "id": 424,
+              "soru": "The ward-leonard system is (Ward-Leonard sistemi şudur:)",
+              "secenekler": [
+                "A) An electric-driven cargo handiling method",
+                "B) A hatch cover folding system",
+                "C) An electric-steering system",
+                "D) An electric-driven sttering system",
+                "E) An automatic water tight door system"
+              ],
+              "dogru": "C",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'An electric-steering system' ifadesidir."
+            },
+            {
+              "id": 425,
+              "soru": "The commonants of steering system are (Dümen-direksiyon sisteminin ortak noktaları şunlardır:) I-Tiller (Yeke) II-Rudder (Dümen) III-Jib (Vinç kolu) IV-Hatct coaming (Ambar mezarnası) V-Ram (Veri deposu-Şahmerdan)",
+              "secenekler": [
+                "A) I-II-IV",
+                "B) III-V",
+                "C) I-II-V",
+                "D) I-IV-V",
+                "E) III-IV-V"
+              ],
+              "dogru": "C",
+              "aciklama": "Yeke (tiller - I), dümen (rudder - II) ve hidrolik piston/ram (V) dümen donanımının bileşenleridir; jib (vinç kolu) ve hatch coaming (ambar mezarnası) yük donanımına aittir."
+            },
+            {
+              "id": 426,
+              "soru": "________ is not included in the steering gear (Dümen donanımına dahil değildir)",
+              "secenekler": [
+                "A) Rudder",
+                "B) Propeller",
+                "C) Telemotor",
+                "D) Transmitter",
+                "E) Rudder actuator"
+              ],
+              "dogru": "B",
+              "aciklama": "Denizcilik mevzuatı ve gemi makineleri mühendisliği prensiplerine göre hatalı veya kapsam dışı olan ifade 'Propeller' seçeneğidir; diğer şıklar teknik olarak doğrudur."
+            },
+            {
+              "id": 427,
+              "soru": "The machine that converts the electrical energy into mechanical energy is a (Elektrik enerjisini mekanik enerjiye çeviren makineye denir)",
+              "secenekler": [
+                "A) Generator",
+                "B) Motor",
+                "C) Armature",
+                "D) Transformer",
+                "E) Stator"
+              ],
+              "dogru": "B",
+              "aciklama": "Elektrik enerjisini dönme şeklinde mekanik enerjiye dönüştüren elektrik makinesi elektrik motorudur; tersini yapan makine ise jeneratördür."
+            },
+            {
+              "id": 428,
+              "soru": "Which of the following method is normally used to control the circulated air temperature of an air conditioning system using chilled water circulation? (Soğuk su sirkülasyonu kullanan bir klima sisteminin dolaşımdaki hava sıcaklığını kontrol etmek için genellikle aşağıdaki yöntemlerden hangisi kullanılır)",
+              "secenekler": [
+                "A) A fan speed controller regulates the amount of air flowing across the coils",
+                "B) Control dampers varying the number of passes the air makes across the cooling coils",
+                "C) A regulating valve changes the inlet temperature of the water in the cooling coils",
+                "D) A regulating valve control the quantity of chilled water flowing in the cooling coils",
+                "E) A solenoid valve controls the inlet temperature of the water in the heating coils"
+              ],
+              "dogru": "D",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'A regulating valve control the quantity of chilled water flowing in the cooling coils' ifadesidir."
+            },
+            {
+              "id": 429,
+              "soru": "The purpose of an accumulator in a hydraulic system is to (Bir hidrolik sistemdeki bir akümülatörün (biriktiricinin/toplayıcının), amacı)",
+              "secenekler": [
+                "A) Collect any dirt in the system",
+                "B) Collect fluid from any small leak",
+                "C) Preheat the fluid during cold weather",
+                "D) Store potential energy in the form hydraulic fluid under pressure in the system",
+                "E) Prevent corrosion in the system"
+              ],
+              "dogru": "D",
+              "aciklama": "Hidrolik sistemdeki akümülatör, basınçlı hidrolik sıvı şeklinde potansiyel enerji depolayarak pompa geçici durduğunda anlık basınç desteği sağlar ve basınç darbelerini sönümler."
+            },
+            {
+              "id": 430,
+              "soru": "Which of the listed components of a hydraulic system would enable the pump to be temporarily shutdown, and yet still provide an instantaneous source of hydraulic force? (Bir hidrolik sistemin listelenen bileşenlerinden hangisi pompanın geçici olarak kapanmasını sağlarken yine de anlık bir hidrolik kuvvet kaynağı sağlar?)",
+              "secenekler": [
+                "A) Modulator",
+                "B) Pressure compensator valve",
+                "C) Accumulator",
+                "D) Sump actuator",
+                "E) Cooler"
+              ],
+              "dogru": "C",
+              "aciklama": "Hidrolik sistemdeki akümülatör, basınçlı hidrolik sıvı şeklinde potansiyel enerji depolayarak pompa geçici durduğunda anlık basınç desteği sağlar ve basınç darbelerini sönümler."
+            },
+            {
+              "id": 431,
+              "soru": "What equipment is required when processing bilge slops for overboard discharge? (Denize boşaltma için sintine atıklarını işlerken hangi ekipman gereklidir?)",
+              "secenekler": [
+                "A) A 100 PPM oily water seperator",
+                "B) A lube oil purufier operating as a separator",
+                "C) A 15 PPM oily water separator and discharge monitor",
+                "D) A 30 PPM oily water seperator and discharge monitor",
+                "E) A 45 PPM oily water separator and discharge monitor"
+              ],
+              "dogru": "C",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'A 15 PPM oily water separator and discharge monitor' seçeneğidir."
+            },
+            {
+              "id": 432,
+              "soru": "Which of the following statements describes the function of an air compressor intake filter? (Aşağıdaki ifadelerden hangisi bir hava kompresörü giriş filtresinin işlevini açıklamaktadır?)",
+              "secenekler": [
+                "A) Protects against suction valve float.",
+                "B) Provides a positive pressure on the air inlet valves.",
+                "C) Prevents lubricating oil contamination of the compressed air supply.",
+                "D) Protects against the damaging effects of airborne solid particles.",
+                "E) Protects against discharge valve float."
+              ],
+              "dogru": "D",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Protects against the damaging effects of airborne solid particles.' seçeneğidir."
+            },
+            {
+              "id": 433,
+              "soru": "Which of the following statements is correct when comparing cylinder diameters of a two- stage reciprocating air compressor? (İki kademeli-aşamalı pistonlu hava kompresörünün silindir çaplarını karşılaştırırken aşağıdaki ifadelerden hangisi doğrudur?)",
+              "secenekler": [
+                "A) The low pressure cylinder will be smaller than the high pressure cylinder.",
+                "B) The high pressure cylinder will be smaller than the low pressure cylinder",
+                "C) The high and low pressure cylinders will be of equal size",
+                "D) The low pressure cylinder will be smaller than the high pressure cylinder but the piston stroke will be greater",
+                "E) The high pressure cylinder will be bigger than low pressure cylinder"
+              ],
+              "dogru": "B",
+              "aciklama": "İki kademeli hava kompresöründe birinci kademede sıkıştırılan havanın hacmi küçüldüğü için yüksek basınç (HP) silindirinin çapı alçak basınç (LP) silindirinden daha küçüktür."
+            },
+            {
+              "id": 434,
+              "soru": "Which of the following statements represents the part of air flow passing through a typical two-stage low pressure,reciprocating, air compressor (Aşağıdaki ifadelerden hangisi, hava akışının tipik bir, iki aşamalı düşük basınçlı, pistonlu, hava kompresöründen geçen kısmını temsil eder?)",
+              "secenekler": [
+                "A) Intercooler, LP cylinder, HP cylinder and air cleaner",
+                "B) LP cylinder, air cleaner, intercooler and HP cylinder",
+                "C) Air cleaner, LP cylinder, HP cylinder and intercooler",
+                "D) Air cleaner, LP (low pressure) cylinder, intercooler and HP (high pressure) cylinder",
+                "E) LP cylinder, intercooler, air cooler and HP cylinder"
+              ],
+              "dogru": "D",
+              "aciklama": "İki kademeli pistonlu hava kompresöründe hava akış sırası; önce emme filtresinden (air cleaner) geçip alçak basınç (LP) silindirinde sıkıştırılır, ara soğutucuda (intercooler) soğutulup yüksek basınç (HP) silindirine gönderilir."
+            },
+            {
+              "id": 435,
+              "soru": "An air compressor is equipped with an intercooler and an aftercooler to __________ (Bir hava kompresörü, bir ara soğutucu ve bir son soğutucu ile donatılmıştır ______)",
+              "secenekler": [
+                "A) Inject water vapor into the compressed air",
+                "B) Prevent overheating of first stage valves",
+                "C) Increase compressor efficiency and economy",
+                "D) Reduce the compressed air charge density",
+                "E) Reduce lubrication oil pressure"
+              ],
+              "dogru": "C",
+              "aciklama": "İki kademeli hava kompresörlerinde kademeler arası soğutucu (intercooler) ve son soğutucu (aftercooler), havanın sıcaklığını ve hacmini düşürerek sıkıştırma işini azaltır, böylece kompresör verimini ve ekonomisini artırır."
+            },
+            {
+              "id": 436,
+              "soru": "Prior to starting the purpose of turning over a main propulsion diesel engine with the cylinder test cocks open,is to __________ (Başlamadan önce, silindir test muslukları açıkken ana tahrik dizel motorunu döndürme amacı __________)",
+              "secenekler": [
+                "A) Test the starting system",
+                "B) Remove condensation and other liquids from the cylinders",
+                "C) Check the compression",
+                "D) Check for proper lube oil pressure",
+                "E) Test the stsrting air valve"
+              ],
+              "dogru": "B",
+              "aciklama": "Ana makineyi çalıştırmadan önce indikatör muslukları (test cocks) açıkken tornaçark/hava ile çevirmek, silindir içinde birikmiş su/yakıtı tahliye ederek hidrolik kilitlenmeyi (hydraulic lock) önler."
+            },
+            {
+              "id": 437,
+              "soru": "The sludge tank installed in the diesel engine room is used to collect______ (Dizel motor dairesine monte edilen çamur tankı, ______ toplamak için kullanılır) I- Sludge from seperators (Ayırıcılardan çıkan çamur) II- Water that has been collected in the settlink tank (Çökeltme-dinlendirme tankında toplanan su) III-Fuel oil leakages from system",
+              "secenekler": [
+                "A) I",
+                "B) II",
+                "C) I and II",
+                "D) I and III",
+                "E) All above"
+              ],
+              "dogru": "E",
+              "aciklama": "Makine dairesindeki slaç (sludge) tankı; yakıt/yağ separatörlerinden gelen çamuru, dinlendirme tankından dreyn edilen suyu ve devrelerden sızan atık yakıt/yağ kaçaklarını toplamak için kullanılır."
+            },
+            {
+              "id": 438,
+              "soru": "A seperator will satisfactorily remove which of the following contaminants from fuel oil (Bir ayırıcı, aşağıdaki kirletici maddelerden hangisini akaryakıttan tatmin edici bir şekilde çıkaracaktır)",
+              "secenekler": [
+                "A) Sludge",
+                "B) Water",
+                "C) Lubricating oil",
+                "D) Sulphur compounds",
+                "E) A and B"
+              ],
+              "dogru": "E",
+              "aciklama": "Santrifüj yakıt separatörü yoğunluk farkı sayesinde yakıttaki katı tortu/çamuru (sludge) ve suyu (water) başarıyla ayırır; ancak yakıt içinde kimyasal olarak bağlı kükürt bileşiklerini ayıramaz."
+            },
+            {
+              "id": 439,
+              "soru": "On board supply vessels, a separator is normally used to purify ______ (Tedarik gemilerinde, ayırıcı genellikle ______ saflaştırmak için kullanılır)",
+              "secenekler": [
+                "A) Cooling water",
+                "B) Fuel oil",
+                "C) Sea water",
+                "D) Diesel intake air",
+                "E) Gasoline"
+              ],
+              "dogru": "B",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Fuel oil' seçeneğidir."
+            },
+            {
+              "id": 440,
+              "soru": "When centrifuging heavy fuel oil, an important factor to consider is the _____ (Ağır yakıtı santrifüj ederken dikkate alınması gereken önemli bir faktör _____dir) Flow rate (Akış hızı) Viscosity of the fuel oil (Akaryakıtın viskozitesi/yarı sıvılığı) Temperature of the fuel oil (Akaryakıt sıcaklığı)",
+              "secenekler": [
+                "A) I",
+                "B) II",
+                "C) I and II",
+                "D) I and III",
+                "E) All above"
+              ],
+              "dogru": "E",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'All above' seçeneğidir."
+            },
+            {
+              "id": 441,
+              "soru": "Fuel supplied by each unit injector on a two-stroke/cycle single acting diesel engine is directed into each cylinder at a very high pressure through the (İki zamanlı tek etkili dizel motorlarda her bir enjektörden/püskürtücüden gelen yakıt, çok yüksek bir basınçla her bir silindire yönlendirilir)",
+              "secenekler": [
+                "A) High pressure fuel line",
+                "B) Spill deflector",
+                "C) Check valve",
+                "D) Spray tip of the injector",
+                "E) Fuel pump"
+              ],
+              "dogru": "D",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Spray tip of the injector' seçeneğidir."
+            },
+            {
+              "id": 442,
+              "soru": "The injection pressure of a hydraulic fuel injection nozzle can be increased by ____ (Hidrolik yakıt püskürtücü memesinin püskürtme basıncı _____ ile artırılabilir)",
+              "secenekler": [
+                "A) Increasing fuel oil booster pump pressure",
+                "B) Increasing the injector nozzle orifice size",
+                "C) Increasing compression on the pressure spring",
+                "D) Increasing fuel oil supply pump pressure",
+                "E) Removing shims from under the nozzle spring"
+              ],
+              "dogru": "C",
+              "aciklama": "Hidrolik tip dizel yakıt enjektöründe püskürtme açma basıncı, iğneyi kapalı tutan basınç yayının ön gerilmesini (sıkıştırmasını) ayar vidası veya şim ekleyerek artırmak suretiyle yükseltilir."
+            },
+            {
+              "id": 443,
+              "soru": "The fuel injection pumps on a diesel engine are controlled by a linkage system attached to the _____ (Dizel motorlardaki yakıt püskürtme pompaları, _____ bağlı bir bağlantı sistemi tarafından kontrol edilir.)",
+              "secenekler": [
+                "A) Camshaft",
+                "B) Crankshaft",
+                "C) Governor",
+                "D) Flywheel",
+                "E) Fuel oil pump"
+              ],
+              "dogru": "C",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Governor' seçeneğidir."
+            },
+            {
+              "id": 444,
+              "soru": "The degree of fuel atomization in a diesel engine cylinder depends primarily on _____ (Bir dizel motor silindirindeki yakıt atomizasyonunun derecesi öncelikle şunlara bağlıdır _)",
+              "secenekler": [
+                "A) The size of the holes in the fuel nozzle",
+                "B) Timing of the pump",
+                "C) Supply pressure to the pump",
+                "D) Shape of the combustion chamber",
+                "E) Size of the cylinder"
+              ],
+              "dogru": "A",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'The size of the holes in the fuel nozzle' seçeneğidir."
+            },
+            {
+              "id": 445,
+              "soru": "Injectors for use with heavy fuel oil may be internally cooled by either water or light oil to _____ (Ağır yakıt ile kullanılan enjektörler, _____ için su veya hafif yağ ile içten soğutulabilir..)",
+              "secenekler": [
+                "A) Prevent heat corrosion to internal components",
+                "B) Increase fuel delivery rate and economy",
+                "C) Prevent preignition",
+                "D) Avoid carbonization of the nozzle tips",
+                "E) None of the above"
+              ],
+              "dogru": "D",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Avoid carbonization of the nozzle tips' seçeneğidir."
+            },
+            {
+              "id": 446,
+              "soru": "Ship are designed for (Gemi tasarlanır için…..)",
+              "secenekler": [
+                "A) Transporting cargo and passengers between ports",
+                "B) Performing service",
+                "C) Defence and military purposes",
+                "D) Pleasure and entertainment",
+                "E) All"
+              ],
+              "dogru": "E",
+              "aciklama": "Gemiler kullanım amaçlarına göre ticari yük/yolcu taşımacılığı, römorkör/tarak gibi hizmet görevleri, askeri savunma ve yatçılık/eğlence amaçlı olarak tasarlanır."
+            },
+            {
+              "id": 447,
+              "soru": "What ship are not included in Merchant ships category? (Ticari gemiler kategorisine dahil olmayan gemiler nelerdir?)",
+              "secenekler": [
+                "A) Auxiliary",
+                "B) Cargo ships",
+                "C) Passenger ships",
+                "D) Pleasure crafts",
+                "E) Fishing vessels"
+              ],
+              "dogru": "D",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Pleasure crafts' ifadesidir."
+            },
+            {
+              "id": 448,
+              "soru": "Which of the following ships is a cargo ship. (Aşağıdaki gemilerden hangisi bir kargo gemisidir)",
+              "secenekler": [
+                "A) Dredger",
+                "B) Cable-layer",
+                "C) Tugboat",
+                "D) Reefer",
+                "E) Ice-breaker"
+              ],
+              "dogru": "D",
+              "aciklama": "Reefer (soğutmalı yük gemisi) bozulabilir gıda taşıyan bir ticari yük gemisidir; dredger, cable-layer, tugboat ve ice-breaker ise hizmet (service) gemileridir."
+            },
+            {
+              "id": 449,
+              "soru": "The large vessels are assisted in port for berthing by (Büyük gemilere yanaşmaları için limanda yardım edilir.)",
+              "secenekler": [
+                "A) Tugboats",
+                "B) Dredgers",
+                "C) Ice-breakers",
+                "D) Fire boats",
+                "E) Ferries"
+              ],
+              "dogru": "A",
+              "aciklama": "Büyük gemilerin liman içinde manevra yapmasına ve rıhtıma yanaşmasına (berthing) yüksek çekiş gücüne sahip römorkörler (tugboats) yardımcı olur."
+            },
+            {
+              "id": 450,
+              "soru": "Bulk liquid cargo, can be carried by (Dökme sıvı kargo, şu yöntemlerle taşınabilir)",
+              "secenekler": [
+                "A) Reefer",
+                "B) Livestock carriers",
+                "C) Heavy-lift ships",
+                "D) Bulk carriers",
+                "E) Gas carriers"
+              ],
+              "dogru": "E",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Gas carriers' ifadesidir."
+            },
+            {
+              "id": 451,
+              "soru": "Livestock carriers carry (Hayvancılık taşıyıcıları taşır)",
+              "secenekler": [
+                "A) Liquid cargo,petroleum products",
+                "B) Frezen food",
+                "C) Farm animals",
+                "D) Grain,ore,coal,etc",
+                "E) Cargo in containers"
+              ],
+              "dogru": "C",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Farm animals' ifadesidir."
+            },
+            {
+              "id": 452,
+              "soru": "Cruise ships are included in the category of (Yolcu gemileri şu kategoriye dahildir)",
+              "secenekler": [
+                "A) Naval ships",
+                "B) Cargo ships",
+                "C) Service ships",
+                "D) Passenger ships",
+                "E) Fishing vessels"
+              ],
+              "dogru": "D",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Passenger ships' ifadesidir."
+            },
+            {
+              "id": 453,
+              "soru": "The depth of ship’s keel below water line is (Geminin omurgasının su hattının altındaki derinliği)",
+              "secenekler": [
+                "A) Freeboard",
+                "B) Bottom",
+                "C) Bearn",
+                "D) Draught",
+                "E) Stern"
+              ],
+              "dogru": "D",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Draught' seçeneğidir."
+            },
+            {
+              "id": 454,
+              "soru": "Cargo can be loaded or discharged by (Yük, şu araçlarla yüklenebilir veya boşaltılabilir:)",
+              "secenekler": [
+                "A) Holds",
+                "B) Hatches",
+                "C) Derricks",
+                "D) Rudders",
+                "E) Anchors"
+              ],
+              "dogru": "C",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Derricks' ifadesidir."
+            },
+            {
+              "id": 455,
+              "soru": "What statement is not true regarding a ship? (Bir gemi hakkında hangi ifade doğru değildir?)",
+              "secenekler": [
+                "A) A ship is steerned by its rudder",
+                "B) A ship is propelled by its propeller",
+                "C) A ship is moored by its mooring arrangements",
+                "D) A ship is controlled from the engine room",
+                "E) A ship is built in shipyard"
+              ],
+              "dogru": "D",
+              "aciklama": "Denizcilik mevzuatı ve gemi makineleri mühendisliği prensiplerine göre hatalı veya kapsam dışı olan ifade 'A ship is controlled from the engine room' seçeneğidir; diğer şıklar teknik olarak doğrudur."
+            },
+            {
+              "id": 456,
+              "soru": "The weight of liquid displaced by a vessel when floating with cargo, fuel, stores any other weights is (Yük, yakıt, depolar veya diğer ağırlıklarla birlikte suda yüzen bir geminin yer değiştirdiği sıvının ağırlığı şöyledir)",
+              "secenekler": [
+                "A) Load displacement",
+                "B) Light displacement",
+                "C) Deadweight",
+                "D) Net tonnage",
+                "E) Gross tonnage"
+              ],
+              "dogru": "A",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Load displacement' seçeneğidir."
+            },
+            {
+              "id": 457,
+              "soru": "Marine engineers are responsible for (Deniz mühendisleri şunlardan sorumludur)",
+              "secenekler": [
+                "A) Safe and efficient operation of main propulsion machinery",
+                "B) Ship service systems",
+                "C) The repair and maintenance of deck machinery",
+                "D) The operation and maintenance auxiliary machinery",
+                "E) All"
+              ],
+              "dogru": "E",
+              "aciklama": "Gemi makineleri mühendisleri; ana tahrik makinesinin, yardımcı makinelerin, gemi servis sistemlerinin ve güverte makinelerinin emniyetli, verimli işletimi ile bakım-onarımından sorumludur."
+            },
+            {
+              "id": 458,
+              "soru": "A marine engineer has to know about (Bir deniz mühendisinin bilmesi gerekenler şunlardır)",
+              "secenekler": [
+                "A) Chemistry, physics, mathematics",
+                "B) Maintenance of machinery",
+                "C) Safety rules and equipment",
+                "D) Hydraulics and pneumatics",
+                "E) All"
+              ],
+              "dogru": "E",
+              "aciklama": "Bir gemi makineleri mühendisi görevini emniyetle yürütebilmek için temel fizik/kimya/matematik, makine bakımı, denizde emniyet kuralları ile hidrolik ve pnömatik sistem bilgisine sahip olmalıdır."
+            },
+            {
+              "id": 459,
+              "soru": "The port state control officer (PSCO) may determine if the responsible ship’s personnel are familiar with their duties , related to oparating essential machinery , such as : (Liman devleti kontrol görevlisi (PCSO), sorumlu gemi personelinin aşağıdaki gibi temel makinelerin çalıştırılmasıyla ilgili görevlerine aşina olup olmadığını belirleyebilir:)",
+              "secenekler": [
+                "A) Bilge and fire pump",
+                "B) Auxiliary steering gear",
+                "C) Emergency and stand by sources of power",
+                "D) Any other equipment essential in emergency stuations",
+                "E) All the above"
+              ],
+              "dogru": "E",
+              "aciklama": "PSCO denetiminde sorumlu makine personelinin sintine ve yangın pompaları, yardımcı dümen donanımı, acil durum/yedek güç kaynakları ve diğer acil durum ekipmanlarının çalıştırılmasına aşinalığı kontrol edilir."
+            },
+            {
+              "id": 460,
+              "soru": "A diesel generator engine operates at 1800 RPM. The overspeed governor will normally be set between_________RPM. (Dizel jeneratör motoru 1800 RPM'de çalışmaktadır. Aşırı hız yönetisisi normalde _______ RPM arasında ayarlanacaktır)",
+              "secenekler": [
+                "A) 1980 and 2070",
+                "B) 2100 and 2200",
+                "C) 2200 and 2300",
+                "D) 2300 and 2400",
+                "E) Less than 1800"
+              ],
+              "dogru": "A",
+              "aciklama": "Dizel jeneratörlerde aşırı hız kesicisi (overspeed trip) genellikle nominal devrin %10–15 üzerine ayarlanır; 1800 RPM için bu aralık 1980 ile 2070 RPM arasındadır."
+            },
+            {
+              "id": 461,
+              "soru": "All boilers have a_________where the fuel is burned to release the energy, and a_______is a place where steam and water are seperated. (Tüm kazanlarda enerjiyi serbest bırakmak için yakıtın yakıldığı bir _______ vardır ve bir________ buhar ile suyun ayrıldığı bir yerdir)",
+              "secenekler": [
+                "A) furnace / combustion chamber",
+                "B) combustion chamber / drum",
+                "C) furnace / fittings",
+                "D) drum / furnace",
+                "E) combustion chamber / fittings"
+              ],
+              "dogru": "B",
+              "aciklama": "Tüm kazanlarda yakıtın yakılarak enerjisinin açığa çıkarıldığı yer yanma odası (combustion chamber/furnace), üretilen buhar ile suyun ayrıldığı bölüm ise buhar tamburudur (drum)."
+            },
+            {
+              "id": 462,
+              "soru": "The purpose of a heat exchanger is to: (Bir ısı değiştiricisinin amacı şudur)",
+              "secenekler": [
+                "A) Eliminate hot air from the condenser",
+                "B) Maintain steady pressures in a system",
+                "C) Heat or cool a by means of another fluid",
+                "D) Reduce the engine room temperature in tropical climates",
+                "E) Maintain steady temperature in a syst"
+              ],
+              "dogru": "C",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Heat or cool a by means of another fluid' ifadesidir."
+            },
+            {
+              "id": 463,
+              "soru": "Hawse, wildcat, drum, chain locker' The terms are related to; (Loça, yaban kedisi, davul, zincirlik 'ile ilgili terimler)",
+              "secenekler": [
+                "A) Steering gear",
+                "B) Anchoring equipment",
+                "C) Mooring equipment",
+                "D) Bow thrusters",
+                "E) Cargo handling equipment"
+              ],
+              "dogru": "B",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Anchoring equipment' ifadesidir."
+            },
+            {
+              "id": 464,
+              "soru": "Which is not a reason for taking on ballast? (Hangisi balast almak için bir sebep değildir?)",
+              "secenekler": [
+                "A) Reducing the draft",
+                "B) Preventing the propeller from slipping",
+                "C) Providing a better stability for ship",
+                "D) Better distribution of weight throughout the vessel",
+                "E) Reducing the freeboard"
+              ],
+              "dogru": "A",
+              "aciklama": "Denizcilik mevzuatı ve gemi makineleri mühendisliği prensiplerine göre hatalı veya kapsam dışı olan ifade 'Reducing the draft' seçeneğidir; diğer şıklar teknik olarak doğrudur."
+            },
+            {
+              "id": 465,
+              "soru": "Aftercooling of a turbocharged diesel engine will result in_______brake horsepower. (Turboşarjlı / Aşırı doldurmalı, bir dizel motorun sonradan soğutulması _______ beygir gücü artışına neden olacaktır)",
+              "secenekler": [
+                "A) Higher torque but lower",
+                "B) Lower torque but higher",
+                "C) Higher torque but higher",
+                "D) Lower torque and lower",
+                "E) Lower revolution"
+              ],
+              "dogru": "C",
+              "aciklama": "Turboşarj çıkışında sıkışarak ısınan havanın ara/son soğutucudan (aftercooler/intercooler) geçirilmesi hava sıcaklığını ve hacmini azaltıp yoğunluğunu artırarak motor gücünü ve verimini yükseltir."
+            },
+            {
+              "id": 466,
+              "soru": "In the majority of the cases, general troubles which may occur on diesel engines, are due to two obvious causes : (Çoğu durumda, dizel motorlarda meydana gelebilecek genel sorunlar iki bariz nedenden kaynaklanmaktadır:)",
+              "secenekler": [
+                "A) Nozzle bores are stopped up AND the nozzle drips",
+                "B) Compression is too low AND exhaust valves leak",
+                "C) Delivery valve leaks AND piston rings are burnt-in",
+                "D) Diesel engine refuses to start and diesel engine supplies too little power",
+                "E) Regulating rod sticks and injection plunger is damaged"
+              ],
+              "dogru": "D",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Diesel engine refuses to start and diesel engine supplies too little power' seçeneğidir."
+            },
+            {
+              "id": 467,
+              "soru": "In a diesel main engine, if the exhaust temperature or maximum pressure of a particular cylinder turn out to be abnormal; (Dizel ana motorunda, belirli bir silindirin egzoz sıcaklığı veya maksimum basıncının anormal çıkması durumunda)",
+              "secenekler": [
+                "A) The connection rod should be exchanged for a sparce one",
+                "B) The spark plugs should be exchanged for spare ones",
+                "C) The fuel valve should be exchanged for a spare one",
+                "D) The turbocharger should be exchanged for a spare one",
+                "E) None of the above"
+              ],
+              "dogru": "C",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'The fuel valve should be exchanged for a spare one' seçeneğidir."
+            },
+            {
+              "id": 468,
+              "soru": "During the more detailed inspection of the machinery spaces, The Port State Control Officer (PSCO) assesses the condition of the machinery and of the electrical installations, to make sure that: (Makine mahallerinin daha detaylı incelenmesi sırasında, Liman Devleti Kontrol Görevlisi (PSCO), aşağıdakilerden emin olmak için makinelerin ve elektrik tesisatlarının durumunu değerlendirir:)",
+              "secenekler": [
+                "A) They provide 220 volt 110 volt A.C. and D.C. only in the day time",
+                "B) They provide all the remedies for frayed and disconnected circuits",
+                "C) They are capable of providing sufficient continuous power for propulsion and for auxiliary services",
+                "D) They provide interrupted power for the main engine only",
+                "E) None of the above"
+              ],
+              "dogru": "C",
+              "aciklama": "IMO Liman Devleti Kontrolü (PSC) prosedürleri uyarınca denetim kapsamında doğru değerlendirme/gereklilik 'They are capable of providing sufficient continuous power for propulsion and for auxiliary services' seçeneğinde belirtilmiştir."
+            },
+            {
+              "id": 469,
+              "soru": "During the more detailed inspection of the machinery spaces, the Port State Control Officer will see and accept the ______as a pointer to an unsatisfactory organization of the systems maintenance: (Makine mahallerinin daha detaylı incelemesi sırasında, Liman Devleti Kontrol Görevlisi, sistem bakımının tatmin edici olmayan bir organizasyonunun bir göstergesi olarak _____görecek ve kabul edecektir:)",
+              "secenekler": [
+                "A) Frayed or disconnected quick-closing valves",
+                "B) Disconnected or in operative extended control rods or machinery trip mechanisms",
+                "C) Missing valve hand wheels, evidence of chronic steam",
+                "D) Water and oil leaks, dirty tank tops and bilges or extensive corrosion of machinery foundations",
+                "E) A+B+C+D"
+              ],
+              "dogru": "E",
+              "aciklama": "Bağlantısı kesilmiş hızlı kapama valfleri, çalışmayan uzaktan kumanda çubukları, eksik valf çarkları, kronik buhar/yağ/su kaçakları ve kirli sintinelerin tamamı makine bakım organizasyonunun yetersizliğini gösterir."
+            },
+            {
+              "id": 470,
+              "soru": "Air conditioning system does not involve (Klima sistemi şunları içermez)",
+              "secenekler": [
+                "A) Heating the air",
+                "B) Ventilating",
+                "C) Compressing air",
+                "D) Cooling the air",
+                "E) None"
+              ],
+              "dogru": "C",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Compressing air' ifadesidir."
+            },
+            {
+              "id": 471,
+              "soru": "The voltage generated by an alternator is (Bir akım üreticinin, ürettiği gerilim şudur )",
+              "secenekler": [
+                "A) 110 V",
+                "B) 440 V",
+                "C) 220 V",
+                "D) 680 V",
+                "E) 120 V"
+              ],
+              "dogru": "B",
+              "aciklama": "Ticari gemi elektrik sistemlerinde ana alternatörlerin standart üretim gerilimi genellikle 440 V AC (60 Hz) olup, aydınlatma ve yaşam mahalleri için trafolarla 220 V / 110 V'a düşürülür."
+            },
+            {
+              "id": 472,
+              "soru": "Which of the following oil seperation units makes use of gravity ? (Aşağıdaki yağ ayırma ünitelerinden hangisi yerçekiminden yararlanır)",
+              "secenekler": [
+                "A) Clarifier",
+                "B) Purifier",
+                "C) Settling tank",
+                "D) Filter",
+                "E) Centrifuge"
+              ],
+              "dogru": "C",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Settling tank' seçeneğidir."
+            },
+            {
+              "id": 473,
+              "soru": "Air receivers are protected against high pressure by : (Hava alıcıları aşağıdakilerle yüksek basınca karşı korunur:)",
+              "secenekler": [
+                "A) Pressure gauge",
+                "B) Reducing valve",
+                "C) Drain valve",
+                "D) Relief valve",
+                "E) Silencer"
+              ],
+              "dogru": "D",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Relief valve' ifadesidir."
+            },
+            {
+              "id": 474,
+              "soru": "Clearance volume scavenging in a turbocharged, four stroke cycle diesel engine is accomplished .............. (Aşırı doldurmalı, dört zamanlı dizel motorda, temizleme açıklık hacminin sağlanması gerçekleştirilir.)",
+              "secenekler": [
+                "A) During the valve overlap period",
+                "B) With only the exhaust valve ope n",
+                "C) At a pressure below atmospheric",
+                "D) Without cooling the cylinders or pistons",
+                "E) Only during the compression stroke"
+              ],
+              "dogru": "A",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'During the valve overlap period' seçeneğidir."
+            },
+            {
+              "id": 475,
+              "soru": "In an auxiliary diesel engine, one reason for knurling the piston skirt is to ....... (Yardımcı bir dizel motorda, piston eteğinin tırtıl olmasının bir nedeni...............)",
+              "secenekler": [
+                "A) Improve skirt lubrication",
+                "B) Transmit forces evenly",
+                "C) Allow for heat expansion",
+                "D) Improve the piston seal",
+                "E) Reduce cylinder liner bore diameter"
+              ],
+              "dogru": "A",
+              "aciklama": "Piston eteğine tırtıl açılması (knurling), yüzeyde mikro yağ cepleri oluşturarak etek yağlamasını iyileştirir ve boşluğu dengeler."
+            },
+            {
+              "id": 476,
+              "soru": "A diesel engine crankcase ventilation system ....... (Dizel motor karter havalandırma sistemi .............)",
+              "secenekler": [
+                "A) Prevents spark generation",
+                "B) Removes combustible gases",
+                "C) Determines the level of combustible gases",
+                "D) Provides inert gas generation in crankcase",
+                "E) Increases lube oil viscosity in the sump"
+              ],
+              "dogru": "B",
+              "aciklama": "Dizel motor karter havalandırma sistemi, karterde biriken yanıcı gazları ve yağ buharını tahliye ederek karter patlaması riskini azaltır."
+            },
+            {
+              "id": 477,
+              "soru": "In diesel engines designed with a crosshead, the motion of the piston rod can be described as.................... (Çapraz başlıklı tasarıma sahip dizel motorlarda, piston kolunun hareketi şu şekilde tanımlanabilir: .................... )",
+              "secenekler": [
+                "A) Reciprocating at the crank pin, rotary at the piston pin",
+                "B) Straight ratation",
+                "C) Reciprocating at the piston pin, rotary at the crank pin",
+                "D) Straight reciprocation",
+                "E) Elliptical oscillation at the cylinder cover"
+              ],
+              "dogru": "D",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Straight reciprocation' seçeneğidir."
+            },
+            {
+              "id": 478,
+              "soru": "The power output of a turbocharged diesel engine will drop if the cooling water flow through the aftercooler is interrupted because the .................. (Aşırı doldurmalı bir dizel motorun güç çıkışı, ara soğutucudan geçen soğutma suyu akışı kesintiye uğrarsa düşecektir çünkü )",
+              "secenekler": [
+                "A) Turbocharger stalls",
+                "B) Exhaust pressure increases",
+                "C) Air charge density decreases",
+                "D) Scavenge effect increases",
+                "E) Fuel oil cetane number drops"
+              ],
+              "dogru": "C",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Air charge density decreases' seçeneğidir."
+            },
+            {
+              "id": 479,
+              "soru": "Sludge formation in a diesel engine lube oil system is caused by ................. (Dizel motor yağlama yağı sistemindeki çamur oluşumunun nedeni .................)",
+              "secenekler": [
+                "A) Carbonization of oils from the combustion chambers",
+                "B) Emulsions of lube oil and water",
+                "C) Coagulation of unburned fuel below the piston rings",
+                "D) All of the above",
+                "E) Excessive cooling water flow through the oil cooler"
+              ],
+              "dogru": "D",
+              "aciklama": "Dizel motor yağlama sistemindeki çamur (sludge); yanma odasından gelen karbonlaşmış yağlardan, yağ-su emülsiyonlarından ve segmanlardan kartere sızan yanmamış yakıt kalıntılarından oluşur."
+            },
+            {
+              "id": 480,
+              "soru": "The function of the after cooler installed between the turbocharger and intake manifold on some diesel engines, is to .............. (Bazı dizel motorlarda aşırı doldurucu ile emme manifoldu arasına takılan son soğutucunun işlevi ..................)",
+              "secenekler": [
+                "A) Increase the density of the intake air",
+                "B) Decrease turbocharger power usage",
+                "C) Reduce exhaust gas temperature",
+                "D) Compensate for turbocharger RPM fluctuations",
+                "E) Increase exhaust gas back pressure"
+              ],
+              "dogru": "A",
+              "aciklama": "Turboşarj çıkışında sıkışarak ısınan havanın ara/son soğutucudan (aftercooler/intercooler) geçirilmesi hava sıcaklığını ve hacmini azaltıp yoğunluğunu artırarak motor gücünü ve verimini yükseltir."
+            },
+            {
+              "id": 481,
+              "soru": "Stand-by, or emergency diesel generator day tanks should always be kept full to reduce the possibility of ............. (Bekleme veya acil durum dizel jeneratör gündüz tankları.................. olasılığını azaltmak için her zaman dolu tutulmalıdır.)",
+              "secenekler": [
+                "A) Sediment contamination",
+                "B) Fuel filter clogging",
+                "C) Moisture formation from condensation",
+                "D) Inadequate transfer pump suction head",
+                "E) Excessive fuel oil heating"
+              ],
+              "dogru": "C",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Moisture formation from condensation' seçeneğidir."
+            },
+            {
+              "id": 482,
+              "soru": "Two important considerations for the proper lubrication of a diesel engine include, the delivery of the oil in sufficient amount, and the ...................... (Bir dizel motorun uygun şekilde yağlanması için iki önemli husus, yağın yeterli miktarda verilmesi ve ......................)",
+              "secenekler": [
+                "A) Cetane number",
+                "B) Pour point",
+                "C) Viscosity temperature",
+                "D) Quality of the oil",
+                "E) Flash point of seawater"
+              ],
+              "dogru": "D",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Quality of the oil' seçeneğidir."
+            },
+            {
+              "id": 483,
+              "soru": "Heavy fuel oils generally have an upper average ash content of 0,1 % by weight. Which of the following conditions could be expected if the ash content increases above this amount ? (Ağır yakıtlar genellikle ağırlıkça % 0,1'lik bir üst ortalama kül içeriğine sahiptir. Kül içeriği bu miktarın üzerine çıkarsa aşağıdaki koşullardan hangisi beklenebilir)",
+              "secenekler": [
+                "A) Increased exhaust valve wear",
+                "B) Increased MEP",
+                "C) Excessive bearing wear",
+                "D) Glazing of the cylinder liners",
+                "E) Reduced cylinder compression pressure"
+              ],
+              "dogru": "A",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Increased exhaust valve wear' seçeneğidir."
+            },
+            {
+              "id": 484,
+              "soru": "Diesel engine jacket water is used in the fresh water distillation process as the ..... (Dizel motor soğutma suyu, tatlı su damıtma işleminde şu amaçla kullanılır ............ )",
+              "secenekler": [
+                "A) Means of heating the feedwater",
+                "B) Primary means of producing a vacuum within the distiller",
+                "C) Coolant for the distillate",
+                "D) Coolant for the brine cooler",
+                "E) Chemical neutralizer for boiler scale"
+              ],
+              "dogru": "A",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Means of heating the feedwater' seçeneğidir."
+            },
+            {
+              "id": 485,
+              "soru": "An immediate repair is required if a leak occurs in the high-pressure fuel piping between the injection pump and fuel nozzle because of the ............. (Enjektör pompası ile yakıt memesi arasındaki yüksek basınçlı yakıt borusunda bir sızıntı meydana gelirse, derhal onarım yapılması gerekir.)",
+              "secenekler": [
+                "A) High cost of fuel",
+                "B) Serious fire hazard",
+                "C) Pollution hazard",
+                "D) Poor combustion which will occur in that cylinder",
+                "E) Excessive turbocharger vacuum"
+              ],
+              "dogru": "B",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Serious fire hazard' seçeneğidir."
+            },
+            {
+              "id": 486,
+              "soru": "Work that cannot readily be mounted between lathe centers is usually held in a ....... (Torna merkezleri arasına kolayca monte edilemeyen iş parçaları genellikle bir ....... içinde tutulur.)",
+              "secenekler": [
+                "A) Spindle",
+                "B) Lathe dog",
+                "C) Crotch center",
+                "D) Chuck",
+                "E) Tailstock quill"
+              ],
+              "dogru": "D",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Chuck' ifadesidir."
+            },
+            {
+              "id": 487,
+              "soru": "What type of bearing is most generally used as an independent main thrust block on Merchant ships ? ( Ticari gemide bağımsız bir ana itme bloğu olarak en çok hangi tip yatak kullanılır )",
+              "secenekler": [
+                "A) Pivoted - shoe thrust bearing",
+                "B) Split-half journal type bearing",
+                "C) Plain thrust bearing",
+                "D) Single piece bushing",
+                "E) Needle roller bearing"
+              ],
+              "dogru": "A",
+              "aciklama": "Ticari gemilerde pervanenin ileri-geri itme kuvvetini gemi teknesine aktaran ana itme yatağı (thrust block), hidrodinamik yağ filmi oluşturan mafsallı pabuçlu (Michell / pivoted-shoe) tiptedir."
+            },
+            {
+              "id": 488,
+              "soru": "If a heat exchanger is designed to condense refrigerant vapor using central cooling fresh water as condensing medium, what statement is true ? (Eğer bir ısı değiştiricisi, yoğuşma ortamı olarak merkezi soğutma sisteminden gelen taze suyu kullanarak soğutucu akışkan buharını yoğuşturmak üzere tasarlanmışsa, aşağıdaki ifadelerden hangisi doğrudur?)",
+              "secenekler": [
+                "A) The refrigerant vapor loses latent heat, the central cooling fresh water loses latent heat",
+                "B) The refrigerant vapor loses sensible heat, the central cooling fresh water gains latent heat",
+                "C) The refrigerant vapor loses latent heat, the central cooling fresh water gains sensible heat",
+                "D) The refrigerant vapor gains latent heat, the central cooling fresh water loses sensible heat",
+                "E) Both fluids gain sensible heat without phase change"
+              ],
+              "dogru": "C",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'The refrigerant vapor loses latent heat, the central cooling fresh water gains sensible heat' seçeneğidir."
+            },
+            {
+              "id": 489,
+              "soru": "The tool best suited for cutting pipe line flange gaskets to the correct size is ......... (Boru hattı flanş contalarını doğru boyutta kesmek için en uygun alet .........)",
+              "secenekler": [
+                "A) A gasket cutter",
+                "B) A pair of tin snips",
+                "C) A jack knife",
+                "D) A ball peen hammer",
+                "E) A micrometer caliper"
+              ],
+              "dogru": "A",
+              "aciklama": "Cümledeki zaman zarfı ve eylemler arası zaman ilişkisi gereği doğru fiil çekimi/zaman yapısı 'A gasket cutter' seçeneğidir."
+            },
+            {
+              "id": 490,
+              "soru": "Which of the following methods is used to lubricate main propulsion medium-speed diesel engine reduction gears ? (Ana tahrik orta hızlı dizel motor, devir düşürme dişlilerini yağlamak için aşağıdaki yöntemlerden hangisi kullanılır?)",
+              "secenekler": [
+                "A) Oil is sprayed through nozzles at the point or gear mesh.",
+                "B) Oil rings in channels outside the geras dip into oil in the sump and carry it to the gear teeth",
+                "C) The geras run through an open oil sump and oil is carried along on the gear teeth",
+                "D) Oil is pressure fed through internal drilled passages which force oil to the gears periphery",
+                "E) Grease is manually packed on the gear teeth during operation"
+              ],
+              "dogru": "A",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Oil is sprayed through nozzles at the point or gear mesh.' seçeneğidir."
+            },
+            {
+              "id": 491,
+              "soru": "Auxiliary diesel engine electric starting motors use ............. (Yardımcı dizel motor elektrikli marş motorları ……… kullanır)",
+              "secenekler": [
+                "A) Low amperage, high voltage AC power",
+                "B) Alternating current transformers",
+                "C) 400 cycle per second motor-generator power",
+                "D) Battery power direct current",
+                "E) Three-phase 440 V main switchboard power"
+              ],
+              "dogru": "D",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Battery power direct current' seçeneğidir."
+            },
+            {
+              "id": 492,
+              "soru": "In a diesel engine lube oil cooler, with sea water cooling the lubricating oil, what statement is true? (Deniz suyu ile soğutulan yağlama yağı bulunan bir dizel motor yağlama yağı soğutucusunda, aşağıdaki ifadelerden hangisi doğrudur)",
+              "secenekler": [
+                "A) The lube oil pressure is always kept higher than the sea water pressure, and in case of lube oil cooler leak, the lube oil sump level will decrease",
+                "B) The sea water pressure is always kept higher than the lube oil pressure, and in case of lube oil cooler leak, the lube oil sump level will increase",
+                "C) The sea water pressure is always kept higher than the lube oil pressure, and in case of lube oil cooler leak, the lube oil sump level will decrease",
+                "D) The lube oil pressure is always kept higher than the sea water pressure, and in case of lube oil cooler leak, the lube oil sump level will increase",
+                "E) Lube oil and seawater pressures are always kept identical"
+              ],
+              "dogru": "A",
+              "aciklama": "Yağ soğutucusunda sızıntı olması halinde deniz suyunun yağlama sistemine karışmasını önlemek için yağ basıncı daima deniz suyu basıncından yüksek tutulur; sızıntı olursa yağ suya kaçar ve karter seviyesi düşer."
+            },
+            {
+              "id": 493,
+              "soru": "The amount of fuel delivered by a unit injector is controlled by the .......... (Bir enjektörün verdiği yakıt miktarı aşağıdakilerden hangisi tarafından kontrol edilir)",
+              "secenekler": [
+                "A) Engine speed",
+                "B) Main spring",
+                "C) Camshaft",
+                "D) Rack position",
+                "E) Exhaust valve clearance"
+              ],
+              "dogru": "D",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Rack position' seçeneğidir."
+            },
+            {
+              "id": 494,
+              "soru": "Constant capacity, pressure atomizing, fuel burners designed to meet a wide variation in steaming loads on an auxiliary boiler, are .................. (Sabit kapasiteli, basınçlı püskürtmeli, yardımcı bir kazan üzerindeki buharlama yüklerindeki geniş bir değişimi karşılamak için tasarlanmış yakıt brülörleri ..................)",
+              "secenekler": [
+                "A) Automatically supplied with warmer air on demand",
+                "B) Automatically supplied with more fuel on demand",
+                "C) Equipped with standard variable capacity atomizers",
+                "D) Cycled on and off in response to steam demand",
+                "E) Operated strictly at constant 100% firing rate"
+              ],
+              "dogru": "D",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Cycled on and off in response to steam demand' seçeneğidir."
+            },
+            {
+              "id": 495,
+              "soru": "The pinion of an auxiliary deisel-electric starting motor normally engages the flywheel ring gear by means of a/an ............... (Yardımcı dizel-elektrikli marş motorunun pinyonu normalde bir ……… vasıtasıyla volan dişlisine temas eder)",
+              "secenekler": [
+                "A) Automatic follow-up",
+                "B) Magnetic type coupling",
+                "C) Muff coupling and release",
+                "D) Bendix drive or similar mechanism",
+                "E) Fluid torque converter"
+              ],
+              "dogru": "D",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Bendix drive or similar mechanism' seçeneğidir."
+            },
+            {
+              "id": 496,
+              "soru": "Which of the following is an example of a solid bearing ? (Aşağıdakilerden hangisi katı yatak örneğidir?)",
+              "secenekler": [
+                "A) Turbo generator turbine bearing",
+                "B) Thrust bearing",
+                "C) Piston pin bearing",
+                "D) Spring bearing",
+                "E) Spherical roller bearing"
+              ],
+              "dogru": "C",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Piston pin bearing' seçeneğidir."
+            },
+            {
+              "id": 497,
+              "soru": "Tail shaft at an ocean going vessel is usually supported by .............(Bir denizaşırı gemideki kuyruk şaftı genellikle ................ tarafından desteklenir.)",
+              "secenekler": [
+                "A) Stern tube bearing",
+                "B) Spring bearing",
+                "C) Tail bearing",
+                "D) Propeller bearing",
+                "E) Roller bearing"
+              ],
+              "dogru": "A",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Stern tube bearing' seçeneğidir."
+            },
+            {
+              "id": 498,
+              "soru": "Machinery apart from main engınes ın the engıne room? (Motor odasında ana motorlar dışında kalan makineler nelerdir)",
+              "secenekler": [
+                "A) Main engine",
+                "B) Windlass",
+                "C) Auxiliary machinery",
+                "D) Winch",
+                "E) Steering gear"
+              ],
+              "dogru": "C",
+              "aciklama": "Makine dairesinde ana tahrik makinesi (main engine) dışında kalan jeneratör, pompa, kompresör, separatör ve kazan gibi sistemler yardımcı makineler (auxiliary machinery) olarak adlandırılır."
+            },
+            {
+              "id": 499,
+              "soru": "Diesel engıne closed coolıng system the flow of fresh water through the fresh water and lube oil coolers is controlled by the:….... (Dizel motor kapalı soğutma sistemi tatlı su ve yağlama yağı soğutucularından geçen tatlı su akışı ……. ile kontrol edilir.)",
+              "secenekler": [
+                "A) Speed of the engine",
+                "B) Speed of the pump impeller",
+                "C) Automatic temperature regulator",
+                "D) Suction pressure regulator",
+                "E) Governor"
+              ],
+              "dogru": "C",
+              "aciklama": "Kapalı devre tatlı su soğutma sisteminde tatlı su ve yağ soğutucularından geçen akış, otomatik sıcaklık kontrol valfi (termostatik regülatör) tarafından kontrol edilir."
+            },
+            {
+              "id": 500,
+              "soru": "………… is the part of the vessel that increases the speed (…….. geminin hızını artıran kısmıdır)",
+              "secenekler": [
+                "A) Propeller",
+                "B) Rudder",
+                "C) Ballast",
+                "D) Fore peak tank",
+                "E) Bulb"
+              ],
+              "dogru": "E",
+              "aciklama": "Geminin baş bodoslamasının su altı kısmındaki yumrubaş (bulbous bow / bulb), baş dalga direncini azaltarak aynı makine gücüyle geminin hızını artırır ve yakıt tasarrufu sağlar."
+            },
+            {
+              "id": 501,
+              "soru": "Ships in general are classified into the following three main types: (Gemiler genel olarak aşağıdaki üç ana tipe ayrılır:)",
+              "secenekler": [
+                "A) Tankers, bulk carriers, container ships",
+                "B) Tugboats, dredgers, icebreakers",
+                "C) Warships, merchant vessels, yachts",
+                "D) Passenger ships, ferries, trawlers",
+                "E) Submarines, barges, pontoons"
+              ],
+              "dogru": "C",
+              "aciklama": "Gemiler temel kullanım amaçlarına göre genel olarak askeri/savaş gemileri (warships), ticari gemiler (merchant vessels) ve gezi/yat tekneleri (yachts / pleasure crafts) olmak üzere üç ana sınıfa ayrılır."
+            },
+            {
+              "id": 502,
+              "soru": "Vessel propellers are classified as being right hand or left hand. A right hand propeller turns clockwise when viewed from ______ (Gemi pervaneleri sağ el veya sol el olarak sınıflandırılır. Sağ el pervanesi ______ tarafından bakıldığında saat yönünde döner)",
+              "secenekler": [
+                "A) The bow",
+                "B) The stern",
+                "C) The port side",
+                "D) The starboard side",
+                "E) Amidships"
+              ],
+              "dogru": "B",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'The stern' seçeneğidir."
+            },
+            {
+              "id": 503,
+              "soru": "A vertical shaft having a rudder attached to its lower end and having a yoke, quadrant, or tiller fitted to its upper portion by which it may be turned is the _______. (Alt ucuna dümen takılı ve üst kısmında döndürmek için yeke veya kadran bulunan dikey şafta _______ denir.)",
+              "secenekler": [
+                "A) Rudder frame",
+                "B) Rudder post",
+                "C) Stern post",
+                "D) Pintle",
+                "E) Rudder stock"
+              ],
+              "dogru": "E",
+              "aciklama": "Dümen makinesinden (yeke/tiller veya kadrandan) aldığı döndürme momentini alt uçtaki dümen yelpazesine ileten dikey şafta dümen şaftı/boğazı (rudder stock) denir."
+            },
+            {
+              "id": 504,
+              "soru": "In ship construction, structural hull members installed athwartship are ______ (Gemi yapımında, gemiye monte edilen yapısal tekne elemanları _____ dır.)",
+              "secenekler": [
+                "A) Deck beams",
+                "B) Stringers",
+                "C) Girders",
+                "D) Breasthooks",
+                "E) Frame"
+              ],
+              "dogru": "A",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Deck beams' seçeneğidir."
+            },
+            {
+              "id": 505,
+              "soru": "The brickwork surrounding the firebox of a boiler is known as ______ ( Bir kazanın yanma odasını çevreleyen tuğla işi ______ olarak bilinir.)",
+              "secenekler": [
+                "A) The waterwall",
+                "B) Fire plate",
+                "C) The screen wall",
+                "D) Refractory",
+                "E) Economizer"
+              ],
+              "dogru": "D",
+              "aciklama": "Kazan yanma odasını (ocak) çevreleyen ve gövdeyi aşırı yüksek alev sıcaklığından koruyan ısıya dayanıklı ateş tuğlası kaplamasına refrakter (refractory) denir."
+            },
+            {
+              "id": 506,
+              "soru": "The strake on each side of the keel is called a ________ (Omurganın her iki tarafındaki kaplamaya ______ denir.",
+              "secenekler": [
+                "A) Garboard strake",
+                "B) Sheer strake",
+                "C) Insulation strake",
+                "D) Gatewood strake",
+                "E) Bilge strake"
+              ],
+              "dogru": "A",
+              "aciklama": "Gemide omurganın (keel) hemen sancak ve iskele yanına döşenen ilk dip kaplama sac sırasına 'garboard strake' (omurga yanı kaplaması) denir."
+            },
+            {
+              "id": 507,
+              "soru": "The double bottom in a vessel is a space composed of (Bir gemideki çift dip, şunlardan oluşan bir alandır:)",
+              "secenekler": [
+                "A) Plating forming the engine room tank top",
+                "B) Doubler plating installed over the flat keel plate",
+                "C) A watertight boundary formed by the inner bottom",
+                "D) Compartments between the inner and outer bottoms",
+                "E) Spaces above the uppermost continuous deck"
+              ],
+              "dogru": "D",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Compartments between the inner and outer bottoms' ifadesidir."
+            },
+            {
+              "id": 508,
+              "soru": "The oily water seperator pumped into a coarse separating compartment`` what is the opposite meaning of the underlined word? (Yağlı su ayırıcı, kaba bir ayırma bölmesine pompalanır '' altı çizili sözcüğün zıt anlamı nedir?)",
+              "secenekler": [
+                "A) Raw",
+                "B) Undefined",
+                "C) Large",
+                "D) Fine",
+                "E) Heavy"
+              ],
+              "dogru": "D",
+              "aciklama": "Yağlı su separatöründe kaba ayırma bölmesini tanımlayan 'coarse' (kaba/iri) sıfatının zıt anlamlısı 'fine' (ince/hassas) olup ince ayırma/koaleser kademesini ifade eder."
+            },
+            {
+              "id": 509,
+              "soru": "A flow meter installed in a fuel oil system primarily indicates __________. (Yakıt sistemine takılan bir akış ölçer / flow meter temel olarak __________ gösterir.)",
+              "secenekler": [
+                "A) Fuel consumption",
+                "B) Viscosity",
+                "C) Flash point",
+                "D) Cetane number",
+                "E) Specific gravity"
+              ],
+              "dogru": "A",
+              "aciklama": "Akış ölçer (flow meter), birim zamanda veya toplamda hattan geçen yakıt miktarını ölçerek ana ve yardımcı makinelerin yakıt tüketimini (consumption) takip etmeyi sağlar."
+            },
+            {
+              "id": 510,
+              "soru": "In ship construction, the hull frame members extending athwart ship are called _________ (Gemi yapımında, gemiyi uzatan gövde çerçeve elemanlarına _______ denir.)",
+              "secenekler": [
+                "A) Deck frames",
+                "B) Stringer frames",
+                "C) Longitudinal frames",
+                "D) Transverse frames",
+                "E) Vertical stanchions"
+              ],
+              "dogru": "D",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Transverse frames' seçeneğidir."
+            },
+            {
+              "id": 511,
+              "soru": "Water level indicator show the .......... Of level on the water tube boiler. (Su seviyesi göstergesi, su borulu kazan üzerindeki …………… seviyesini gösterir)",
+              "secenekler": [
+                "A) Quanty",
+                "B) Quanty of",
+                "C) Water and black",
+                "D) Water",
+                "E) Water Quanty"
+              ],
+              "dogru": "D",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Water' seçeneğidir."
+            },
+            {
+              "id": 512,
+              "soru": "In an electro-hydraulic steering sytem, rudder movements is maintained in close synchronization with steeringwheel position by means of the …………..? (Elektro-hidrolik bir dümen sisteminde, dümen hareketleri dümen simidi pozisyonuyla yakın senkronizasyon içinde ………… vasıtasıyla sağlanır)",
+              "secenekler": [
+                "A) Trick wheel",
+                "B) Follow-up control",
+                "C) Six-way valve",
+                "D) Rapson slide",
+                "E) Hunting gear brake"
+              ],
+              "dogru": "B",
+              "aciklama": "Elektro-hidrolik dümen sisteminde dümen açısının köprüüstündeki dümen simidiyle tam senkronize kalmasını sağlayan geri beslemeli mekanizma 'follow-up control' (takip kontrolü) sistemidir."
+            },
+            {
+              "id": 513,
+              "soru": "Vertical structural members used to support and transmit downward forces of a load are called.......... (Bir yükün aşağı doğru kuvvetlerini desteklemek ve iletmek için kullanılan dikey yapısal elemanlara .......... denir.)",
+              "secenekler": [
+                "A) Bulkheads",
+                "B) Pillars",
+                "C) Stanchions",
+                "D) Columns",
+                "E) All of the above"
+              ],
+              "dogru": "E",
+              "aciklama": "Perdeler (bulkheads), dikmeler/destekler (pillars, stanchions) ve sütunların (columns) tamamı güverte yüklerinin aşağı yönlü kuvvetlerini taşıyıp alt yapıya ileten dikey yapısal elemanlardır."
+            },
+            {
+              "id": 514,
+              "soru": "The measurement of the enclosed volume of a ship used Cargo capacity is...... (Bir geminin yük kapasitesi için kullanılan kapalı hacmin ölçüsü şöyledir .......... )",
+              "secenekler": [
+                "A) Net tonnage",
+                "B) Load displacament",
+                "C) Gross tonnage",
+                "D) Light displacament",
+                "E) Deatwight"
+              ],
+              "dogru": "A",
+              "aciklama": "Brüt tonaj (GT) geminin tüm kapalı hacimlerinin ölçüsüdür; net tonaj (NT) ise makine dairesi ve yaşam mahalleri gibi gelir getirmeyen hacimler düşüldükten sonra kalan yük/yolcu taşıma hacmidir."
+            },
+            {
+              "id": 515,
+              "soru": "Luxurious transport between interesting destinations in pleasant climates for passengers expecting a superior standard of accommodation and leisure facilities is provided by a __________. (Hoş iklimlerdeki ilginç rotalar arasında üstün konaklama ve eğlence imkânlarıyla lüks yolcu taşımacılığı yapan gemi __________.)",
+              "secenekler": [
+                "A) Passenger ferry",
+                "B) Fast ferry",
+                "C) Combination carrier",
+                "D) Cruise liner",
+                "E) Excursion ship"
+              ],
+              "dogru": "D",
+              "aciklama": "Uzun mesafeli tatil ve eğlence seferlerinde yüksek standartlı konaklama sunan lüks yolcu gemilerine kruvaziyer (cruise liner) denir."
+            },
+            {
+              "id": 516,
+              "soru": "A ship measurement is Expressed in feet and inches-linear dimensions. A ship is three dimensional structure having length width and....... (Gemi ölçüleri fit ve inç cinsinden, yani doğrusal boyutlarla ifade edilir. Gemi, uzunluğu, genişliği ve uzunluğu (...) olan üç boyutlu bir yapıdır.",
+              "secenekler": [
+                "A) Draft",
+                "B) Depth",
+                "C) Profound",
+                "D) Chart datum",
+                "E) Ampitude"
+              ],
+              "dogru": "B",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Depth' ifadesidir."
+            },
+            {
+              "id": 517,
+              "soru": "One precaution to take prior to walking in freshly painted compartment where there an excessive amount of paint fumes is to......... (Aşırı miktarda boya dumanının olduğu yeni boyanmış bölmede yürümeden önce alınması gereken bir önlem .......)",
+              "secenekler": [
+                "A) Ventilate the area",
+                "B) Take shallow breaths of air",
+                "C) Wear a Breathing apparatus working",
+                "D) Keeo a Charged fire hose handy",
+                "E) A the area well"
+              ],
+              "dogru": "A",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Ventilate the area' ifadesidir."
+            },
+            {
+              "id": 518,
+              "soru": "At intervals of six weeks, the fuel valves should be taken ........ and carefully inspected (Altı haftalık aralıklarla, yakıt valfleri ……… alınmalı ve dikkatlice incelenmelidir)",
+              "secenekler": [
+                "A) Away",
+                "B) Out",
+                "C) In",
+                "D) Out of",
+                "E) Throught"
+              ],
+              "dogru": "B",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Out' seçeneğidir."
+            },
+            {
+              "id": 519,
+              "soru": "The fuel is stored in the settling tanks for a long time after that dissolved solids and.......... can settle down through gravity at the bottom and taken away later. (Yakıt, çöktürme tanklarında uzun süre depolanır, daha sonra çözünmüş katı maddeler ve …… diğerleri yerçekimi etkisiyle dibe çöker ve daha sonra uzaklaştırılır.)",
+              "secenekler": [
+                "A) Oil",
+                "B) Steam",
+                "C) Sludge",
+                "D) Dust",
+                "E) Water"
+              ],
+              "dogru": "E",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Water' seçeneğidir."
+            },
+            {
+              "id": 520,
+              "soru": "Most medium and slow speed diesels are started by what medium? (Orta ve düşük hızlı dizel motorların çoğu hangi ortamla çalıştırılır)",
+              "secenekler": [
+                "A) Compressed air",
+                "B) Electric starting motor",
+                "C) Hydraulics",
+                "D) Either",
+                "E) Pressurized fresh water"
+              ],
+              "dogru": "A",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Compressed air' seçeneğidir."
+            },
+            {
+              "id": 521,
+              "soru": "If accidents are considered as an \" unexpected contact \" you Will be able to.......of the following practices? (Kazalar \"beklenmedik temas\" olarak kabul edilirse, aşağıdaki uygulamalardan hangilerini yapabileceksiniz)",
+              "secenekler": [
+                "A) Looking for unsafe practices",
+                "B) Inspecting for unsafe conditions",
+                "C) Analyzing Jobs for safer methods",
+                "D) Talking lessons from accidents",
+                "E) All of above"
+              ],
+              "dogru": "E",
+              "aciklama": "İş güvenliği yönetimi; güvensiz davranışları tespit etme, güvensiz koşulları denetleme, daha güvenli çalışma yöntemleri analiz etme ve geçmiş kazalardan ders çıkarma adımlarının tamamını kapsar."
+            },
+            {
+              "id": 522,
+              "soru": "Tensile stress is a result of two forces acting in........ (Çekme gerilmesi ........ etki eden iki kuvvetin sonucudur.)",
+              "secenekler": [
+                "A) Opposite directions on the same line tending to pull the material apart",
+                "B) Opposite direction on the same line,Compressed the object",
+                "C) Opposite direction along parallel lines",
+                "D) The same direction along parallel lines",
+                "E) Downward direction along parallel lines"
+              ],
+              "dogru": "A",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Opposite directions on the same line tending to pull the material apart' ifadesidir."
+            },
+            {
+              "id": 523,
+              "soru": "The measurement of the enclosed volume of a ship used cargo capacity is...... (Bir geminin yük kapasitesi için kullanılan kapalı hacmin ölçüsü şöyledir .......... )",
+              "secenekler": [
+                "A) Net tonnage",
+                "B) Load displacament",
+                "C) Gross tonnage",
+                "D) Light displacament",
+                "E) Deatwight"
+              ],
+              "dogru": "A",
+              "aciklama": "Brüt tonaj (GT) geminin tüm kapalı hacimlerinin ölçüsüdür; net tonaj (NT) ise makine dairesi ve yaşam mahalleri gibi gelir getirmeyen hacimler düşüldükten sonra kalan yük/yolcu taşıma hacmidir."
+            },
+            {
+              "id": 524,
+              "soru": "Water _____ boilers have changed fire tube boiler. (Su ______ kazanları, ateş borulu kazanlara dönüştü)",
+              "secenekler": [
+                "A) Tube",
+                "B) Cell",
+                "C) Type",
+                "D) Plate",
+                "E) Drum"
+              ],
+              "dogru": "A",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Tube' seçeneğidir."
+            },
+            {
+              "id": 525,
+              "soru": "Drainage and treatment of sanitary wastewater on board is accomplished by the __________. (Gemideki pis/atık suların tahliyesi ve arıtılması __________ tarafından sağlanır.)",
+              "secenekler": [
+                "A) Ballast system",
+                "B) Bilge system",
+                "C) Fresh water cooling system",
+                "D) Fire main system",
+                "E) Sewage system"
+              ],
+              "dogru": "E",
+              "aciklama": "Gemideki tuvalet ve lavabo kaynaklı pis sular (siyah ve gri sular), MARPOL Ek IV kurallarına uygun olarak kanalizasyon/pis su (sewage) sistemi ve arıtma tesisi aracılığıyla işlenir."
+            },
+            {
+              "id": 526,
+              "soru": "The weld used to attach stiffeners to plate are known as…. (Takviye elemanlarını, plakaya tutturmak için kullanılan kaynak işlemine … denir)",
+              "secenekler": [
+                "A) Fillet welds",
+                "B) Butt welds",
+                "C) Seam welds",
+                "D) Plate welds",
+                "E) Method welds"
+              ],
+              "dogru": "A",
+              "aciklama": "Gemi inşasında takviye elemanlarını (stiffeners) sac plakalarına dik açıyla birleştirmek için kullanılan kaynak türü köşe kaynağıdır (fillet weld); iki sacın uç uca birleştirilmesinde ise alın kaynağı (butt weld) kullanılır."
+            },
+            {
+              "id": 527,
+              "soru": "An emergency reversal ageration of the main to avoid collision (Çarpışmayı önlemek için ana hattın acil durum yön değiştirme işlemi)",
+              "secenekler": [
+                "A) Crash stop",
+                "B) All back",
+                "C) Full stop",
+                "D) Dead Stop",
+                "E) None of above"
+              ],
+              "dogru": "A",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Crash stop' ifadesidir."
+            },
+            {
+              "id": 528,
+              "soru": "Where should muster list be posted? (Toplanma listesi nereye asılmalıdır?)",
+              "secenekler": [
+                "A) In crew accommodation spaces",
+                "B) On the navigation bridge",
+                "C) In the engine room",
+                "D) In the mess room",
+                "E) All of the above"
+              ],
+              "dogru": "E",
+              "aciklama": "SOLAS Bölüm III gereği role cetveli (muster list) köprüüstünde, makine dairesinde ve mürettebat yaşam/yemekhane mahalleri gibi göze çarpan tüm ortak alanlarda asılı bulundurulmalıdır."
+            },
+            {
+              "id": 529,
+              "soru": "The fluid resistance to flow due to its internal friction is called? (İç sürtünmesinden dolayı akışkanın akışa direncine)",
+              "secenekler": [
+                "A) Impurity",
+                "B) Fluidity",
+                "C) Resistivity",
+                "D) Impedance",
+                "E) Viscosity"
+              ],
+              "dogru": "E",
+              "aciklama": "Bir akışkanın iç moleküler sürtünmesi nedeniyle akmaya karşı gösterdiği dirence viskozite (akmazlık) denir."
+            },
+            {
+              "id": 530,
+              "soru": "The function of the fuel injection system is to provide the right amount of fuel at the right moment and in a suitable condition for the ……….. process (Yakıt püskürtme sisteminin işlevi, doğru miktarda yakıtı doğru zamanda ……… sürecine uygun bir durumda sağlamaktır.)",
+              "secenekler": [
+                "A) Purification",
+                "B) Combustion",
+                "C) Mixing",
+                "D) Settling",
+                "E) Heating"
+              ],
+              "dogru": "B",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Combustion' seçeneğidir."
+            },
+            {
+              "id": 531,
+              "soru": "In order to find out which lifeboat you are assigned, you should look at the ____ (Hangi cankurtaran botuna atandığınızı öğrenmek için _____ bakmalısınız.)",
+              "secenekler": [
+                "A) Certificate of Inspection",
+                "B) Muster stations Chart",
+                "C) Ship's Articles",
+                "D) Fire Control Plan",
+                "E) Oil Record Book"
+              ],
+              "dogru": "B",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Muster stations Chart' ifadesidir."
+            },
+            {
+              "id": 532,
+              "soru": "The power of the compressed air is used to turn the engine for a short duration until ………. take place and the engine is in a self sustaining made (Sıkıştırılmış havanın gücü ……… gerçekleşene ve motor kendi kendine yeten bir duruma gelene kadar motoru kısa bir süre döndürmek için kullanılı)",
+              "secenekler": [
+                "A) spark",
+                "B) launching",
+                "C) torching",
+                "D) ignition",
+                "E) exhaust"
+              ],
+              "dogru": "D",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'ignition' seçeneğidir."
+            },
+            {
+              "id": 533,
+              "soru": "If one hidroaulic pump of an electro hydraulic steering unit fails, the vessels steering can be initiallyand best maintained by using the ……. (Elektrohidrolik dümen ünitesinin hidrolik pompalarından biri arızalanırsa, geminin dümen sistemi başlangıçta ve en iyi şekilde ……. kullanılarak kontrol edilebilir.)",
+              "secenekler": [
+                "A) Standby pump",
+                "B) Trick wheel",
+                "C) Accumulator",
+                "D) Telemotor",
+                "E) Emergency batteries"
+              ],
+              "dogru": "A",
+              "aciklama": "Elektro-hidrolik dümen donanımında çalışan hidrolik pompalardan biri arızalandığında dümen kumandası derhal yedek (standby) hidrolik pompa devreye alınarak sürdürülür."
+            },
+            {
+              "id": 534,
+              "soru": "The most important factor in engine performance is the actual power output at the end of the crankshaft available for doing work. This is known as _______ (Motor performansındaki en önemli faktör, iş yapmak için mevcut olan krank milinin sonundaki gerçek güç çıkışıdır. Bu _______ olarak bilinir)",
+              "secenekler": [
+                "A) Indicated horse power",
+                "B) Brake horse power",
+                "C) Net horse power",
+                "D) Friction horse power",
+                "E) Thermal horse power"
+              ],
+              "dogru": "B",
+              "aciklama": "Krank mili çıkışından ölçülen ve mekanik sürtünme kayıpları düşüldükten sonra iş yapmak için elde edilen gerçek faydalı güce fren beygir gücü (Brake Horse Power - BHP) denir."
+            },
+            {
+              "id": 535,
+              "soru": "Which of the following is an example of a solid bearing? (Aşağıdakilerden hangisi katı yatak örneğidir)",
+              "secenekler": [
+                "A) Turbo-generator turbine bearing",
+                "B) Thrust bearing",
+                "C) Piston pin bushing",
+                "D) Spring bearing",
+                "E) Spherical roller bearing"
+              ],
+              "dogru": "C",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Piston pin bushing' seçeneğidir."
+            },
+            {
+              "id": 536,
+              "soru": "Constant capacity, pressure atomizing, fuel burners designed to meet a wide variation in steaming loads on an auxiliary boiler, are _______ (Yardımcı kazanlardaki geniş buhar yükü yelpazesini karşılamak üzere tasarlanmış, sabit kapasiteli, basınçlı püskürtmeli yakıt brülörleri şunlardır: _____ )",
+              "secenekler": [
+                "A) Automatically supplied with warmer air on demand",
+                "B) Automatically supplied with more fuel on demand",
+                "C) Equipped with standard variable capacity atomizers",
+                "D) Cycled on and off in response to steam demand",
+                "E) Operated strictly at constant 100% firing rate"
+              ],
+              "dogru": "D",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Cycled on and off in response to steam demand' seçeneğidir."
+            },
+            {
+              "id": 537,
+              "soru": "The most common instrument used to measure diesel engine exhaust pressure is the ____ (Dizel motor egzoz basıncını ölçmek için kullanılan en yaygın alet ____dir)",
+              "secenekler": [
+                "A) Pyrometer",
+                "B) Bourdon gauge",
+                "C) Pneumercator",
+                "D) Manometer",
+                "E) Salinometer"
+              ],
+              "dogru": "D",
+              "aciklama": "Dizel motor egzoz gazı basıncı (karşı basınç) çok düşük olduğundan bunu hassas şekilde ölçmek için genellikle U-tüplü su/cıva manometresi kullanılır; egzoz sıcaklığını ise pirometre ölçer."
+            },
+            {
+              "id": 538,
+              "soru": "An increase in the air inlet manifold pressure of a diesel engine will result in a/an _____ (Bir dizel motorun hava giriş manifoldu basıncındaki bir artış, bir ______ sonuçlanacaktır.)",
+              "secenekler": [
+                "A) Decrease in maximum cylinder pressure",
+                "B) Increase in ignition lag",
+                "C) Decrease in fuel consumption per horsepower-hour",
+                "D) Decrease in exhaust manifold pressure",
+                "E) Complete loss of turbocharger boost"
+              ],
+              "dogru": "C",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Decrease in fuel consumption per horsepower-hour' seçeneğidir."
+            },
+            {
+              "id": 539,
+              "soru": "On most commercial cargo vessels with a relatively small crew size and few users of the potable water system, how is the potable water system pressure maintained? (Mürettebat sayısı nispeten az olan ve içme suyu sistemini kullanan kişi sayısı da az olan çoğu ticari kargo gemisinde, içme suyu sistemi basıncı nasıl korunur)",
+              "secenekler": [
+                "A) Cycling the potable water pump on and off by the action of the potable water hydro pneumatic tank pressure switch in response to system demand changes.",
+                "B) Allowing the potable water pump to run continuously against a shut-off head during periods of zero demand for potable water.",
+                "C) Allowing the potable water pump to run continuously while recirculating during periods of zero demand for potable water.",
+                "D) Cycling the potable water pump on and off by the action of potable water storage tank level switches in response to system demand changes",
+                "E) Maintaining system pressure solely by gravity from the double bottom"
+              ],
+              "dogru": "A",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Cycling the potable water pump on and off by the action of the potable water hydro pneumatic tank pressure switch in response to system demand changes.' ifadesidir."
+            },
+            {
+              "id": 540,
+              "soru": "Diesel engine jacket water is used in the fresh water distillation process as the ______ (Dizel motorun soğutma suyu, tatlı su damıtma işleminde ______ olarak kullanılır.)",
+              "secenekler": [
+                "A) Means of heating the feedwater",
+                "B) Primary means of producing a vacuum within the distiller",
+                "C) Coolant for the distillate",
+                "D) Coolant for the brine cooler",
+                "E) Primary fuel source for the auxiliary boiler"
+              ],
+              "dogru": "A",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Means of heating the feedwater' seçeneğidir."
+            },
+            {
+              "id": 541,
+              "soru": "When an air started, four-stroke cycle diesel engine is being cranked over, the starting air is admitted to each cylinder during the beginning of its __________ (Hava ile çalışan dört zamanlı dizel motor çalıştırılırken, çalıştırma havası, çalıştırmanın başlangıcında her silindire verilir)",
+              "secenekler": [
+                "A) Intake stroke",
+                "B) Compression stroke",
+                "C) Power stroke",
+                "D) Exhaust stroke",
+                "E) Scavenging port closure"
+              ],
+              "dogru": "C",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Power stroke' seçeneğidir."
+            },
+            {
+              "id": 542,
+              "soru": "When fuel is injected late into a diesel engine cylinder, __________ (Yakıt bir dizel motor silindirine geç püskürtüldüğünde)",
+              "secenekler": [
+                "A) The exhaust will be clear",
+                "B) Fuel consumption will be low",
+                "C) All the fuel will be burned at top dead center",
+                "D) Fuel consumption will be high",
+                "E) Maximum cylinder pressure will excessively increase"
+              ],
+              "dogru": "D",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Fuel consumption will be high' seçeneğidir."
+            },
+            {
+              "id": 543,
+              "soru": "A large, low speed, main propulsion diesel engine uses sea water to directly cool the ________ (Büyük, düşük hızlı, ana tahrik dizel motoru, ________ doğrudan soğutmak için deniz suyu kullanır.)",
+              "secenekler": [
+                "A) Cylinder heads",
+                "B) Exhaust valves",
+                "C) Scavenging air",
+                "D) Injectors",
+                "E) Piston crowns"
+              ],
+              "dogru": "C",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Scavenging air' seçeneğidir."
+            },
+            {
+              "id": 544,
+              "soru": "On a large diesel engine installation, crankshaft axial alignment is maintained by the ………… (Büyük bir dizel motor kurulumunda, krank mili eksenel hizalaması ………… tarafından sağlanır.)",
+              "secenekler": [
+                "A) Piston rod guides",
+                "B) Engine thrust bearing",
+                "C) Crosshead bearing",
+                "D) Main shaft flexible coupling",
+                "E) Camshaft drive chain"
+              ],
+              "dogru": "B",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Engine thrust bearing' seçeneğidir."
+            },
+            {
+              "id": 545,
+              "soru": "Reduction gear casings are vented in order to ______ (Devir düşürme dişlisi, gövdeleri ______ amacıyla havalandırılır.)",
+              "secenekler": [
+                "A) Allow windage to exist for cooling the gears",
+                "B) Avoid a buildup of pressure within the gear case",
+                "C) Minimize lube oil foaming within the case",
+                "D) Allow for axial clearance between the gears",
+                "E) Increase gear tooth contact pressure"
+              ],
+              "dogru": "B",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Avoid a buildup of pressure within the gear case' ifadesidir."
+            },
+            {
+              "id": 546,
+              "soru": "If the compression ratio is increased on any diesel engine _____ (Herhangi bir dizel motorda sıkıştırma oranı artırılırsa _____)",
+              "secenekler": [
+                "A) The expansion ratio will decrease",
+                "B) Combustion will be slowed down",
+                "C) Thermal efficiency will decrease",
+                "D) Thermal efficiency will increase",
+                "E) Ignition delay will become infinite"
+              ],
+              "dogru": "D",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Thermal efficiency will increase' seçeneğidir."
+            },
+            {
+              "id": 547,
+              "soru": "Auxiliary diesel engine electric starting motors use _______ (Yardımcı dizel motor, elektrikli marş motorları _______ kullanır)",
+              "secenekler": [
+                "A) 400 cycle per second motor-generator power",
+                "B) Battery power direct current",
+                "C) Low amperage, high voltage AC power",
+                "D) Alternating current transformers",
+                "E) High-voltage three-phase AC shore power"
+              ],
+              "dogru": "B",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Battery power direct current' seçeneğidir."
+            },
+            {
+              "id": 548,
+              "soru": "Under normal conditions, the rate of heat transfer in a feedwater heater is most greatly affected by the ________ (Normal koşullar altında, bir besleme suyu ısıtıcısındaki ısı aktarım hızı en çok _______ tarafından etkilenir.)",
+              "secenekler": [
+                "A) Temperature differential between the steam and feedwater",
+                "B) Density of the feedwater",
+                "C) Speed of the main feed pump",
+                "D) pH of the feedwater",
+                "E) Color of the boiler lagging"
+              ],
+              "dogru": "A",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Temperature differential between the steam and feedwater' ifadesidir."
+            },
+            {
+              "id": 549,
+              "soru": "Which of the bearings listed below is most widely used for the main and connecting rod bearings of a modern high-speed diesel engine? (Modern yüksek hızlı bir dizel motorun ana ve biyel kolu yataklarında en yaygın olarak kullanılan yatak tipi hangisidir?)",
+              "secenekler": [
+                "A) Ball bearing",
+                "B) Tapered roller bearing",
+                "C) Pivoted-shoe thrust bearing",
+                "D) Lignum vitae bearing",
+                "E) Precision insert bearing"
+              ],
+              "dogru": "E",
+              "aciklama": "Modern yüksek ve orta devirli dizel motorlarda ana yatak ve kol yatakları, hassas toleranslı ve aşındığında kolayca değiştirilebilen ince cidarlı geçme (precision insert / thin-wall shell) yatak tipindedir."
+            },
+            {
+              "id": 550,
+              "soru": "Under EMERGENCY operating conditions, what are the proper valve positions for controlling feed water to the boiler? (ACİL çalışma koşullarında kazana besleme suyunu kontrol etmek için uygun valf konumları nasıl olmalıdır?)",
+              "secenekler": [
+                "A) Both main and auxiliary feed stop valves closed",
+                "B) Auxiliary stop valve throttled and check valve locked closed",
+                "C) Bottom blowdown valve partially open while feeding",
+                "D) Auxiliary stop valve fully open and auxiliary stop-check valve used to regulate the amount of flow",
+                "E) Main steam stop valve closed completely"
+              ],
+              "dogru": "D",
+              "aciklama": "Acil besleme hattı devreye alındığında yardımcı kesme (auxiliary stop) valfi tam açık konumda tutulur, kazana giren su debisi ise yardımcı stop-çek (auxiliary stop-check) valfi ile hassas biçimde düzenlenir."
+            },
+            {
+              "id": 551,
+              "soru": "During high-speed operation of the main turbine propulsion unit, the heat absorbed by the lubricating oil is removed by the __________. (Ana türbin tahrik ünitesinin yüksek devirde çalışması sırasında yağlama yağının emdiği ısı __________ tarafından uzaklaştırılır.)",
+              "secenekler": [
+                "A) Deaerator",
+                "B) Lube oil purifier",
+                "C) Lube oil cooler",
+                "D) Main condenser",
+                "E) Economizer"
+              ],
+              "dogru": "C",
+              "aciklama": "Türbin ve redüksiyon dişlisi yataklarından ısınarak dönen yağlama yağının sıcaklığı, deniz suyu veya merkezi tatlı su ile soğutulan yağlama yağı soğutucusunda (lube oil cooler) düşürülür."
+            },
+            {
+              "id": 552,
+              "soru": "Fusible plugs are installed in fire tube boilers to __________. / Eriyebilir tapalar, alev borulu kazanlara __________ için takılır.",
+              "secenekler": [
+                "A) Provide a means of draining the boiler",
+                "B) Warn the engineer of low water level",
+                "C) Reduce the risk of a boiler explosion as a result of low water firing",
+                "D) All of them",
+                "E) Increase superheated steam temperature"
+              ],
+              "dogru": "C",
+              "aciklama": "Alev borulu kazanlarda düşük erime sıcaklıklı kalay dolgu içeren eriyebilir tapalar (fusible plugs), su seviyesi tehlikeli biçimde düştüğünde eriyerek buhar/su bırakır ve kazan patlamasını önler."
+            },
+            {
+              "id": 553,
+              "soru": "What is the term given to a thermodynamic process that occurs without any loss or gain of heat? (Dışarıya ısı kaybı veya dışarıdan ısı kazancı olmadan gerçekleşen termodinamik işleme ne ad verilir?)",
+              "secenekler": [
+                "A) Isothermal",
+                "B) Isobaric",
+                "C) Adiabatic",
+                "D) Isochoric",
+                "E) Polytropic"
+              ],
+              "dogru": "C",
+              "aciklama": "Sistem ile çevresi arasında hiçbir ısı alışverişinin (Q = 0) gerçekleşmediği termodinamik hal değişimine adyabatik (adiabatic) işlem denir."
+            },
+            {
+              "id": 554,
+              "soru": "Opposed piston diesel engines are classified as __________. / Karşıt pistonlu dizel motorlar __________ olarak sınıflandırılır.",
+              "secenekler": [
+                "A) Two stroke cycle single acting",
+                "B) Two stroke cycle double acting",
+                "C) Four stroke cycle single acting",
+                "D) Four stroke cycle double acting",
+                "E) Single-stroke rotary acting"
+              ],
+              "dogru": "A",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Two stroke cycle single acting' seçeneğidir."
+            },
+            {
+              "id": 555,
+              "soru": "The power consumed during the scavenging process of a diesel engine is known as the __________. (Dizel motorun süpürme işlemi sırasında tüketilen güç __________ olarak bilinir.)",
+              "secenekler": [
+                "A) Compression loss",
+                "B) Valve loss",
+                "C) Back pressure loss",
+                "D) Pumping loss",
+                "E) Friction loss"
+              ],
+              "dogru": "D",
+              "aciklama": "İçten yanmalı motorlarda egzoz gazlarını atmak ve taze havayı silindire doldurmak (süpürme/emme-egzoz) için harcanan mekanik iş pompalama kaybı (pumping loss) olarak adlandırılır."
+            },
+            {
+              "id": 556,
+              "soru": "The diesel engine operates with a fixed sequence of events which may be achieved either in four or two _____, being the travel of the piston between its extreme points. (Dizel motor, pistonun uç noktaları arasındaki hareketi olan dört veya iki _____ ile gerçekleştirilen sabit bir olay dizisiyle çalışır.)",
+              "secenekler": [
+                "A) Pistons",
+                "B) Strokes",
+                "C) Points",
+                "D) Operations",
+                "E) Events"
+              ],
+              "dogru": "B",
+              "aciklama": "Pistonun üst ölü nokta (TDC) ile alt ölü nokta (BDC) arasındaki tek yönlü hareketine strok/zaman (stroke) denir; dizel çevrimi 2 veya 4 strokta tamamlanır."
+            },
+            {
+              "id": 557,
+              "soru": "You are replacing a section of heavy piping on deck and using a chain fall to lift the pipe. Which of the following precautions should be taken to prevent personal injury ? / Güvertede ağır bir boru bölümünü değiştiriyorsunuz ve boruyu kaldırmak için bir zincir vinci kullanıyorsunuz. Kişisel yaralanmayı önlemek için aşağıdaki önlemlerden hangisi alınmalıdır.",
+              "secenekler": [
+                "A) Attach lines to the ends of the pipe and have your helpers steady the load",
+                "B) Position several men under the pipe so they can catch it if it falls",
+                "C) Place an old mattress under the hoist to prevent the load from hitting the deck",
+                "D) Have a first aid kit at the job site",
+                "E) Order all crew to wear goggles"
+              ],
+              "dogru": "A",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Attach lines to the ends of the pipe and have your helpers steady the load' seçeneğidir."
+            },
+            {
+              "id": 558,
+              "soru": "The oil in a cargo winch gear box should be sampled periodically to ________ / Bir kargo vinci dişli kutusundaki yağ, periyodik olarak aşağıdakilerden hangisi için örneklenmelidir?",
+              "secenekler": [
+                "A) Make sure it has not become contaminated",
+                "B) Perevent the gear box from leaking",
+                "C) Prevent the oil fron becoming inflammable",
+                "D) Make sure the motor bearings are lubricated",
+                "E) See if the level is proper"
+              ],
+              "dogru": "A",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Make sure it has not become contaminated' seçeneğidir."
+            },
+            {
+              "id": 559,
+              "soru": "Safety valves are needed for a water-tube boiler to release any excess ____ from the boiler / Su borulu bir kazanda, kazandan fazla _____ boşaltmak için emniyet vanalarına ihtiyaç vardır.",
+              "secenekler": [
+                "A) Water",
+                "B) Liquid",
+                "C) Seawater",
+                "D) Steam",
+                "E) Fresh water"
+              ],
+              "dogru": "D",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Steam' seçeneğidir."
+            },
+            {
+              "id": 560,
+              "soru": "Refrigeration is a process in which the ________ of a space or its contents is reduced to below that of their surroundings. / Soğutma, bir mekanın veya içindekilerin ________ sıcaklığının, çevresindekilerin sıcaklığının altına düşürüldüğü bir işlemdir.",
+              "secenekler": [
+                "A) Humidity",
+                "B) Climate",
+                "C) Temperature",
+                "D) Circulation",
+                "E) Ventilation"
+              ],
+              "dogru": "C",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Temperature' seçeneğidir."
+            },
+            {
+              "id": 561,
+              "soru": "The depth of a vessel involves several very important ________ dimesions such as freeboard draft marks load lines. - Bir geminin derinliği, borda yüksekliği, draft, yük hatları gibi birçok çok önemli boyutu içerir.",
+              "secenekler": [
+                "A) Apeak",
+                "B) Sheer",
+                "C) Down",
+                "D) Vertical",
+                "E) Upright"
+              ],
+              "dogru": "D",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Vertical' ifadesidir."
+            },
+            {
+              "id": 562,
+              "soru": "Ships in general are classified into which three main categories? (Gemiler genel olarak hangi üç ana tipe ayrılır?)",
+              "secenekler": [
+                "A) Bulk carriers, Ro-Ro ships, tankers",
+                "B) Warships, merchant vessels, yachts",
+                "C) Steamships, motor ships, sailing ships",
+                "D) Trawlers, seiners, factory ships",
+                "E) Ferries, coasters, barges"
+              ],
+              "dogru": "B",
+              "aciklama": "Denizcilik sınıflandırmasında gemiler genel olarak savaş gemileri (warships), ticari gemiler (merchant vessels) ve yatlar/gezi tekneleri (yachts) olmak üzere üç ana gruba ayrılır."
+            },
+            {
+              "id": 563,
+              "soru": "Which of the following is one of the disadvantages of a controllable pitch propeller ? - Aşağıdakilerden hangisi kontrol edilebilir hatveli pervanenin dezavantajlarından biridir.",
+              "secenekler": [
+                "A) Allows greater manoeuvrability",
+                "B) Greater initial cost",
+                "C) Removes need for reversing engines",
+                "D) Improves propulsion efficiency at lower loads",
+                "E) Allows engines to operate at optimum revolutions"
+              ],
+              "dogru": "B",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Greater initial cost' seçeneğidir."
+            },
+            {
+              "id": 564,
+              "soru": "Pistons should be examined frequently for _______ and distortion because they are exposed to high thermal and mechanical stresses. (Pistonlar yüksek ısıl ve mekanik gerilmelere maruz kaldıkları için ________ ve deformasyon açısından sık sık incelenmelidir.)",
+              "secenekler": [
+                "A) quality",
+                "B) strength",
+                "C) quantity",
+                "D) material",
+                "E) cracks"
+              ],
+              "dogru": "E",
+              "aciklama": "Dizel motor pistonları yüksek yanma basıncı ve sıcaklık altında çalıştığından, bakımlarda özellikle piston kafası ve segman kanalları çatlak (cracks) ve şekil bozulması (distortion) yönünden kontrol edilmelidir."
+            },
+            {
+              "id": 565,
+              "soru": "The more commonly used ________ measurements are length overall length between perpendicular. / Daha yaygın olarak kullanılan ________ ölçüleri, toplam uzunluk ve dikmeler arasındaki uzunluktur.",
+              "secenekler": [
+                "A) Lengthy",
+                "B) Lengthiness",
+                "C) Length",
+                "D) Longest",
+                "E) Extend"
+              ],
+              "dogru": "C",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Length' ifadesidir."
+            },
+            {
+              "id": 566,
+              "soru": "In an emergency a hole in the hull below the waterline not over three inches in diameter can . / Acil bir durumda, su hattının altındaki gövdede çapı üç inçten fazla olmayan bir delik ne ile kapatılabilir.",
+              "secenekler": [
+                "A) using a soft wooden plug",
+                "B) welding over a plate patch",
+                "C) stuffing a mattress in the hole",
+                "D) rigging a collision mat",
+                "E) cement"
+              ],
+              "dogru": "A",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'using a soft wooden plug' seçeneğidir."
+            },
+            {
+              "id": 567,
+              "soru": "The result of two forces acting in opposite directions and along parallel lines is an example of what type stress ? / Zıt yönlerde ve paralel çizgiler boyunca etki eden iki kuvvetin sonucu hangi tür gerilmeye örnektir.",
+              "secenekler": [
+                "A) Shear",
+                "B) Tensile",
+                "C) Compression",
+                "D) Strain",
+                "E) Bending"
+              ],
+              "dogru": "A",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Shear' ifadesidir."
+            },
+            {
+              "id": 568,
+              "soru": "The _____ is used to carry bulk liquid cargoes, the most common type being the oil tanker. _____ / Dökme sıvı kargoları taşımak için kullanılır, en yaygın türü petrol tankeridir.",
+              "secenekler": [
+                "A) Bulker",
+                "B) General cargo ship",
+                "C) Ferry",
+                "D) Tanker",
+                "E) Liquefied gas tanker"
+              ],
+              "dogru": "D",
+              "aciklama": "Dökme sıvı yükleri (en yaygın olarak ham petrol ve petrol ürünlerini) taşımak üzere tasarlanan gemilere tanker denir."
+            },
+            {
+              "id": 569,
+              "soru": "Overheating of the hydraulic fluid in an electro-hydraulic anchor windlass can result from a/an __________.- Elektro-hidrolik çapa vincindeki hidrolik sıvının aşırı ısınması aşağıdakilerden hangisinden kaynaklanabilir?",
+              "secenekler": [
+                "A) low fluid level in the reservoir",
+                "B) overload on the pump motor",
+                "C) low fluid viscosity around the shaft seal",
+                "D) high oil level in the sumps",
+                "E) faulty selenoid valve"
+              ],
+              "dogru": "A",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'low fluid level in the reservoir' seçeneğidir."
+            },
+            {
+              "id": 570,
+              "soru": "While designing a ship the type and ___ of propellers used should be taken into communication depending on ship. / Bir gemi tasarlanırken, gemiye bağlı olarak kullanılan pervanelerin tipi ve ___ dikkate alınmalıdır.",
+              "secenekler": [
+                "A) Quality",
+                "B) Number",
+                "C) Cost",
+                "D) Quantity",
+                "E) Colour"
+              ],
+              "dogru": "B",
+              "aciklama": "Gemi tasarımında kullanılacak pervanelerin tipi (sabit/kontrollü hatveli) ve sayısı (number - tek/çift pervane) geminin boyutu, hızı ve manevra gereksinimlerine göre belirlenir."
+            },
+            {
+              "id": 571,
+              "soru": "Who is responsible for completing the Muster List and posting it in a visible area ………. - Yoklama Listesini doldurmaktan ve görünür bir alana asmaktan kim sorumludur?",
+              "secenekler": [
+                "A) Master",
+                "B) Chief Engineer",
+                "C) Harbour Master",
+                "D) Class Authority",
+                "E) Owner or manager"
+              ],
+              "dogru": "A",
+              "aciklama": "Cümledeki zaman zarfı ve eylemler arası zaman ilişkisi gereği doğru fiil çekimi/zaman yapısı 'Master' seçeneğidir."
+            },
+            {
+              "id": 572,
+              "soru": "____ system aims to provide a comfortable working environment regardless of outs …… - Sistemi, dış etkenlerden bağımsız olarak konforlu bir çalışma ortamı sağlamayı amaçlar ……",
+              "secenekler": [
+                "A) A ventilation",
+                "B) An air conditioning",
+                "C) A refrigeration",
+                "D) A cooling",
+                "E) A heating"
+              ],
+              "dogru": "B",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'An air conditioning' ifadesidir."
+            },
+            {
+              "id": 573,
+              "soru": "Efficient scavenging is essential to ensure a sufficient supply of _____ air for combustion. - Yanma için yeterli _____ havanın sağlanması için verimli bir temizleme işlemi şarttır.",
+              "secenekler": [
+                "A) still",
+                "B) residual",
+                "C) damp",
+                "D) stale",
+                "E) fresh"
+              ],
+              "dogru": "E",
+              "aciklama": "Verimli bir süpürme (scavenging) işlemi, yanmış egzoz gazlarını uzaklaştırarak bir sonraki yanma çevrimi için silindire yeterli miktarda taze (fresh) hava dolmasını sağlar."
+            },
+            {
+              "id": 574,
+              "soru": "A ship's extreme breadth commonly called ………. is measured from the most outboard point on one side to the. - Bir geminin en geniş kısmı, genellikle ……… olarak adlandırılır ve bir taraftaki en dış noktadan ........'ya kadar ölçülür.",
+              "secenekler": [
+                "A) beam",
+                "B) extensity",
+                "C) latitude",
+                "D) wideness",
+                "E) opennes"
+              ],
+              "dogru": "A",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'beam' ifadesidir."
+            },
+            {
+              "id": 575,
+              "soru": "The intervals at which an engine and its _____ must be inspected will vary from make to make engine has been put to - Motorun ve ______ kontrol edilmesi gereken aralıklar, marka ve modele göre değişir.",
+              "secenekler": [
+                "A) Colour",
+                "B) Trademark",
+                "C) Parts",
+                "D) Weight",
+                "E) Paint"
+              ],
+              "dogru": "C",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Parts' seçeneğidir."
+            },
+            {
+              "id": 576,
+              "soru": "There are two main types of turbine the impulse and the reaction. The names refer to the type of force which ……. - İki ana türbin türü vardır: itici ve tepkisel. İsimler, ……. oluşturan kuvvet türüne atıfta bulunur.",
+              "secenekler": [
+                "A) stop",
+                "B) turn",
+                "C) pass to",
+                "D) make up",
+                "E) mount"
+              ],
+              "dogru": "B",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'turn' seçeneğidir."
+            },
+            {
+              "id": 577,
+              "soru": "The ……… of a propeller is the theorefical distance the propeller would move forward in one revolution. - Bir pervanenin ……… pervanenin bir devirde ileriye doğru hareket edeceği teorik mesafedir.",
+              "secenekler": [
+                "A) stroke",
+                "B) bore",
+                "C) screw",
+                "D) pitch",
+                "E) revolve"
+              ],
+              "dogru": "D",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'pitch' seçeneğidir."
+            },
+            {
+              "id": 578,
+              "soru": "If the temperature of air entering an engine is decreased, its ______ increases. (Motora giren havanın sıcaklığı düşürülürse ______ artar.)",
+              "secenekler": [
+                "A) Volume",
+                "B) Mixture",
+                "C) Density",
+                "D) Enhance",
+                "E) Velocity"
+              ],
+              "dogru": "C",
+              "aciklama": "İdeal gaz yasasına göre sabit basınçta sıcaklığı düşürülen (ara soğutucudan geçirilen) havanın yoğunluğu (density) artar, böylece silindire daha fazla oksijen kütlesi alınarak güç ve verim yükselir."
+            },
+            {
+              "id": 579,
+              "soru": "Ships travel the world and are therefore subject to various climatic conditions. The crew of the ship must be provided reasonable conditions in which to work regardles of the______. - Gemiler dünyayı dolaşır ve bu nedenle çeşitli iklim koşullarına maruz kalırlar. Geminin mürettebatına, ______'den bağımsız olarak çalışabilecekleri makul koşullar sağlanmalıdır.",
+              "secenekler": [
+                "A) Weather",
+                "B) Time",
+                "C) Time difference",
+                "D) Seasonning",
+                "E) Age"
+              ],
+              "dogru": "A",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Weather' ifadesidir."
+            },
+            {
+              "id": 580,
+              "soru": "Pneumatic control systems aboard ships use compressed ________ as the operating medium. (Gemilerdeki pnömatik kontrol sistemleri çalışma ortamı olarak basınçlı ________ kullanır.)",
+              "secenekler": [
+                "A) Air",
+                "B) Liquid",
+                "C) Water",
+                "D) Solids",
+                "E) Fluid"
+              ],
+              "dogru": "A",
+              "aciklama": "Pnömatik kontrol ve kumanda sistemlerinde çalışma akışkanı olarak temizlenmiş ve kurutulmuş basınçlı hava (air) kullanılır."
+            },
+            {
+              "id": 581,
+              "soru": "A check run on a hydraulic anchor windlass during long periods in activity should be carried out to. - Uzun süre kullanımda olan hidrolik çapa vinci üzerinde kontrol çalıştırması aşağıdakiler için yapılmalıdır:",
+              "secenekler": [
+                "A) Renew the internal coating of lubrication",
+                "B) Prevent chemical breakdown of hydraulic fluid",
+                "C) Remove condensation from the fluid reservoir",
+                "D) Prevent the anchor from seizing in the hawsepipe",
+                "E) Drain water buildup from the reservoir"
+              ],
+              "dogru": "C",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Remove condensation from the fluid reservoir' seçeneğidir."
+            },
+            {
+              "id": 582,
+              "soru": "Proper internal lubrication of a hydraulic anchor windlass left idle for extended periods can be accomplished by. - Uzun süre kullanılmadan bırakılan hidrolik çapa vincinin uygun iç yağlaması aşağıdakilerle sağlanabilir:",
+              "secenekler": [
+                "A) Performing a check run on the unit at regular intervals",
+                "B) Testing the hydraulic fluid for proper ph",
+                "C) Checking the reservoir for proper level",
+                "D) Cleaning strainers at regular intervals",
+                "E) Greasing the windlass periodically"
+              ],
+              "dogru": "A",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Performing a check run on the unit at regular intervals' seçeneğidir."
+            },
+            {
+              "id": 583,
+              "soru": "The function of the head tank on a contrallable pitch propeller system is to. - Kontrol edilebilir pervaneli bir sistemde kafa tankının işlevi şudur:",
+              "secenekler": [
+                "A) Prevent seawater from entering the hydraulic system when it is secured",
+                "B) Provide extra oil for maintaining the normal sump level",
+                "C) Provide static head pressure for maintaining proper control oil pressure",
+                "D) Provide dynamic head pressure for maintaining proper high-pressure oil pressure",
+                "E) Provide storage to spare oil for the sump tank"
+              ],
+              "dogru": "A",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Prevent seawater from entering the hydraulic system when it is secured' seçeneğidir."
+            },
+            {
+              "id": 584,
+              "soru": "When required to work to in an area where explosive gases may accumulate. - Patlayıcı gazların birikebileceği bir alanda çalışmak gerektiğinde:",
+              "secenekler": [
+                "A) Nonferrous",
+                "B) Approved by the class",
+                "C) High carbon steel",
+                "D) Fixed with a frrous cover",
+                "E) Made of rubber"
+              ],
+              "dogru": "A",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Nonferrous' ifadesidir."
+            },
+            {
+              "id": 585,
+              "soru": "The compressed gas is stored in solid containers or _______ and then used everywhere on all types of ships. / Sıkıştırılmış gaz katı kaplarda veya _______ depolanır ve daha sonra her tür gemide her yerde kullanılır.",
+              "secenekler": [
+                "A) wells",
+                "B) Holds",
+                "C) Bin bangs",
+                "D) Dust bins",
+                "E) Tanks"
+              ],
+              "dogru": "E",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Tanks' ifadesidir."
+            },
+            {
+              "id": 586,
+              "soru": "The floors of a ship are called decks, the walls are called _____, and the stairs are called ladders. (Geminin katlarına güverte, duvarlarına _____, merdivenlerine ise iskele/merdiven denir.)",
+              "secenekler": [
+                "A) Passageways",
+                "B) Ports",
+                "C) Hatches",
+                "D) Frameworks",
+                "E) Bulkheads"
+              ],
+              "dogru": "E",
+              "aciklama": "Gemiyi su geçirmez ve yangına dayanıklı bölmelere ayıran dikey bölme duvarlarına perde (bulkhead) denir."
+            },
+            {
+              "id": 587,
+              "soru": "Tompared to a constant pitch propeller a controllable pitch propeller ________. / Sabit hatveli bir pervaneye kıyasla, ayarlanabilir hatveli bir pervane ________.",
+              "secenekler": [
+                "A) More efficiently uses avaliable engine power",
+                "B) Operates at a lower efficiency at a fixed speed",
+                "C) Produces the same torque at lower engine power",
+                "D) develops its rated power at a lower speed",
+                "E) Decrases the fuel consumption by about 25 %"
+              ],
+              "dogru": "A",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'More efficiently uses avaliable engine power' seçeneğidir."
+            },
+            {
+              "id": 588,
+              "soru": "A ship's _____ or more properly a ship's breadth is expressed in a number of ways and like length for a number of. / Bir geminin _____ veya daha doğru bir ifadeyle bir geminin genişliği, bir dizi şekilde ve bir dizi uzunluk için aynı şekilde ifade edilir.",
+              "secenekler": [
+                "A) immensity",
+                "B) Width",
+                "C) Wideness",
+                "D) Broadness",
+                "E) Extent"
+              ],
+              "dogru": "B",
+              "aciklama": "Cümledeki zaman zarfı ve eylemler arası zaman ilişkisi gereği doğru fiil çekimi/zaman yapısı 'Width' seçeneğidir."
+            },
+            {
+              "id": 589,
+              "soru": "Fuel oil stored in fuel tanks is heated prior to utilisation to decrease …………………….. of fuel oil. / Yakıt depolarında depolanan yakıt, yakıtın …………………….. değerini azaltmak için kullanımdan önce ısıtılır.",
+              "secenekler": [
+                "A) Gravity",
+                "B) Toxicity",
+                "C) Viscosity",
+                "D) Upper explosion level",
+                "E) Lower explosion level"
+              ],
+              "dogru": "C",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Viscosity' seçeneğidir."
+            },
+            {
+              "id": 590,
+              "soru": "Pre-cooled air entering the engine enhances engine's ……….? - Motora giren önceden soğutulmuş hava, motorun ……… artırır?",
+              "secenekler": [
+                "A) Power",
+                "B) Stroke",
+                "C) Sequence",
+                "D) Extract",
+                "E) Temperature"
+              ],
+              "dogru": "A",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Power' seçeneğidir."
+            },
+            {
+              "id": 591,
+              "soru": "In a slow-speed two-stroke diesel engine a flow meter is fitted into the system to indicate fuel _____. - Düşük devirli iki zamanlı bir dizel motorda, yakıt _____ değerini göstermek için sisteme bir akış ölçer takılır.",
+              "secenekler": [
+                "A) Consumption",
+                "B) Additives",
+                "C) Distribution",
+                "D) Discharging",
+                "E) Overflow"
+              ],
+              "dogru": "A",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Consumption' seçeneğidir."
+            },
+            {
+              "id": 592,
+              "soru": "Which of the following conditions can contrubite to accidents ? / Aşağıdaki koşullardan hangileri kazalara yol açabilir.",
+              "secenekler": [
+                "A) Unsafe conditions",
+                "B) Good housekeeping",
+                "C) Preparedness",
+                "D) Inspections",
+                "E) Intelligent work habits"
+              ],
+              "dogru": "A",
+              "aciklama": "İş kazalarının temel nedenleri güvensiz koşullar (unsafe conditions) ve güvensiz davranışlardır; düzenli çalışma ortamı ve periyodik denetimler ise kazaları önler."
+            },
+            {
+              "id": 593,
+              "soru": "The primary function of bearings is to support rotating shafts and other moving parts and transmit loads from one member to ________. (Yatakların birincil işlevi, dönen şaftları ve diğer hareketli parçaları desteklemek ve yükleri bir elemandan ________ iletmektir.)",
+              "secenekler": [
+                "A) Another",
+                "B) One",
+                "C) Ones",
+                "D) Anything",
+                "E) The other"
+              ],
+              "dogru": "A",
+              "aciklama": "İngilizcede 'from one member to another' (bir elemandan diğerine) kalıbı kullanılır; yataklar dönen şaftları destekleyerek yükü şafttan makine gövdesine/temele iletir."
+            },
+            {
+              "id": 594,
+              "soru": "A thrust block is designated to _______. Bir itme bloğu _____ için tasarlanmıştır.",
+              "secenekler": [
+                "A) Transmit the thrust of the propeller to the vessel",
+                "B) Absorb the shock of wave pressure at the bow",
+                "C) Be placed between the engines and the foundation to absorb the vibration",
+                "D) To transmit the thrust of the engine to the propeller",
+                "E) Support the engine shaft"
+              ],
+              "dogru": "A",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Transmit the thrust of the propeller to the vessel' ifadesidir."
+            },
+            {
+              "id": 595,
+              "soru": "A good combustion of fuel oil can easily be identified from the ____ of the engine the the total output power and - Yakıtın iyi yanması, motorun ________ dan, toplam çıkış gücünden ve _______ kolayca anlaşılabilir.",
+              "secenekler": [
+                "A) Place",
+                "B) Clear exhaust",
+                "C) Colour",
+                "D) Arrangement",
+                "E) Construction"
+              ],
+              "dogru": "B",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Clear exhaust' seçeneğidir."
+            },
+            {
+              "id": 596,
+              "soru": "Pistons should be examined frequently for _______ and distortion during engine overhaul. (Motor bakımında pistonlar _______ ve deformasyon açısından sık sık incelenmelidir.)",
+              "secenekler": [
+                "A) Quality",
+                "B) Strength",
+                "C) Quantity",
+                "D) Material",
+                "E) Cracks"
+              ],
+              "dogru": "E",
+              "aciklama": "Yüksek ısıl ve mekanik yüklere maruz kalan pistonlar, gömlek sarma veya kırılma riskine karşı çatlak (cracks) ve çarpılma (distortion) açısından düzenli kontrol edilmelidir."
+            },
+            {
+              "id": 597,
+              "soru": "Which of the below listed statement is not true regarding derricks ? / Aşağıdaki ifadelerden hangisi vinçlerle ilgili olarak doğru değildir?",
+              "secenekler": [
+                "A) Derricks are used only for cargo handling",
+                "B) Derricks are operated by winches",
+                "C) Derricks can rotate through 360",
+                "D) Derricks may be designed fixed or slewing",
+                "E) Derricks are fitted on deck"
+              ],
+              "dogru": "C",
+              "aciklama": "Denizcilik mevzuatı ve gemi makineleri mühendisliği prensiplerine göre hatalı veya kapsam dışı olan ifade 'Derricks can rotate through 360' seçeneğidir; diğer şıklar teknik olarak doğrudur."
+            },
+            {
+              "id": 598,
+              "soru": "Filling the ballast tanks with seawater ………. Balast tanklarının deniz suyuyla doldurulması ……",
+              "secenekler": [
+                "A) Immersing",
+                "B) De-ballasting",
+                "C) Ballasting",
+                "D) Bunkering",
+                "E) Stabilizing"
+              ],
+              "dogru": "C",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Ballasting' seçeneğidir."
+            },
+            {
+              "id": 599,
+              "soru": "The type of propulsion system used in a ship depends on several factors such as speed power and ship ____. / Bir gemide kullanılan tahrik sisteminin türü, hız, güç ve gemi ____ gibi çeşitli faktörlere bağlıdır.",
+              "secenekler": [
+                "A) Type",
+                "B) Bottom",
+                "C) Side",
+                "D) Hull",
+                "E) Galley"
+              ],
+              "dogru": "A",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Type' ifadesidir."
+            },
+            {
+              "id": 600,
+              "soru": "It is generally not advisable to drive a wedge into a crack occuring in the hull because wedges ____. / Gövdede oluşan bir çatlağa kama çakmak genellikle tavsiye edilmez çünkü kamalar ____.",
+              "secenekler": [
+                "A) Tend to open the crack",
+                "B) Will work loose",
+                "C) Will splinter",
+                "D) Will pull through the plating",
+                "E) Tend to crack"
+              ],
+              "dogru": "A",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Tend to open the crack' seçeneğidir."
+            },
+            {
+              "id": 601,
+              "soru": "The skin or ______ provides water-tightness./ Gövde-cilt veya ______ su geçirmezliği sağlar.",
+              "secenekler": [
+                "A) Shell plating",
+                "B) Hull",
+                "C) Flanges bracket",
+                "D) Keel plate",
+                "E) Plate floor"
+              ],
+              "dogru": "A",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Shell plating' ifadesidir."
+            },
+            {
+              "id": 602,
+              "soru": "For the protection of personnel moving parts of rotating machinery are required to be fitted with _____. / Dönen makinelerin hareketli parçalarına, personelin korunması için ____ takılması gerekmektedir.",
+              "secenekler": [
+                "A) Cover guards",
+                "B) Audible alarms",
+                "C) Bright lights",
+                "D) Reflective tape",
+                "E) Warning labets"
+              ],
+              "dogru": "A",
+              "aciklama": "Cümledeki zaman zarfı ve eylemler arası zaman ilişkisi gereği doğru fiil çekimi/zaman yapısı 'Cover guards' seçeneğidir."
+            },
+            {
+              "id": 603,
+              "soru": "What quality of a diesel fuel is most significant for efficent combustion ? / Dizel yakıtın hangi özelliği verimli yanma için en önemlidir?",
+              "secenekler": [
+                "A) Volatility",
+                "B) Viscosity",
+                "C) Flash point",
+                "D) Specific heat",
+                "E) vapourization"
+              ],
+              "dogru": "A",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Volatility' seçeneğidir."
+            },
+            {
+              "id": 604,
+              "soru": "Progressive flooding in the engine room may be minimized by securing watertight boundaries and ________ ? / Makine dairesindeki kademeli su baskını, su geçirmez sınırlar oluşturularak ve ________ yapılarak en aza indirilebilir?",
+              "secenekler": [
+                "A) Pumping out flooded compartments",
+                "B) Transferring reserve feed water",
+                "C) Dumping fuel oil",
+                "D) Evacuating the engine room",
+                "E) Deballasting"
+              ],
+              "dogru": "A",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Pumping out flooded compartments' seçeneğidir."
+            },
+            {
+              "id": 605,
+              "soru": "In two-stroke cycle the incoming air is used to clean out or ______ the exhaust gases and fill or charge the space. / İki zamanlı çevrimde gelen, hava egzoz gazlarını temizlemek veya ______ ve alanı doldurmak veya şarj etmek için kullanılır.",
+              "secenekler": [
+                "A) Keep",
+                "B) inject",
+                "C) Store",
+                "D) Scavenge",
+                "E) Sweep"
+              ],
+              "dogru": "D",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Scavenge' ifadesidir."
+            },
+            {
+              "id": 606,
+              "soru": "Roll-on-roll-off ships carry the ______ cargo in the form of trailers. / Roll-on-roll-off gemileri ______ kargoyu römork şeklinde taşır.",
+              "secenekler": [
+                "A) Bulk",
+                "B) Wheeled",
+                "C) Containerized",
+                "D) Perishable",
+                "E) Insulated"
+              ],
+              "dogru": "B",
+              "aciklama": "Ro-Ro (Roll-on/Roll-off) gemileri otomobil, kamyon ve treyler gibi tekerlekli (wheeled) yüklerin rampalardan kendi tekerlekleri üzerinde yüklenip boşaltılması için tasarlanmıştır."
+            },
+            {
+              "id": 607,
+              "soru": "Ferrous metals are metals containing / Demir içeren metaller içerir.",
+              "secenekler": [
+                "A) A large percentage of iron",
+                "B) No iron",
+                "C) A large percentage of copper",
+                "D) Alarge percentage of aluminum",
+                "E) A large percentage of brass"
+              ],
+              "dogru": "A",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'A large percentage of iron' ifadesidir."
+            },
+            {
+              "id": 608,
+              "soru": "The diesel engine is a type of internal _______ engine which ignities the fuel by injecting it into tick high-pressure in a combustion chamber. / Dizel motor, yakıtı yüksek basınç altında bir yanma odasına püskürterek tutuşturan bir tür içten ______ motordur.",
+              "secenekler": [
+                "A) Combastion",
+                "B) Regulation",
+                "C) Stress",
+                "D) Structure",
+                "E) Notation"
+              ],
+              "dogru": "A",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Combastion' seçeneğidir."
+            },
+            {
+              "id": 609,
+              "soru": "There has been a massive advancement in the innovation and development of the propellers for increasing ______ but they are not so extensively used as they do not provide the kind of efficiency that promise. / ________ artırmak için pervanelerin inovasyonu ve geliştirilmesinde büyük ilerlemeler kaydedildi, ancak vaat ettikleri verimliliği sağlamadıkları için yaygın olarak kullanılmıyorlar.",
+              "secenekler": [
+                "A) inefficiency",
+                "B) Cost",
+                "C) Efficiency",
+                "D) Complexity",
+                "E) Vibration"
+              ],
+              "dogru": "C",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Efficiency' seçeneğidir."
+            },
+            {
+              "id": 610,
+              "soru": "The lignum vitae in a sterne tube bearing is normally lubricated with _____. / Bir dümen borusu yatağındaki ( lignum vitae - çok sert ve doğal yağ içeren bir ağaç türü ) normalde ____ ile yağlanır.",
+              "secenekler": [
+                "A) Seawater",
+                "B) Fresh water",
+                "C) Grease",
+                "D) Oil",
+                "E) Tallow"
+              ],
+              "dogru": "A",
+              "aciklama": "Geleneksel kovan şaftı (stern tube) yataklarında kullanılan sert peygamber ağacı (lignum vitae) yatakları doğrudan deniz suyu (seawater) ile yağlanır ve soğutulur."
+            },
+            {
+              "id": 611,
+              "soru": "Which of the following must be eliminated to prevent accidents ? / Kazaları önlemek için aşağıdakilerden hangisi ortadan kaldırılmalıdır?",
+              "secenekler": [
+                "A) Unsafe actions",
+                "B) Orderliness",
+                "C) Frequent inspections",
+                "D) Good work habit/practices",
+                "E) Safety drills and lessons"
+              ],
+              "dogru": "A",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Unsafe actions' ifadesidir."
+            },
+            {
+              "id": 612,
+              "soru": "If one hydraulic pump of an electro-hydraulic steering unit fails, the vessel's steering can initially be maintained by using the _______ / Elektro-hidrolik dümen ünitesinin hidrolik pompalarından biri arızalanırsa, geminin dümenlemesi başlangıçta _______ kullanılarak sağlanabilir.",
+              "secenekler": [
+                "A) Standby pump",
+                "B) Trick wheel",
+                "C) Accumulator",
+                "D) Telemotor",
+                "E) Emergency battery"
+              ],
+              "dogru": "A",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Standby pump' seçeneğidir."
+            },
+            {
+              "id": 613,
+              "soru": "Water ______ boilers have replaced smoke-tube boilers to generate steam for main engines. / Ana motorlar için buhar üretmek üzere duman borulu kazanların yerini su ________ kazanları almıştır.",
+              "secenekler": [
+                "A) Type",
+                "B) Cell",
+                "C) Tube",
+                "D) Operating",
+                "E) Steam"
+              ],
+              "dogru": "C",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Tube' seçeneğidir."
+            },
+            {
+              "id": 614,
+              "soru": "Winch gears must be maintaned in proper alignment to prevent _____ / Vinç dişlilerini ___ önlemek için doğru hizada tutulması gerekir.",
+              "secenekler": [
+                "A) Damage to the teeth",
+                "B) Overheating of the lube oil",
+                "C) Overspeeding of the motor",
+                "D) Wear on the braking system",
+                "E) Oil leakage"
+              ],
+              "dogru": "A",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Damage to the teeth' seçeneğidir."
+            },
+            {
+              "id": 615,
+              "soru": "Ship's bulkheads are reinforced against bending and bulging with the. / Geminin bölme duvarları, bükülme ve şişmeye karşı aşağıdakilerle güçlendirilir:",
+              "secenekler": [
+                "A) Stiffeners",
+                "B) Stanchions",
+                "C) Girders",
+                "D) Rabbits",
+                "E) Beams"
+              ],
+              "dogru": "A",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Stiffeners' seçeneğidir."
+            },
+            {
+              "id": 616,
+              "soru": "Although engines are not exactly a like most ______ combustion engine of the reciprocating type are constructed. / Motorlar tam olarak aynı olmasa da, pistonlu tipteki çoğu ______ yanmalı motor aşağıdaki şekilde inşa edilir:",
+              "secenekler": [
+                "A) Internal",
+                "B) Pumping",
+                "C) Rotary",
+                "D) Outboard",
+                "E) Jet"
+              ],
+              "dogru": "A",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Internal' seçeneğidir."
+            },
+            {
+              "id": 617,
+              "soru": "What safety precautions should be observed by the crew while working in the engine room? (Mürettebat makine dairesinde çalışırken hangi güvenlik önlemlerini almalıdır?)",
+              "secenekler": [
+                "A) They should wear safety shoes",
+                "B) They should wear ear protection",
+                "C) They should not wear jewelery",
+                "D) They should maintain cleanliness and orderliness",
+                "E) All of the above"
+              ],
+              "dogru": "E",
+              "aciklama": "Makine dairesinde çalışırken çelik burunlu iş ayakkabısı ve kulak koruyucu kullanmak, dönen parçalara kapılma riskine karşı takı takmamak ve ortam düzenini korumak zorunludur."
+            },
+            {
+              "id": 618,
+              "soru": "The two-stroke cycle is completed in two strokes of the piston or one _____. / İki zamanlı çevrim, pistonun iki hareketi veya bir _____ ile tamamlanır.",
+              "secenekler": [
+                "A) Stroke",
+                "B) Circulation",
+                "C) Cycle",
+                "D) Revolution",
+                "E) Action"
+              ],
+              "dogru": "D",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Revolution' seçeneğidir."
+            },
+            {
+              "id": 619,
+              "soru": "If you are given the job of adding hydraulic fluid to a mooring winch and are not certain as to the type of fluid to. / Bir bağlama vincine hidrolik sıvı ekleme görevi size verildiyse ve hangi sıvının türünden emin değilseniz, ne yapmalısınız?",
+              "secenekler": [
+                "A) Check the winch manufacturer's instruction book",
+                "B) Add fluid that is the same color as the fluid in the reservor",
+                "C) Add turbine oil because it is always a good substitute",
+                "D) Add any oil that has the same viscosity as the hydraulic fluid",
+                "E) Ask to oilers"
+              ],
+              "dogru": "A",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Check the winch manufacturer's instruction book' seçeneğidir."
+            },
+            {
+              "id": 620,
+              "soru": "Which of the following nondestructive testing methods can be used to detect a suspected subsurface detect in a tail shaft liner ? / Aşağıdaki tahribatsız test yöntemlerinden hangisi, kuyruk şaftı astarında şüpheli bir yüzey altı deliğini tespit etmek için kullanılabilir?",
+              "secenekler": [
+                "A) Ultrasonic",
+                "B) Dye penetrant",
+                "C) Magnetic particle",
+                "D) Sounding",
+                "E) All of the above"
+              ],
+              "dogru": "A",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Ultrasonic' seçeneğidir."
+            },
+            {
+              "id": 621,
+              "soru": "Which of the following is not recomended safe pratice ? / Aşağıdakilerden hangisi önerilen güvenli uygulama değildir?",
+              "secenekler": [
+                "A) Using tools for purposes for which they are not designed",
+                "B) Securing equipment against slipping or drifting",
+                "C) Operating machinery at its recomended speed",
+                "D) Repairing loose handles on tools before using",
+                "E) Keep orderliness and cleanliness in the workplace"
+              ],
+              "dogru": "A",
+              "aciklama": "Denizcilik mevzuatı ve gemi makineleri mühendisliği prensiplerine göre hatalı veya kapsam dışı olan ifade 'Using tools for purposes for which they are not designed' seçeneğidir; diğer şıklar teknik olarak doğrudur."
+            },
+            {
+              "id": 622,
+              "soru": "Using compressed air on board a ship means to start the diesel engines which could be either main engine or ______. / Gemide basınçlı hava kullanmak, ana motor veya ______ olabilecek dizel motorları çalıştırmak anlamına gelir.",
+              "secenekler": [
+                "A) Support",
+                "B) Ancillary",
+                "C) Auxilllary",
+                "D) Subsidary",
+                "E) Contributory"
+              ],
+              "dogru": "C",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Auxilllary' seçeneğidir."
+            },
+            {
+              "id": 623,
+              "soru": "The part of the anchor windlass that engages the anchor chain for lifting is called …. / Çapa vincinin, çapa zincirini kaldırmak için kullanılan parçasına ne denir?",
+              "secenekler": [
+                "A) Wildcat",
+                "B) Warping head",
+                "C) Fairlead",
+                "D) Capstan",
+                "E) Thimble"
+              ],
+              "dogru": "A",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Wildcat' seçeneğidir."
+            },
+            {
+              "id": 624,
+              "soru": "After packing is added to the stern tube stuffing box, which of the following procedures should be observed to insure. / Kıç borusu salmastra kutusuna dolgu eklendikten sonra, aşağıdakilerden hangisi sağlanmalıdır?",
+              "secenekler": [
+                "A) Measure the distance between the gland and the stuffing box with a rule",
+                "B) Listen for a smooth regular sound",
+                "C) Judge by feeling the gland for an increase in heat as it is being tightened up",
+                "D) Open the drain connection to allow seawater to flow in and make the distance even",
+                "E) There should be no more seawater coming in"
+              ],
+              "dogru": "C",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Judge by feeling the gland for an increase in heat as it is being tightened up' ifadesidir."
+            },
+            {
+              "id": 625,
+              "soru": "The passenger liner or its modem equivalent the _____ exists to provide a means of luxurious transport between accommodation and leisure facilities. / Yolcu gemisi veya modern karşılığı olan ______ konaklama ve eğlence tesisleri arasında lüks bir ulaşım aracı sağlamak amacıyla var olmuştur.",
+              "secenekler": [
+                "A) Passenger ferry",
+                "B) Fast ferry",
+                "C) Combination carrier",
+                "D) Cruise liner",
+                "E) Excursion ship"
+              ],
+              "dogru": "D",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Cruise liner' ifadesidir."
+            },
+            {
+              "id": 626,
+              "soru": "Refrigeration of cargo spaces and storerooms employs a system of components to remove _______ from the space. (Yük mahallerinin ve kumanyalıkların soğutulmasında, mahalden _______ uzaklaştırmak için bir bileşen sistemi kullanılır.)",
+              "secenekler": [
+                "A) Oxygen",
+                "B) Air",
+                "C) Dust",
+                "D) Gases",
+                "E) Heat"
+              ],
+              "dogru": "E",
+              "aciklama": "Soğutma (refrigeration) işleminin fiziksel esası, soğutucu akışkanın evaporatörde buharlaşması yoluyla soğutulan mahalden ısıyı (heat) çekip kondenserde dış ortama atmaktır."
+            },
+            {
+              "id": 627,
+              "soru": "Air conditioning is the control of temperature and _________ in a space together with the circulation, filtering and. / Klima, bir mekândaki sıcaklığın ve _________ kontrolünün yanı sıra hava dolaşımı, filtreleme ve diğer işlemleri de içeren bir sistemdir.",
+              "secenekler": [
+                "A) Climate",
+                "B) Ventilation",
+                "C) Heat",
+                "D) Humidity",
+                "E) Vapour"
+              ],
+              "dogru": "D",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Humidity' ifadesidir."
+            },
+            {
+              "id": 628,
+              "soru": "A slow speed manoeuvring can be controlled by bow thrusters or high performance rudder but a ______ speed manoeuvring. / Yavaş hızda manevra, pruva iticileri veya yüksek performanslı dümen ile kontrol edilebilir, ancak ______ hızda manevra.",
+              "secenekler": [
+                "A) Slow",
+                "B) Still",
+                "C) Leisure",
+                "D) High",
+                "E) Gradual"
+              ],
+              "dogru": "D",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'High' seçeneğidir."
+            },
+            {
+              "id": 629,
+              "soru": "Which of the following tanks is not used in bilge system ? / Aşağıdaki tanklardan hangisi sintine sisteminde kullanılmaz.",
+              "secenekler": [
+                "A) Bilge tank",
+                "B) Oil bilge tank",
+                "C) Expansion tank",
+                "D) Sludge tank",
+                "E) incinerator tank"
+              ],
+              "dogru": "C",
+              "aciklama": "Denizcilik mevzuatı ve gemi makineleri mühendisliği prensiplerine göre hatalı veya kapsam dışı olan ifade 'Expansion tank' seçeneğidir; diğer şıklar teknik olarak doğrudur."
+            },
+            {
+              "id": 630,
+              "soru": "All exposed and dangerous areas around machinery such as gears and rotating parts shall be properly protected. / Dişliler ve dönen parçalar gibi makinelerin etrafındaki tüm açıkta kalan ve tehlikeli alanlar uygun şekilde korunmalıdır.",
+              "secenekler": [
+                "A) Covers",
+                "B) Screens",
+                "C) Guards",
+                "D) Rails",
+                "E) Any of the above"
+              ],
+              "dogru": "C",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Guards' ifadesidir."
+            },
+            {
+              "id": 631,
+              "soru": "The measurement of enclosed volume of a ship used to describe. / Bir geminin kapalı hacminin ölçümü aşağıdakilerden hangisini tanımlamak için kullanılır?",
+              "secenekler": [
+                "A) Net tonnage",
+                "B) Load displacement",
+                "C) Gross tonnage",
+                "D) Light displacement",
+                "E) Deadweight"
+              ],
+              "dogru": "C",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Gross tonnage' ifadesidir."
+            },
+            {
+              "id": 632,
+              "soru": "System cleanliness is very important to reduce ________ on the many finely machined parts in the fuel injection. / Yakıt püskürtme sistemindeki birçok hassas işlenmiş parçada ______ azaltmak için sistem temizliği çok önemlidir.",
+              "secenekler": [
+                "A) Price",
+                "B) Wear",
+                "C) Speed",
+                "D) Viscosity",
+                "E) Heat"
+              ],
+              "dogru": "B",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Wear' seçeneğidir."
+            },
+            {
+              "id": 633,
+              "soru": "The result of a blow delivered by a heavy sea causing rapid vibrations of the elastic portions of the ship’s hull is identified. / Geminin gövdesinin elastik kısımlarında meydana gelen hızlı titreşimlere neden olan, şiddetli dalgaların vurduğu darbenin sonucu tespit edilmiştir.",
+              "secenekler": [
+                "A) Pounding",
+                "B) Pitching",
+                "C) Hogging",
+                "D) sagging",
+                "E) Yawing"
+              ],
+              "dogru": "A",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Pounding' seçeneğidir."
+            },
+            {
+              "id": 634,
+              "soru": "When the rotating shaft frequency and the natural vibrating frequency become synchorized at a particular speed ______. / Dönen şaft frekansı ve doğal titreşim frekansı belirli bir hızda eş zamanlı olduğunda _______.",
+              "secenekler": [
+                "A) Critical speed",
+                "B) Breakaway speed",
+                "C) Synchronous speed",
+                "D) Sympathetic speed",
+                "E) Flank speed"
+              ],
+              "dogru": "A",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Critical speed' seçeneğidir."
+            },
+            {
+              "id": 635,
+              "soru": "What power source activates a solenoid valve ? / Bir solenoid valfi hangi güç kaynağı etkinleştirir?",
+              "secenekler": [
+                "A) Electric current",
+                "B) Air pressure",
+                "C) Hydraulic",
+                "D) Sympathetic speed",
+                "E) Flank speed"
+              ],
+              "dogru": "A",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Electric current' seçeneğidir."
+            },
+            {
+              "id": 636,
+              "soru": "On a single-screw vessel the stern frame. / Tek pervaneli bir gemide kıç çerçevesi.",
+              "secenekler": [
+                "A) Furnishes support to the rudder, propeller shaft, and transom frame",
+                "B) Provides foundations for after mooring winches",
+                "C) Provides foundations for the main propulsion engines",
+                "D) Tranfers the driving force",
+                "E) Funishes support to the keel propeller"
+              ],
+              "dogru": "A",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Furnishes support to the rudder, propeller shaft, and transom frame' ifadesidir."
+            },
+            {
+              "id": 637,
+              "soru": "A crack in the deck plating of a vessel may be temporarily prevented from increasing in length by: (Bir geminin güverte sacındaki bir çatlağın uzaması geçici olarak şu şekilde önlenebilir:)",
+              "secenekler": [
+                "A) Driving a steel wedge into the crack",
+                "B) Heating the deck plate with an oxy-acetylene torch",
+                "C) Pouring cold seawater over the plating",
+                "D) Drilling a hole at each end of the crack",
+                "E) Tightening nearby hatch wedges"
+              ],
+              "dogru": "D",
+              "aciklama": "Çatlağın her iki ucuna matkapla durdurma deliği (stop-drilling) açmak, çatlak ucundaki keskin gerilme yığılmasını (stress concentration) dağıtarak çatlağın ilerlemesini geçici olarak durdurur."
+            },
+            {
+              "id": 638,
+              "soru": "The extension of the after part of the keel in a single-screw vessel upon which the stern post rests is called the: (Tek pervaneli bir gemide kıç bodoslamasının dayandığı omurganın kıç uzantısına ne denir?)",
+              "secenekler": [
+                "A) Stem",
+                "B) Bilge keel",
+                "C) Breasthook",
+                "D) Garboard",
+                "E) Skeg"
+              ],
+              "dogru": "E",
+              "aciklama": "Tek pervaneli gemilerde omurganın kıç tarafa doğru uzanarak kıç bodoslamasını ve dümen topuğunu destekleyen yapısal uzantısına 'skeg' (omurga uzantısı) denir."
+            },
+            {
+              "id": 639,
+              "soru": "The terms \"can't frame\" and \"counter\" are associated with the vessels. / \"Çerçeveleyemez\" ve \"karşı koyabilir\" terimleri gemilerle ilişkilidir.",
+              "secenekler": [
+                "A) Stern",
+                "B) Cargo thatch",
+                "C) Fore castle",
+                "D) Steering engine",
+                "E) Chain locker"
+              ],
+              "dogru": "A",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Stern' ifadesidir."
+            },
+            {
+              "id": 640,
+              "soru": "The terms 'pintle' and 'gudgeon' are associated with the __________. ('Pintle' ve 'gudgeon' terimleri __________ ile ilişkilidir.)",
+              "secenekler": [
+                "A) Rudder",
+                "B) Propeller",
+                "C) Anchor windlass",
+                "D) Boiler furnace",
+                "E) Hatch cover"
+              ],
+              "dogru": "A",
+              "aciklama": "Pintle (dümen iğneciği/pimi) ve gudgeon (iğnecik yuvası), dümenin (rudder) kıç bodoslamasına menteşelenerek ekseni etrafında dönmesini sağlayan yataklama elemanlarıdır."
+            },
+            {
+              "id": 641,
+              "soru": "The projecting lugs of the rudder post which furnish support to the rudder are called. / Dümen direğinin dümeni destekleyen çıkıntılı kısımlarına şu ad verilir:",
+              "secenekler": [
+                "A) Gudgeons",
+                "B) Bases",
+                "C) Pintles",
+                "D) Rudder lugs",
+                "E) Rudder palms"
+              ],
+              "dogru": "A",
+              "aciklama": "Kıç bodoslaması (rudder post) üzerinde yer alan ve dümen iğneciklerinin (pintles) içine geçerek dümeni destekleyen çıkıntılı yuvalara 'gudgeons' (iğnecik yuvaları) denir."
+            },
+            {
+              "id": 642,
+              "soru": "A 'contra-guide' is a type of __________. ('Contra-guide' bir __________ türüdür.)",
+              "secenekler": [
+                "A) Propeller",
+                "B) Boiler",
+                "C) Air compressor",
+                "D) Centrifugal pump",
+                "E) Rudder"
+              ],
+              "dogru": "E",
+              "aciklama": "Contra-guide (karşı yönlendirmeli) dümen, pervane arkasındaki dönel su akışını doğrultarak hidrodinamik itme verimini artıran özel profilli bir dümen (rudder) tipidir."
+            },
+            {
+              "id": 643,
+              "soru": "The horizontal flat surfaces where the upper stock joins the rudder are the __________. (Üst dümen şaftının dümen yelpazesiyle birleştiği yatay düz flanş yüzeylerine ne denir?)",
+              "secenekler": [
+                "A) Rudder palms",
+                "B) Rudder pintles",
+                "C) Gudgeons",
+                "D) Tiller arms",
+                "E) Stern frames"
+              ],
+              "dogru": "A",
+              "aciklama": "Dümen şaftı (rudder stock) ile dümen gövdesinin cıvatalarla bağlandığı yatay düz bağlantı flanşlarına 'rudder palms' (dümen flanşı/avuçları) denir."
+            },
+            {
+              "id": 644,
+              "soru": "In ship construction, keel scantlings should be the greatest __________. (Gemi inşasında omurga mukavemet ölçüleri / kesitleri en büyük nerede olmalıdır?)",
+              "secenekler": [
+                "A) At the bow",
+                "B) At the stern",
+                "C) At the forepeak",
+                "D) Amidships",
+                "E) At the rudder post"
+              ],
+              "dogru": "D",
+              "aciklama": "Dalga tepesi ve çukurunda oluşan boyuna eğilme momentleri (hogging ve sagging) geminin orta bölgesinde (amidships) maksimum değerine ulaştığından omurga sac kalınlıkları ortada en büyüktür."
+            },
+            {
+              "id": 645,
+              "soru": "What is the purpose of cant frames in steel vessels? (Çelik gemilerde eğik postaların / cant frames amacı nedir?)",
+              "secenekler": [
+                "A) To support the main engine bedplate",
+                "B) To separate fuel tanks from ballast tanks",
+                "C) To hold hatch covers watertight",
+                "D) To guide anchor chains into the chain locker",
+                "E) To provide strength to shell plating in the stern"
+              ],
+              "dogru": "E",
+              "aciklama": "Cant frames (eğik postalar), geminin kıç bodoslaması gerisindeki kavisli kıç çıkıntısında (overhang/counter) dış kaplama saclarına yapısal destek ve mukavemet sağlar."
+            },
+            {
+              "id": 646,
+              "soru": "Deck beams are cambered to __________. (Güverte kemereleri neden kavisli / sehimli yapılır?)",
+              "secenekler": [
+                "A) Increase cargo hold height only",
+                "B) Reduce ship's gross tonnage",
+                "C) Provide drainage from the decks",
+                "D) Support the rudder stock",
+                "E) Prevent propeller cavitation"
+              ],
+              "dogru": "C",
+              "aciklama": "Güverte kemerelerine verilen enine eğim/kavis (camber), güverteye çıkan deniz ve yağmur suyunun bordalardaki frengilerden (scuppers) hızla tahliye edilmesini sağlar."
+            },
+            {
+              "id": 647,
+              "soru": "The pillar shape that gives the most strength for the least weight is the __________. (En az ağırlıkla en yüksek burkulma mukavemetini veren dikme/sütun kesiti hangisidir?)",
+              "secenekler": [
+                "A) Square solid bar",
+                "B) Flat bar",
+                "C) Angle bar",
+                "D) Channel section",
+                "E) Circular hollow (tubular) type"
+              ],
+              "dogru": "E",
+              "aciklama": "Dairesel boru kesitli (circular/tubular) dikmeler, her yönde eşit atalet momentine sahip oldukları için birim ağırlık başına en yüksek eksenel basma ve burkulma dayanımını verir."
+            },
+            {
+              "id": 648,
+              "soru": "Panting frames are located in the __________. (Panting / nefes alma takviye postaları nerede bulunur?)",
+              "secenekler": [
+                "A) Engine room double bottom",
+                "B) Cargo hold centerlines",
+                "C) Accommodation superstructures",
+                "D) Fore and aft peaks",
+                "E) Funnel casing"
+              ],
+              "dogru": "D",
+              "aciklama": "Panting (dalga basıncı değişimleriyle baş ve kıç kaplamalarının içe-dışa esnemesi) etkisine karşı koymak üzere baş pik (forepeak) ve kıç pik (aft peak) bölgelerine ek panting postaları ve stringerler konur."
+            },
+            {
+              "id": 649,
+              "soru": "To rigidly fasten together the peak frames, stem, and outside plating, a horizontal triangular plate fitted across the forepeak of a vessel is called a __________. (Baş pik postalarını, baş bodoslamasını ve dış kaplamayı rijit biçimde bağlamak için baş pike yerleştirilen yatay üçgen plakaya ne denir?)",
+              "secenekler": [
+                "A) Skeg",
+                "B) Breasthook",
+                "C) Garboard strake",
+                "D) Bilge keel",
+                "E) Rudder palm"
+              ],
+              "dogru": "B",
+              "aciklama": "Baş bodoslamasının iç kısmında sancak ve iskele borda kaplamalarını birbirine rijit şekilde bağlayarak dalga vuruntularına karşı güçlendiren yatay üçgen plakaya 'breasthook' (baş kanca/göğüs plakası) denir."
+            },
+            {
+              "id": 650,
+              "soru": "The strength of a deck will be increased by adding __________. (Bir güvertenin mukavemeti __________ eklenerek artırılır.)",
+              "secenekler": [
+                "A) Scupper pipes",
+                "B) Sounding pipes",
+                "C) Mooring bollards",
+                "D) Hawse pipes",
+                "E) Deck beam brackets"
+              ],
+              "dogru": "E",
+              "aciklama": "Güverte kemereleri ile borda postalarının bağlantı yerlerine konulan güverte kemere brakedleri (deck beam brackets), birleşim rijitliğini ve güverte mukavemetini belirgin biçimde artırır."
+            },
+            {
+              "id": 651,
+              "soru": "What type of bow construction is most often used for ice breakers. / Buz kırıcılar için en sık kullanılan pruva yapısı türü nedir?",
+              "secenekler": [
+                "A) Spoon bow",
+                "B) Raked bow",
+                "C) Bulbous bow",
+                "D) Plumb bow",
+                "E) Clipper bow"
+              ],
+              "dogru": "A",
+              "aciklama": "Buzkıran gemilerinde (icebreakers) geminin başının buz tabakasının üzerine çıkıp kendi ağırlığıyla buzu kırabilmesi için eğimli kaşık baş (spoon bow) formu kullanılır."
+            },
+            {
+              "id": 652,
+              "soru": "What type of bow is no longer used in merchant ship construction. / Ticari gemi yapımında artık kullanılmayan pruva türü nedir?",
+              "secenekler": [
+                "A) Plumb bow",
+                "B) Raked bow",
+                "C) Flared bow",
+                "D) Ram bow",
+                "E) Inverted bow"
+              ],
+              "dogru": "A",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Plumb bow' ifadesidir."
+            },
+            {
+              "id": 653,
+              "soru": "Which of the following is true regarding the stern of a vessel ? / Aşağıdakilerden hangisi bir geminin kıç kısmı ile ilgili olarak doğrudur",
+              "secenekler": [
+                "A) Cant frames and the counter are associated with the stern",
+                "B) Cargo hatch is located at the stern",
+                "C) Forecastle is part of the stern",
+                "D) Steering engine is located at the stern",
+                "E) The bulbous bow is attached to the stern frame"
+              ],
+              "dogru": "A",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Cant frames and the counter are associated with the stern' ifadesidir."
+            },
+            {
+              "id": 654,
+              "soru": "Which of the following is NOT a component of a vessel's stern? (Aşağıdakilerden hangisi bir geminin kıç yapısının bileşeni değildir?)",
+              "secenekler": [
+                "A) Stern frame",
+                "B) Transom",
+                "C) Counter",
+                "D) Breasthook",
+                "E) Cant frames"
+              ],
+              "dogru": "D",
+              "aciklama": "Stern frame, transom, counter ve cant frames kıç yapısının bileşenleridir; breasthook ise baş pik (bow/forepeak) yapısında yer alır. (Not: Kaynak nottaki 'Boss' terimi şaft/pervane göbeğine atıf yapar; soru bütünlüğü gereği baş yapı elemanı olan breasthook kıç bileşeni değildir.)"
+            },
+            {
+              "id": 655,
+              "soru": "What is the purpose of a swash bulkhead? / Dalga kırıcı bölmenin amacı nedir?",
+              "secenekler": [
+                "A) It breaks up waves generated within a tank by vessel movement",
+                "B) It produces more drag",
+                "C) It collects all energy coming from waves",
+                "D) None of them",
+                "E) It increases free surface effect inside cargo holds"
+              ],
+              "dogru": "A",
+              "aciklama": "Tank içindeki kısmi delikli çalkantı perdeleri (swash bulkheads), geminin yalpa ve baş-kıç hareketlerinde tank içindeki sıvının serbest yüzey dalgalanmasını ve darbe etkisini azaltır."
+            },
+            {
+              "id": 656,
+              "soru": "What is the primary purpose of the fore and aft peak tanks./ Ön ve arka tepe tanklarının birincil amacı nedir?",
+              "secenekler": [
+                "A) They act as trim ballast",
+                "B) They could be used for cargo",
+                "C) They provide more space",
+                "D) None of them",
+                "E) They are used as main engine lubricating oil sumps"
+              ],
+              "dogru": "A",
+              "aciklama": "Baş pik ve kıç pik tankları geminin en uç noktalarında yer aldıklarından, küçük su miktarlarıyla dahi geminin trimini (baş-kıç dengesini) ayarlamak için trim balastı olarak kullanılır."
+            },
+            {
+              "id": 657,
+              "soru": "Personnel who are moving or handling material aboard ship should NOT follow which of the listed practices? / Gemide malzeme taşıyan veya elleçleyen personel, aşağıda listelenen uygulamalardan hangisini uygulamamalıdır?",
+              "secenekler": [
+                "A) Throwing materials from high places to the deck",
+                "B) Examining material for sharp edges or protruding points before handling.",
+                "C) Closing, tagging, or securing valves that permit entrance of steam, water, or air into a fitting or other equipment.",
+                "D) Signaling that all personnel are clear before lifting or lowering material.",
+                "E) Checking lifting slings for wear before hoisting"
+              ],
+              "dogru": "A",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Throwing materials from high places to the deck' ifadesidir."
+            },
+            {
+              "id": 658,
+              "soru": "Residual fuels are very viscous or thick at normal temperature and require _____ before use. / Kalıntı yakıtlar normal sıcaklıkta çok viskoz veya yoğundur ve kullanımdan önce ____ gerektirir.",
+              "secenekler": [
+                "A) Cooling",
+                "B) Heating",
+                "C) Freezing",
+                "D) Moong",
+                "E) Distilling"
+              ],
+              "dogru": "B",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Heating' seçeneğidir."
+            },
+            {
+              "id": 659,
+              "soru": "The movement of the engine means that the entire piston has to move up and down inside the _______ cylinder which also has cold lubricating oil and offers much resistance. / Motorun hareketi, tüm pistonun _______ silindirinin içinde yukarı ve aşağı hareket etmesi gerektiği anlamına gelir, bu silindirde ayrıca soğuk yağlama yağı bulunur ve çok fazla direnç gösterir.",
+              "secenekler": [
+                "A) Engine",
+                "B) Low pressure",
+                "C) Gas",
+                "D) circular",
+                "E) Solid"
+              ],
+              "dogru": "A",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Engine' seçeneğidir."
+            },
+            {
+              "id": 660,
+              "soru": "Cleaning rags must not be used for drying the atomizers and fitters because they leave behind small piece of fluf which may ______ up holes. / Atomizörleri ve bağlantı parçalarını kurutmak için temizlik bezleri kullanılmamalıdır çünkü geride küçük tüy parçaları bırakırlar ve bu da delikleri ________ tıkayabilir.",
+              "secenekler": [
+                "A) Clean",
+                "B) Stop",
+                "C) Block",
+                "D) Dry",
+                "E) Clear"
+              ],
+              "dogru": "C",
+              "aciklama": "Cümledeki zaman zarfı ve eylemler arası zaman ilişkisi gereği doğru fiil çekimi/zaman yapısı 'Block' seçeneğidir."
+            },
+            {
+              "id": 661,
+              "soru": "An oxygen indicator can be used determine if there is ___________. / Bir oksijen göstergesi, __________ olup olmadığını belirlemek için kullanılabilir.",
+              "secenekler": [
+                "A) Sufficient oxygen in a compartment to support life",
+                "B) Sufficient carbon dioxide in a compartment to put out a fire",
+                "C) Combustible gases present",
+                "D) Hydrogen gas present",
+                "E) All of the above"
+              ],
+              "dogru": "A",
+              "aciklama": "Oksijen ölçüm cihazı (oxygen analyzer/indicator), kapalı mahallere girmeden önce ortamda insan yaşamını destekleyecek güvenli oksijen oranının (%20,9 hacimce) bulunup bulunmadığını ölçer."
+            },
+            {
+              "id": 662,
+              "soru": "A ________ is a vessel constructed to carry liquid cargoes other than crude oil and products or those requring cooling as chemicals or wine molasses or vegetable oils. / Bir ________ ham petrol ve ürünleri veya kimyasallar, şarap pekmezi veya bitkisel yağlar gibi soğutma gerektiren sıvı yükleri taşımak için inşa edilmiş bir gemidir.",
+              "secenekler": [
+                "A) Chemical tanker",
+                "B) Liquefied gas tanker",
+                "C) Liquefied petroleum gas tanker",
+                "D) Liqueified natural gas tanker",
+                "E) Propane tanker"
+              ],
+              "dogru": "A",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Chemical tanker' seçeneğidir."
+            },
+            {
+              "id": 663,
+              "soru": "A ship's lentgth overall is measured from the extreme forward end of the _____ to the extreme aft end of the stern. / Bir geminin toplam uzunluğu _____'ın en ön ucundan kıç tarafının en arka ucuna kadar ölçülür.",
+              "secenekler": [
+                "A) Bow",
+                "B) Heading",
+                "C) Foremost",
+                "D) Main",
+                "E) Course"
+              ],
+              "dogru": "A",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Bow' ifadesidir."
+            },
+            {
+              "id": 664,
+              "soru": "The gases are heated in the fumaces by the _______ from flames and from the sides of the furnaces and these hot chamber. / Gazlar, fırınlarda alevlerden ve fırınların yanlarından gelen _______ ile ısıtılır.",
+              "secenekler": [
+                "A) Cool water",
+                "B) Heat",
+                "C) Coldness",
+                "D) Friction",
+                "E) Coolness"
+              ],
+              "dogru": "B",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Heat' ifadesidir."
+            },
+            {
+              "id": 665,
+              "soru": "When a ship is in dry dock the propeller should be examined carefully for signs of _______ because even the smallest ignored as they act to increase stresses locally and can result in the loss of a blade if the propeller receives a sharp. / Bir gemi kuru havuzdayken, pervanede _______ belirtileri dikkatlice incelenmelidir, çünkü en küçükleri bile göz ardı edilirse yerel gerilimleri artırır ve pervaneye keskin bir darbe gelirse pervane kanadının kaybına neden olabilir.",
+              "secenekler": [
+                "A) Cavitation",
+                "B) Cracks",
+                "C) Erosion",
+                "D) Pitting",
+                "E) Scratches"
+              ],
+              "dogru": "B",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Cracks' seçeneğidir."
+            },
+            {
+              "id": 666,
+              "soru": "To safe guard the operator and other personnel working on or near a hoisting operation which of the following precautions. / Kaldırma işleminde veya yakınında çalışan operatörü ve diğer personeli korumak için aşağıdaki önlemlerden hangisi alınmalıdır?",
+              "secenekler": [
+                "A) Ensure that the lifting gear capacity is not exceeded",
+                "B) Keep a load on the hoist until all personnel are finished working",
+                "C) Set the load on a movable dolly when transportation may be needed",
+                "D) Have one man keep a hand on the load to steady it",
+                "E) Keep first aid kit ready"
+              ],
+              "dogru": "A",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Ensure that the lifting gear capacity is not exceeded' ifadesidir."
+            },
+            {
+              "id": 667,
+              "soru": "Draft marks show the distance from the bottom of the keel to the. ________. / Su çekimi işaretleri, omurganın altından ________ olan mesafeyi gösterir.",
+              "secenekler": [
+                "A) Draft",
+                "B) Bow",
+                "C) Waterline",
+                "D) Stern",
+                "E) After peak tank"
+              ],
+              "dogru": "C",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Waterline' seçeneğidir."
+            },
+            {
+              "id": 668,
+              "soru": "In damage control a flat block placed under the end of a wooden shore for the purpose of distributing pressure . / Hasar kontrolünde, basıncı dağıtmak amacıyla, ahşap bir kıyı şeridinin ucunun altına yerleştirilen düz blok.",
+              "secenekler": [
+                "A) Strong back",
+                "B) Butt piece",
+                "C) Stiffener",
+                "D) Cradle",
+                "E) Thimble"
+              ],
+              "dogru": "B",
+              "aciklama": "Cümledeki zaman zarfı ve eylemler arası zaman ilişkisi gereği doğru fiil çekimi/zaman yapısı 'Butt piece' seçeneğidir."
+            },
+            {
+              "id": 669,
+              "soru": "Which of the following are fitted to provide a bearing for the tail end shaft and to enable a water tight gland to. / Aşağıdakilerden hangileri kuyruk ucu şaftı için bir yatak sağlamak ve su geçirmez bir salmastranın takılmasını sağlamak için takılır.",
+              "secenekler": [
+                "A) Stern tubes",
+                "B) Heat exchanger",
+                "C) Propeller foundation",
+                "D) Water strainers",
+                "E) Waterteight reversing"
+              ],
+              "dogru": "A",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Stern tubes' seçeneğidir."
+            },
+            {
+              "id": 670,
+              "soru": "A vessels bottom will be subjected to tension when weight is concentrated / Bir geminin tabanı, ağırlık yoğunlaştığında gerilime maruz kalır",
+              "secenekler": [
+                "A) A midship",
+                "B) Aft",
+                "C) On the main deck",
+                "D) Forward",
+                "E) On top decks"
+              ],
+              "dogru": "A",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'A midship' ifadesidir."
+            },
+            {
+              "id": 671,
+              "soru": "A diesel is an internal combustion engine that converts ……… energy in fuel to ……….that moves up. / Dizel, yakıttaki ……… enerjiyi yukarı doğru hareket eden ……… dönüştüren içten yanmalı bir motordur.",
+              "secenekler": [
+                "A) internal / external",
+                "B) nominal / primary",
+                "C) mixture / exhaust",
+                "D) chemical / mechanical",
+                "E) combustion / thermal"
+              ],
+              "dogru": "D",
+              "aciklama": "Dizel motor, yakıtın içerdiği kimyasal (chemical) enerjiyi yanma yoluyla önce ısıl enerjiye, ardından piston ve krank mekanizmasıyla mekanik (mechanical) enerjiye dönüştüren içten yanmalı makinedir."
+            },
+            {
+              "id": 672,
+              "soru": "The purpose of swash bulkheads is to _________. / Eğimli bölmelerin amacı _________.",
+              "secenekler": [
+                "A) Reduce liquid movement and surging within a tank",
+                "B) Minimize the effect of a listing condition",
+                "C) Restrict flooding within a tank",
+                "D) Separate cargoes in a common tank",
+                "E) Support the tank transversely"
+              ],
+              "dogru": "A",
+              "aciklama": "Tank içindeki kısmi delikli çalkantı perdeleri (swash bulkheads), geminin yalpa ve baş-kıç hareketlerinde tank içindeki sıvının serbest yüzey dalgalanmasını ve darbe etkisini azaltır."
+            },
+            {
+              "id": 673,
+              "soru": "The main engine of a ship is connected to its propeller with the help of a shaft, this whole system along with other. / Bir geminin ana motoru, bir şaft yardımıyla pervanesine bağlanır, bu sistemin tamamı diğer sistemlerle birlikte çalışır.",
+              "secenekler": [
+                "A) Pumping",
+                "B) Propulsion",
+                "C) Cooling",
+                "D) Feed",
+                "E) Transmission"
+              ],
+              "dogru": "B",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Propulsion' seçeneğidir."
+            },
+            {
+              "id": 674,
+              "soru": "The main differences in diesel and gasoline engines exist in the ______ systems and the methods of ignition. / Dizel ve benzinli motorlar arasındaki temel farklar ______ sistemlerinde ve ateşleme yöntemlerindedir.",
+              "secenekler": [
+                "A) Electric supply",
+                "B) Sound",
+                "C) Diagnostic",
+                "D) Gland",
+                "E) Fuel"
+              ],
+              "dogru": "E",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Fuel' seçeneğidir."
+            },
+            {
+              "id": 675,
+              "soru": "The principal purpose of an anchor windlass chain stopper is to __________. / Bir çapa vinci zincir durdurucusunun temel amacı nedir.",
+              "secenekler": [
+                "A) Hold the anchor chain while riding at anchor",
+                "B) tie off the warping head lines",
+                "C) absorb the brake thrust of the anchor windlass",
+                "D) lock the intermediate clutch shaft to the wildcat",
+                "E) Control the speed of the anchor chain while anchoring"
+              ],
+              "dogru": "A",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Hold the anchor chain while riding at anchor' seçeneğidir."
+            },
+            {
+              "id": 676,
+              "soru": "What is the purpose of the intake / exhaust valves in a diesel engine. / Dizel motordaki emme/egzoz valflerinin amacı nedir?",
+              "secenekler": [
+                "A) The regulate the combustion cycle",
+                "B) The supply cooling water",
+                "C) They synchronize the ignition spark",
+                "D) They supply and regulate the lubricant flow",
+                "E) They supply fuel in pulverized"
+              ],
+              "dogru": "A",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'The regulate the combustion cycle' seçeneğidir."
+            },
+            {
+              "id": 677,
+              "soru": "Structural members used to support and transmit the downward force of the load and distrubute that force over. / Yükün aşağı doğru kuvvetini desteklemek ve iletmek ve bu kuvveti dağıtmak için kullanılan yapısal elemanlar.",
+              "secenekler": [
+                "A) Stanchions",
+                "B) Stringers",
+                "C) Gussets",
+                "D) Brackets",
+                "E) All of the above"
+              ],
+              "dogru": "A",
+              "aciklama": "Güverte yüklerinin aşağı yönlü kuvvetlerini taşıyıp alt güverte ve tekne yapısına aktaran dikey yapısal destek elemanlarına puntel/dikme (stanchions) denir."
+            },
+            {
+              "id": 678,
+              "soru": "If water were a semi solid, the linear distance a propeller would advance in one revolution is the _________. / Su yarı katı olsaydı, bir pervanenin bir devirde ilerleyeceği doğrusal mesafe __________ olurdu.",
+              "secenekler": [
+                "A) Pitch",
+                "B) Slip",
+                "C) Blade thickness fraction",
+                "D) Mean width ratio",
+                "E) Skew back factor"
+              ],
+              "dogru": "A",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Pitch' seçeneğidir."
+            },
+            {
+              "id": 679,
+              "soru": "Where would you look to find out what your duties are during a fire ? / Bir yangın sırasında görevlerinizin ne olduğunu öğrenmek için nereye bakarsınız?",
+              "secenekler": [
+                "A) Muster list",
+                "B) Safety plan",
+                "C) Fire plan",
+                "D) Tarining manual",
+                "E) Engine log book"
+              ],
+              "dogru": "A",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Muster list' seçeneğidir."
+            },
+            {
+              "id": 680,
+              "soru": "When working deck machinery it is a good safety practice to avoid standing in a bight of a rope because ________. / Güverte makinelerinde çalışırken, bir halatın kıvrımında durmaktan kaçınmak iyi bir güvenlik uygulamasıdır çünkü ________.",
+              "secenekler": [
+                "A) A sudden yank on the line may trap your leg",
+                "B) It doesn't allow for proper taking of the line",
+                "C) The coil may become tangled and difficult to manage",
+                "D) Your work shoes may cause damage to the rope",
+                "E) You may block operations"
+              ],
+              "dogru": "A",
+              "aciklama": "Halat manevrası sırasında halat halkasının (bight) içinde durmak, halatın aniden gerilmesi (yank) halinde personelin bacağını sıkıştırıp ciddi yaralanma veya uzuv kopmasına yol açabileceğinden kesinlikle yasaktır."
+            },
+            {
+              "id": 681,
+              "soru": "The bilge pumps that are generally used on board ships are placed _______ the sea level, this helps them to gain. / Gemilerde genellikle kullanılan sintine pompaları deniz seviyesinin _______ yerleştirilir, bu da onların su kazanmalarına yardımcı olur.",
+              "secenekler": [
+                "A) Above",
+                "B) At",
+                "C) Elevation from",
+                "D) Below",
+                "E) Mean ---------------------------------------------------------------------------------------------"
+              ],
+              "dogru": "D",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Below' seçeneğidir."
+            },
+            {
+              "id": 682,
+              "soru": "It probably ______ if you'd been more careful. / Daha dikkatli olsaydın muhtemelen ______",
+              "secenekler": [
+                "A) doesn't happen ever again",
+                "B) won't even happen again",
+                "C) would never have happened",
+                "D) although the band began",
+                "E) hadn't ever happened"
+              ],
+              "dogru": "C",
+              "aciklama": "İngilizce koşul (Conditional) veya dilek cümlesi zaman uyumu kurallarına göre cümleyi gramer açısından doğru tamamlayan yapı 'would never have happened' seçeneğidir."
+            },
+            {
+              "id": 683,
+              "soru": "This agreement shall be deemed to be terminated ______ the sale of the vessel or if the vessel becomes a total loss. / Bu sözleşme, geminin satışı veya geminin tamamen kullanılamaz hale gelmesi ______ sona ermiş sayılır.",
+              "secenekler": [
+                "A) if and only if",
+                "B) in the case of",
+                "C) provided that",
+                "D) where",
+                "E) unless"
+              ],
+              "dogru": "B",
+              "aciklama": "İngilizce koşul (Conditional) veya dilek cümlesi zaman uyumu kurallarına göre cümleyi gramer açısından doğru tamamlayan yapı 'in the case of' seçeneğidir."
+            },
+            {
+              "id": 684,
+              "soru": "Despite the polar bear's tremendous weight and height, ______ of sprinting at tremendous speed. / Kutup ayısının muazzam ağırlığına ve yüksekliğine rağmen, ______ muazzam bir hızla koşabilir.",
+              "secenekler": [
+                "A) It is able",
+                "B) It is capable",
+                "C) Is capable",
+                "D) with ability",
+                "E) means that"
+              ],
+              "dogru": "B",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'It is capable' ifadesidir."
+            },
+            {
+              "id": 685,
+              "soru": "Kemal's ______ is not what it used to be, He is always forgetting where he has put things. / Kemal'in ______ eskisi gibi değil. Eşyalarını nereye koyduğunu sürekli unutuyor.",
+              "secenekler": [
+                "A) remember",
+                "B) souvenir",
+                "C) memory",
+                "D) memoirs",
+                "E) thoughts"
+              ],
+              "dogru": "C",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'memory' ifadesidir."
+            },
+            {
+              "id": 686,
+              "soru": "Because of the _______ gravitational pull of the Moon, the shape of the Earth actually changes as the largest oceans are pulled toward the Moon. / Ay'ın _______ yerçekimi nedeniyle, en büyük okyanuslar Ay'a doğru çekildiğinden Dünya'nın şekli aslında değişir.",
+              "secenekler": [
+                "A) Enormous",
+                "B) Redundant",
+                "C) Dogmatic",
+                "D) Successful",
+                "E) Smallest"
+              ],
+              "dogru": "A",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Enormous' ifadesidir."
+            },
+            {
+              "id": 687,
+              "soru": "A ship's extreme breadth commonly called __________ is measured from the most outboard point on one side to the other. / Bir geminin en geniş noktasına genellikle __________ denir ve bu nokta bir taraftaki en dış noktadan diğer tarafa kadar ölçülür.",
+              "secenekler": [
+                "A) beam",
+                "B) extensity",
+                "C) latitude",
+                "D) wideness",
+                "E) openness"
+              ],
+              "dogru": "A",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'beam' ifadesidir."
+            },
+            {
+              "id": 688,
+              "soru": "_______ ships are fitted with bow thrusters to improve ________ manoeuvring capability. / _________ gemiler, _______ manevra kabiliyetini artırmak için baş iticiler ile donatılmıştır.",
+              "secenekler": [
+                "A) any / its",
+                "B) some / them",
+                "C) some / their",
+                "D) all / they",
+                "E) all / its"
+              ],
+              "dogru": "C",
+              "aciklama": "Tüm gemilerde değil yalnızca bazı gemilerde baş itici bulunur ve çoğul 'ships' öznesine karşılık iyelik zamiri olarak 'their' kullanılır."
+            },
+            {
+              "id": 689,
+              "soru": "The purpose of swash bulkheads is to __________. / Çalkalanma bölme duvarlarının amacı ________’dır.",
+              "secenekler": [
+                "A) Reduce liquid movement and surging within a tank",
+                "B) Minimize the effect of a listing condition",
+                "C) Restrict flooding within a tank",
+                "D) Separate cargoes in a common tank",
+                "E) Support the tank transversely"
+              ],
+              "dogru": "A",
+              "aciklama": "Tank içindeki kısmi delikli çalkantı perdeleri (swash bulkheads), geminin yalpa ve baş-kıç hareketlerinde tank içindeki sıvının serbest yüzey dalgalanmasını ve darbe etkisini azaltır."
+            },
+            {
+              "id": 690,
+              "soru": "Why don't you pay some attention? I __________ be talking to a brick wall. / Neden biraz dikkat etmiyorsun? Sanki bir duvara konuşuyor _____ gibi oluyorum.",
+              "secenekler": [
+                "A) Would like to",
+                "B) Should better",
+                "C) Might as well",
+                "D) Will go and",
+                "E) Am going to"
+              ],
+              "dogru": "C",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Might as well' ifadesidir."
+            },
+            {
+              "id": 691,
+              "soru": "Tensile stress is a result of two forces acting in __________. / Çekme gerilmesi, iki kuvvetin __________ yönlerde etki etmesi sonucu oluşur.",
+              "secenekler": [
+                "A) Opposite directions on the same line tending to pull the material apart",
+                "B) Opposite direction on the same line, compressed the object",
+                "C) Opposite direction along parallel lines",
+                "D) The same direction along parallel lines",
+                "E) Downward direction along parallel lines"
+              ],
+              "dogru": "A",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Opposite directions on the same line tending to pull the material apart' ifadesidir."
+            },
+            {
+              "id": 692,
+              "soru": "Microsoft announced __________ releasing a new product next week. / Microsoft, önümüzdeki hafta yeni bir ürün çıkaracağını duyurdu.",
+              "secenekler": [
+                "A) she is",
+                "B) they are",
+                "C) it is",
+                "D) itself's",
+                "E) he is"
+              ],
+              "dogru": "C",
+              "aciklama": "Cümledeki zaman zarfı ve eylemler arası zaman ilişkisi gereği doğru fiil çekimi/zaman yapısı 'it is' seçeneğidir."
+            },
+            {
+              "id": 693,
+              "soru": "The fact that the carbon level was ignored __________ recent years had to be considered at the approaching international marine environment conference. / Karbon seviyesinin son yıllarda göz ardı edilmiş olması, yaklaşan uluslararası deniz çevresi konferansında dikkate alınmak zorundaydı.",
+              "secenekler": [
+                "A) until",
+                "B) unless",
+                "C) because",
+                "D) though",
+                "E) even if"
+              ],
+              "dogru": "A",
+              "aciklama": "İngilizce koşul (Conditional) veya dilek cümlesi zaman uyumu kurallarına göre cümleyi gramer açısından doğru tamamlayan yapı 'until' seçeneğidir."
+            },
+            {
+              "id": 694,
+              "soru": "The strength of a deck will be increased by adding __________. / Bir güvertenin dayanıklılığı ________ eklenerek artırılır.",
+              "secenekler": [
+                "A) Deck beam brackets",
+                "B) Camber",
+                "C) Hatch beams",
+                "D) Sheer",
+                "E) Bilge keels"
+              ],
+              "dogru": "A",
+              "aciklama": "Güverte kemereleri (deck beams) ile borda postalarının birleşim noktalarına eklenen güverte kemere brakedleri (deck beam brackets), güvertenin yapısal mukavemetini artırır."
+            },
+            {
+              "id": 695,
+              "soru": "A slow speed manoeuvring can be controlled by bow thrusters or high performance rudder but a _______ speed manoeuvring cannot. / Düşük hızlı manevralar baş iticiler veya yüksek performanslı dümenle kontrol edilebilir, ama ______ hızlı manevralar kontrol edilemez.",
+              "secenekler": [
+                "A) Slow",
+                "B) Still",
+                "C) High",
+                "D) Leisure",
+                "E) Gradual"
+              ],
+              "dogru": "C",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'High' seçeneğidir."
+            },
+            {
+              "id": 696,
+              "soru": "\"Gas will expand when heat is applied.\" What statement below has the same meaning as this law of physics? / Isı uygulandığında gaz genleşir.” Aşağıdaki ifadelerden hangisi bu fizik yasasının anlamına eşittir.",
+              "secenekler": [
+                "A) Gas expands unless heat is applied",
+                "B) When gas expands, its temperature decreases",
+                "C) Whenever gas is heated, it expands",
+                "D) Gas expands, otherwise heat is applied",
+                "E) If we expand the gas, it will heat"
+              ],
+              "dogru": "C",
+              "aciklama": "Cümledeki altı çizili ifade veya yapı ile anlamca birebir örtüşen doğru eşdeğer 'Whenever gas is heated, it expands' seçeneğidir."
+            },
+            {
+              "id": 697,
+              "soru": "Charles and ______ are attending the conference. / Charles ve ______ toplantıya katılıyor.",
+              "secenekler": [
+                "A) me",
+                "B) I",
+                "C) myself",
+                "D) mine",
+                "E) my"
+              ],
+              "dogru": "B",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'I' ifadesidir."
+            },
+            {
+              "id": 698,
+              "soru": "The Chief Officer will be __________ during the Master's absence. / Birinci Zabit, Kaptan yokken __________ olacak.",
+              "secenekler": [
+                "A) at charge",
+                "B) in charge",
+                "C) for charge",
+                "D) on charge",
+                "E) charging"
+              ],
+              "dogru": "B",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'in charge' ifadesidir."
+            },
+            {
+              "id": 699,
+              "soru": "Ferrous metals are metals containing ______. / Ferro metaller, ______ içeren metallerdir.",
+              "secenekler": [
+                "A) a large percentage of iron",
+                "B) no iron",
+                "C) a large percentage of copper",
+                "D) a large percentage of aluminum",
+                "E) a large percentage of brass"
+              ],
+              "dogru": "A",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'a large percentage of iron' ifadesidir."
+            },
+            {
+              "id": 700,
+              "soru": "Cruise ships are a means of travelling with ______ substantial benefits. They are worth considering, especially for rich holiday-makers. / Yolcu gemileri ______ önemli avantajlarla seyahat etmenin bir yoludur. Özellikle zengin tatilciler için değerlidir.",
+              "secenekler": [
+                "A) some",
+                "B) much",
+                "C) a lot",
+                "D) lots",
+                "E) no"
+              ],
+              "dogru": "A",
+              "aciklama": "Cümledeki zaman zarfı ve eylemler arası zaman ilişkisi gereği doğru fiil çekimi/zaman yapısı 'some' seçeneğidir."
+            },
+            {
+              "id": 701,
+              "soru": "For the carriage of goods, firstly the shipper or agent sends a ___ to the carrier to book his cargo. The document includes full explanations and facts of all the cargo. / Yük taşımacılığı için, gönderici veya acente kargosunu rezerve etmek için taşıyıcıya ____ gönderir. Belge, tüm yükün detaylarını içerir.",
+              "secenekler": [
+                "A) Booking note",
+                "B) Charter party",
+                "C) Sea report",
+                "D) Dock receipt",
+                "E) Boat note"
+              ],
+              "dogru": "A",
+              "aciklama": "Cümledeki zaman zarfı ve eylemler arası zaman ilişkisi gereği doğru fiil çekimi/zaman yapısı 'Booking note' seçeneğidir."
+            },
+            {
+              "id": 702,
+              "soru": "An emergency reversal operation of the main engine to avoid collision is called ________. / Çarpışmayı önlemek için ana makinenin acil geri manevrasına ________ denir.",
+              "secenekler": [
+                "A) Crash stop",
+                "B) All back",
+                "C) Full stop",
+                "D) Dead stop",
+                "E) None of the above"
+              ],
+              "dogru": "A",
+              "aciklama": "Çatışmayı önlemek amacıyla ana makinenin tam yol ileriden acil olarak tornistana (geri yola) alınması manevrasına 'crash stop' (ani durdurma/acil tornistan) denir."
+            },
+            {
+              "id": 703,
+              "soru": "Winch gears must be maintained in proper alignment to prevent _______. / Vinç dişlileri, _______ önlemek için doğru hizalanmalıdır.",
+              "secenekler": [
+                "A) Damage to the teeth",
+                "B) Overheating of the lube oil",
+                "C) Overspeeding of the motor",
+                "D) Wear on the braking system",
+                "E) Oil leakage"
+              ],
+              "dogru": "A",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Damage to the teeth' seçeneğidir."
+            },
+            {
+              "id": 704,
+              "soru": "\"She didn't need to worry about her husband\" means _____. / \"Kocası için endişelenmesine gerek yoktu\" ______ anlamına gelir.",
+              "secenekler": [
+                "A) Her husband needed to be worried about his wife",
+                "B) She worried about her husband",
+                "C) There was no reason for her to worry about her husband and she didn't",
+                "D) Her husband didn't need her worry about him",
+                "E) Her husband needed her to worry about himself"
+              ],
+              "dogru": "C",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'There was no reason for her to worry about her husband and she didn't' ifadesidir."
+            },
+            {
+              "id": 705,
+              "soru": "There are two possible measurements of engine _______ the indicated power and shaft power. / Motorun iki olası ölçümü vardır _______ gösterilen güç ve şaft gücü.",
+              "secenekler": [
+                "A) Power",
+                "B) Piston",
+                "C) Valve",
+                "D) Stroke",
+                "E) Cycle"
+              ],
+              "dogru": "A",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Power' seçeneğidir."
+            },
+            {
+              "id": 706,
+              "soru": "What did you think of the film _______? / _______ film hakkında ne düşündünüz?",
+              "secenekler": [
+                "A) that you saw it last week",
+                "B) if you saw last week",
+                "C) last week you saw it",
+                "D) you did see it last week",
+                "E) you saw, last week"
+              ],
+              "dogru": "E",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'you saw, last week' ifadesidir."
+            },
+            {
+              "id": 707,
+              "soru": "His friends, aware that he would suffer from his abrupt manner, told him to behave more reasonably on board his latest vessel ___ he ignored them all and was soon fired. / Arkadaşları, onun sert tavırlarının kendisine zarar vereceğinin farkında olarak, son gemisinde daha makul davranmasını söylediler; ____ hepsini görmezden geldi ve kısa süre sonra işten kovuldu.",
+              "secenekler": [
+                "A) otherwise",
+                "B) as a result",
+                "C) nevertheless",
+                "D) in order that",
+                "E) on the other hand"
+              ],
+              "dogru": "C",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'nevertheless' seçeneğidir."
+            },
+            {
+              "id": 708,
+              "soru": "The band began to play, and then the real party started. Rewrite beginning with: The real party started _______. / Orkestra çalmaya başladı ve ardından asıl parti başladı. Cümleyi şu şekilde yeniden yazın: Asıl parti _______ başladı.",
+              "secenekler": [
+                "A) the band beginning",
+                "B) and the band began",
+                "C) after the band began",
+                "D) although the band began",
+                "E) then the party played"
+              ],
+              "dogru": "C",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'after the band began' ifadesidir."
+            },
+            {
+              "id": 709,
+              "soru": "The main differences in diesel and gasoline engines exist in the _______ systems and the methods of ignition. / Dizel ve benzinli motorlar arasındaki temel farklar _______ sistemlerinde ve ateşleme yöntemlerinde mevcuttur.",
+              "secenekler": [
+                "A) Electric supply",
+                "B) Sound",
+                "C) Diagnostic",
+                "D) Gland",
+                "E) Fuel"
+              ],
+              "dogru": "E",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Fuel' seçeneğidir."
+            },
+            {
+              "id": 710,
+              "soru": "_______ he didn't want to risk it a third time./ _______ üçüncü kez riske girmek istemedi.",
+              "secenekler": [
+                "A) Because he cannot fail again",
+                "B) Since the last time",
+                "C) Now that he has succeeded",
+                "D) Having failed twice already",
+                "E) Never again"
+              ],
+              "dogru": "D",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Having failed twice already' ifadesidir."
+            },
+            {
+              "id": 711,
+              "soru": "If the fog gets any thicker, they _______ to cancel the sea voyage of the cruise-liner altogether. / Sis daha da yoğunlaşırsa yolcu gemisinin deniz yolculuğunu tamamen iptal ederler.",
+              "secenekler": [
+                "A) had to decide",
+                "B) might have to decide",
+                "C) have decided",
+                "D) were going to decide",
+                "E) would have decided"
+              ],
+              "dogru": "B",
+              "aciklama": "İngilizce koşul (Conditional) veya dilek cümlesi zaman uyumu kurallarına göre cümleyi gramer açısından doğru tamamlayan yapı 'might have to decide' seçeneğidir."
+            },
+            {
+              "id": 712,
+              "soru": "\"received / have / you / what / repeat\" / \"aldın / sahip olmak / sen / ne / tekrarla\"",
+              "secenekler": [
+                "A) have you received repeat what",
+                "B) received what you have repeat",
+                "C) what you have repeat received",
+                "D) repeat what you have received",
+                "E) have you repeat what received"
+              ],
+              "dogru": "D",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'repeat what you have received' ifadesidir."
+            },
+            {
+              "id": 713,
+              "soru": "The strake on each side of the keel is called a ________. / Omurganın her iki yanındaki çıta-şerit ________ denir.",
+              "secenekler": [
+                "A) Garboard strake",
+                "B) Sheer strake",
+                "C) Insulation strake",
+                "D) Gatewood strake",
+                "E) Bilge strake"
+              ],
+              "dogru": "A",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Garboard strake' seçeneğidir."
+            },
+            {
+              "id": 714,
+              "soru": "Last DG overhaul can be found on _______ on board. (Gemide son dizel jeneratör bakımı ______ üzerinde bulunabilir.)",
+              "secenekler": [
+                "A) Tech File",
+                "B) PMS",
+                "C) Log Book",
+                "D) Anti-fouling log book",
+                "E) SMS"
+              ],
+              "dogru": "B",
+              "aciklama": "Cümledeki zaman zarfı ve eylemler arası zaman ilişkisi gereği doğru fiil çekimi/zaman yapısı 'PMS' seçeneğidir."
+            },
+            {
+              "id": 715,
+              "soru": "Which is not a reason for taking on ballast? / Balast almanın nedenlerinden hangisi değildir?",
+              "secenekler": [
+                "A) reducing the draft",
+                "B) preventing the propeller from slipping",
+                "C) providing better stability for the ship",
+                "D) better distribution of weight throughout the vessel",
+                "E) reducing the freeboard"
+              ],
+              "dogru": "A",
+              "aciklama": "Denizcilik mevzuatı ve gemi makineleri mühendisliği prensiplerine göre hatalı veya kapsam dışı olan ifade 'reducing the draft' seçeneğidir; diğer şıklar teknik olarak doğrudur."
+            },
+            {
+              "id": 716,
+              "soru": "Choose the incorrect word or phrase: Although a number of voters has cast their ballots in the city election, the supervisor of elections temporarily ended the election because of a malfunction in the voting mechanism. / Yanlış kelime veya ifadeyi seçin: Şehir seçimlerinde bir dizi seçmen oy kullanmış olmasına rağmen, seçim denetçisi oylama mekanizmasındaki bir arıza nedeniyle seçimi geçici olarak sonlandırdı.",
+              "secenekler": [
+                "A) voting",
+                "B) has cast",
+                "C) of",
+                "D) the supervisor",
+                "E) temporarily"
+              ],
+              "dogru": "B",
+              "aciklama": "'A number of voters' çoğul bir özne olduğu için tekil 'has cast' kullanımı yanlıştır; doğrusu çoğul fiil olan 'have cast' olmalıdır ('the number of' tekil, 'a number of' çoğul alır)."
+            },
+            {
+              "id": 717,
+              "soru": "Ship's bulkheads are reinforced against bending and bulging with the _______. / Geminin bölme duvarları, bükülme ve şişmeye karşı _______ ile güçlendirilir.",
+              "secenekler": [
+                "A) Stiffeners",
+                "B) Stanchions",
+                "C) Girders",
+                "D) Rabbits",
+                "E) Beams"
+              ],
+              "dogru": "A",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Stiffeners' seçeneğidir."
+            },
+            {
+              "id": 718,
+              "soru": "The soldiers were unable to determine where ______. / Askerler ____ nerede olduğunu belirleyemediler.",
+              "secenekler": [
+                "A) had the jeep left",
+                "B) the jeep had been left",
+                "C) had the jeep been left",
+                "D) the target had being left without the trace",
+                "E) had been leave the jeep"
+              ],
+              "dogru": "B",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'the jeep had been left' ifadesidir."
+            },
+            {
+              "id": 719,
+              "soru": "The pilot ______ about himself. He is very proud of himself. / Pilot kendisi hakkında ______ Kendisiyle çok gurur duyuyor.",
+              "secenekler": [
+                "A) boasts",
+                "B) careful",
+                "C) angry",
+                "D) true",
+                "E) happy"
+              ],
+              "dogru": "A",
+              "aciklama": "İkinci cümlede kendisiyle çok gurur duyduğu belirtildiği ve özne 'The pilot' sonrasında fiil gerektiği için 'övünmek' anlamına gelen 'boasts' fiili doğru cevaptır."
+            },
+            {
+              "id": 720,
+              "soru": "Captain orders \"Let go all.\" Which of the following is related with this order? / Kaptan \"Her şeyi bırakın\" emrini veriyor. Aşağıdakilerden hangisi bu emirle ilgilidir.",
+              "secenekler": [
+                "A) Heaving up the accommodation ladder",
+                "B) Unberthing of vessel from quay",
+                "C) Heaving up the lifeboat",
+                "D) Doubling up the spring lines",
+                "E) Doubling up the fore and aft lines"
+              ],
+              "dogru": "B",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Unberthing of vessel from quay' ifadesidir."
+            },
+            {
+              "id": 721,
+              "soru": "The strake on each side of the keel is called a ________. / Omurganın her iki tarafındaki çıtaya ________ denir.",
+              "secenekler": [
+                "A) Garboard strake",
+                "B) Sheer strake",
+                "C) Insulation strake",
+                "D) Gatewood strake",
+                "E) Bilge strake"
+              ],
+              "dogru": "A",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Garboard strake' seçeneğidir."
+            },
+            {
+              "id": 722,
+              "soru": "_______ the point of going by car if you won't be able to find a place to park it when we get there? / Oraya vardığımızda park edecek yer bulamayacaksak araba ile gitmenin ne anlamı var.",
+              "secenekler": [
+                "A) Where's",
+                "B) What's",
+                "C) It's",
+                "D) Nothing's",
+                "E) That's"
+              ],
+              "dogru": "B",
+              "aciklama": "İngilizce koşul (Conditional) veya dilek cümlesi zaman uyumu kurallarına göre cümleyi gramer açısından doğru tamamlayan yapı 'What's' seçeneğidir."
+            },
+            {
+              "id": 723,
+              "soru": "In recent months, the final mapping of the human genome ______ the range of medical treatments and cures available to those suffering from various diseases. / Son aylarda, insan genomunun nihai haritalanması, çeşitli hastalıklardan muzdarip olanlar için mevcut tıbbi tedavi ve iyileştirme seçeneklerinin yelpazesini ______.",
+              "secenekler": [
+                "A) has extended",
+                "B) will have extended",
+                "C) extends",
+                "D) will extend",
+                "E) is being extended"
+              ],
+              "dogru": "A",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'has extended' ifadesidir."
+            },
+            {
+              "id": 724,
+              "soru": "It probably ______ if you'd been more careful. / Daha dikkatli olsaydınız muhtemelen ______ olurdu.",
+              "secenekler": [
+                "A) doesn't happen ever again",
+                "B) won't even happen again",
+                "C) didn't happened",
+                "D) would never have happened",
+                "E) hadn't ever happened"
+              ],
+              "dogru": "D",
+              "aciklama": "İngilizce koşul (Conditional) veya dilek cümlesi zaman uyumu kurallarına göre cümleyi gramer açısından doğru tamamlayan yapı 'would never have happened' seçeneğidir."
+            },
+            {
+              "id": 725,
+              "soru": "Choose the one underlined word or phrase that is incorrect in standard written English: Air traffic controllers must use a form of communication that is universal understood because a pilot's understanding of instruction is critical. / Altı çizili kelime veya ifadelerden hangisinin standart yazılı İngilizcede yanlış olduğunu seçin: Hava trafik kontrolörleri, pilotun talimatları anlaması kritik önem taşıdığı için evrensel olarak anlaşılan bir iletişim biçimi kullanmalıdır.",
+              "secenekler": [
+                "A) understanding",
+                "B) use",
+                "C) universal",
+                "D) that",
+                "E) a"
+              ],
+              "dogru": "C",
+              "aciklama": "Sıfat/ortaç olan 'understood' sözcüğünü nitelemek için sıfat ('universal') değil zarf olan 'universally' ('universally understood') kullanılmalıdır."
+            },
+            {
+              "id": 726,
+              "soru": "Distance ______ sea is measured ______ nautical miles. / Denizdeki mesafe ______ deniz mili ile ölçülür.",
+              "secenekler": [
+                "A) in / off",
+                "B) at / in",
+                "C) by / from",
+                "D) for / by",
+                "E) on / for"
+              ],
+              "dogru": "B",
+              "aciklama": "İngilizcede 'denizde' ifadesi sabit 'at sea' edatıyla, ölçü birimi belirtilirken ise 'in' edatıyla ('measured in nautical miles') kullanılır."
+            },
+            {
+              "id": 727,
+              "soru": "This friend of mine visited his doctor the other day with some stomach problems and the doctor simply suggested that he ______ away from alcohol for some time. / Bu arkadaşım geçen gün mide sorunları nedeniyle doktoruna gitti ve doktor ona bir süre alkolden uzak _____ önerdi.",
+              "secenekler": [
+                "A) will stay",
+                "B) would be staying",
+                "C) stay",
+                "D) would stay",
+                "E) stays"
+              ],
+              "dogru": "C",
+              "aciklama": "Cümledeki zaman zarfı ve eylemler arası zaman ilişkisi gereği doğru fiil çekimi/zaman yapısı 'stay' seçeneğidir."
+            },
+            {
+              "id": 728,
+              "soru": "While PSC typically inspects for technical items, we have always focused on ______. / PSC genellikle teknik konuları denetlerken, biz her zaman ______'e odaklandık.",
+              "secenekler": [
+                "A) what are vessels operated and managed by",
+                "B) how vessels are operated and managed",
+                "C) how managed and operated vessels are",
+                "D) vessels are operated and managed",
+                "E) those vessels are operated and managed"
+              ],
+              "dogru": "B",
+              "aciklama": "Cümledeki zaman zarfı ve eylemler arası zaman ilişkisi gereği doğru fiil çekimi/zaman yapısı 'how vessels are operated and managed' seçeneğidir."
+            },
+            {
+              "id": 729,
+              "soru": "Had a victim ______ able to find a telephone to contact authorities, she would have received assistance. / Eğer bir mağdur yetkililerle iletişime geçmek için bir telefon bulabilseydi, yardım alırdı.",
+              "secenekler": [
+                "A) would have been",
+                "B) had been",
+                "C) been",
+                "D) having been",
+                "E) be"
+              ],
+              "dogru": "C",
+              "aciklama": "İngilizce koşul (Conditional) veya dilek cümlesi zaman uyumu kurallarına göre cümleyi gramer açısından doğru tamamlayan yapı 'been' seçeneğidir."
+            },
+            {
+              "id": 730,
+              "soru": "If the weather _____ fine, the vessel sails on time. / Hava güzelse, gemi zamanında yola çıkar.",
+              "secenekler": [
+                "A) has",
+                "B) were",
+                "C) was",
+                "D) is",
+                "E) does"
+              ],
+              "dogru": "D",
+              "aciklama": "İngilizce koşul (Conditional) veya dilek cümlesi zaman uyumu kurallarına göre cümleyi gramer açısından doğru tamamlayan yapı 'is' seçeneğidir."
+            },
+            {
+              "id": 731,
+              "soru": "_____ what the consequences are, the captain is determined to go ahead with his plan. / Sonuçları ne olursa olsun, kaptan planını uygulamaya kararlı.",
+              "secenekler": [
+                "A) although",
+                "B) No matter",
+                "C) Which",
+                "D) When",
+                "E) if"
+              ],
+              "dogru": "B",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'No matter' ifadesidir."
+            },
+            {
+              "id": 732,
+              "soru": "I asked the second engineer when he ______ the leaking pipe. / İkinci mühendise sızdıran boruyu ne zaman ______ sordum.",
+              "secenekler": [
+                "A) could fix",
+                "B) fixes",
+                "C) fix",
+                "D) may fix",
+                "E) can fix"
+              ],
+              "dogru": "A",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'could fix' seçeneğidir."
+            },
+            {
+              "id": 733,
+              "soru": "By the time the vessel left the port, the crew ______ the discharging operation. / Gemi limandan ayrıldığında, mürettebat boşaltma işlemini ______.",
+              "secenekler": [
+                "A) will have finished",
+                "B) will finish",
+                "C) had finished",
+                "D) have finished",
+                "E) will be finishing"
+              ],
+              "dogru": "C",
+              "aciklama": "Cümledeki zaman zarfı ve eylemler arası zaman ilişkisi gereği doğru fiil çekimi/zaman yapısı 'had finished' seçeneğidir."
+            },
+            {
+              "id": 734,
+              "soru": "When I finish my cooking lessons, ______. / Yemek pişirme derslerimi bitirdiğimde, ______.",
+              "secenekler": [
+                "A) I will be able to fly a plane",
+                "B) I am going to be able to speak three languages",
+                "C) I will be able to serve delicious meals then",
+                "D) I was able to swim in the sea",
+                "E) I will be able to teach chemistry beter"
+              ],
+              "dogru": "C",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'I will be able to serve delicious meals then' ifadesidir."
+            },
+            {
+              "id": 735,
+              "soru": "______ takes on the duty of investigating these particular accusations is going to run into a lot of difficulties. / Bu özel suçlamaları araştırma görevini üstlenen ______ birçok zorlukla karşılaşacak.",
+              "secenekler": [
+                "A) Someone",
+                "B) Anyone",
+                "C) Whatsoever",
+                "D) Whoever",
+                "E) Whichever"
+              ],
+              "dogru": "D",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Whoever' ifadesidir."
+            },
+            {
+              "id": 736,
+              "soru": "Is there a fire alarm ______ your cabin? / Kabininizin ____ bir yangın alarmı var mı.",
+              "secenekler": [
+                "A) under",
+                "B) at",
+                "C) onto",
+                "D) in",
+                "E) on"
+              ],
+              "dogru": "D",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'in' seçeneğidir."
+            },
+            {
+              "id": 737,
+              "soru": "Which of the following explanations for the abbreviations is wrong? / Aşağıdaki kısaltma açıklamalarından hangisi yanlıştır.",
+              "secenekler": [
+                "A) GMT – Greenwich Mean Time",
+                "B) DSC – Digital Selective Communication",
+                "C) MMSI – Maritime Mobile Service Identity number",
+                "D) MRCC – Maritime Rescue Co-ordination Centre years abroad",
+                "E) GMDSS – Global Maritime Distress and Safety System"
+              ],
+              "dogru": "B",
+              "aciklama": "GMDSS sisteminde DSC kısaltmasının doğru açılımı 'Digital Selective Communication' değil, 'Digital Selective Calling' (Sayısal Seçmeli Çağrı) şeklindedir."
+            },
+            {
+              "id": 738,
+              "soru": "In an electro-hydraulic steering system, rudder movement is maintained in close synchronization with steering wheel position by means of the ______. / Elektro-hidrolik bir dümen sisteminde, dümen hareketi, direksiyon simidi pozisyonuyla yakın senkronizasyon içinde ______ vasıtasıyla sağlanır.",
+              "secenekler": [
+                "A) Trick wheel",
+                "B) Follow - up control",
+                "C) Six-way valve",
+                "D) Rapson slide",
+                "E) Relief valve"
+              ],
+              "dogru": "B",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Follow - up control' seçeneğidir."
+            },
+            {
+              "id": 739,
+              "soru": "The Strait of Gibraltar connects two continents together; ______ it is most popular in history. / Cebelitarık Boğazı iki kıtayı birbirine bağlar; ______ tarihte en popüler olanıdır.",
+              "secenekler": [
+                "A) even though",
+                "B) therefore",
+                "C) since",
+                "D) because",
+                "E) who"
+              ],
+              "dogru": "B",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'therefore' ifadesidir."
+            },
+            {
+              "id": 740,
+              "soru": "I'm pretty certain that, unless he's offered more money elsewhere, he _____ our offer. / Eminim ki, başka bir yerden daha fazla para teklif edilmediği sürece, teklifimizi ______.",
+              "secenekler": [
+                "A) would accept",
+                "B) won't accept",
+                "C) wouldn't accept",
+                "D) would’ve accepted",
+                "E) will accept"
+              ],
+              "dogru": "E",
+              "aciklama": "İngilizce koşul (Conditional) veya dilek cümlesi zaman uyumu kurallarına göre cümleyi gramer açısından doğru tamamlayan yapı 'will accept' seçeneğidir."
+            },
+            {
+              "id": 741,
+              "soru": "The charter price list ______ on my table. Please get ______. / Kiralama fiyat listesi masamda ______. Lütfen ______ alın.",
+              "secenekler": [
+                "A) has / theirs",
+                "B) has / them",
+                "C) are / its",
+                "D) is / it",
+                "E) has got / they"
+              ],
+              "dogru": "D",
+              "aciklama": "'The charter price list' tekil bir nesne olduğundan durum fiili 'is' ve nesne zamiri 'it' ile tamamlanır."
+            },
+            {
+              "id": 742,
+              "soru": "Who receives radio ______ reports and navigational warnings? / Radyo ______ raporlarını ve navigasyon uyarılarını kim alır.",
+              "secenekler": [
+                "A) weather",
+                "B) wireless",
+                "C) safety",
+                "D) air",
+                "E) warning"
+              ],
+              "dogru": "A",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'weather' ifadesidir."
+            },
+            {
+              "id": 743,
+              "soru": "To rigidly fasten together the peak frames, stern, and outside plating, a horizontal plate is fitted across the forepeak of a vessel called a ______. / Bir geminin ön kısmına, kıç kısmına ve dış kaplamasına, tepe çerçevelerini, kıç kısmını ve dış kaplamayı sağlam bir şekilde sabitlemek için yatay bir plaka takılır ve buna ______ denir.",
+              "secenekler": [
+                "A) Breasthook",
+                "B) joiner",
+                "C) apron plate",
+                "D) intercostal plate",
+                "E) Garboard plate"
+              ],
+              "dogru": "A",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Breasthook' ifadesidir."
+            },
+            {
+              "id": 744,
+              "soru": "Only if ______ reservations in advance ______ all the major sites in the city. / Şehirdeki tüm önemli yerleri ancak ______ önceden rezervasyon yaptırsaydık ______.",
+              "secenekler": [
+                "A) we had made / could we have visited",
+                "B) had we made / would we have visited",
+                "C) we had made / we could visit",
+                "D) we made / we could visit",
+                "E) had we made / we would have visited"
+              ],
+              "dogru": "A",
+              "aciklama": "'Only if' cümle başında yer aldığında devrik yapı (inversion) şart cümlesinde değil ana cümlede yapılır; geçmişe dönük 3. tip koşul cümlesinde 'Only if we had made..., could we have visited...' doğru dizilimdir."
+            },
+            {
+              "id": 745,
+              "soru": "In ship construction, keel scantlings should be the greatest ______. / Gemi yapımında, omurga _______ ölçüleri en büyük olmalıdır.",
+              "secenekler": [
+                "A) a midships",
+                "B) at each frame",
+                "C) one-third the distance from bow",
+                "D) one-third the distance from stern",
+                "E) At the extreme bow tip"
+              ],
+              "dogru": "A",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'a midships' seçeneğidir."
+            },
+            {
+              "id": 746,
+              "soru": "The meals we had in the restaurant ______ delicious. / Restoranda yediğimiz yemekler ______ lezzetliydi.",
+              "secenekler": [
+                "A) taste",
+                "B) tastes",
+                "C) was tasting",
+                "D) had tasted",
+                "E) tasted"
+              ],
+              "dogru": "E",
+              "aciklama": "İngilizce koşul (Conditional) veya dilek cümlesi zaman uyumu kurallarına göre cümleyi gramer açısından doğru tamamlayan yapı 'tasted' seçeneğidir."
+            },
+            {
+              "id": 747,
+              "soru": "\"Must i take my umbrella?\". \"No, you ______ it’s not going to rain.\" / \"Şemsiyemi almak zorundamıyım\". \"Hayır ______ yağmur yağmayacak.\"",
+              "secenekler": [
+                "A) don't",
+                "B) needn't",
+                "C) mustn't",
+                "D) hasn't",
+                "E) haven't"
+              ],
+              "dogru": "B",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'needn't' ifadesidir."
+            },
+            {
+              "id": 748,
+              "soru": "The weather was bad, so they ______ along the coast. / Hava kötüydü, bu yüzden kıyı boyunca ______.",
+              "secenekler": [
+                "A) sailed",
+                "B) are going to sail",
+                "C) sail",
+                "D) are sailing",
+                "E) have sailed"
+              ],
+              "dogru": "A",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'sailed' ifadesidir."
+            },
+            {
+              "id": 749,
+              "soru": "When he had gone, ______. / O gittiğinde, ______.",
+              "secenekler": [
+                "A) I hadn't finished my homework yet",
+                "B) I hoped I could win the bet",
+                "C) he left his wallet behind, which made me happy",
+                "D) I wished I had been more friendly",
+                "E) we couldn't have helped crying"
+              ],
+              "dogru": "D",
+              "aciklama": "Past Perfect ('When he had gone') ile geçmişte tamamlanmış bir olayın ardından duyulan pişmanlık Past Simple + Past Perfect yapısıyla ('I wished I had been more friendly') ifade edilir; E şıkkındaki 'couldn't have helped' gerçek geçmiş olay için gramer hatasıdır."
+            },
+            {
+              "id": 750,
+              "soru": "The pilot ______ about himself. He is very proud of himself.",
+              "secenekler": [
+                "A) boasts",
+                "B) careful",
+                "C) angry",
+                "D) true",
+                "E) happy"
+              ],
+              "dogru": "A",
+              "aciklama": "'He is very proud of himself' ifadesiyle anlam bütünlüğü sağlayan ve özne sonrasında fiil olarak kullanılan tek uygun seçenek 'boasts' (övünür) fiilidir."
+            },
+            {
+              "id": 751,
+              "soru": "Don't leave your wet clothes on the electric heater in your cabin. They might easily ____. / Islak kıyafetlerinizi kulübenizdeki elektrikli ısıtıcının üzerinde bırakmayın. Kolayca ____.",
+              "secenekler": [
+                "A) catch fire",
+                "B) catch with fire",
+                "C) catch by fire",
+                "D) catch the fire",
+                "E) catch to fire"
+              ],
+              "dogru": "A",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'catch fire' ifadesidir."
+            },
+            {
+              "id": 752,
+              "soru": "\"Neither you nor I understood what he was saying\" means ______. / \"Ne sen ne de ben onun ne dediğini anladık\" ne anlama gelir.",
+              "secenekler": [
+                "A) You didn't understand what he was saying, but I did",
+                "B) Both you and I understood what he was saying",
+                "C) You understood what he was saying and so did I",
+                "D) Either you or I understood what he was saying",
+                "E) You didn't understand what he was saying; I didn't either"
+              ],
+              "dogru": "E",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'You didn't understand what he was saying; I didn't either' ifadesidir."
+            },
+            {
+              "id": 753,
+              "soru": "You are replacing a section of heavy piping on deck and using a chain fall to lift the pipe. Which precaution should be taken to prevent personal injury? / Güvertede ağır bir boru parçasını değiştiriyorsunuz ve boruyu kaldırmak için zincirli vinç kullanıyorsunuz. Kişisel yaralanmayı önlemek için hangi önlem alınmalıdır.",
+              "secenekler": [
+                "A) Attach lines to the ends of the pipe and have helpers steady the load",
+                "B) Position several men under the pipe so they can catch it if it falls",
+                "C) Place an old mattress under the hoist",
+                "D) Have a first aid kit at the job site",
+                "E) Order all crew to wear goggles"
+              ],
+              "dogru": "A",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Attach lines to the ends of the pipe and have helpers steady the load' seçeneğidir."
+            },
+            {
+              "id": 754,
+              "soru": "Would you like to have ______ to drink? / ______ içmek ister misiniz?",
+              "secenekler": [
+                "A) something",
+                "B) anything",
+                "C) nothing",
+                "D) someone",
+                "E) one thing"
+              ],
+              "dogru": "A",
+              "aciklama": "İngilizce koşul (Conditional) veya dilek cümlesi zaman uyumu kurallarına göre cümleyi gramer açısından doğru tamamlayan yapı 'something' seçeneğidir."
+            },
+            {
+              "id": 755,
+              "soru": "The Captain is on ______ bridge. / Kaptan ______ köprü üstünde.",
+              "secenekler": [
+                "A) —",
+                "B) in",
+                "C) a",
+                "D) one",
+                "E) the"
+              ],
+              "dogru": "E",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'the' ifadesidir."
+            },
+            {
+              "id": 756,
+              "soru": "I–Tiller, II–Rudder, III–Jib, IV–Hatch coaming, V–Ram. Which are components of the steering system? / I–Dümen kolu, II–Dümen, III–Cenova yelkeni, IV–Ambar kapağı kenarı, V–Kompa. Bunlar dümen sisteminin bileşenleridir?",
+              "secenekler": [
+                "A) I, II, IV",
+                "B) III, V",
+                "C) I, II, V",
+                "D) I, IV, V",
+                "E) III, IV, V"
+              ],
+              "dogru": "C",
+              "aciklama": "Yeke (tiller - I), dümen (rudder - II) ve hidrolik piston/ram (V) dümen sisteminin temel bileşenleridir; jib ve hatch coaming yük/ambar donanımına aittir."
+            },
+            {
+              "id": 757,
+              "soru": "An algorithm is ______. / Bir algoritma ______.",
+              "secenekler": [
+                "A) a list of elements in a group",
+                "B) a set of guidelines to create software",
+                "C) a manual used in engineering",
+                "D) a procedure defined to solve a problem in structured steps",
+                "E) a special mathematical operation"
+              ],
+              "dogru": "D",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'a procedure defined to solve a problem in structured steps' ifadesidir."
+            },
+            {
+              "id": 758,
+              "soru": "If the temperature of air entering an engine is decreased, the air's ______ will decrease. / Bir motora giren havanın sıcaklığı düşürülürse, havanın ______ azalacaktır.",
+              "secenekler": [
+                "A) Volume",
+                "B) Mixture",
+                "C) Density",
+                "D) Enhance",
+                "E) Velocity"
+              ],
+              "dogru": "A",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Volume' seçeneğidir."
+            },
+            {
+              "id": 759,
+              "soru": "______ the job performed well, that's what matters. / İşin iyi yapılması ______ önemli olan şeydir.",
+              "secenekler": [
+                "A) As long as",
+                "B) Because of",
+                "C) In order for",
+                "D) As a result of",
+                "E) While"
+              ],
+              "dogru": "A",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'As long as' ifadesidir."
+            },
+            {
+              "id": 760,
+              "soru": "It ______ by the Court that the vessel ______ properly abandoned under the orders of the Master. / Mahkeme tarafından geminin Kaptan'ın emriyle usulüne uygun olarak terk edildiği ______",
+              "secenekler": [
+                "A) is held / has",
+                "B) was held / had been",
+                "C) was held / had",
+                "D) was held / has been",
+                "E) holds / was"
+              ],
+              "dogru": "B",
+              "aciklama": "Mahkemenin geçmişte karar vermesi ('was held') ve geminin bu karardan daha önce terk edilmiş olması edilgen Past Perfect ('had been properly abandoned') gerektirir."
+            },
+            {
+              "id": 761,
+              "soru": "I know a child ______ plays the guitar well. / Gitarı iyi çalan _____ bir çocuk tanıyorum.",
+              "secenekler": [
+                "A) where",
+                "B) who",
+                "C) which",
+                "D) when",
+                "E) what"
+              ],
+              "dogru": "B",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'who' ifadesidir."
+            },
+            {
+              "id": 762,
+              "soru": "Which message marker is used incorrectly. / Hangi mesaj işareti yanlış kullanılmıştır.",
+              "secenekler": [
+                "A) ADVICE. Stand by on VHF Channel 69",
+                "B) WARNING. Obstruction in the fairway",
+                "C) INFORMATION. M/T Tanker will overtake to the west of you",
+                "D) INTENTION. I will reduce my speed",
+                "E) REQUEST. Do not cross the fairway"
+              ],
+              "dogru": "E",
+              "aciklama": "IMO SMCP standart mesaj belirteçlerine göre 'Do not cross the fairway' bir rica (REQUEST) değil, yasaklama/uyarı veya talimat (WARNING / ADVICE / INSTRUCTION) niteliğindedir."
+            },
+            {
+              "id": 763,
+              "soru": "After they ______ their watch, they surfed through the internet. / Saatlerini ______ sonra internette gezindiler.",
+              "secenekler": [
+                "A) have completed",
+                "B) will complete",
+                "C) had completed",
+                "D) are going to complete",
+                "E) completes"
+              ],
+              "dogru": "C",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'had completed' ifadesidir."
+            },
+            {
+              "id": 764,
+              "soru": "What did you think of the film ______. / Film hakkında ne düşündün ______",
+              "secenekler": [
+                "A) that you saw it last week",
+                "B) if you saw last week",
+                "C) last week you saw it",
+                "D) you did see it last week",
+                "E) you saw last week"
+              ],
+              "dogru": "E",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'you saw last week' ifadesidir."
+            },
+            {
+              "id": 765,
+              "soru": "If they don't promise to use some of the money to improve career prospects for young scientists, ______. / Eğer genç bilim insanlarının kariyer fırsatlarını geliştirmek için paranın bir kısmını kullanacaklarına söz vermezlerse ______.",
+              "secenekler": [
+                "A) there were a number of things we had to take into",
+                "B) the money left over could be included",
+                "C) the issue has been dropped",
+                "D) no one else thought of opposing the scheme",
+                "E) we feel we cannot give our support to the campaign"
+              ],
+              "dogru": "E",
+              "aciklama": "İngilizce koşul (Conditional) veya dilek cümlesi zaman uyumu kurallarına göre cümleyi gramer açısından doğru tamamlayan yapı 'we feel we cannot give our support to the campaign' seçeneğidir."
+            },
+            {
+              "id": 766,
+              "soru": "Nobody died in the accident, but twenty people were ______. / Kazada kimse ölmedi, ancak yirmi kişi ______.",
+              "secenekler": [
+                "A) injured",
+                "B) damaged",
+                "C) broken",
+                "D) spoiled",
+                "E) stolen"
+              ],
+              "dogru": "A",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'injured' ifadesidir."
+            },
+            {
+              "id": 767,
+              "soru": "Choose the incorrect word: Although a number of voters has cast their ballots… / Yanlış kelimeyi seçin: Birçok seçmen oylarını kullanmış olsa da…",
+              "secenekler": [
+                "A) voting",
+                "B) has cast",
+                "C) of",
+                "D) the supervisor",
+                "E) temporarily"
+              ],
+              "dogru": "B",
+              "aciklama": "'A number of + çoğul isim' ('a number of voters' - birçok seçmen) çoğul özne olarak kabul edilir; bu nedenle tekil 'has cast' yerine çoğul 'have cast' kullanılmalıdır."
+            },
+            {
+              "id": 768,
+              "soru": "Doesn't the new cadet look upset? She has a ______ on her face. / Yeni stajyer üzgün görünmüyor mu? Yüzünde bir ______ var.",
+              "secenekler": [
+                "A) fright",
+                "B) grin",
+                "C) frown",
+                "D) smile",
+                "E) difficult"
+              ],
+              "dogru": "C",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'frown' ifadesidir."
+            },
+            {
+              "id": 769,
+              "soru": "Alcohol ______ sometimes bad ______. / Alkol _____bazen kötü ______.",
+              "secenekler": [
+                "A) is being / through",
+                "B) had / by",
+                "C) does / to seafarers",
+                "D) is / for seafarers",
+                "E) has / from"
+              ],
+              "dogru": "D",
+              "aciklama": "İngilizcede 'birileri için zararlı olmak' ifadesi 'be bad for someone' (Alcohol is sometimes bad for seafarers) kalıbıyla kurulur."
+            },
+            {
+              "id": 770,
+              "soru": "I told the second several times. I _____ to tell him again because he hates me. / İkinci zabite birkaç kez söyledim. Benden nefret ettiği için tekrar söylemeye ______.",
+              "secenekler": [
+                "A) talk",
+                "B) Dare not",
+                "C) Not to be ally",
+                "D) Dare",
+                "E) if"
+              ],
+              "dogru": "B",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Dare not' ifadesidir."
+            },
+            {
+              "id": 771,
+              "soru": "The emergency telephone is ____ the wall. / Acil durum telefonu duvarın ______.",
+              "secenekler": [
+                "A) in",
+                "B) under",
+                "C) at",
+                "D) on",
+                "E) near"
+              ],
+              "dogru": "D",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'on' ifadesidir."
+            },
+            {
+              "id": 772,
+              "soru": "The cabins ______ untidy and dirty. So the steward is cleaning ______. (Kabinler dağınık ve kirli. Bu yüzden kamarot ______ temizliyor.)",
+              "secenekler": [
+                "A) are / them",
+                "B) have / these",
+                "C) are not / they",
+                "D) have got / their",
+                "E) are / theirs"
+              ],
+              "dogru": "A",
+              "aciklama": "'The cabins' çoğul özne olduğundan 'to be' fiili 'are' olarak çekimlenir; fiilden sonra nesne konumunda çoğul zamir 'them' kullanılır."
+            },
+            {
+              "id": 773,
+              "soru": "What is the difference between net tonnage and gross tonnage. / Net tonaj ile brüt tonaj arasındaki fark nedir.",
+              "secenekler": [
+                "A) Net tonnage is the gross tonnage less certain deductions for machinery",
+                "B) Net tonnage is the net weight of the ship",
+                "C) Net tonnage is tonnage of cargo compared to tonnage of whole ship",
+                "D) Net tonnage is the gross tonnage less certain deductions for machinery and other areas",
+                "E) There is no difference"
+              ],
+              "dogru": "D",
+              "aciklama": "Brüt tonaj (GT) geminin tüm kapalı hacimlerinin ölçüsüdür; net tonaj (NT) ise makine dairesi ve yaşam mahalleri gibi gelir getirmeyen hacimler düşüldükten sonra kalan yük/yolcu taşıma hacmidir."
+            },
+            {
+              "id": 774,
+              "soru": "Deniz can’t ______. He just keeps eating all the meals because the new cook cooks well./ Deniz ______. Yeni aşçı iyi yemek pişirdiği için tüm yemekleri yemeye devam ediyor.",
+              "secenekler": [
+                "A) keep himself",
+                "B) help himself",
+                "C) do it himself",
+                "D) eat much",
+                "E) eat it"
+              ],
+              "dogru": "B",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'help himself' ifadesidir."
+            },
+            {
+              "id": 775,
+              "soru": "Now a new way in tooth cleaning, different in formula and effect, ______ in the special film-removing dentifrice.",
+              "secenekler": [
+                "A) will be embody",
+                "B) embodies",
+                "C) had embodied",
+                "D) is embodied",
+                "E) being embodied"
+              ],
+              "dogru": "D",
+              "aciklama": "Cümle 'now' ile şimdiki zamana atıf yapar ve özne ('a new way') eylemden etkilendiği için Present Simple Passive yapı olan 'is embodied' kullanılmalıdır."
+            },
+            {
+              "id": 776,
+              "soru": "If a job is not carried out within its interval which is shown on ______, its status turns to ______. (Bir iş ______ üzerinde gösterilen bakım aralığında yapılmazsa, durumu ______ olur.)",
+              "secenekler": [
+                "A) manual / renew",
+                "B) certificate / yellow",
+                "C) permit form / dangerous",
+                "D) PMS / overdue",
+                "E) ISM form / mail system"
+              ],
+              "dogru": "D",
+              "aciklama": "Planlı Bakım Sisteminde (PMS - Planned Maintenance System) öngörülen çalışma saati veya takvim aralığında tamamlanmayan işler 'overdue' (gecikmiş) statüsüne düşer."
+            },
+            {
+              "id": 777,
+              "soru": "The cadet didn’t participate in the fire drill last week. Had he ______ so confused in today’s drill. / Stajyer geçen hafta yangın tatbikatına katılmadı. Katılmış olsaydı, bugünkü tatbikatta çok şaşkın ______ .",
+              "secenekler": [
+                "A) were not",
+                "B) would not be",
+                "C) would be",
+                "D) would have been",
+                "E) wouldn’t have been"
+              ],
+              "dogru": "B",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'would not be' seçeneğidir."
+            },
+            {
+              "id": 778,
+              "soru": "Leave the odd sentence out: / Farklı olan cümleyi çıkarın: I- In 1936 Montreux Convention was signed / 1936'da Montreux Sözleşmesi imzalandı II- It allowed vessels of all nations to use the Straits, The Bosphorus and the Dardanelles / Tüm ulusların gemilerinin Boğazlar, İstanbul Boğazı ve Çanakkale Boğazı'nı kullanmasına izin verdi III- At that time the largest vessel in the Turkish fleet was 13 tons / O zamanlar Türk filosundaki en büyük gemi 13 tondu IV- Moreover many bulk carrier vessels do not have CPP propeller / Dahası, birçok dökme yük gemisinde CPP pervanesi bulunmamaktadır V- Since then the volume of traffic and the size of ships have increased enormously / O zamandan beri trafik hacmi ve gemilerin büyüklüğü muazzam derecede arttı",
+              "secenekler": [
+                "A) I",
+                "B) II",
+                "C) III",
+                "D) IV",
+                "E) V"
+              ],
+              "dogru": "D",
+              "aciklama": "Paragraftaki I, II, III ve V numaralı cümleler 1936 Montrö Boğazlar Sözleşmesi ve Boğazlardaki gemi trafiğini anlatmaktadır; IV numaralı cümle ise dökme yük gemilerindeki CPP pervaneden söz ederek akışı bozar."
+            },
+            {
+              "id": 779,
+              "soru": "Complete the sentence: I felt so embarrassed at the party. I was sure that ______ was looking at me. / Cümleyi tamamlayın: Partide çok utandım. Eminim ki ______ bana bakıyordu.",
+              "secenekler": [
+                "A) no one",
+                "B) nobody",
+                "C) everyone",
+                "D) anyone",
+                "E) someone"
+              ],
+              "dogru": "C",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'everyone' ifadesidir."
+            },
+            {
+              "id": 780,
+              "soru": "In order to ______ the method by which staff pay is calculated, the company has bought this. / Personel maaşlarının hesaplanma yöntemini ______ için şirket bunu satın aldı.",
+              "secenekler": [
+                "A) factual",
+                "B) facility",
+                "C) facilitate",
+                "D) facile",
+                "E) facilisize"
+              ],
+              "dogru": "C",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'facilitate' ifadesidir."
+            },
+            {
+              "id": 781,
+              "soru": "Choose the correct prefix that when added to the root gives the meaning indicated: Meaning of whole word not normal. Because of the child’s ______ normal behavior, he was referred to a psychiatrist. / Köke eklendiğinde belirtilen anlamı veren doğru ön eki seçin: Kelimenin tamamının anlamı normal değil. Çocuğun normal _____ davranışı nedeniyle bir psikiyatriste yönlendirildi.",
+              "secenekler": [
+                "A) bi-",
+                "B) un-",
+                "C) extra-",
+                "D) ab-",
+                "E) an-"
+              ],
+              "dogru": "D",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'ab-' ifadesidir."
+            },
+            {
+              "id": 782,
+              "soru": "Who is responsible for completing the Muster list and posting it in a visible area? / Yoklama (acil durum) listesini tamamlamaktan ve görünür bir yere asmaktan kim sorumludur?",
+              "secenekler": [
+                "A) Master",
+                "B) Chief Engineer",
+                "C) Harbour Master",
+                "D) Class Authority",
+                "E) Owner or manager"
+              ],
+              "dogru": "A",
+              "aciklama": "Cümledeki zaman zarfı ve eylemler arası zaman ilişkisi gereği doğru fiil çekimi/zaman yapısı 'Master' seçeneğidir."
+            },
+            {
+              "id": 783,
+              "soru": "When you look at the modern office today you could compare the changes with those that took place in the industrial ______ in the 19th century. / Günümüzün modern ofislerine baktığınızda, değişiklikleri 19. yüzyıldaki sanayi ______ ile karşılaştırabilirsiniz.",
+              "secenekler": [
+                "A) revolving",
+                "B) revolt",
+                "C) revolting",
+                "D) revolution",
+                "E) revolted"
+              ],
+              "dogru": "D",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'revolution' ifadesidir."
+            },
+            {
+              "id": 784,
+              "soru": "If passengers are on board when an abandon ship drill is carried out, they should ____. / Bir gemiyi terk etme tatbikatı yapılırken yolcular gemideyse _____ gerekir.",
+              "secenekler": [
+                "A) monitor",
+                "B) take part",
+                "C) watch",
+                "D) listen",
+                "E) stay out of the way"
+              ],
+              "dogru": "B",
+              "aciklama": "İngilizce koşul (Conditional) veya dilek cümlesi zaman uyumu kurallarına göre cümleyi gramer açısından doğru tamamlayan yapı 'take part' seçeneğidir."
+            },
+            {
+              "id": 785,
+              "soru": "Roll-on-roll-off ships carry the ______ cargo in the form of trailers. / Ro -Ro gemileri _____ yükü römork (treyleler) şeklinde taşır.",
+              "secenekler": [
+                "A) Bulk",
+                "B) Wheeled",
+                "C) Containerized",
+                "D) Perishable",
+                "E) Insulated"
+              ],
+              "dogru": "B",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Wheeled' ifadesidir."
+            },
+            {
+              "id": 786,
+              "soru": "The officer ______ of loading, stowage and safe delivery is the Chief Officer. (Yükleme, istifleme ve güvenli teslimattan ______ zabit, Birinci Zabittir.)",
+              "secenekler": [
+                "A) responsible",
+                "B) designate",
+                "C) in charge",
+                "D) maintain",
+                "E) assure"
+              ],
+              "dogru": "C",
+              "aciklama": "Boşluktan sonra 'of' edatı geldiği için 'sorumlu/görevli' anlamındaki sabit edat öbeği 'in charge of' (sorumlu olan) doğru cevaptır; 'responsible' ise 'for' ile kullanılır."
+            },
+            {
+              "id": 787,
+              "soru": "Kelly really was ______ luck, it was as if everything had combined ______ her. / Kelly gerçekten şans ____ , sanki her şey ona ____ birleşmiş gibiydi.",
+              "secenekler": [
+                "A) up to / through",
+                "B) away from / behind",
+                "C) out of / against",
+                "D) into / upon",
+                "E) onto / over"
+              ],
+              "dogru": "C",
+              "aciklama": "'Out of luck' (şanssız olmak) ve 'combine against someone' (birine karşı birleşmek) kalıplaşmış İngilizce deyimlerdir."
+            },
+            {
+              "id": 788,
+              "soru": "The master ______ busy at the moment. He ______ to the charterer. / Kaptan şu anda meşgul ____. O kiracıyya ______.",
+              "secenekler": [
+                "A) is / talking",
+                "B) has / isn't talking",
+                "C) isn't / are talking",
+                "D) are / talks",
+                "E) is / is talking"
+              ],
+              "dogru": "E",
+              "aciklama": "'At the moment' (şu anda) zaman ifadesi ilk boşlukta durum bildiren 'is', ikinci boşlukta ise şimdiki zaman (Present Continuous) 'is talking' yapısını gerektirir."
+            },
+            {
+              "id": 789,
+              "soru": "\"The current pertinent question is ______ operating companies have adapted the sincere commitment.\" / Şu anki ilgili soru, işletme şirketlerinin bu samimi taahhüde ______ uyum sağlayıp sağlamadığıdır.",
+              "secenekler": [
+                "A) whether or not",
+                "B) that",
+                "C) even if",
+                "D) that if",
+                "E) those"
+              ],
+              "dogru": "A",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'whether or not' ifadesidir."
+            },
+            {
+              "id": 790,
+              "soru": "Select the word or phrase that best completes the sentence: I am ______ in the news. / Cümleyi en iyi tamamlayan kelime veya ifadeyi seçin: Haberlerle ______.",
+              "secenekler": [
+                "A) exciting",
+                "B) interest",
+                "C) interested",
+                "D) interesting",
+                "E) excited"
+              ],
+              "dogru": "C",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'interested' ifadesidir."
+            },
+            {
+              "id": 791,
+              "soru": "Man overboard! ________ the lifeboat immediately. (Denize adam düştü! Can filikasını derhal ________.)",
+              "secenekler": [
+                "A) Raise",
+                "B) Lower",
+                "C) Call",
+                "D) Spoil",
+                "E) Paint"
+              ],
+              "dogru": "B",
+              "aciklama": "Denize adam düştü (MOB) acil durumunda kurtarma botunun veya filikanın suya indirilmesi emri 'Lower the lifeboat' (filikayı mayna et / indir) ifadesiyle verilir."
+            },
+            {
+              "id": 792,
+              "soru": "Which of the following cannot be a defect a light might have. / Aşağıdakilerden hangisi bir ışığın sahip olabileceği bir kusur olamaz.",
+              "secenekler": [
+                "A) Damaged",
+                "B) Expensive",
+                "C) Destroyed",
+                "D) Unlit",
+                "E) Structural"
+              ],
+              "dogru": "B",
+              "aciklama": "Denizcilik mevzuatı ve gemi makineleri mühendisliği prensiplerine göre hatalı veya kapsam dışı olan ifade 'Expensive' seçeneğidir; diğer şıklar teknik olarak doğrudur."
+            },
+            {
+              "id": 793,
+              "soru": "If I could give you a hand I definitely would. It is my right shoulder as well as my arm that _____ so I _____ lift it.",
+              "secenekler": [
+                "A) is injured / cannot",
+                "B) are injured / cannot",
+                "C) have injured / cannot",
+                "D) injured / cannot",
+                "E) was injuring / could not"
+              ],
+              "dogru": "A",
+              "aciklama": "'As well as' ile bağlanan öznelerde fiil ilk özneye ('my right shoulder' - tekil) göre çekimlenir ve edilgen yapıda 'is injured', devamında ise şimdiki yetersizlik bildiren 'cannot' kullanılır."
+            },
+            {
+              "id": 794,
+              "soru": "\"Don't worry; one of the robbers ______,\" said a policeman to us. / \"Endişelenmeyin; soygunculardan biri ______,\" dedi bir polis memuru bize.",
+              "secenekler": [
+                "A) is being pursued",
+                "B) have been pursuing",
+                "C) has been pursuing",
+                "D) are pursued",
+                "E) had pursued"
+              ],
+              "dogru": "A",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'is being pursued' ifadesidir."
+            },
+            {
+              "id": 795,
+              "soru": "The interior of the ship is divided by the bulkhead and decks into watertight ______. / Geminin içi, bölme duvarı ve güvertelerle su geçirmez ______ ayrılmıştır.",
+              "secenekler": [
+                "A) Doors",
+                "B) Compartments",
+                "C) Walls",
+                "D) Ladders",
+                "E) Windows"
+              ],
+              "dogru": "B",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Compartments' seçeneğidir."
+            },
+            {
+              "id": 796,
+              "soru": "Static electricity is most often produced by ______. / Statik elektrik en sık ______ tarafından üretilir.",
+              "secenekler": [
+                "A) Pressure",
+                "B) Heat",
+                "C) Magnetism",
+                "D) Friction",
+                "E) Motion"
+              ],
+              "dogru": "D",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Friction' ifadesidir."
+            },
+            {
+              "id": 797,
+              "soru": "He did nothing ______ and complained all the time. / O _____ hiçbir şey yapmadı ve sürekli şikayet etti.",
+              "secenekler": [
+                "A) nevertheless",
+                "B) resulting from",
+                "C) but",
+                "D) besides",
+                "E) apart from"
+              ],
+              "dogru": "C",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'but' ifadesidir."
+            },
+            {
+              "id": 798,
+              "soru": "Were you ______ on your own for this difficult mission, you should have had a perfect right to protest. / Bu zorlu görevde yalnız _____ olsaydınız, protesto etmeye kesinlikle hakkınız olurdu.",
+              "secenekler": [
+                "A) sending",
+                "B) to have been sent",
+                "C) being sent",
+                "D) to be sent",
+                "E) to sent"
+              ],
+              "dogru": "D",
+              "aciklama": "İngilizce koşul (Conditional) veya dilek cümlesi zaman uyumu kurallarına göre cümleyi gramer açısından doğru tamamlayan yapı 'to be sent' seçeneğidir."
+            },
+            {
+              "id": 799,
+              "soru": "Fill in the blank correctly: How much money ______ in the bank. / Boşluğu doğru şekilde doldurun: Bankada ne kadar parası ______ ?",
+              "secenekler": [
+                "A) he does",
+                "B) he has got",
+                "C) he had",
+                "D) has he got",
+                "E) he get is"
+              ],
+              "dogru": "D",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'has he got' ifadesidir."
+            },
+            {
+              "id": 800,
+              "soru": "Meaning of root break. Meaning of whole word broken. Doctors can't put a cast on a ____ the only way to hold it together while it heals is to apply a tight wrap around the entire torso. / Kök kırılmasının anlamı. Bütün kelimenin anlamı kırık. Doktorlar bir ______ üzerine alçı koyamazlar, iyileşirken onu bir arada tutmanın tek yolu, tüm gövdeyi sıkıca sarmaktır.",
+              "secenekler": [
+                "A) stric",
+                "B) scrib",
+                "C) fract",
+                "D) rupt",
+                "E) secut"
+              ],
+              "dogru": "C",
+              "aciklama": "Latince kökenli 'fract-' kökü 'kırmak/kırık' (fracture, fraction) anlamına gelir ve doktorların gövde/kaburga kırıklarında alçı yerine sargı uyguladığı bağlamı tamamlar."
+            },
+            {
+              "id": 801,
+              "soru": "For what purpose are serial engines used on ships. / Gemilerde seri motorlar hangi amaçla kullanılır?",
+              "secenekler": [
+                "A) They are used to operate circulation pumps",
+                "B) They start the fire pump",
+                "C) They are used as crane motors",
+                "D) They start the feed water pump",
+                "E) They operate fire pumps"
+              ],
+              "dogru": "C",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'They are used as crane motors' seçeneğidir."
+            },
+            {
+              "id": 802,
+              "soru": "Kelly really was ______ luck; it was as if everything had combined ______ her. / Kelly gerçekten şans____; sanki her şey ona _____ birleşmiş gibiydi.",
+              "secenekler": [
+                "A) up to / through",
+                "B) away from / behind",
+                "C) out of / against",
+                "D) into / upon",
+                "E) onto / over"
+              ],
+              "dogru": "C",
+              "aciklama": "'Out of luck' (şansı yaver gitmemek) ve 'combine against her' (ona karşı birleşmek) deyimleri cümlede anlam bütünlüğü sağlar."
+            },
+            {
+              "id": 803,
+              "soru": "The board showed their wholehearted appreciation of the designs she submitted and ______. / Yönetim kurulu, sunduğu tasarımlara içtenlikle takdirlerini gösterdi ve ______.",
+              "secenekler": [
+                "A) me too",
+                "B) so we do",
+                "C) so have I",
+                "D) we also have",
+                "E) so did I"
+              ],
+              "dogru": "E",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'so did I' ifadesidir."
+            },
+            {
+              "id": 804,
+              "soru": "All crew onboard must have a feeling ______. / Gemideki tüm mürettebatın ______ duygusuna sahip olması gerekir.",
+              "secenekler": [
+                "A) off responsibility",
+                "B) to be responsible",
+                "C) of responsibility",
+                "D) responsible",
+                "E) responsibility"
+              ],
+              "dogru": "C",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'of responsibility' ifadesidir."
+            },
+            {
+              "id": 805,
+              "soru": "______ which will further aggravate the unemployment problem. / ______ işsizlik sorununu daha da kötüleştirecektir.",
+              "secenekler": [
+                "A) Investment programs should be put into force",
+                "B) The minister had been under attack for some time",
+                "C) No solutions are forthcoming",
+                "D) Several companies are considering reductions in the workforce",
+                "E) No solutions were expected"
+              ],
+              "dogru": "D",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Several companies are considering reductions in the workforce' ifadesidir."
+            },
+            {
+              "id": 806,
+              "soru": "Which of the following statements is not from a fire prevention reporting briefing. / Aşağıdaki ifadelerden hangisi yangın önleme/raporlama bilgilendirmesinden değildir.",
+              "secenekler": [
+                "A) Always act immediately if you detect fire, smell, fume or smoke",
+                "B) Never smoke on deck except in areas labelled as smoking areas",
+                "C) Never let children climb or sit on the ship's rails",
+                "D) Always remember that fire is the greatest hazard aboard ship",
+                "E) Never hang anything over or near an electric bulb"
+              ],
+              "dogru": "C",
+              "aciklama": "Denizcilik mevzuatı ve gemi makineleri mühendisliği prensiplerine göre hatalı veya kapsam dışı olan ifade 'Never let children climb or sit on the ship's rails' seçeneğidir; diğer şıklar teknik olarak doğrudur."
+            },
+            {
+              "id": 807,
+              "soru": "Which sentence has the same meaning as: \"I have been abroad for nearly two years, so I am out of touch with everything here\". / Cümlesiyle aynı anlama gelen cümle hangisidir: \"Neredeyse iki yıldır yurt dışındaydım, bu yüzden buradaki her şeyden habersizim\"",
+              "secenekler": [
+                "A) Two years or so out of the country will make you feel nostalgic about your own country",
+                "B) Two years abroad has estranged me, so I don't want to go back to my country",
+                "C) Being out of my country for two years made me quite homesick",
+                "D) I feel quite like a stranger now that I am back after almost two years abroad",
+                "E) On my return after almost two years, I was touched to find a few changes here"
+              ],
+              "dogru": "D",
+              "aciklama": "'Be out of touch with everything' (her şeyden kopuk/habersiz kalmak) ifadesi, yaklaşık iki yıl yurt dışında kaldıktan sonra ülkeye dönünce kendini yabancı gibi hissetmek ('feel quite like a stranger') anlamıyla birebir örtüşür."
+            },
+            {
+              "id": 808,
+              "soru": "The fitter didn't follow the rules, so he was fired, ______ had abilities in two languages. / Tamirci kurallara uymadığı için işten çıkarıldı, ______ iki dilde yetenekliydi.",
+              "secenekler": [
+                "A) where",
+                "B) who",
+                "C) when",
+                "D) because",
+                "E) whom"
+              ],
+              "dogru": "B",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'who' seçeneğidir."
+            },
+            {
+              "id": 809,
+              "soru": "They ______ decorating their mess room. It looks fabulous. / Yemekhane dekorasyonunu ______. Harika görünüyor.",
+              "secenekler": [
+                "A) have not finished",
+                "B) finished",
+                "C) don’t finish",
+                "D) are going to finish",
+                "E) have finished"
+              ],
+              "dogru": "E",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'have finished' ifadesidir."
+            },
+            {
+              "id": 810,
+              "soru": "Where do you want to go on holiday? ______ with beach. I don't care where we go as long as it's sunny and has a nice sandy beach. / Tatilde nereye gitmek istersiniz? ______ plajı olsun yeter. Güneşli ve güzel kumlu bir plajı olduğu sürece nereye gittiğimizin önemi yok.",
+              "secenekler": [
+                "A) anywhere",
+                "B) everywhere",
+                "C) nowhere",
+                "D) somewhere",
+                "E) just where"
+              ],
+              "dogru": "A",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'anywhere' ifadesidir."
+            },
+            {
+              "id": 811,
+              "soru": "Which of the following distribution systems is used in merchant ships utilizing direct voltage (DC). / Aşağıdaki dağıtım sistemlerinden hangisi doğru gerilim (DC) kullanan ticari gemilerde kullanılır.",
+              "secenekler": [
+                "A) Ring main distribution system",
+                "B) Two-wire distribution system",
+                "C) Four-wire distribution system",
+                "D) Five-wire distribution system",
+                "E) Star connected distribution system"
+              ],
+              "dogru": "B",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Two-wire distribution system' seçeneğidir."
+            },
+            {
+              "id": 812,
+              "soru": "This cargo vessel is ______ in the port. / Bu yük gemisi limanda ______.",
+              "secenekler": [
+                "A) large",
+                "B) largest",
+                "C) the largest",
+                "D) larger than",
+                "E) the large"
+              ],
+              "dogru": "C",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'the largest' ifadesidir."
+            },
+            {
+              "id": 813,
+              "soru": "It now appears that while leaders are still willing for the nation to exert itself abroad and give large amounts of foreign assistance, the public is ______ to go along with these policies. / Liderler hâlâ ulusun yurtdışında çaba göstermesine ve büyük miktarda dış yardım sağlamasına istekli görünse de, halkın bu politikalara ______ olduğu anlaşılıyor.",
+              "secenekler": [
+                "A) spontaneous",
+                "B) precarious",
+                "C) competitive",
+                "D) reluctant",
+                "E) deliberate"
+              ],
+              "dogru": "D",
+              "aciklama": "Cümledeki zaman zarfı ve eylemler arası zaman ilişkisi gereği doğru fiil çekimi/zaman yapısı 'reluctant' seçeneğidir."
+            },
+            {
+              "id": 814,
+              "soru": "______ what consequences are, the captain is determined to go ahead with his plan. / Sonuçları _______, kaptan planına devam etmeye kararlı.",
+              "secenekler": [
+                "A) although",
+                "B) No matter",
+                "C) Where",
+                "D) Which",
+                "E) if"
+              ],
+              "dogru": "B",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'No matter' ifadesidir."
+            },
+            {
+              "id": 815,
+              "soru": "The information sources used by the mariner are generally found in printed publications but some of them are being integrated into ______ electronic systems nowadays. / Denizcilerin kullandığı bilgi kaynakları genellikle basılı yayınlarda bulunur, ancak bazıları günümüzde ______ elektronik sistemlere entegre ediliyor.",
+              "secenekler": [
+                "A) computer-based",
+                "B) printed into",
+                "C) map-turned",
+                "D) paper-based",
+                "E) book-formed"
+              ],
+              "dogru": "A",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'computer-based' ifadesidir."
+            },
+            {
+              "id": 816,
+              "soru": "\"Restricted visibility\" means ______. / Kısıtlı görüş ______ anlamına gelir.",
+              "secenekler": [
+                "A) Unlimited visibility",
+                "B) Limitless visibility",
+                "C) Limited visibility",
+                "D) Clear visibility",
+                "E) Clean visibility"
+              ],
+              "dogru": "C",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Limited visibility' ifadesidir."
+            },
+            {
+              "id": 817,
+              "soru": "Choose the one underlined word or phrase that is incorrect in standard written English: Air traffic controllers must use a form of communication that is universal understood because a pilot's understanding of instruction is critical. / Altı çizili kelimelerden veya ifadelerden hangisi standart yazılı İngilizcede yanlıştır: Hava trafik kontrolörleri, pilotun talimatları anlaması kritik olduğu için evrensel olarak anlaşılan bir iletişim biçimi kullanmalıdır.",
+              "secenekler": [
+                "A) understanding",
+                "B) use",
+                "C) universal",
+                "D) that",
+                "E) a"
+              ],
+              "dogru": "C",
+              "aciklama": "'Understood' ortacını niteleyen sözcük sıfat ('universal') olamaz; doğru yapı zarf biçimi olan 'universally understood' şeklindedir."
+            },
+            {
+              "id": 818,
+              "soru": "MV Chicago Dream. You are running ______ danger. / MV Chicago Dream. ______ tehlikeye doğru koşuyorsunuz.",
+              "secenekler": [
+                "A) into",
+                "B) in",
+                "C) to",
+                "D) onto",
+                "E) on"
+              ],
+              "dogru": "A",
+              "aciklama": "Cümledeki zaman zarfı ve eylemler arası zaman ilişkisi gereği doğru fiil çekimi/zaman yapısı 'into' seçeneğidir."
+            },
+            {
+              "id": 819,
+              "soru": "A pump in a machine raises liquids from a ______ point to a high point. / Bir makinedeki pompa, sıvıları ______ bir noktadan yüksek bir noktaya yükseltir.",
+              "secenekler": [
+                "A) higher",
+                "B) low",
+                "C) main",
+                "D) inflection",
+                "E) boiling"
+              ],
+              "dogru": "B",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'low' seçeneğidir."
+            },
+            {
+              "id": 820,
+              "soru": "By the end of next month, he ______ for his company for ten years. / Gelecek ayın sonuna kadar, şirketinde on yıldır ______ olacak.",
+              "secenekler": [
+                "A) will be working",
+                "B) will work",
+                "C) will have worked",
+                "D) will have been working",
+                "E) had been working"
+              ],
+              "dogru": "D",
+              "aciklama": "Cümledeki zaman zarfı ve eylemler arası zaman ilişkisi gereği doğru fiil çekimi/zaman yapısı 'will have been working' seçeneğidir."
+            },
+            {
+              "id": 821,
+              "soru": "Ships travel the world and are therefore subject to various climatic conditions. The crew of the ship must be provided reasonable conditions in which to work regardless of the ______. / Gemiler dünyayı dolaşır ve bu nedenle çeşitli iklim koşullarına maruz kalırlar. Geminin mürettebatına, ______ ne olursa olsun çalışabilecekleri makul koşullar sağlanmalıdır.",
+              "secenekler": [
+                "A) weather",
+                "B) time",
+                "C) time difference",
+                "D) season",
+                "E) tonnage"
+              ],
+              "dogru": "A",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'weather' ifadesidir."
+            },
+            {
+              "id": 822,
+              "soru": "The shore-based marine engineers, referred to as engineering superintendents, should oversee the routine operation of the ships' main and ______ machinery, keeping a close watch on routine servicing, maintenance, and replacement of parts which wear out and need regular renewal. / Mühendislik müdürleri olarak adlandırılan kıyıdaki deniz mühendisleri, gemilerin ana ve ______ makinelerinin rutin çalışmasını denetlemeli, rutin servis, bakım ve aşınan ve düzenli olarak yenilenmesi gereken parçaların değiştirilmesini yakından takip etmelidir.",
+              "secenekler": [
+                "A) auxiliary",
+                "B) temporary",
+                "C) stationary",
+                "D) primary",
+                "E) secondary"
+              ],
+              "dogru": "A",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'auxiliary' seçeneğidir."
+            },
+            {
+              "id": 823,
+              "soru": "She can't come ______ Saturday; we are going ______ for the weekend. / Cumartesi ____ gelemiyor; hafta sonu için ______ gidiyoruz.",
+              "secenekler": [
+                "A) by / over",
+                "B) till / out",
+                "C) on / away",
+                "D) round / off",
+                "E) out / off"
+              ],
+              "dogru": "C",
+              "aciklama": "Gün adlarından önce 'on' edatı ('on Saturday') kullanılır; 'go away for the weekend' ise hafta sonu için şehir dışına/tatile çıkmak anlamına gelen sabit ifadedir."
+            },
+            {
+              "id": 824,
+              "soru": "Owing to industrialization and colonization, the nineteenth century ______ the greatest expansion of wealth the world had ever known. / Sanayileşme ve sömürgeleştirme nedeniyle, on dokuzuncu yüzyıl, dünyanın şimdiye kadar gördüğü en büyük zenginlik artışını ______ .",
+              "secenekler": [
+                "A) set off",
+                "B) gave in",
+                "C) brought about",
+                "D) held up",
+                "E) put off"
+              ],
+              "dogru": "C",
+              "aciklama": "İngilizce koşul (Conditional) veya dilek cümlesi zaman uyumu kurallarına göre cümleyi gramer açısından doğru tamamlayan yapı 'brought about' seçeneğidir."
+            },
+            {
+              "id": 825,
+              "soru": "A sentence with five underlined words or phrases is given below. Choose the one underlined word or phrase that is incorrect in standard written English. For years, this varsity athletes have been known throughout the country for their tremendous abilities. / Aşağıda altı çizili beş kelime veya kelime öbeği içeren bir cümle verilmiştir. Standart yazılı İngilizcede yanlış olan altı çizili kelime veya kelime öbeğini seçin. Yıllardır, bu üniversite sporcuları muazzam yetenekleriyle ülke çapında tanınıyor.",
+              "secenekler": [
+                "A) tremendous",
+                "B) this",
+                "C) for",
+                "D) have been known",
+                "E) the"
+              ],
+              "dogru": "B",
+              "aciklama": "'Varsity athletes' çoğul bir isim öbeği olduğu için tekil işaret sıfatı 'this' hatalıdır; çoğul işaret sıfatı 'these' kullanılmalıdır."
+            },
+            {
+              "id": 826,
+              "soru": "Old Chief was always helping others ______ busy he himself was. (Yaşlı Başmühendis, kendisi ne kadar meşgul olursa olsun her zaman başkalarına yardım ediyordu.)",
+              "secenekler": [
+                "A) however",
+                "B) unless",
+                "C) at once",
+                "D) though",
+                "E) always"
+              ],
+              "dogru": "A",
+              "aciklama": "'However + sıfat/zarf' (ne kadar ... olursa olsun) kalıbı zıtlık bildirir; 'however busy he himself was' (kendisi ne kadar meşgul olursa olsun) gramer açısından doğru yapıdır."
+            },
+            {
+              "id": 827,
+              "soru": "The ship sank ______ the heavy storm. (Gemi şiddetli fırtına ______ battı.)",
+              "secenekler": [
+                "A) because",
+                "B) owing of",
+                "C) due to",
+                "D) since",
+                "E) as"
+              ],
+              "dogru": "C",
+              "aciklama": "Boşluktan sonra bir isim öbeği ('the heavy storm') geldiği için bağlaç yerine edat öbeği olan 'due to' (nedeniyle) kullanılır; because/since/as cümle alır, 'owing of' ise yanlıştır (doğrusu owing to)."
+            },
+            {
+              "id": 828,
+              "soru": "The 'Mary Celeste' ______ in 1861 in Nova Scotia, Canada. ('Mary Celeste' 1861 yılında Kanada'nın Nova Scotia eyaletinde ______.)",
+              "secenekler": [
+                "A) built",
+                "B) was built",
+                "C) had built",
+                "D) had been built",
+                "E) has been built"
+              ],
+              "dogru": "B",
+              "aciklama": "'In 1861' geçmişte kesin bir tarih belirttiğinden Past Simple gerekir ve gemi inşa edildiği için edilgen (Passive) yapı olan 'was built' kullanılır."
+            },
+            {
+              "id": 829,
+              "soru": "_______ Zeytinburnu was one of the few textile towns that continued to grow in the twentieth century. / Zeytinburnu, yirminci yüzyılda büyümeye devam eden az sayıdaki tekstil kasabasından biriydi.",
+              "secenekler": [
+                "A) If the government lifted the sanctions",
+                "B) Since its trade was both flexible and varied",
+                "C) However unpopular the scheme had seemed to many",
+                "D) As soon as the industrial revolution got under way",
+                "E) Just as many industrial areas were competing with each other"
+              ],
+              "dogru": "B",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Since its trade was both flexible and varied' ifadesidir."
+            },
+            {
+              "id": 830,
+              "soru": "The chief steward ______ responsible ______ ordering provisions. / Baş kamarot sorumlu____, erzak ___ sipariş etmekten.",
+              "secenekler": [
+                "A) is / for",
+                "B) are / off",
+                "C) has / of",
+                "D) be / from",
+                "E) does / by"
+              ],
+              "dogru": "A",
+              "aciklama": "'The chief steward' tekil özne olduğundan 'is' kullanılır ve 'sorumlu olmak' kalıbı 'be responsible for' edatıyla kurulur."
+            },
+            {
+              "id": 831,
+              "soru": "Hi Mario, I do actually have a homework ______ to do. The deadline's Monday and I'm afraid I'll have to do it during the weekend, so I'll be quite busy. / Merhaba Mario, aslında yapmam gereken bir ödev ______ var. Son teslim tarihi Pazartesi ve sanırım bunu hafta sonu yapmak zorunda kalacağım, bu yüzden oldukça meşgul olacağım.",
+              "secenekler": [
+                "A) work",
+                "B) duty",
+                "C) job",
+                "D) assignment",
+                "E) mission"
+              ],
+              "dogru": "D",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'assignment' ifadesidir."
+            },
+            {
+              "id": 832,
+              "soru": "Examining the plans for the helicopter facilities is part of the ______. / Helikopter tesislerinin planlarının incelenmesi ______'nin bir parçasıdır.",
+              "secenekler": [
+                "A) Safety Equipment Certificate survey",
+                "B) Safety Installations Certificate survey",
+                "C) Load Line Certificate survey",
+                "D) Classification Certificate survey",
+                "E) Special Arrangements Certificate survey"
+              ],
+              "dogru": "A",
+              "aciklama": "Cümledeki zaman zarfı ve eylemler arası zaman ilişkisi gereği doğru fiil çekimi/zaman yapısı 'Safety Equipment Certificate survey' seçeneğidir."
+            },
+            {
+              "id": 833,
+              "soru": "When the ship arrived at the port, everywhere was ______ snow. / Gemi limana vardığında her yer karla ______ı.",
+              "secenekler": [
+                "A) covered in",
+                "B) covering by",
+                "C) covering",
+                "D) covered",
+                "E) covered with"
+              ],
+              "dogru": "A",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'covered in' ifadesidir."
+            },
+            {
+              "id": 834,
+              "soru": "Would you like ______ more coffee? I'd like you to have ______ more. / Daha fazla kahve ister misiniz? Size daha fazla kahve ikram etmek isterim.",
+              "secenekler": [
+                "A) no / more",
+                "B) to have / no",
+                "C) some / some",
+                "D) any / any",
+                "E) to have any / some"
+              ],
+              "dogru": "C",
+              "aciklama": "İkram ve teklif bildiren 'Would you like...?' sorularında 'any' yerine 'some' kullanılır; ikinci olumlu cümlede de aynı şekilde 'some more' tercih edilir."
+            },
+            {
+              "id": 835,
+              "soru": "Which of the following parts is not part of a generator? / Aşağıdaki parçalardan hangisi jeneratörün parçası değildir?",
+              "secenekler": [
+                "A) Rotor",
+                "B) Slip rings",
+                "C) Commutator",
+                "D) Carbon brushes",
+                "E) Field magnet"
+              ],
+              "dogru": "C",
+              "aciklama": "Denizcilik mevzuatı ve gemi makineleri mühendisliği prensiplerine göre hatalı veya kapsam dışı olan ifade 'Commutator' seçeneğidir; diğer şıklar teknik olarak doğrudur."
+            },
+            {
+              "id": 836,
+              "soru": "A sentence with five underlined words or phrases is given below. Choose the one underlined word or phrase that is incorrect in standard written English. Although a number of voters has cast their ballots in the city election, the supervisor of elections temporarily ended the election because of a malfunction in the voting mechanism. / Aşağıda altı çizili beş kelime veya kelime öbeği içeren bir cümle verilmiştir. Standart yazılı İngilizcede yanlış olan altı çizili kelime veya kelime öbeğini seçin. Şehir seçimlerinde bir dizi seçmen oy kullanmış olmasına rağmen, seçim denetçisi oylama mekanizmasındaki bir arıza nedeniyle seçimi geçici olarak sonlandırdı.",
+              "secenekler": [
+                "A) voting",
+                "B) has cast",
+                "C) of",
+                "D) the supervisor",
+                "E) temporarily"
+              ],
+              "dogru": "B",
+              "aciklama": "'A number of + çoğul isim' yapısı çoğul yüklem gerektirir; bu nedenle cümledeki 'has cast' ifadesi hatalıdır ve 'have cast' olmalıdır."
+            },
+            {
+              "id": 837,
+              "soru": "Fill in the blank correctly. The leaders of the two countries _____ an agreement to avoid future conflicts. / Boşluğu doğru şekilde doldurun. İki ülkenin liderleri gelecekteki çatışmaları önlemek için bir anlaşma _______.",
+              "secenekler": [
+                "A) have reached recently",
+                "B) have recently reach",
+                "C) recently reach",
+                "D) have recently reached",
+                "E) have had recently reached"
+              ],
+              "dogru": "D",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'have recently reached' ifadesidir."
+            },
+            {
+              "id": 838,
+              "soru": "What deepens the channels and clears the muddy bottom of ports, canals, and rivers. / Limanların, kanalların ve nehirlerin çamurlu dibini temizleyen ve kanalları derinleştiren nedir.",
+              "secenekler": [
+                "A) Pipe layers",
+                "B) Icebreakers",
+                "C) Dredgers",
+                "D) Reefers",
+                "E) Bulk carriers"
+              ],
+              "dogru": "C",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Dredgers' ifadesidir."
+            },
+            {
+              "id": 839,
+              "soru": "Select the word or phrase that best completes the sentence below. Mr. Brown woke up in the middle of the night. He could hear ______ in his garden. / Aşağıdaki cümleyi en iyi tamamlayan kelime veya ifadeyi seçin. Bay Brown gece yarısı uyandı. Bahçesinde _____ duyabiliyordu.",
+              "secenekler": [
+                "A) everywhere",
+                "B) anything",
+                "C) nowhere",
+                "D) someone",
+                "E) anybody"
+              ],
+              "dogru": "D",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'someone' ifadesidir."
+            },
+            {
+              "id": 840,
+              "soru": "A congressional committee has been appointed to study a new procedure to eliminate some costly ______. / Bazı maliyetli ______ ortadan kaldırmak için yeni bir prosedürü incelemek üzere bir kongre komitesi atandı.",
+              "secenekler": [
+                "A) that expected",
+                "B) what is expected",
+                "C) that is expected",
+                "D) which expects",
+                "E) expected of that"
+              ],
+              "dogru": "C",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'that is expected' ifadesidir."
+            },
+            {
+              "id": 841,
+              "soru": "The first mate has a hard time making up his mind. He is a ______ person. / Birinci zabit karar vermekte zorlanıyor. O ______ bir insandır.",
+              "secenekler": [
+                "A) indecisive",
+                "B) careful",
+                "C) smart",
+                "D) upset",
+                "E) happy"
+              ],
+              "dogru": "A",
+              "aciklama": "'Have a hard time making up one's mind' ifadesi karar vermekte zorlanmak anlamına gelir; bu kişilik özelliğinin İngilizce karşılığı 'indecisive' (kararsız) sıfatıdır."
+            },
+            {
+              "id": 842,
+              "soru": "Since the hurricane came ______, it did a lot of damage to the ships sailing in the vicinity. / Kasırga ______ geldiği için, civarda seyreden gemilere çok fazla hasar verdi.",
+              "secenekler": [
+                "A) in a hurry",
+                "B) rapidly",
+                "C) suddenly",
+                "D) in hurry",
+                "E) surprisingly"
+              ],
+              "dogru": "C",
+              "aciklama": "Cümledeki zaman zarfı ve eylemler arası zaman ilişkisi gereği doğru fiil çekimi/zaman yapısı 'suddenly' seçeneğidir."
+            },
+            {
+              "id": 843,
+              "soru": "The oil mixtures ______ from normal tank cleaning are pumped into a slop tank. / Normal tank temizliğinden ______ yağ karışımları bir atık tankına pompalanır.",
+              "secenekler": [
+                "A) resulting in",
+                "B) resulting",
+                "C) resulted",
+                "D) results",
+                "E) to result"
+              ],
+              "dogru": "B",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'resulting' seçeneğidir."
+            },
+            {
+              "id": 844,
+              "soru": "The death toll would ______ much higher if immediate action had not been taken. / Acil önlem alınmasaydı, ölü sayısı çok daha yüksek ______.",
+              "secenekler": [
+                "A) be probable",
+                "B) probably being",
+                "C) probably been",
+                "D) probably be",
+                "E) being probably"
+              ],
+              "dogru": "D",
+              "aciklama": "İngilizce koşul (Conditional) veya dilek cümlesi zaman uyumu kurallarına göre cümleyi gramer açısından doğru tamamlayan yapı 'probably be' seçeneğidir."
+            },
+            {
+              "id": 845,
+              "soru": "What will be the circuit voltage and capacity when two 12 V batteries, each with a capacity of 60 Ah, are connected in series. / Her biri 60 Ah kapasiteli iki adet 12 V pil seri bağlandığında devrenin gerilimi ve kapasitesi ne olur?",
+              "secenekler": [
+                "A) 12 V and 60 Ah",
+                "B) 8 V and 120 Ah",
+                "C) 24 V and 60 Ah",
+                "D) 24 V and 120 Ah",
+                "E) 36 V and 60 Ah"
+              ],
+              "dogru": "C",
+              "aciklama": "Özdeş iki akü seri bağlandığında toplam gerilim toplanır (12 V + 12 V = 24 V), amper-saat kapasitesi ise tek bir akünün kapasitesine eşit kalır (60 Ah)."
+            },
+            {
+              "id": 846,
+              "soru": "\"Some masters and officers complain about how ______. / “Bazı kaptanlar ve zabitler ______ konusunda şikayet ediyor.”",
+              "secenekler": [
+                "A) the SMS is burdensome",
+                "B) burdensome is the SMS",
+                "C) is the SMS burdensome",
+                "D) does the SMS burdensome",
+                "E) is the SMS getting burdensome"
+              ],
+              "dogru": "A",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'the SMS is burdensome' ifadesidir."
+            },
+            {
+              "id": 847,
+              "soru": "Paul's parents called. They are going to come for a visit. He has only one bedroom. What will Paul do ? / Paul'ün ailesi aradı. Ziyarete gelecekler. Paul'ün sadece bir yatak odası var. Paul ne yapacak.",
+              "secenekler": [
+                "A) He will celebrate it",
+                "B) He will go to hospital",
+                "C) He will call a repairman",
+                "D) He will sleep on the sofa",
+                "E) He will call them back"
+              ],
+              "dogru": "D",
+              "aciklama": "Cümledeki zaman zarfı ve eylemler arası zaman ilişkisi gereği doğru fiil çekimi/zaman yapısı 'He will sleep on the sofa' seçeneğidir."
+            },
+            {
+              "id": 848,
+              "soru": "The pirate held in the hospital of the vessel is ______ by climbing down the side last night. / Geminin hastanesinde tutulan korsan, dün gece geminin yanından tırmanarak ______.",
+              "secenekler": [
+                "A) thought to have escaped",
+                "B) thoughtfully escaped",
+                "C) thought to escape",
+                "D) thought escaping",
+                "E) escaped"
+              ],
+              "dogru": "A",
+              "aciklama": "Cümledeki zaman zarfı ve eylemler arası zaman ilişkisi gereği doğru fiil çekimi/zaman yapısı 'thought to have escaped' seçeneğidir."
+            },
+            {
+              "id": 849,
+              "soru": "Which of the following direct current machines cannot be operated without load. / Aşağıdaki doğru akım makinelerinden hangisi yük olmadan çalıştırılamaz.",
+              "secenekler": [
+                "A) Boiler",
+                "B) Valves",
+                "C) Pump",
+                "D) Series motor",
+                "E) Shaft generator"
+              ],
+              "dogru": "D",
+              "aciklama": "DC seri motorlar yüksüz çalıştırıldığında aşırı devirlenip parçalanma riski taşıdığından mutlaka mekanik bir yüke bağlı olarak yol verilir ve vinç gibi yük altında kalkan sistemlerde kullanılır."
+            },
+            {
+              "id": 850,
+              "soru": "Look at this notice. It ______ that no visitors are allowed in at that time. / Şu ilana bakın. Bu ilan, o saatte hiçbir ziyaretçinin içeri alınamayacağını ______.",
+              "secenekler": [
+                "A) forbids",
+                "B) says",
+                "C) advises",
+                "D) notices",
+                "E) writes"
+              ],
+              "dogru": "B",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'says' ifadesidir."
+            },
+            {
+              "id": 851,
+              "soru": "This is the most ______ dress I have ever bought. / Bu, şimdiye kadar aldığım en ______ elbise.",
+              "secenekler": [
+                "A) powerful",
+                "B) longer",
+                "C) difficult",
+                "D) crowded",
+                "E) expensive"
+              ],
+              "dogru": "E",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'expensive' ifadesidir."
+            },
+            {
+              "id": 852,
+              "soru": "Viscosity is a resistance to ______; therefore, a highly viscous fuel requires heating before use. / Viskozite (yarı sıvı), ______ ‘a karşı bir dirençtir; bu nedenle, yüksek viskoziteli bir yakıtın kullanımdan önce ısıtılmalıdır.",
+              "secenekler": [
+                "A) flow",
+                "B) acid",
+                "C) heat",
+                "D) water",
+                "E) alkali"
+              ],
+              "dogru": "A",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'flow' seçeneğidir."
+            },
+            {
+              "id": 853,
+              "soru": "\"Perhaps the most significant threat to our environment today ______ atmospheric pollution.\" / \"Belki de bugün çevremiz için en önemli tehdit ______ atmosferik kirliliktir.\"",
+              "secenekler": [
+                "A) concerns",
+                "B) is concerning",
+                "C) is concerned",
+                "D) has concerned",
+                "E) concerning"
+              ],
+              "dogru": "A",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'concerns' ifadesidir."
+            },
+            {
+              "id": 854,
+              "soru": "This cruise ship can accommodate ______. / Bu yolcu gemisi ______ barındırabilir.",
+              "secenekler": [
+                "A) not much passengers",
+                "B) much passengers",
+                "C) lots passengers",
+                "D) a large number of passengers",
+                "E) few passengers"
+              ],
+              "dogru": "D",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'a large number of passengers' ifadesidir."
+            },
+            {
+              "id": 855,
+              "soru": "Which of the following is not a regular survey for a Cargo Ship Safety Construction Certificate. / Aşağıdakilerden hangisi bir Yük Gemisi Güvenlik Yapı Sertifikası için düzenli bir denetim değildir.",
+              "secenekler": [
+                "A) Conditional survey",
+                "B) Initial survey",
+                "C) Annual survey",
+                "D) Periodical survey",
+                "E) Renewal survey"
+              ],
+              "dogru": "A",
+              "aciklama": "Denizcilik mevzuatı ve gemi makineleri mühendisliği prensiplerine göre hatalı veya kapsam dışı olan ifade 'Conditional survey' seçeneğidir; diğer şıklar teknik olarak doğrudur."
+            },
+            {
+              "id": 856,
+              "soru": "______ two months at sea, he came back healthier than ever. / Denizde iki ay ____ her zamankinden daha sağlıklı döndü.",
+              "secenekler": [
+                "A) Spending",
+                "B) Being spent",
+                "C) Having spent",
+                "D) While spending",
+                "E) Having been spent"
+              ],
+              "dogru": "C",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Having spent' ifadesidir."
+            },
+            {
+              "id": 857,
+              "soru": "______ we decided to go swimming. / ______ yüzmeye gitmeye karar verdik.",
+              "secenekler": [
+                "A) For fear that it might rain",
+                "B) Unless it was nice weather",
+                "C) Despite the fact that the weather was fine",
+                "D) The day being fine",
+                "E) Although it was a fine day"
+              ],
+              "dogru": "D",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'The day being fine' ifadesidir."
+            },
+            {
+              "id": 858,
+              "soru": "I wish you ____ here now. I _____ you a lot. / Keşke şimdi burada ____. Seni çok _____.",
+              "secenekler": [
+                "A) were / have missed",
+                "B) were / had missed",
+                "C) were / missed",
+                "D) have / missing",
+                "E) are / miss"
+              ],
+              "dogru": "A",
+              "aciklama": "Şimdiki zamana dair dileklerde 'I wish + Past Simple' ('were') kullanılır; geçmişten bugüne süren özlem duygusu ise Present Perfect ('have missed') ile ifade edilir."
+            },
+            {
+              "id": 859,
+              "soru": "It is _____ to talk here. / Burada konuşmak ______.",
+              "secenekler": [
+                "A) Too noisy",
+                "B) Very noisy",
+                "C) Noisy",
+                "D) Most noisy",
+                "E) Much noisy"
+              ],
+              "dogru": "A",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Too noisy' ifadesidir."
+            },
+            {
+              "id": 860,
+              "soru": "Shell plating is __________. (Dış kaplama sacı / shell plating nedir?)",
+              "secenekler": [
+                "A) The outer watertight plating of a vessel's hull",
+                "B) The inner deck plating of cargo holds",
+                "C) The upper weather deck floor",
+                "D) The bulkhead stiffening plate",
+                "E) The tank top plating in the engine room"
+              ],
+              "dogru": "A",
+              "aciklama": "Shell plating (karina ve borda dış kaplama sacları), gemi teknesinin dış kabuğunu oluşturarak yapısal mukavemet ve su geçirmezlik sağlar."
+            },
+            {
+              "id": 861,
+              "soru": "Ullage is the ______ / Ullage ______ nedir.",
+              "secenekler": [
+                "A) Space left for the explosion of the heated oil",
+                "B) Space left for the passage of the heated oil",
+                "C) Space left for the expansion of the heated oil",
+                "D) Space left for the diffusion of the heated oil",
+                "E) Space left for the interaction of the heated oil"
+              ],
+              "dogru": "C",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Space left for the expansion of the heated oil' ifadesidir."
+            },
+            {
+              "id": 862,
+              "soru": "What abbreviation denotes the total extreme length of a ship from the foremost part of the bow to the aftermost part of the stern? (Geminin başının en uç noktasından kıçının en arka noktasına kadar olan tam boyunu hangi kısaltma ifade eder?)",
+              "secenekler": [
+                "A) LBP (Length Between Perpendiculars)",
+                "B) LOA (Length Overall)",
+                "C) DWT (Deadweight Tonnage)",
+                "D) GT (Gross Tonnage)",
+                "E) UKC (Under Keel Clearance)"
+              ],
+              "dogru": "B",
+              "aciklama": "Geminin baş bodoslamasının en ileri ucundan kıçının en geri noktasına kadar olan toplam uzunluğuna tam boy (LOA - Length Overall) denir."
+            },
+            {
+              "id": 863,
+              "soru": "Which one is not an auxiliary boat. / Hangisi yardımcı tekne değildir.",
+              "secenekler": [
+                "A) Pilot boat",
+                "B) Port boat",
+                "C) Rescue boat",
+                "D) Cable boat",
+                "E) Fishing boat"
+              ],
+              "dogru": "E",
+              "aciklama": "Denizcilik mevzuatı ve gemi makineleri mühendisliği prensiplerine göre hatalı veya kapsam dışı olan ifade 'Fishing boat' seçeneğidir; diğer şıklar teknik olarak doğrudur."
+            },
+            {
+              "id": 864,
+              "soru": "How does an object heavier than air descend to the ground compared to a lighter one of the same size? (Havadan ağır bir cisim yere nasıl iner?)",
+              "secenekler": [
+                "A) Faster",
+                "B) Fast",
+                "C) More fast",
+                "D) Fastest",
+                "E) Slowly"
+              ],
+              "dogru": "A",
+              "aciklama": "İki durum arasında karşılaştırma yapılırken tek heceli zarflara '-er' eki getirilerek 'faster' (daha hızlı) karşılaştırma (comparative) yapısı kullanılır."
+            },
+            {
+              "id": 865,
+              "soru": "The Bosphorus is a strait ______ Europe and Asia, separating Europe ______ Asia. (İstanbul Boğazı Avrupa ile Asya ______ yer alan ve Avrupa'yı Asya'______ ayıran bir boğazdır.)",
+              "secenekler": [
+                "A) among / to",
+                "B) over / by",
+                "C) between / from",
+                "D) across / into",
+                "E) through / with"
+              ],
+              "dogru": "C",
+              "aciklama": "İki kıta/nokta arasında bulunma 'between', bir şeyi diğerinden ayırmak ise 'separate A from B' edat yapısıyla kurulur."
+            },
+            {
+              "id": 866,
+              "soru": "A ______ is a boat designed to rescue persons in distress and to marshal survival craft. (Tehlikedeki kişileri kurtarmak ve can kurtarma araçlarını bir araya toplamak için tasarlanmış bota ______ denir.)",
+              "secenekler": [
+                "A) Work boat",
+                "B) Rescue boat",
+                "C) Pilot boat",
+                "D) Barge",
+                "E) Tugboat"
+              ],
+              "dogru": "B",
+              "aciklama": "SOLAS Bölüm III ve LSA Kodu uyarınca denize düşen kişileri hızla kurtarmak ve can salları/filikaları toplamak amacıyla gemilerde bulundurulan bota kurtarma botu (rescue boat) denir."
+            },
+            {
+              "id": 867,
+              "soru": "What will be the voltage and capacity of the circuit when two batteries of 12 V each and a capacity of 60 A-hours are connected in parallel / Her biri 12 V ve kapasiteleri 60 A-saat olan iki akümülatör paralel bağlandıkları zaman devrenin gerilimi ve kapasitesi ne olur.",
+              "secenekler": [
+                "A) 12 V and 60 Ah",
+                "B) 24 V and 120 Ah",
+                "C) 24 V and 60 Ah",
+                "D) 12 V and 120 Ah",
+                "E) 12 V and 30 Ah"
+              ],
+              "dogru": "D",
+              "aciklama": "Aynı gerilimdeki iki akü paralel bağlandığında devre gerilimi sabit kalır (12 V), toplam kapasite ise akü kapasitelerinin toplamına eşit olur (60 Ah + 60 Ah = 120 Ah)."
+            },
+            {
+              "id": 868,
+              "soru": "Which option below should be the normal charge current of a lead plate accumulator. / Bir kurşun plakalı akünün normal şarj akımı ne kadar olmalıdır.",
+              "secenekler": [
+                "A) One-twentieth of its capacity (C/20)",
+                "B) One-tenth of its capacity (C/10)",
+                "C) One-fifth of its capacity (C/5)",
+                "D) Half of its capacity (C/2)",
+                "E) Equal to its full capacity (1C)"
+              ],
+              "dogru": "B",
+              "aciklama": "Kurşun plakalı (kurşun-asit) akümülatörlerin ömrünü korumak ve aşırı gazlanmayı önlemek için normal şarj akımı kapasitesinin onda biri (C/10) değerinde seçilir."
+            },
+            {
+              "id": 869,
+              "soru": "How long will it take to charge a battery with a capacity of 60 Ah with 15 A. / Kapasitesi 60 Ah olan bir aküyü 15 A ile kaç saatte şarj edilir.",
+              "secenekler": [
+                "A) 10 Hours",
+                "B) 15 Hours",
+                "C) 6 Hours",
+                "D) 4 Hours",
+                "E) 2 Hours"
+              ],
+              "dogru": "D",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı '4 Hours' seçeneğidir."
+            },
+            {
+              "id": 870,
+              "soru": "Which of the following DC Generator is used for direct charging of batteries or battery batteries in ships and land vehicles. / Aşağıdaki DC jeneratörlerden hangisi gemilerde ve kara taşıtlarında bataryaların veya akülerin doğrudan şarjı için kullanılır.",
+              "secenekler": [
+                "A) Series generators",
+                "B) Shunt generators",
+                "C) Campavunt generators",
+                "D) Magnetos",
+                "E) Alternators"
+              ],
+              "dogru": "B",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Shunt generators' seçeneğidir."
+            },
+            {
+              "id": 871,
+              "soru": "3 batteries with voltage values of 6 V are connected in parallel. Since the capacities of these batteries are respectively 100 Ah, 120 Ah and 180 Ah, which of the following is the total voltage and load amount of the obtained battery. / Gerilim değerleri 6 V olan 3 akü paralel bağlanmıştır. Bu akülerin kapasiteleri sırayla 100 Ah, 120 Ah ve 180 Ah olduğuna göre, elde edilen bataryanın toplam gerilim ve yük miktarı aşağıdakilerden hangisidir.",
+              "secenekler": [
+                "A) 6 V; 180 Ah",
+                "B) 6 V; 100 Ah",
+                "C) 18 V; 400 Ah",
+                "D) 18 V; 180 Ah",
+                "E) 6 V; 400 Ah"
+              ],
+              "dogru": "E",
+              "aciklama": "Paralel bağlı akülerde toplam gerilim tek akü gerilimine eşittir (6 V); toplam yük/kapasite ise kapasitelerin toplamıdır (100 + 120 + 180 = 400 Ah)."
+            },
+            {
+              "id": 872,
+              "soru": "A three-phase motor draws 3044.8 W of energy from a 200 V network, cos in this circuit Since = 0.8, what is the current drawn from the network. / Üç fazlı bir motor 200 V'luk bir şebekeden 3044,8 W enerji çekmektedir, çünkü bu devrede = 0,8 olduğuna göre şebekeden çekilen akım nedir.",
+              "secenekler": [
+                "A) 1.10 A",
+                "B) 11.0 A",
+                "C) 15.0 A",
+                "D) 2.27A",
+                "E) 22.7 A"
+              ],
+              "dogru": "B",
+              "aciklama": "Üç fazlı aktif güç formülünden P = √3 × V × I × cosφ => I = 3044,8 / (1,732 × 200 × 0,8) = 3044,8 / 277,12 ≈ 11,0 A bulunur."
+            },
+            {
+              "id": 873,
+              "soru": "Which option below gives the correct order of the electrical machine that does not change the shape of the given electrical energy, converts the given electrical energy into mechanical energy, and converts the given mechanical energy into electrical energy. / Aşağıdaki seçeneklerden hangisi, verilen elektrik enerjisinin şeklini değiştirmeyen, verilen elektrik enerjisini mekanik enerjiye dönüştüren ve verilen mekanik enerjiyi elektrik enerjisine dönüştüren elektrik makinelerinin doğru sırasını vermektedir.",
+              "secenekler": [
+                "A) Transformer, engine, generator",
+                "B) Engine, transformer, generator",
+                "C) Generator, transformer, motor",
+                "D) Generator, motor, transformer",
+                "E) Engine, Generator, transformer"
+              ],
+              "dogru": "A",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Transformer, engine, generator' ifadesidir."
+            },
+            {
+              "id": 874,
+              "soru": "In a 24 V DC circuit where R1 = 1 Ω is connected in series with the parallel combination of R2 = 4 Ω and R3 = 12 Ω, what is the current flowing through the 4 Ω resistor? (R1=1 Ω seri, R2=4 Ω ve R3=12 Ω paralel bağlı 24 V DC devrede 4 Ω'luk dirençten geçen akım nedir?)",
+              "secenekler": [
+                "A) 0.5 A",
+                "B) 4.5 A",
+                "C) 2.0 A",
+                "D) 4.0A",
+                "E) 6.0 A"
+              ],
+              "dogru": "B",
+              "aciklama": "R2 ve R3 paralel eşdeğeri (4×12)/(4+12) = 3 Ω, toplam direnç R_top = 1 + 3 = 4 Ω ve ana kol akımı I = 24/4 = 6 A olur. Paralel kol gerilimi V23 = 6×3 = 18 V olduğundan R2'den geçen akım I2 = 18/4 = 4,5 A bulunur."
+            },
+            {
+              "id": 875,
+              "soru": "What does EEBD stand for in maritime safety? (Denizcilik emniyetinde EEBD kısaltmasının açılımı nedir?)",
+              "secenekler": [
+                "A) Emergency Escape Breathing Device",
+                "B) Emergency Engine Breakdown Device",
+                "C) Electrical Equipment Backup Distribution",
+                "D) Enclosed Entry Breathing Detector",
+                "E) Emergency Exhaust Blowdown Damper"
+              ],
+              "dogru": "A",
+              "aciklama": "EEBD (Emergency Escape Breathing Device - Acil Kaçış Solunum Cihazı), SOLAS gereği makine dairesi ve yaşam mahallerinden dumanlı/zehirli ortamlarda en az 10 dakika solunum havası sağlayarak kaçış için kullanılır (yangınla mücadelede kullanılmaz)."
+            },
+            {
+              "id": 876,
+              "soru": "In which of the following shipboard applications is a DC series motor most suitably used? (Doğru akım seri motor gemide aşağıdakilerden hangisinde en uygun şekilde kullanılır?)",
+              "secenekler": [
+                "A) Ventilation fan",
+                "B) Centrifugal ballast pump",
+                "C) Cargo crane / winch",
+                "D) Fresh water hydrophore pump",
+                "E) Cooling water circulation pump"
+              ],
+              "dogru": "C",
+              "aciklama": "DC seri motorlar çok yüksek kalkış (yol alma) momenti ürettikleri ve yüksüz çalıştırılamadıkları için gemilerde vinç (crane/winch) ve ırgat gibi daima yük altında kalkan kaldırma makinelerinde kullanılır."
+            },
+            {
+              "id": 877,
+              "soru": "What is the primary function of a reefer (refrigerated cargo) ship? (Reefer / soğutmalı yük gemisinin temel görevi nedir?)",
+              "secenekler": [
+                "A) Carrying crude oil in heated cargo tanks",
+                "B) Transporting perishable cargoes kept at controlled low temperatures",
+                "C) Dredging shallow port channels and river mouths",
+                "D) Carrying dry bulk iron ore and coal",
+                "E) Assisting large vessels during berthing operations"
+              ],
+              "dogru": "B",
+              "aciklama": "Reefer (soğutmalı yük gemisi), meyve, et, balık ve süt ürünleri gibi çabuk bozulan (perishable) yükleri soğutmalı ambarlarında sabit düşük sıcaklıklarda taşıyan gemi türüdür."
+            },
+            {
+              "id": 878,
+              "soru": "What is the typical discharge pressure of an air blower (auxiliary blower) in a marine diesel engine? (Bir gemi dizel motorunda yardımcı hava üfleyicisinin tipik çıkış basıncı kaç bar civarındadır?)",
+              "secenekler": [
+                "A) 1.0 bar",
+                "B) 1.5 bar",
+                "C) 1.75 bar",
+                "D) 2.0 bar",
+                "E) 5.0 bar"
+              ],
+              "dogru": "A",
+              "aciklama": "Düşük yüklerde turboşarja destek veren elektrik tahrikli yardımcı süpürme üfleyicileri (auxiliary blowers), düşük basınçta (~0,5–1,0 bar civarı) yüksek debili hava sağlar."
+            },
+            {
+              "id": 879,
+              "soru": "Flight is a process _____ it flys in air or beyond atmospher.",
+              "secenekler": [
+                "A) how",
+                "B) by which",
+                "C) what",
+                "D) why",
+                "E) where"
+              ],
+              "dogru": "B",
+              "aciklama": "'A process by which...' (aracılığıyla ... yapılan bir süreç) kalıbı, bir sürecin işleyiş yöntemini tanımlayan sıfat cümleciklerinde (relative clause) doğru bağlaç yapısıdır."
+            },
+            {
+              "id": 880,
+              "soru": "Light Displacement Tonnage is: / Hafif Deplasman (yer değiştirme) Tonajı şudur:",
+              "secenekler": [
+                "A) The amount of water spilled out by a ship, when it floats at a specific condition",
+                "B) The tonnage value of a ship, after subtracting the volumes of navigational spaces",
+                "C) The total volume of all closed spaces in cubic feet(ft3), divided by hundred",
+                "D) The sum of the weights of hull, machinery, engines, rigging, spare parts, all connected equipment",
+                "E) None of the above"
+              ],
+              "dogru": "D",
+              "aciklama": "Hafif deplasman tonajı (Light Displacement / Lightweight); geminin yük, yakıt, balast, tatlı su ve mürettebat hariç olmak üzere yalnızca tekne, makine, donanım ve sabit yedek parçalarının toplam ağırlığıdır."
+            },
+            {
+              "id": 881,
+              "soru": "When a current of 5 A through a 15 W resistor and 80 minutes pass, which of the following will be the energy dissipated in the resistor. / 15 W'lık bir dirençten 5 A'lık bir akım geçtiğinde ve 80 dakika geçtiğinde, dirençte dağılan enerji aşağıdakilerden hangisi olacaktır.",
+              "secenekler": [
+                "A) 30,000 J",
+                "B) 1,800,000 J",
+                "C) 18,000 J",
+                "D) 300,000 J",
+                "E) 1,800 J"
+              ],
+              "dogru": "B",
+              "aciklama": "Joule yasasına göre E = I² × R × t formülüyle, t = 80 × 60 = 4800 s alınarak E = 5² × 15 × 4800 = 1.800.000 J (1,8 MJ) enerji harcanır."
+            },
+            {
+              "id": 882,
+              "soru": "The joint formed when two steel shell plates are placed longitudinally side to side is called a _____. / İki çelik kabuk plakasının uzunlamasına yan yana yerleştirilmesiyle oluşan birleşime _____ denir.",
+              "secenekler": [
+                "A) Bevel",
+                "B) Bond",
+                "C) Strake",
+                "D) Seam",
+                "E) Breasthook"
+              ],
+              "dogru": "D",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Seam' ifadesidir."
+            },
+            {
+              "id": 883,
+              "soru": "The welds used to join shell plates in flush construction are known as______. / Düz yapıda kabuk plakalarını birleştirmek için kullanılan kaynaklara _______ denir.",
+              "secenekler": [
+                "A) Continuous welds",
+                "B) Seam welds",
+                "C) Butt welds",
+                "D) Fillet weld",
+                "E) Tack welds"
+              ],
+              "dogru": "C",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Butt welds' ifadesidir."
+            },
+            {
+              "id": 884,
+              "soru": "According to the \"T-Boat\" regulations, the permanent marks placed on each side of a vessel forward, aft, and amidships to indicate the maximum allowable draft and trim are called _______. / \"T-Tekne\" yönetmeliklerine göre, bir geminin ön, arka ve orta kısımlarına yerleştirilen ve izin verilen maksimum draft ve trim değerlerini gösteren kalıcı işaretlere _______ denir.",
+              "secenekler": [
+                "A) loading mark",
+                "B) the Air draft",
+                "C) depth marks",
+                "D) Plimsoll marks",
+                "E) Sounding marks"
+              ],
+              "dogru": "A",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'loading mark' ifadesidir."
+            },
+            {
+              "id": 885,
+              "soru": "Evaparation sea water _____ or flashing. / Deniz suyunun buharlaşması _____ veya ani buharlaşma.",
+              "secenekler": [
+                "A) boiling",
+                "B) warming",
+                "C) cooling",
+                "D) freezing",
+                "E) filtering"
+              ],
+              "dogru": "A",
+              "aciklama": "Gemi tatlı su üreteçlerinde deniz suyunun buharlaştırılması iki temel yöntemle yapılır: kaynatma (boiling) tipi evaporatörler ve ani buharlaştırma (flashing) tipi evaporatörler."
+            },
+            {
+              "id": 886,
+              "soru": "What should passengers do during an abandon ship drill while on board? (Gemide yolcu varken yapılan gemiyi terk taliminde yolcular ne yapmalıdır?)",
+              "secenekler": [
+                "A) Stay inside their cabins and lock the doors",
+                "B) Jump directly into the sea without waiting for orders",
+                "C) Go to the engine control room for instructions",
+                "D) Put on their lifejackets and proceed to their assigned muster stations",
+                "E) Ignore the alarm since it is only for the crew"
+              ],
+              "dogru": "D",
+              "aciklama": "SOLAS Bölüm III Kural 19 gereği gemiyi terk talimlerinde yolcular can yeleklerini giyerek kendilerine tahsis edilen toplanma istasyonlarına (muster station) gitmeli ve mürettebatın talimatlarına uymalıdır."
+            },
+            {
+              "id": 887,
+              "soru": "The cadet didn't participate in the fire drill last week. Had he, he ______ so confused in today's drill. (Stajyer geçen hafta yangın talimine katılmadı. Katılmış olsaydı, bugünkü talimde bu kadar şaşkın ______.)",
+              "secenekler": [
+                "A) were not",
+                "B) would be",
+                "C) will not be",
+                "D) had not been",
+                "E) would not be"
+              ],
+              "dogru": "E",
+              "aciklama": "Geçmişte gerçekleşmemiş bir koşulun ('Had he [participated]') şimdiki zamana ('today's drill') etkisini anlatan Mixed Conditional yapısında ana cümle 'would not be' ile tamamlanır."
+            },
+            {
+              "id": 888,
+              "soru": "Kıçta kapak var ve araçları ordan alıyor gibi bir soru ………",
+              "secenekler": [
+                "A) Ferry",
+                "B) Reefer",
+                "C) Bulk carrier",
+                "D) Obo",
+                "E) RORO"
+              ],
+              "dogru": "E",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'RORO' ifadesidir."
+            },
+            {
+              "id": 889,
+              "soru": "____ winter _____. / _____ kış ____.",
+              "secenekler": [
+                "A) in",
+                "B) at",
+                "C) on",
+                "D) of",
+                "E) over"
+              ],
+              "dogru": "A",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'in' ifadesidir."
+            },
+            {
+              "id": 890,
+              "soru": "What is the energy consumed in the resistor when a current of 5 A is passed through the resistor with R = 10 Ω for 60 minutes. / 60 dakika boyunca R = 10 Ω olan dirençten 5 A akım geçirildiğinde dirençte tüketilen enerji nedir.",
+              "secenekler": [
+                "A) 15,000 J",
+                "B) 150,000 J",
+                "C) 900,000 J",
+                "D) 180,000 J",
+                "E) 360,000 J"
+              ],
+              "dogru": "C",
+              "aciklama": "E = I² × R × t formülünde I = 5 A, R = 10 Ω ve t = 60 × 60 = 3600 s yerine konulduğunda E = 25 × 10 × 3600 = 900.000 J bulunur."
+            },
+            {
+              "id": 891,
+              "soru": "Which convention / code is the reference for International Oil Pollution Prevention Certificate. / Uluslararası Petrol Kirliliğini Önleme Sertifikası için referans alınan sözleşme/kod hangisidir.",
+              "secenekler": [
+                "A) SOLAS",
+                "B) STCW",
+                "C) MARPOL Annex I",
+                "D) MARPOL Annex V",
+                "E) COLREG"
+              ],
+              "dogru": "C",
+              "aciklama": "Uluslararası Petrol Kirliliğini Önleme Sertifikası (IOPP Certificate), petrol kaynaklı deniz kirliliğini düzenleyen MARPOL 73/78 Sözleşmesi Ek I (Annex I) kapsamında düzenlenir."
+            },
+            {
+              "id": 892,
+              "soru": "How are series motors started. / Seri motorlar nasıl çalıştırılır.",
+              "secenekler": [
+                "A) They are loaded first and then run",
+                "B) They are loaded and operated after the first move",
+                "C) They are first run at high speed",
+                "D) First, they are run at heavy speed",
+                "E) They are powered by a diesel engine"
+              ],
+              "dogru": "A",
+              "aciklama": "DC seri motorlar yüksüz çalıştırıldığında aşırı devirlenip parçalanma riski taşıdığından mutlaka mekanik bir yüke bağlı olarak yol verilir ve vinç gibi yük altında kalkan sistemlerde kullanılır."
+            },
+            {
+              "id": 893,
+              "soru": "Which of the following is the resistor used in the first movements of DC motors. / Aşağıdakilerden hangisi, DC motorların ilk hareketlerinde kullanılan dirençtir.",
+              "secenekler": [
+                "A) Field rheostat",
+                "B) Rheostat",
+                "C) Starting valve",
+                "D) starter circuit",
+                "E) Starting rheostat"
+              ],
+              "dogru": "E",
+              "aciklama": "DC motorlara ilk hareket verilirken yüksek kalkış akımını sınırlandırmak için endüviye seri bağlanan ayarlı dirence yol verme reostası (starting rheostat) denir."
+            },
+            {
+              "id": 894,
+              "soru": "What is the number of revolutions in shunt and campavunt motors. / Şönt ve kampavunt motorlarda devir sayısı nasıl ayarlanır.",
+              "secenekler": [
+                "A) with a parallel resistor",
+                "B) With field rheostat",
+                "C) By replacing terminals",
+                "D) With a series resistor connected to the input terminals",
+                "E) With a resistor connected in series with the output terminal"
+              ],
+              "dogru": "B",
+              "aciklama": "Şönt ve kompaund DC motorlarda devir sayısı, uyarma sargısına bağlı alan reostası (field rheostat) ile uyarma akımı değiştirilerek ayarlanır."
+            },
+            {
+              "id": 895,
+              "soru": "Which DC generator feeds the lighting and power circuits on DC merchant ships. / DC ticari gemilerde aydınlatma ve güç devrelerini hangi DC jeneratör besler?",
+              "secenekler": [
+                "A) Series generator",
+                "B) Shunt generator",
+                "C) Campavunt generator",
+                "D) Series engine",
+                "E) Campavunt engine"
+              ],
+              "dogru": "C",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Campavunt generator' seçeneğidir."
+            },
+            {
+              "id": 896,
+              "soru": "In maritime VHF radiotelephone communications, what is VHF Channel 06 primarily designated for? (Denizcilik VHF telsiz haberleşmesinde Kanal 06 temel olarak hangi amaçla tahsis edilmiştir?)",
+              "secenekler": [
+                "A) Port operations and berthing messages",
+                "B) Public correspondence with coastal radio stations",
+                "C) Bridge-to-bridge navigation only in inland rivers",
+                "D) Ship-to-ship safety messages and SAR coordination with aircraft/vessels",
+                "E) Continuous meteorological weather broadcasts"
+              ],
+              "dogru": "D",
+              "aciklama": "ITU Telsiz Tüzüğü ve GMDSS kurallarına göre VHF Kanal 06 (156,300 MHz), gemiler arası emniyet (ship-to-ship safety) haberleşmesi ile arama-kurtarma (SAR) gemi ve hava araçlarının koordinasyonu için ayrılmıştır."
+            },
+            {
+              "id": 897,
+              "soru": "North Harbour, this is Amphora, this is Amphora, on channel 14, over.\" is an example of ______. / \"Kuzey Limanı, burası Amphora, burası Amphora, 14. kanalda, bitti.\" ifadesi aşağıdakilerden hangisine örnektir.",
+              "secenekler": [
+                "A) First contact message",
+                "B) ETA message",
+                "C) Pilot request message",
+                "D) Anchoring message",
+                "E) Way point message"
+              ],
+              "dogru": "A",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'First contact message' ifadesidir."
+            },
+            {
+              "id": 898,
+              "soru": "The numerical value of the frequency used in some countries is 50 Hz. What voltage is used in power circuits at this frequency. / Bazı ülkelerde kullanılan frekansın (sıklığın) sayısal değeri 50 Hz'dir. Bu frekansta güç devrelerinde hangi voltaj (gerilim) kullanılır.",
+              "secenekler": [
+                "A) 110 Volts",
+                "B) 115 Volts",
+                "C) 380 Volts",
+                "D) 600 Volts",
+                "E) 500 Volts"
+              ],
+              "dogru": "C",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı '380 Volts' seçeneğidir."
+            },
+            {
+              "id": 899,
+              "soru": "When a voltage of 220 V is applied to the terminals of a resistor with R = 44 Ω for 60 minutes, what is the energy released by the resistor? (1 J = 0.24 cal) / R = 44 Ω direncin uçlarına 60 dakika boyunca 220 V gerilim uygulandığında direncin verdiği enerji aşağıdakilerden hangisidir? (1 J = 0.24 kal)",
+              "secenekler": [
+                "A) 15,840 cal",
+                "B) 66,000 cal",
+                "C) 950,400 cal",
+                "D) 1,584 cal",
+                "E) 95,040 cal"
+              ],
+              "dogru": "C",
+              "aciklama": "E = (V² / R) × t = (220² / 44) × 3600 = 1100 × 3600 = 3.960.000 J; 1 J = 0,24 cal dönüşümüyle Q = 3.960.000 × 0,24 = 950.400 cal elde edilir."
+            },
+            {
+              "id": 900,
+              "soru": "What is the name of the rotating part of the alternators, which consists of hair packs and has stimulation coils and bracelets on it. / Alternatörlerin, saç paketlerinden oluşan ve üzerinde uyarma sargıları ve bileklikler bulunan dönen parçasının adı nedir.",
+              "secenekler": [
+                "A) Stator",
+                "B) Rotor",
+                "C) Collector",
+                "D) Inductor",
+                "E) Bed"
+              ],
+              "dogru": "B",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Rotor' seçeneğidir."
+            },
+            {
+              "id": 901,
+              "soru": "What is the name of the non-moving part of the alternator where the coils that create the alternating current are located. / Alternatif akımı oluşturan sargıların bulunduğu alternatörün hareket etmeyen parçasına ne ad verilir.",
+              "secenekler": [
+                "A) Stator",
+                "B) Rotor",
+                "C) Collector",
+                "D) Inductor",
+                "E) Bed"
+              ],
+              "dogru": "A",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Stator' seçeneğidir."
+            },
+            {
+              "id": 902,
+              "soru": "What is the voltage of DC generators on ships. / Gemilerdeki DC jeneratörlerinin (üreteçlerinin) voltajı (gerilimi) nedir.",
+              "secenekler": [
+                "A) 115/230 V",
+                "B) 220/380V",
+                "C) 380/440V",
+                "D) 65/200V",
+                "E) 120/200V"
+              ],
+              "dogru": "A",
+              "aciklama": "Doğru akım (DC) dağıtım sistemine sahip gemilerde jeneratörler standart olarak 115 V (aydınlatma/küçük yükler) ve 230 V (güç devreleri) gerilim değerlerinde üretilir."
+            },
+            {
+              "id": 903,
+              "soru": "Which of the following is the numerical value of the frequency used in alternator voltage in our country. / Ülkemizde alternatör voltajında (geriliminde) ​kullanılan frekansın (sıklığın) sayısal değeri aşağıdakilerden hangisidir.",
+              "secenekler": [
+                "A) 100 Hz",
+                "B) 80 Hz",
+                "C) 70 Hz",
+                "D) 50 Hz",
+                "E) 25 Hz"
+              ],
+              "dogru": "D",
+              "aciklama": "Türkiye'de ve Avrupa şebekelerinde alternatif akım (AC) alternatör ve şebeke geriliminin standart frekansı 50 Hz'dir."
+            },
+            {
+              "id": 904,
+              "soru": "The sea water depth in area is 108 f, your present draft is 12 ft, height of your mast from the main deck is 24 ft and depth of your ship is 60 ft. What is your present air draft. / Bölgedeki deniz suyu derinliği 108 ft, mevcut su çekiminiz 12 ft, direğinizin ana güverteden yüksekliği 24 ft ve geminizin derinliği 60 ft'tir. Mevcut hava çekiminiz nedir.",
+              "secenekler": [
+                "A) 60 ft",
+                "B) 72 ft",
+                "C) 42 ft",
+                "D) 36 ft",
+                "E) 48 ft"
+              ],
+              "dogru": "B",
+              "aciklama": "Gemi derinliği 60 ft ve draftı 12 ft olduğuna göre fribord (freeboard) = 60 − 12 = 48 ft'tir; direk yüksekliği 24 ft eklendiğinde hava çekimi (air draft) = 48 + 24 = 72 ft olur."
+            },
+            {
+              "id": 905,
+              "soru": "The EMF of a generator is 2.2 V. When 150 A current is drawn from this generator, the voltage value at its ends drops to 1.9 V. What is the internal resistance of this generator. / Bir jeneratörün elektromotor kuvveti (EMF) 2,2 V'tur. Bu jeneratörden 150 A akım çekildiğinde, uçlarındaki voltaj değeri 1,9 V'a düşer. Bu jeneratörün iç direnci nedir.",
+              "secenekler": [
+                "A) 0.020 Ω",
+                "B) 0.002 Ω",
+                "C) 0.200 Ω",
+                "D) 0.100 Ω",
+                "E) 0.040 Ω"
+              ],
+              "dogru": "B",
+              "aciklama": "Üreteç uç gerilimi bağıntısı E − V = I × r olduğundan, 2,2 − 1,9 = 150 × r => r = 0,3 / 150 = 0,002 Ω bulunur."
+            },
+            {
+              "id": 906,
+              "soru": "If a ship turns upside-down or rolls over onto its side in the water, it is said to be __________. (Bir gemi denizde alabora olup ters dönerse buna __________ denir.)",
+              "secenekler": [
+                "A) Listing",
+                "B) Pitching",
+                "C) Hogging",
+                "D) Trimming",
+                "E) Capsizing"
+              ],
+              "dogru": "E",
+              "aciklama": "Bir geminin enine stabilitesini kaybederek yan yatıp ters dönmesine (alabora olmasına) 'capsizing' denir."
+            },
+            {
+              "id": 907,
+              "soru": "He wouldn't know the difference if he _________ them next to each other. (Onları yan yana _________ farkı anlayamazdı.)",
+              "secenekler": [
+                "A) doesn't see",
+                "B) hasn't seen",
+                "C) didn't see",
+                "D) won't see",
+                "E) hadn't seen"
+              ],
+              "dogru": "C",
+              "aciklama": "Ana cümlede 'wouldn't + V1' (Type 2 Conditional) yer aldığı için 'if' koşul cümleciğinde Past Simple yapı olan 'didn't see' kullanılır."
+            },
+            {
+              "id": 908,
+              "soru": "The vertical distance from the waterline to the bottom of the keel of a ship is called the __________. (Su hattından gemi omurgasının en altına kadar olan dikey mesafeye ne denir?)",
+              "secenekler": [
+                "A) Freeboard",
+                "B) Beam",
+                "C) Air draft",
+                "D) Draft (Draught)",
+                "E) Camber"
+              ],
+              "dogru": "D",
+              "aciklama": "Geminin su altında kalan derinliğine, yani su hattından omurga tabanına kadar olan dikey mesafeye draft / su çekimi (draught) denir."
+            },
+            {
+              "id": 909,
+              "soru": "The pirate held in the hospital of the vessel is ……. by climbing down the side last night. / Geminin hastanesinde tutulan korsan, dün gece geminin yanından aşağı tırmanarak .........",
+              "secenekler": [
+                "A) thought to have escaped",
+                "B) escaped fugitive",
+                "C) through to escape",
+                "D) through escaping",
+                "E) thought escaping"
+              ],
+              "dogru": "A",
+              "aciklama": "'Is thought to have escaped' edilgen bildirme (passive reporting) yapısı olup korsanın dün gece (geçmişte) kaçmış olduğunun düşünüldüğünü gramer açısından doğru biçimde ifade eder."
+            },
+            {
+              "id": 910,
+              "soru": "According to MARPOL Annex I, discharging oily bilge water from machinery spaces outside special areas is permitted ONLY when all of the following conditions are met, EXCEPT: (MARPOL Ek I'e göre makine dairesi yağlı sintine suyunun denize basılabilmesi için aşağıdakilerden hangisi şart DEĞİLDİR?)",
+              "secenekler": [
+                "A) The ship is proceeding en route",
+                "B) The oily mixture is processed through approved oil filtering equipment (OWS)",
+                "C) The ship is anchored inside a port terminal",
+                "D) The oil content of the effluent without dilution does not exceed 15 ppm",
+                "E) The oily mixture does not originate from cargo pump-room bilges on oil tankers"
+              ],
+              "dogru": "C",
+              "aciklama": "MARPOL Ek I Kural 15 gereği sintine suyu yalnızca gemi seyir halindeyken (en route), onaylı 15 ppm OWS'den geçirilerek basılabilir; limanda veya demirde iken denize tahliye kesinlikle yasaktır."
+            },
+            {
+              "id": 911,
+              "soru": "International legislation relating to oil ...... is becoming more and more important / Petrol ile ilgili uluslararası mevzuat giderek daha önemli hale geliyor.",
+              "secenekler": [
+                "A) Environmental much",
+                "B) This/that",
+                "C) Pollution",
+                "D) Combustion",
+                "E) Navigation"
+              ],
+              "dogru": "C",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Pollution' seçeneğidir."
+            },
+            {
+              "id": 912,
+              "soru": "Fire (the fire tetrahedron) is the result of four essential factors: __________. (Yangın tetrahedronunu oluşturan dört temel faktör hangileridir?)",
+              "secenekler": [
+                "A) Carbon dioxide, water, heat, and pressure",
+                "B) Nitrogen, fuel, spark, and ventilation",
+                "C) Oxygen, heat, fuel, and an uninhibited chemical chain reaction",
+                "D) Steam, electricity, oxygen, and friction",
+                "E) Fuel, humidity, wind, and metal"
+              ],
+              "dogru": "C",
+              "aciklama": "Yangının oluşup devam edebilmesi için yanıcı madde (fuel), oksijen (oxygen), ısı (heat) ve kesintisiz kimyasal zincirleme reaksiyon (chemical chain reaction) olmak üzere dört unsurun bir arada bulunması gerekir."
+            },
+            {
+              "id": 913,
+              "soru": "What are the four main mechanisms by which fire spreads aboard a ship? (Bir gemide yangının yayılmasını sağlayan dört temel mekanizma nedir?)",
+              "secenekler": [
+                "A) Evaporation, condensation, sublimation, and freezing",
+                "B) Conduction, convection, radiation, and direct burning",
+                "C) Compression, expansion, scavenging, and exhaust",
+                "D) Filtration, separation, dilution, and neutralization",
+                "E) Cavitation, corrosion, erosion, and vibration"
+              ],
+              "dogru": "B",
+              "aciklama": "Yangın gemi bölmeleri arasında iletim (conduction - sıcak çelik perdeler), taşınım (convection - sıcak gaz/duman yükselmesi), ışınım (radiation) ve doğrudan alev teması (direct burning) yollarıyla yayılır."
+            },
+            {
+              "id": 914,
+              "soru": "Many types of bulk cargo are liable to shifting and therefore special precautions must be taken with such cargoes as grain etc. It is necessary to see that the bulk cargo is well trimmed. A load of barrels should be stored bilge free and well blocked . This passage is about ………… / Birçok dökme yük türü kaymaya eğilimlidir ve bu nedenle tahıl vb. gibi yüklerde özel önlemler alınmalıdır. Dökme yükün iyi dengelenmiş olduğundan emin olmak gerekir. Varil yükü sintine suyu olmadan ve iyi bir şekilde desteklenerek depolanmalıdır. Bu pasaj ……… ile ilgilidir.",
+              "secenekler": [
+                "A) Handling damage",
+                "B) Crushing",
+                "C) Dust damage",
+                "D) Leakage",
+                "E) Shifting"
+              ],
+              "dogru": "E",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Shifting' seçeneğidir."
+            },
+            {
+              "id": 915,
+              "soru": "I don't think I deserve this job; there are ______ ______ qualified people out there. (Bu işi hak ettiğimi sanmıyorum; dışarıda benden ______ ______ nitelikli insanlar var.)",
+              "secenekler": [
+                "A) much / better",
+                "B) many / more",
+                "C) very / good",
+                "D) so / best",
+                "E) too / well"
+              ],
+              "dogru": "A",
+              "aciklama": "Karşılaştırma sıfatlarını ('better') pekiştirmek için 'much' zarfı kullanılır ('much better qualified people' - çok daha nitelikli insanlar)."
+            },
+            {
+              "id": 916,
+              "soru": "The storing place for perishable food provisions on board is the __________. (Gemide çabuk bozulan gıda kumanyalarının saklandığı yer __________.)",
+              "secenekler": [
+                "A) Chain locker",
+                "B) Paint store",
+                "C) Cold room / Refrigerator",
+                "D) Bosun's store",
+                "E) Slop tank"
+              ],
+              "dogru": "C",
+              "aciklama": "Et, balık, süt ürünleri ve sebze gibi bozulabilir kumanyalar gemide soğutma tesisatına bağlı soğuk hava depolarında/buzdolaplarında (cold room / refrigerator) muhafaza edilir."
+            },
+            {
+              "id": 917,
+              "soru": "Last week the new cadet did not participate in the fire drill. Had he, he _______ so confused during today's fire drill. (Geçen hafta yeni stajyer yangın tatbikatına katılmadı. Katılmış olsaydı, bugünkü tatbikatta bu kadar şaşkın _______.)",
+              "secenekler": [
+                "A) would not be",
+                "B) would have been",
+                "C) will seem",
+                "D) might",
+                "E) was"
+              ],
+              "dogru": "A",
+              "aciklama": "Geçmişteki bir koşulun ('Had he [participated] last week') bugüne etkisini ('today's fire drill') anlatan karma koşul cümlesinde (Mixed Conditional) ana cümle 'would not be' ile kurulur."
+            },
+            {
+              "id": 918,
+              "soru": "In which section is the collector located in direct current generators. / Doğru akım jeneratörlerinde kollektör hangi bölümde bulunur.",
+              "secenekler": [
+                "A) rotor",
+                "B) Stator",
+                "C) Brush",
+                "D) inductor",
+                "E) Armature"
+              ],
+              "dogru": "E",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Armature' seçeneğidir."
+            },
+            {
+              "id": 919,
+              "soru": "What is the name of the fixed part that creates the magnetic field in dynamos. / Dinamolarda manyetik alanı oluşturan sabit parçanın adı nedir.",
+              "secenekler": [
+                "A) inductor",
+                "B) Armature",
+                "C) Brush",
+                "D) collector",
+                "E) Bed"
+              ],
+              "dogru": "A",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'inductor' ifadesidir."
+            },
+            {
+              "id": 920,
+              "soru": "What is the name of the moving part that rotates in the magnetic field in a dynamo. / Dinamoda manyetik alanda dönen hareketli parçanın adı nedir.",
+              "secenekler": [
+                "A) Inductor",
+                "B) Armature",
+                "C) Brush",
+                "D) collector",
+                "E) Bed"
+              ],
+              "dogru": "B",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Armature' ifadesidir."
+            },
+            {
+              "id": 921,
+              "soru": "Since the efficiency of a battery is 75% and it draws 80 Ah when charging, how many Ah of energy does it deliver when discharging? (Verimi %75 olan bir akü şarj olurken 80 Ah çekiyorsa, deşarj olurken kaç Ah enerji verir?)",
+              "secenekler": [
+                "A) 40 Ah",
+                "B) 50 Ah",
+                "C) 80 Ah",
+                "D) 100 Ah",
+                "E) 60 Ah"
+              ],
+              "dogru": "E",
+              "aciklama": "Akü verim formülüne göre Deşarj Kapasitesi = Şarj Kapasitesi × Verim = 80 Ah × 0,75 = 60 Ah bulunur."
+            },
+            {
+              "id": 922,
+              "soru": "The capacity of an accumulator is 150 Ah. What is the efficiency of this battery since it gives 120 Ah energy while discharging. / Bir akünün kapasitesi 150 Ah'dir. Bu batarya deşarj olurken 120 Ah enerji verdiğine göre, verimliliği nedir.",
+              "secenekler": [
+                "A) 50%",
+                "B) 60%",
+                "C) 70%",
+                "D) 75%",
+                "E) 80%"
+              ],
+              "dogru": "E",
+              "aciklama": "Akü verimi η = (Deşarj kapasitesi / Şarj kapasitesi) × 100 = (120 / 150) × 100 = %80 olarak hesaplanır."
+            },
+            {
+              "id": 923,
+              "soru": "Which of the followings is the volumetric capacity of a ship. / Aşağıdakilerden hangisi bir geminin hacimsel kapasitesidir.",
+              "secenekler": [
+                "A) Deadweight",
+                "B) Lightweight",
+                "C) Gross tonnage",
+                "D) Displacement",
+                "E) Full Loaded Displacement"
+              ],
+              "dogru": "C",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Gross tonnage' ifadesidir."
+            },
+            {
+              "id": 924,
+              "soru": "The vessel is put at risk, if the officer of watch is preoccupied with charts when there is a risk of……… / Vardiya zabiti, aşağıdaki risklerden hangisi söz konusu olduğunda haritalarla meşgul olursa gemi risk altına girer.",
+              "secenekler": [
+                "A) collision",
+                "B) hellsman",
+                "C) relieve watch",
+                "D) notice no matter",
+                "E) bunkering"
+              ],
+              "dogru": "A",
+              "aciklama": "İngilizce koşul (Conditional) veya dilek cümlesi zaman uyumu kurallarına göre cümleyi gramer açısından doğru tamamlayan yapı 'collision' seçeneğidir."
+            },
+            {
+              "id": 925,
+              "soru": "Who is designed and planned before construct./ İnşa edilmeden önce gemiyi kim tasarlar ve planlar.",
+              "secenekler": [
+                "A) Naval architecture",
+                "B) Owner",
+                "C) Chief eng.",
+                "D) Navigation officer",
+                "E) Chief steward"
+              ],
+              "dogru": "A",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Naval architecture' ifadesidir."
+            },
+            {
+              "id": 926,
+              "soru": "_______ winter, they had planned the voyage, and _______ summer arrived, they set sail. (Kış boyunca seferi planlamışlardı ve yaz gelir gelmez denize açıldılar.)",
+              "secenekler": [
+                "A) Throughout / once",
+                "B) While / until",
+                "C) Unless / before",
+                "D) By / during",
+                "E) In / unless"
+              ],
+              "dogru": "A",
+              "aciklama": "'Throughout winter' (kış boyunca) süreç bildirir, 'once summer arrived' (yaz gelir gelmez) ise zaman bağlacı olarak eylemin hemen ardından gerçekleştiğini anlatır."
+            },
+            {
+              "id": 927,
+              "soru": "The lubrication system reduces ______ and heat generation between moving engine parts and shafts. (Yağlama sistemi, hareketli makine parçaları ve şaftlar arasındaki ______ ve ısı oluşumunu azaltır.)",
+              "secenekler": [
+                "A) Compression",
+                "B) Viscosity",
+                "C) Friction",
+                "D) Buoyancy",
+                "E) Combustion"
+              ],
+              "dogru": "C",
+              "aciklama": "Yağlama yağı, birbirine göre hareket eden metal yüzeyler arasında hidrodinamik yağ filmi oluşturarak sürtünmeyi (friction), aşınmayı ve sürtünme ısısını azaltır."
+            },
+            {
+              "id": 928,
+              "soru": "There is a program on one computer, sharing its use on two computers is possible by means of ……… / Bir bilgisayarda bir program vardır, bu programın iki bilgisayarda kullanımının paylaşılması aşağıdakiler yoluyla mümkündür ………",
+              "secenekler": [
+                "A) Networking",
+                "B) Connection",
+                "C) Linking",
+                "D) Wiring",
+                "E) Soldering"
+              ],
+              "dogru": "A",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Networking' ifadesidir."
+            },
+            {
+              "id": 929,
+              "soru": "IMDG code’ According to the law, flammable solid cargoes on ships carrying ammunition are transported in other compartments.What is this called. / IMDG kod' Kanuna göre mühimmat taşıyan gemilerde yanıcı katı yükler başka bölmelerde taşınıyor. Buna ne denir.",
+              "secenekler": [
+                "A) Segregation",
+                "B) Contamination",
+                "C) Cargo batten",
+                "D) Ballasting",
+                "E) Trimming"
+              ],
+              "dogru": "A",
+              "aciklama": "IMDG Kodu uyarınca birbiriyle tehlikeli reaksiyona girebilecek veya patlayıcı/yanıcı tehlike sınıflarındaki yüklerin ayrı bölmelerde veya belirli mesafelerde istiflenmesine ayırma (segregation) denir."
+            },
+            {
+              "id": 930,
+              "soru": "The ship does not have an emergency generator. In an emergency, which of the following would the ship use. / Gemide acil durum jeneratörü yoktur. Acil bir durumda gemi aşağıdakilerden hangisini kullanır?",
+              "secenekler": [
+                "A) Port generator",
+                "B) Auxiliary generator",
+                "C) Shaft generator",
+                "D) Emergency battery",
+                "E) Turbo generator"
+              ],
+              "dogru": "D",
+              "aciklama": "SOLAS Bölüm II-1 Kural 43 gereği acil durum jeneratörü bulunmayan gemilerde acil durum elektrik güç kaynağı olarak acil durum akü bataryası (emergency battery) kullanılır."
+            },
+            {
+              "id": 931,
+              "soru": "What is electric shock? (Elektrik çarpması nedir?)",
+              "secenekler": [
+                "A) Accumulation of water inside a motor casing",
+                "B) The physiological effect caused by the flow of electric current through the human body",
+                "C) A sudden drop in generator frequency",
+                "D) Overheating of a transformer core due to overload",
+                "E) Discharge of a battery through a starting resistor"
+              ],
+              "dogru": "B",
+              "aciklama": "Elektrik çarpması (electric shock), insan vücudunun bir elektrik devresini tamamlaması sonucu vücuttan elektrik akımı geçmesiyle oluşan tehlikeli fizyolojik etkidir."
+            },
+            {
+              "id": 932,
+              "soru": "Which of the following is used in an emergency on ships without an emergency generator. / Acil durum jeneratörü olmayan gemilerde acil durumlarda aşağıdakilerden hangisi kullanılır.",
+              "secenekler": [
+                "A) Shaft generator",
+                "B) Port generator",
+                "C) Auxiliary generator",
+                "D) Emergency battery",
+                "E) magneto"
+              ],
+              "dogru": "D",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Emergency battery' seçeneğidir."
+            },
+            {
+              "id": 933,
+              "soru": "What is the leading cause of death in electric shocks./ Elektrik çarpmasında ölümlerin en önemli nedeni nedir.",
+              "secenekler": [
+                "A) Burns on the body",
+                "B) Kidney failure",
+                "C) respiratory arrest",
+                "D) Disruption of the rhythm of the heart",
+                "E) Internal bleeding"
+              ],
+              "dogru": "D",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Disruption of the rhythm of the heart' ifadesidir."
+            },
+            {
+              "id": 934,
+              "soru": "What does the maritime abbreviation MFAG stand for? (Denizcilikte MFAG kısaltmasının açılımı nedir?)",
+              "secenekler": [
+                "A) Marine Fuel Analysis Guide",
+                "B) Maritime Fire Alarm Guidelines",
+                "C) Medical First Aid Guide",
+                "D) Main Feedwater Automatic Governor",
+                "E) Minimum Freeboard Assessment Guide"
+              ],
+              "dogru": "C",
+              "aciklama": "MFAG (Medical First Aid Guide for Use in Accidents Involving Dangerous Goods), IMDG Kodu ekinde yer alan ve tehlikeli yük kaynaklı kazalarda uygulanacak tıbbi ilk yardım rehberidir."
+            },
+            {
+              "id": 935,
+              "soru": "Features of direct current generators on ships. / Gemilerde kullanılan doğru akım (DC) jeneratörlerinin gerilim özellikleri nelerdir",
+              "secenekler": [
+                "A) 115/230 V",
+                "B) 220/380 V",
+                "C) 380/440 V",
+                "D) 65/200 V",
+                "E) 24/48 V"
+              ],
+              "dogru": "A",
+              "aciklama": "Doğru akım (DC) ile çalışan gemi jeneratörlerinin standart gerilim değerleri 115 V ve 230 V'tur."
+            },
+            {
+              "id": 936,
+              "soru": "Since the input of the circuit with a power factor of 0.2 one is 200 V and there is 4 A to flow through the circuit, is the power that much better than these powers. / Güç faktörü 0,2 olan devrenin girişi 200 V ve devreden 4 A akım geçiyorsa, bu güç bu güçlerden çok daha mı iyidir.",
+              "secenekler": [
+                "A) 800 W",
+                "B) 1600 W",
+                "C) 80 W",
+                "D) 400 W",
+                "E) 160 W"
+              ],
+              "dogru": "E",
+              "aciklama": "Tek fazlı AC devrelerde aktif güç P = V × I × cosφ formülüyle hesaplanır: P = 200 × 4 × 0,2 = 160 W."
+            },
+            {
+              "id": 937,
+              "soru": "What should be the ideal charging current of a 120 Ah battery. / 120 Ah'lik bir bataryanın ideal şarj akımı ne olmalıdır.",
+              "secenekler": [
+                "A) 1 A",
+                "B) 2A",
+                "C) 5A",
+                "D) 10A",
+                "E) 12A"
+              ],
+              "dogru": "E",
+              "aciklama": "Kurşun-asit akülerde ideal normal şarj akımı, akü kapasitesinin onda biri (C/10) olarak alınır: 120 Ah / 10 = 12 A."
+            },
+            {
+              "id": 938,
+              "soru": "Longitudinal and transverse hull framing members in ship construction include __________. (Gemi inşasında boyuna ve enine tekne konstrüksiyon elemanları __________ içerir.)",
+              "secenekler": [
+                "A) Injectors and plungers",
+                "B) Beams and stringers",
+                "C) Evaporators and condensers",
+                "D) Slip rings and brushes",
+                "E) Nozzles and diaphragms"
+              ],
+              "dogru": "B",
+              "aciklama": "Gemi tekne konstrüksiyonunda güverteyi destekleyen enine kirişlere kemere (beams), borda boyunca uzanan boyuna takviyelere ise stringer (borda tülani/kuşak kirişi) denir."
+            },
+            {
+              "id": 939,
+              "soru": "When a diesel engine is not running and is in a ______ condition, the lubricating oil is thicker (more viscous) than during normal operation. (Dizel motor çalışmıyorken ve ______ durumdayken yağlama yağı normal çalışmaya göre daha yoğundur.)",
+              "secenekler": [
+                "A) overheated",
+                "B) superheated",
+                "C) boiling",
+                "D) vaporized",
+                "E) cold"
+              ],
+              "dogru": "E",
+              "aciklama": "Sıvı yağların viskozitesi sıcaklıkla ters orantılıdır; motor soğuk (cold) durumdayken yağ daha kalın ve akışa dirençlidir, bu yüzden ilk hareket öncesi ön yağlama (pre-lubrication) yapılır."
+            },
+            {
+              "id": 940,
+              "soru": "Muster list posted before ship sailing ……… / Gemi yola çıkmadan önce asılan yoklama listesi.",
+              "secenekler": [
+                "A) Engine officers",
+                "B) Deck officers",
+                "C) Engine crew",
+                "D) Each crew member",
+                "E) Shore stevedores only"
+              ],
+              "dogru": "D",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Each crew member' ifadesidir."
+            },
+            {
+              "id": 941,
+              "soru": "The government has changed its policy and had a complete change of .......... / Hükümet politikasını değiştirdi ve tamamen bir .......... değişikliği yaşadı.",
+              "secenekler": [
+                "A) View",
+                "B) Opinion",
+                "C) Mind",
+                "D) Heart",
+                "E) Thought"
+              ],
+              "dogru": "D",
+              "aciklama": "İngilizcede bir tutum veya politikada köklü fikir değişikliği yaşamak 'have a complete change of heart' deyimiyle ifade edilir."
+            },
+            {
+              "id": 942,
+              "soru": "In alternating current circuits, the difference in angle between current and voltage is called which of the following. / Alternatif akım devrelerinde akım ile gerilim arasındaki açı farkına aşağıdakilerden hangisi denir.",
+              "secenekler": [
+                "A) Angular frequency",
+                "B) Reactance",
+                "C) Impedance",
+                "D) Phase angle",
+                "E) Period"
+              ],
+              "dogru": "D",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Phase angle' seçeneğidir."
+            },
+            {
+              "id": 943,
+              "soru": "The force or speed of a _____ is measured by an anemometer. / Bir ____'ın kuvveti veya hızı bir anemometre ( yel ölçer ) ile ölçülür.",
+              "secenekler": [
+                "A) Precipitation",
+                "B) Hail",
+                "C) Fog",
+                "D) Wind",
+                "E) pressure"
+              ],
+              "dogru": "D",
+              "aciklama": "Rüzgar hızını ve kuvvetini ölçen meteoroloji cihazına anemometre (yel ölçer) denir."
+            },
+            {
+              "id": 944,
+              "soru": "What is the typical scavenge air pressure supplied by a turbocharger on a marine diesel engine? (Bir gemi dizel motorunda turboşarjın sağladığı tipik süpürme havası basıncı nedir?)",
+              "secenekler": [
+                "A) 0.1 - 0.3 bar",
+                "B) 2 - 6 bar",
+                "C) 15 - 20 bar",
+                "D) 30 - 40 bar",
+                "E) 60 - 80 bar"
+              ],
+              "dogru": "B",
+              "aciklama": "Modern aşırı doldurmalı (turboşarjlı) gemi dizel motorlarında süpürme/şarj havası basıncı motor yüküne ve tipine bağlı olarak genellikle 2 ila 6 bar (mutlak/yüksek basınçlı sistemlerde) aralığındadır."
+            },
+            {
+              "id": 945,
+              "soru": "In a Fresh Water Generator (F.W.G), seawater is converted into fresh water primarily inside the __________. (Tatlı su üretecinde deniz suyu temel olarak __________ içinde buharlaştırılarak tatlı suya dönüştürülür.)",
+              "secenekler": [
+                "A) Economizer",
+                "B) Deaerator",
+                "C) Evaporator",
+                "D) Clarifier",
+                "E) Incinerator"
+              ],
+              "dogru": "C",
+              "aciklama": "Tatlı su jeneratöründe (FWG) vakum altında düşük sıcaklıkta (yaklaşık 45–60°C) deniz suyunun buharlaştırıldığı ana ünite evaporatördür."
+            },
+            {
+              "id": 946,
+              "soru": "On board a ship, who is generally responsible for updating and managing the deck department's Planned Maintenance System (PMS)? (Gemide güverte departmanının Planlı Bakım Sistemini / PMS yönetmek ve güncellemekten genel olarak kim sorumludur?)",
+              "secenekler": [
+                "A) Chief Cook",
+                "B) Radio Officer",
+                "C) Wiper",
+                "D) Chief Officer",
+                "E) Steward"
+              ],
+              "dogru": "D",
+              "aciklama": "Gemide Planlı Bakım Sistemi (PMS) yönetiminde makine bölümü 2. Mühendis (Başmühendis gözetiminde), güverte bölümü ise Birinci Zabit (Chief Officer) sorumluluğundadır."
+            },
+            {
+              "id": 947,
+              "soru": "Which of the following is specifically used to rescue a seaman or passenger who has fallen overboard at sea? (Denizde suya düşen bir gemi adamını veya yolcuyu kurtarmak için özellikle hangisi kullanılır?)",
+              "secenekler": [
+                "A) Rescue boat",
+                "B) Cargo barge",
+                "C) Pilot ladder",
+                "D) Accommodation gangway",
+                "E) Anchor windlass"
+              ],
+              "dogru": "A",
+              "aciklama": "Denize adam düştü (MOB) durumlarında süratli indirilip manevra yapabilmesi için SOLAS gereği gemilerde donatılan kurtarma botu (rescue boat) kullanılır."
+            },
+            {
+              "id": 948,
+              "soru": "What type of service vessel deepens navigational channels and clears muddy bottoms of ports and rivers? (Seyir kanallarını derinleştiren ve liman/nehirlerin çamurlu tabanını temizleyen hizmet gemisi hangisidir?)",
+              "secenekler": [
+                "A) Cable layer",
+                "B) Dredger",
+                "C) Reefer",
+                "D) Icebreaker",
+                "E) Livestock carrier"
+              ],
+              "dogru": "B",
+              "aciklama": "Liman havzaları, kanallar ve nehir ağızlarındaki kum ve çamuru tarayarak su derinliğini artıran özel hizmet gemilerine tarak gemisi (dredger) denir."
+            },
+            {
+              "id": 949,
+              "soru": "The pilot _______ about himself; he is very proud of himself. (Kılavuz kaptan kendisiyle _______; kendisiyle çok gurur duyuyor.)",
+              "secenekler": [
+                "A) complains",
+                "B) apologizes",
+                "C) worries",
+                "D) doubts",
+                "E) boasts"
+              ],
+              "dogru": "E",
+              "aciklama": "'Boast about oneself' (kendisiyle övünmek) fiili, ikinci cümledeki 'he is very proud of himself' ifadesiyle anlamca tam örtüşür."
+            },
+            {
+              "id": 950,
+              "soru": "The standardized system of transporting cargo in large truck-sized intermodal steel boxes is known as __________. (Yüklerin kamyon boyutundaki standart çelik kutular içinde taşınması sistemine __________ denir.)",
+              "secenekler": [
+                "A) Palletization",
+                "B) Bunkering",
+                "C) Containerization",
+                "D) Ballasting",
+                "E) Segregation"
+              ],
+              "dogru": "C",
+              "aciklama": "Yüklerin ISO standartlarında (20 ft / 40 ft) modüler çelik konteynerler içinde deniz, demiryolu ve karayolu arasında hızlı aktarılmasına konteynerleştirme (containerization) denir."
+            },
+            {
+              "id": 951,
+              "soru": "What is one of the main advantages of modern automated ship cranes and bridge-controlled systems? (Modern otomatik gemi kreynlerinin ve köprüüstü kontrollü sistemlerin başlıca avantajlarından biri nedir?)",
+              "secenekler": [
+                "A) Higher fuel consumption",
+                "B) Need for double crew size",
+                "C) Manual coal stoking",
+                "D) Elimination of safety alarms",
+                "E) Single-man operation"
+              ],
+              "dogru": "E",
+              "aciklama": "Modern elektro-hidrolik kreynler ve otomasyon sistemleri, tek bir operatör tarafından emniyetli ve hassas şekilde kumanda edilebilme (single-man operation) avantajı sağlar."
+            },
+            {
+              "id": 952,
+              "soru": "Which of the following electric motors cannot be started without a load connected to its shaft? (Aşağıdaki elektrik motorlarından hangisi milinde yük olmadan / boşta çalıştırılamaz?)",
+              "secenekler": [
+                "A) DC shunt motor",
+                "B) Three-phase induction motor",
+                "C) Synchronous motor",
+                "D) DC series motor",
+                "E) Single-phase capacitor motor"
+              ],
+              "dogru": "D",
+              "aciklama": "DC seri motorlarda uyarma akımı yük akımına eşittir; yüksüz çalıştırıldığında manyetik akı aşırı küçülür ve devir sayısı (n ∝ V/Φ) kontrolsüz biçimde artarak motorun mekanik olarak parçalanmasına yol açar."
+            },
+            {
+              "id": 953,
+              "soru": "Which instrument measures the salinity (salt content) of the distillate produced in a fresh water evaporator? (Evaporatörde üretilen tatlı suyun tuzluluk oranını hangi cihaz ölçer?)",
+              "secenekler": [
+                "A) Pyrometer",
+                "B) Salinometer",
+                "C) Tachometer",
+                "D) Anemometer",
+                "E) Barometer"
+              ],
+              "dogru": "B",
+              "aciklama": "Salinometre (tuzluluk ölçer), üretilen distile suyun elektriksel iletkenliğini ölçerek tuzluluk değerini ppm cinsinden izler ve ayarlanan sınırı (genellikle 10 ppm) aşarsa suyu otomatik olarak sintineye/denize yönlendirir."
+            },
+            {
+              "id": 954,
+              "soru": "On the cargo manifest, the total weight of a boxed cargo including its packaging is called the __________. (Yük manifestosunda bir kutu yükün ambalajı dahil toplam ağırlığına __________ denir.)",
+              "secenekler": [
+                "A) Net weight",
+                "B) Tare weight",
+                "C) Light weight",
+                "D) Gross weight",
+                "E) Deadweight"
+              ],
+              "dogru": "D",
+              "aciklama": "Yükün kendi ağırlığı (net weight) ile ambalaj/kutu ağırlığının (tare weight) toplamına brüt ağırlık (gross weight) denir."
+            },
+            {
+              "id": 955,
+              "soru": "The Captain and Bosun are sitting in the recreation room when a crew member suddenly _______ to watch the football match. (Kaptan ve lostromo dinlenme odasında otururken bir mürettebat futbol maçını izlemek için aniden _______.)",
+              "secenekler": [
+                "A) turns down",
+                "B) turns up",
+                "C) breaks down",
+                "D) puts off",
+                "E) gives up"
+              ],
+              "dogru": "B",
+              "aciklama": "'Turn up' deyimsel fiili 'çıkagelmek, ortaya çıkmak' (ayrıca sesini açmak) anlamına gelir ve cümlenin bağlamını doğru biçimde tamamlar."
+            },
+            {
+              "id": 956,
+              "soru": "In a medical examination dialogue where a seafarer asks the doctor 'Is this blood sugar test really necessary?', which condition is the doctor most likely screening for? (Bir gemi adamının doktora kan şekeri testinin gerçekten gerekli olup olmadığını sorduğu diyalogda doktor hangi hastalığı taramaktadır?)",
+              "secenekler": [
+                "A) Diabetes",
+                "B) Asthma",
+                "C) Fracture",
+                "D) Seasickness",
+                "E) Sunburn"
+              ],
+              "dogru": "A",
+              "aciklama": "Gemi adamı sağlık muayenelerinde açlık kan şekeri ve HbA1c testleri, denizde acil müdahale riski taşıyan şeker hastalığını (diabetes) tespit etmek amacıyla zorunlu tutulur."
+            },
+            {
+              "id": 957,
+              "soru": "Control of pollution by noxious (toxic) liquid substances carried in bulk by ships is covered under which Annex of MARPOL 73/78? (Gemilerle dökme halde taşınan zehirli sıvı maddelerden kaynaklanan kirliliğin önlenmesi MARPOL'ün hangi Eki kapsamındadır?)",
+              "secenekler": [
+                "A) MARPOL Annex II",
+                "B) MARPOL Annex I",
+                "C) MARPOL Annex III",
+                "D) MARPOL Annex IV",
+                "E) MARPOL Annex V"
+              ],
+              "dogru": "A",
+              "aciklama": "MARPOL 73/78 Ek II (Annex II), kimyasal tankerlerle dökme halde taşınan zehirli sıvı maddelerden (Noxious Liquid Substances - NLS) kaynaklanan deniz kirliliğini düzenler."
+            },
+            {
+              "id": 958,
+              "soru": "Kelly really was _____ luck it was as if every thing had combined ____ her. / Kelly gerçekten şans _____ sanki her şey ona _____ birleşmiş gibiydi.",
+              "secenekler": [
+                "A) up to / through",
+                "B) away from / behind",
+                "C) out of / against",
+                "D) into / upon",
+                "E) onto / over"
+              ],
+              "dogru": "C",
+              "aciklama": "'Out of luck' (şanssız) ve 'combine against her' (ona karşı birleşmek) deyimleri cümlenin doğru edat ikilisidir."
+            },
+            {
+              "id": 959,
+              "soru": "I am ______ fresh water because there is a leak ______ the water pipeline. (Su hattı ______ bir sızıntı olduğu için tatlı sudan ______ yapıyorum.)",
+              "secenekler": [
+                "A) wasting / at",
+                "B) boiling / under",
+                "C) pumping / between",
+                "D) saving / on",
+                "E) freezing / into"
+              ],
+              "dogru": "D",
+              "aciklama": "Boruda sızıntı varken su tasarrufu yapmak 'saving water', boru hattı üzerindeki kaçak ise 'a leak on the waterline/pipeline' ifadesiyle kurulur."
+            },
+            {
+              "id": 960,
+              "soru": "Why does the ship's battery room need to be well ventilated at all times? (Gemi akü odasının her zaman çok iyi havalandırılması neden gereklidir?)",
+              "secenekler": [
+                "A) To keep the batteries frozen during summer",
+                "B) To increase the voltage output of the cells",
+                "C) To prevent the accumulation of flammable and explosive hydrogen gas",
+                "D) To dry out the liquid electrolyte inside the batteries",
+                "E) To supply combustion air to the main engine"
+              ],
+              "dogru": "C",
+              "aciklama": "Kurşun-asit aküler şarj olurken havadan hafif, oldukça yanıcı ve patlayıcı hidrojen (H₂) gazı açığa çıkarır; bu gazın birikip patlama oluşturmasını önlemek için sürekli üstten cebri/doğal havalandırma şarttır."
+            },
+            {
+              "id": 961,
+              "soru": "Increasing the temperature in a heavy fuel oil system progressively _______ the viscosity of the fuel for proper atomization and injection. (Ağır yakıt sisteminde sıcaklığın artırılması, uygun atomizasyon ve püskürtme için yakıtın viskozitesini kademeli olarak _______.)",
+              "secenekler": [
+                "A) increases",
+                "B) reduces",
+                "C) freezes",
+                "D) stabilizes",
+                "E) solidifies"
+              ],
+              "dogru": "B",
+              "aciklama": "Sıvı yakıtların sıcaklığı artırıldıkça iç sürtünmeleri düşer ve viskoziteleri (akmazlık) azalır (reduces); böylece enjektörden ince zerrecikler halinde atomize edilmesi sağlanır."
+            },
+            {
+              "id": 962,
+              "soru": "Tommy: 'Is there news on the TV?' John: 'No, there is a science-fiction movie and an action movie.' Tommy: '___________.'",
+              "secenekler": [
+                "A) We must turn off the main engine immediately",
+                "B) Neither of them was broadcast next week",
+                "C) I am interested on watching none",
+                "D) We can watch whichever is more interesting",
+                "E) Who of them are better"
+              ],
+              "dogru": "D",
+              "aciklama": "Sınırlı iki seçenek (bilim kurgu veya aksiyon filmi) arasından seçim yaparken 'hangisi daha ilginçse' anlamında 'whichever is more interesting' yapısı kullanılır."
+            },
+            {
+              "id": 963,
+              "soru": "After using CO2 (carbon dioxide) portable extinguisher, it should be…………… / Taşınabilir CO2 (karbondioksit) yangın söndürücü kullanıldıktan sonra ……………",
+              "secenekler": [
+                "A) Discarded",
+                "B) Recharged",
+                "C) If it remains, put it back for next time",
+                "D) Hydrotested",
+                "E) Thrown overboard immediately"
+              ],
+              "dogru": "B",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Recharged' seçeneğidir."
+            },
+            {
+              "id": 964,
+              "soru": "There is lube oil all moving part it is a ……….. state when engine is in operation, and the same oil is thicker when engine is cold. / Tüm hareketli parçalarda yağlama yağı bulunur. Motor çalışırken yağ ……… durumdadır ve motor soğukken daha kalındır ( yoğundur).",
+              "secenekler": [
+                "A) cold",
+                "B) warm",
+                "C) hot",
+                "D) chilly",
+                "E) frozen"
+              ],
+              "dogru": "C",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'hot' seçeneğidir."
+            },
+            {
+              "id": 965,
+              "soru": "I told the second officer several times. I ________ to tell him again because he hates me. (İkinci zabite birkaç kez söyledim. Benden nefret ettiği için ona tekrar söylemeye ________.)",
+              "secenekler": [
+                "A) must",
+                "B) am eager",
+                "C) dare not",
+                "D) used",
+                "E) ought"
+              ],
+              "dogru": "C",
+              "aciklama": "'Dare not' (veya 'care not' / cesaret edememek, istememek) yarı-modal yapısı, olumsuz tepki çekmekten kaçınılan durumlarda fiille birlikte kullanılır."
+            },
+            {
+              "id": 966,
+              "soru": "All international requirements for Life-Saving Appliances (LSA) and arrangements are specified under __________. (Can kurtarma araçları / LSA ve düzenlemelerine ilişkin uluslararası kurallar __________ kapsamında yer alır.)",
+              "secenekler": [
+                "A) SOLAS Chapter I",
+                "B) SOLAS Chapter III",
+                "C) SOLAS Chapter II-1",
+                "D) MARPOL Annex VI",
+                "E) COLREG Rule 15"
+              ],
+              "dogru": "B",
+              "aciklama": "Filikalar, can salları, can yelekleri, dalma giysileri ve acil durum talimleri dahil tüm can kurtarma donanımları SOLAS Bölüm III (Chapter III) ve LSA Kodu altında düzenlenir."
+            },
+            {
+              "id": 967,
+              "soru": "A few friends of _______ are in port today, so we can meet with _______. (_______ birkaç arkadaşım bugün limanda, bu yüzden _______ ile buluşabiliriz.)",
+              "secenekler": [
+                "A) me / they",
+                "B) my / their",
+                "C) I / theirs",
+                "D) myself / we",
+                "E) mine / them"
+              ],
+              "dogru": "E",
+              "aciklama": "İngilizcede çift iyelik (double possessive) yapısında 'a few friends of mine' kullanılır; 'with' edatından sonra ise nesne zamiri 'them' gelir."
+            },
+            {
+              "id": 968,
+              "soru": "What is the lowest temperature at which a liquid fuel gives off enough vapor to form an ignitable mixture with air near its surface? (Bir sıvı yakıtın yüzeyinde hava ile tutuşabilir buhar karışımı oluşturduğu en düşük sıcaklığa ne denir?)",
+              "secenekler": [
+                "A) Pour point",
+                "B) Cloud point",
+                "C) Boiling point",
+                "D) Freezing point",
+                "E) Flash point"
+              ],
+              "dogru": "E",
+              "aciklama": "Parlama noktası (flash point), bir yakıtın kıvılcım veya alev kaynağıyla anlık olarak parlayacak miktarda buhar ürettiği en düşük sıcaklıktır; SOLAS gereği gemi yakıtlarında genel olarak en az 60°C olmalıdır."
+            },
+            {
+              "id": 969,
+              "soru": "Young crewmembers sometimes cannot cope with the strict routine aboard in this way because __________. (Genç mürettebat üyeleri gemideki katı rutine bu şekilde ayak uyduramayabilir, çünkü __________.)",
+              "secenekler": [
+                "A) ships no longer require watchkeeping schedules",
+                "B) engines operate without any maintenance",
+                "C) safety drills are prohibited at sea",
+                "D) all ships remain permanently in dry dock",
+                "E) young crewmembers are accustomed to working in very different ways"
+              ],
+              "dogru": "E",
+              "aciklama": "Cümle tamamlama bağlamında genç denizcilerin geleneksel yöntemlere uyum sağlamakta zorlanmasının mantıksal gerekçesi çok farklı çalışma alışkanlıklarına sahip olmalarıdır."
+            },
+            {
+              "id": 970,
+              "soru": "I ________ a television addict, but I hardly watch any television on the ship. (Eskiden televizyon bağımlısıydım ama gemide neredeyse hiç televizyon izlemiyorum.)",
+              "secenekler": [
+                "A) am used to be",
+                "B) use to be",
+                "C) used to be",
+                "D) was using to be",
+                "E) would be"
+              ],
+              "dogru": "C",
+              "aciklama": "Geçmişte var olup artık devam etmeyen durum ve alışkanlıkları ifade etmek için 'used to + V1' ('used to be') kalıbı kullanılır; durum fiili 'be' ile 'would' kullanılamaz."
+            },
+            {
+              "id": 971,
+              "soru": "What is the primary purpose of cargo lashing on board a ship? (Gemide yük bağlamanın / cargo lashing temel amacı nedir?)",
+              "secenekler": [
+                "A) To secure cargo firmly and prevent it from shifting during sea passage",
+                "B) To increase the ship's fuel consumption",
+                "C) To measure the weight of cargo inside containers",
+                "D) To ventilate refrigerated cargo holds",
+                "E) To pump ballast water between double-bottom tanks"
+              ],
+              "dogru": "A",
+              "aciklama": "Yük bağlama (lashing), geminin denizdeki yalpa ve baş-kıç vurma hareketleri sırasında yüklerin kaymasını, devrilmesini ve gemi stabilitesini tehlikeye atmasını önlemek için yükü sabitleme işlemidir."
+            },
+            {
+              "id": 972,
+              "soru": "Which word can be used as a synonym in place of 'session' in a maritime briefing sentence? (Denizcilik brifing cümlesinde 'session' kelimesi yerine eş anlamlı olarak hangi kelime kullanılabilir?)",
+              "secenekler": [
+                "A) Vessel",
+                "B) Propeller",
+                "C) Departure",
+                "D) Meeting",
+                "E) Anchor"
+              ],
+              "dogru": "D",
+              "aciklama": "'Session' (oturum/toplantı) kelimesi resmi brifing ve eğitim bağlamlarında 'meeting' (toplantı) kelimesiyle eş anlamlı olarak kullanılabilir."
+            },
+            {
+              "id": 973,
+              "soru": "In acidic (lead plate) batteries, if the voltage value of each cell drops to how many volts, this battery is considered discharged. / Asidik (kurşun plakalı) akülerde, her bir hücrenin gerilim değeri kaç volta düşerse, bu pil boşalmış sayılır.",
+              "secenekler": [
+                "A) 0 V",
+                "B) 1.0 V",
+                "C) 1.1 V",
+                "D) 1.85 V",
+                "E) 2.4 V"
+              ],
+              "dogru": "D",
+              "aciklama": "Nominal hücre gerilimi 2 V olan kurşun-asit akülerde hücre başına gerilim yük altında ~1,80–1,85 V seviyesine düştüğünde akü deşarj olmuş (boşalmış) kabul edilir ve derhal şarj edilmelidir."
+            },
+            {
+              "id": 974,
+              "soru": "Which deck equipment is primarily used for loading and unloading cargo on a ship? (Gemide yük almak ve boşaltmak için temel olarak kullanılan güverte teçhizatı hangisidir?)",
+              "secenekler": [
+                "A) Windlass",
+                "B) Rudder",
+                "C) Crane",
+                "D) Echo sounder",
+                "E) Gyrocompass"
+              ],
+              "dogru": "C",
+              "aciklama": "Gemi güvertesinde yüklerin ambarlara yüklenmesi ve tahliye edilmesi (loading and unloading) için kreynler (cranes) ve bumbalar kullanılır."
+            },
+            {
+              "id": 975,
+              "soru": "Which of the following is a ferrous metal? (Aşağıdakilerden hangisi demir esaslı / ferrous bir metaldir?)",
+              "secenekler": [
+                "A) Iron",
+                "B) Brass",
+                "C) Copper",
+                "D) Aluminum",
+                "E) Bronze"
+              ],
+              "dogru": "A",
+              "aciklama": "Demir (iron) ve çelik demir esaslı (ferrous) metallerdir; pirinç (brass), bakır (copper), alüminyum (aluminum) ve bronz (bronze) ise demir dışı (non-ferrous) metal ve alaşımlardır."
+            },
+            {
+              "id": 976,
+              "soru": "Which of the following is the name given to the devices that store the electrical energy given to them by converting them to chemical energy and then give electrical energy again when necessary. / Aşağıdakilerden hangisi, kendilerine verilen elektrik enerjisini kimyasal enerjiye dönüştürerek depolayan ve gerektiğinde tekrar elektrik enerjisi veren cihazlara verilen isimdir.",
+              "secenekler": [
+                "A) Transformer",
+                "B) Engine",
+                "C) Generator",
+                "D) Regulator",
+                "E) Accumulator"
+              ],
+              "dogru": "E",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Accumulator' ifadesidir."
+            },
+            {
+              "id": 977,
+              "soru": "An accumulator is charged with 15 A in 10 hours. Since this accumulator is discharged with 12 A and its efficiency is 80%, which of the following is the discharge time. / Bir akü 10 saatte 15 A ile dolduruluyorsa, bu akü 12 A ile boşaltıldığında ve verimliliği %80 olduğuna göre, aşağıdakilerden hangisi boşalma süresidir.",
+              "secenekler": [
+                "A) 6 hours",
+                "B) 7 hours",
+                "C) 8 hours",
+                "D) 10 hours",
+                "E) 12 hours"
+              ],
+              "dogru": "D",
+              "aciklama": "Şarj enerjisi = 15 A × 10 h = 150 Ah; %80 verimle alınabilecek deşarj enerjisi = 150 × 0,80 = 120 Ah olur. 12 A ile deşarj edildiğinde süre t = 120 / 12 = 10 saat bulunur."
+            },
+            {
+              "id": 978,
+              "soru": "In which of the following places is the battery cell or generator located in emergency circuits. / Acil durum devrelerinde akü hücresi veya jeneratör ( üreteç ) aşağıdaki yerlerden hangisinde bulunur.",
+              "secenekler": [
+                "A) In the engine room",
+                "B) Right next to the main generator",
+                "C) In the appropriate place on the upper deck",
+                "D) Right next to the auxiliary machine",
+                "E) Covered in the engine room"
+              ],
+              "dogru": "C",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'In the appropriate place on the upper deck' seçeneğidir."
+            },
+            {
+              "id": 979,
+              "soru": "On merchant ships, where is the emergency generator usually located. / Ticari gemilerde acil durum jeneratörü genellikle nerede bulunur.",
+              "secenekler": [
+                "A) In the engine room",
+                "B) In a place close to the machine hood",
+                "C) in the chamber of accounts",
+                "D) The reaper is on deck",
+                "E) On the lifeboat deck"
+              ],
+              "dogru": "E",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'On the lifeboat deck' seçeneğidir."
+            },
+            {
+              "id": 980,
+              "soru": "On a ship without an emergency generator, what emergency situation could it be used in. / Emergency generator bulunmayan gemide hangisi emergency yerine kullanılabilir.",
+              "secenekler": [
+                "A) deck generator",
+                "B) auxiliary generator",
+                "C) main generator",
+                "D) Emergency battery",
+                "E) Cargo pump"
+              ],
+              "dogru": "D",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Emergency battery' seçeneğidir."
+            },
+            {
+              "id": 981,
+              "soru": "If the accumulators are connected in series, which of the following is true. / Aküler sıralı olarak bağlanırsa, aşağıdakilerden hangisi doğrudur.",
+              "secenekler": [
+                "A) Their voltages and capacities do not change",
+                "B) Their voltage and capacity increase",
+                "C) Their voltage increases, its capacity becomes equal to the capacity of the largest battery.",
+                "D) Voltage invariant capacity increases",
+                "E) Their voltage increases, its capacity becomes equal to the capacity of the smallest battery"
+              ],
+              "dogru": "E",
+              "aciklama": "İngilizce koşul (Conditional) veya dilek cümlesi zaman uyumu kurallarına göre cümleyi gramer açısından doğru tamamlayan yapı 'Their voltage increases, its capacity becomes equal to the capacity of the smallest battery' seçeneğidir."
+            },
+            {
+              "id": 982,
+              "soru": "What does EPIRB stand for in GMDSS? (GMDSS sisteminde EPIRB kısaltmasının açılımı nedir?)",
+              "secenekler": [
+                "A) Electronic Port Inspection Radio Broadcast",
+                "B) Emergency Position Indicating Radio Beacon",
+                "C) Engine Protection Indicator Relay Box",
+                "D) Emergency Propulsion Internal Reserve Battery",
+                "E) External Pressure Indicator Regulator Block"
+              ],
+              "dogru": "B",
+              "aciklama": "EPIRB (Emergency Position Indicating Radio Beacon), gemi battığında hidrostatik serbest bırakma ünitesiyle su yüzeyine çıkıp 406 MHz üzerinden COSPAS-SARSAT uydularına geminin kimlik ve konum bilgisini içeren tehlike sinyali gönderen cihazdır."
+            },
+            {
+              "id": 983,
+              "soru": "Which of the following units are part of DC generators. / Aşağıdaki ünitelerden hangileri DC jeneratörlerinin bir parçasıdır. I-Collector (Toplayıcı) II-Brush (Fırça) III-Rotor IV-Stator V- Armature (Endüvi)",
+              "secenekler": [
+                "A) I-II",
+                "B) I-II-V",
+                "C) II-III-IV",
+                "D) I-II-III",
+                "E) III-IV-V"
+              ],
+              "dogru": "B",
+              "aciklama": "Doğru akım (DC) jeneratörlerinin temel bileşenleri kollektör (I), fırçalar (II) ve dönen endüvi/armatür (V) olup; stator ve rotor terimleri esasen AC alternatörler için kullanılır."
+            },
+            {
+              "id": 984,
+              "soru": "What does a signal consisting of seven short blasts followed by one prolonged blast on the ship's whistle/alarm indicate? (Gemi düdüğü veya alarmında 7 kısa 1 uzun sinyal neyi ifade eder?)",
+              "secenekler": [
+                "A) Vessel is altering course to starboard",
+                "B) Vessel is operating astern propulsion",
+                "C) General Emergency Alarm (muster for fire, collision, grounding, or abandon ship)",
+                "D) Pilot is boarding on the port side",
+                "E) All clear after bunker completion"
+              ],
+              "dogru": "C",
+              "aciklama": "SOLAS Bölüm III gereği 7 kısa + 1 uzun düdük/zil işareti Genel Acil Durum Alarmıdır (General Emergency Alarm); tüm mürettebat ve yolcuların derhal toplanma istasyonlarına gitmesi gerektiğini bildirir."
+            },
+            {
+              "id": 985,
+              "soru": "Which of the following ship parameters is NOT directly used in cargo loading and deadweight calculations? (Aşağıdaki gemi parametrelerinden hangisi yükleme ve ağırlık hesaplamalarında doğrudan hesaba katılmaz?)",
+              "secenekler": [
+                "A) Deadweight (DWT)",
+                "B) Draft (Draught)",
+                "C) Length Overall (LOA)",
+                "D) Trim and Stability",
+                "E) Cargo hold volume / Bale capacity"
+              ],
+              "dogru": "C",
+              "aciklama": "Yükleme ve stabilite hesaplarında DWT, draft, trim, GM ve ambar hacmi doğrudan kullanılırken; tam boy (LOA) yanaşma/rıhtım planlaması içindir ve yük ağırlık hesabında doğrudan yer almaz."
+            },
+            {
+              "id": 986,
+              "soru": "What is required to be stenciled at the heel of cargo boom. / Yük bumba’sının topuğuna ( dip kısmına ) neyin yazılması gerekir.",
+              "secenekler": [
+                "A) Maximum load when doubled up",
+                "B) Maximum angle of elevation permitted",
+                "C) Date of the last quadrennial test",
+                "D) Safe working load",
+                "E) Ship's gross tonnage"
+              ],
+              "dogru": "D",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Safe working load' ifadesidir."
+            },
+            {
+              "id": 987,
+              "soru": "The united nations security council, ………… permanent members. / Birleşmiş Milletler Güvenlik Konseyi, …… daimi üyeler.",
+              "secenekler": [
+                "A) whose",
+                "B) whom",
+                "C) that",
+                "D) their",
+                "E) will"
+              ],
+              "dogru": "A",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'whose' ifadesidir."
+            },
+            {
+              "id": 988,
+              "soru": "A machine draws 7.36 A current under 200 V voltage. What is the power of this machine. / Bir makine 200 V gerilim altında 7,36 A akım çekiyor. Bu makinenin gücü nedir.",
+              "secenekler": [
+                "A) 1 HP",
+                "B) 2 HP",
+                "C) 4 HP",
+                "D) 5 HP",
+                "E) 10 HP"
+              ],
+              "dogru": "B",
+              "aciklama": "Elektrik gücü P = V × I = 200 V × 7,36 A = 1472 W'tır. 1 metrik HP = 736 W (veya mekanik 1 HP ≈ 746 W) alındığında 1472 / 736 = 2 HP elde edilir."
+            },
+            {
+              "id": 989,
+              "soru": "Did he really say that the vessel is under investigation by the coast guard. Yes, that is ………… what the said …………. the stuation. / Gerçekten de geminin sahil güvenlik tarafından soruşturma altında olduğunu mu söyledi. Evet, durum tam olarak böyle ……… söylenen şey buydu ………",
+              "secenekler": [
+                "A) absolutely / about",
+                "B) exact / for",
+                "C) realistically / off",
+                "D) already / of",
+                "E) completely / for"
+              ],
+              "dogru": "A",
+              "aciklama": "Tam onay anlamında 'absolutely' zarfı ve 'durum hakkında söylemek' anlamında 'say ... about the situation' edat yapısı kullanılır."
+            },
+            {
+              "id": 990,
+              "soru": "The master of the vessel finally agreed to release news of the accident, but he did so ……… / Geminin kaptanı sonunda kaza haberini yayınlamayı kabul etti, ancak bunu ……… yaptı.",
+              "secenekler": [
+                "A) regularly",
+                "B) terribly",
+                "C) reasonably",
+                "D) extremely",
+                "E) reluctantly"
+              ],
+              "dogru": "E",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'reluctantly' ifadesidir."
+            },
+            {
+              "id": 991,
+              "soru": "In 1960’s specialized bulk carriers ……… still in the early stages of their development, although the carriage of cargoes in bulk ………. going for decades. / 1960'larda özel dökme yük gemileri ……… hala gelişimlerinin erken aşamalarındaydı, ancak dökme yük taşımacılığı on yıllardır ……… devam ediyordu.",
+              "secenekler": [
+                "A) have been / had been",
+                "B) would be / would have been",
+                "C) were being / had been",
+                "D) had been / was",
+                "E) were / had been"
+              ],
+              "dogru": "E",
+              "aciklama": "1960'lar geçmişte belirli bir dönem olduğu için ilk boşluk Past Simple ('were'), bu dönemden önceki on yıllardır süregelen eylem ise Past Perfect ('had been going') gerektirir."
+            },
+            {
+              "id": 992,
+              "soru": "If a ship is maintaining her course and speed, then the ship is ………… / Bir gemi yönünü ve hızını koruyorsa, o zaman gemi …………",
+              "secenekler": [
+                "A) standing down",
+                "B) standing on",
+                "C) standing up",
+                "D) standing away",
+                "E) standing in"
+              ],
+              "dogru": "B",
+              "aciklama": "İngilizce koşul (Conditional) veya dilek cümlesi zaman uyumu kurallarına göre cümleyi gramer açısından doğru tamamlayan yapı 'standing on' seçeneğidir."
+            },
+            {
+              "id": 993,
+              "soru": "What is a grinding machine, an electric hand tool that cuts metal and grinds surfaces. / Taş motorun, metal kesen, yüzey taşlayan elektrikli el aleti nedir.",
+              "secenekler": [
+                "A) Gauge",
+                "B) Wrench",
+                "C) Harness",
+                "D) Grinder",
+                "E) Screw driver"
+              ],
+              "dogru": "D",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Grinder' seçeneğidir."
+            },
+            {
+              "id": 994,
+              "soru": "What do engine performance statistics (such as indicator diagrams, SFOC, and exhaust temperatures) primarily show? (Motor performans istatistikleri temel olarak neyi gösterir?)",
+              "secenekler": [
+                "A) The ship's current geographical latitude and longitude",
+                "B) The efficiency and mechanical/combustion condition of the engine",
+                "C) The salinity of seawater in the ballast tanks",
+                "D) The cargo manifest weight distribution",
+                "E) The expiry dates of crew STCW certificates"
+              ],
+              "dogru": "B",
+              "aciklama": "Özgül yakıt tüketimi (SFOC), maksimum yanma basıncı (Pmax) ve egzoz sıcaklıkları gibi performans verileri, ana makinenin verimliliğini ve yanma/mekanik sağlığını değerlendirmek için izlenir."
+            },
+            {
+              "id": 995,
+              "soru": "What are the most common causes of electrical appliance and motor breakdowns aboard ship? (Gemide elektrikli cihazların ve motorların arızalanmasının en yaygın nedenleri nelerdir?)",
+              "secenekler": [
+                "A) Regular megger insulation testing",
+                "B) Maintaining rated voltage and frequency",
+                "C) Keeping switchboards clean and dry",
+                "D) Operating below maximum permissible temperature",
+                "E) Wear and tear, overheating, overloading, moisture, poor maintenance, or insulation faults"
+              ],
+              "dogru": "E",
+              "aciklama": "Elektrikli ekipman arızaları başlıca mekanik aşınma, aşırı ısınma, aşırı yüklenme, deniz ortamından kaynaklanan nem/tuz, yetersiz bakım ve izolasyon/kısa devre hatalarından kaynaklanır."
+            },
+            {
+              "id": 996,
+              "soru": "According to MARPOL Annex I, oily bilge water cannot be discharged directly overboard; therefore, ships of 400 GT and above must be equipped with a(n) __________. (MARPOL Ek I'e göre yağlı sintine suyu doğrudan denize basılamaz; bu yüzden 400 GT ve üzeri gemiler __________ ile donatılmalıdır.)",
+              "secenekler": [
+                "A) Fresh water generator",
+                "B) Ballast eductor",
+                "C) Oily water separator (Bilge separator)",
+                "D) Steam condenser",
+                "E) Air compressor"
+              ],
+              "dogru": "C",
+              "aciklama": "MARPOL Ek I Kural 14 gereği 400 GT ve üzeri gemiler, denize basılan sintine suyunun yağ içeriğini 15 ppm altında tutan onaylı bir yağlı su separatörü (OWS / bilge separator) ile donatılmak zorundadır."
+            },
+            {
+              "id": 997,
+              "soru": "Why is a lifejacket sometimes required to be worn over an immersion suit (when the suit is not inherently buoyant)? (Kendinden yeterli yüzme destekli olmayan bir dalma giysisinin üzerine neden can yeleği giyilir?)",
+              "secenekler": [
+                "A) To reduce body insulation in cold water",
+                "B) To provide additional buoyancy and keep an unconscious person face-up with the airway clear of the water",
+                "C) To help the wearer dive underwater faster",
+                "D) To protect the suit from engine room oil",
+                "E) To replace the need for a muster station"
+              ],
+              "dogru": "B",
+              "aciklama": "LSA Kodu gereği kendi başına yeterli kaldırma ve döndürme özelliği olmayan dalma giysilerinin üzerine giyilen can yeleği, ek kaldırma kuvveti sağlayarak bilinci kapalı kazazedeyi sırtüstü çevirip solunum yolunu su üstünde tutar."
+            },
+            {
+              "id": 998,
+              "soru": "What is a watertight bulkhead used for on board a ship? (Gemide su geçirmez bölme perdesi / bulkhead ne için kullanılır?)",
+              "secenekler": [
+                "A) To increase the ship's speed through water",
+                "B) To store anchor chains on the bridge",
+                "C) To cool the main engine cylinder liners",
+                "D) To measure fuel oil viscosity",
+                "E) To divide the ship into compartments, limiting flooding, fire spread, and increasing hull strength"
+              ],
+              "dogru": "E",
+              "aciklama": "Su geçirmez perdeler (watertight bulkheads) gemiyi ayrı bölmelere ayırarak çatışma/yaralanma halinde su basmasını sınırlar, yangının yayılmasını engeller ve tekneye enine mukavemet kazandırır."
+            },
+            {
+              "id": 999,
+              "soru": "Sea water is pumped into fresh water generationun it by. / Deniz suyu, tatlı su üretim ünitesine aşağıdakilerden hangisiyle pompalanır.",
+              "secenekler": [
+                "A) Booster pump",
+                "B) Ejector pump",
+                "C) Sanitary pump",
+                "D) Transfer pump",
+                "E) Distilate pump"
+              ],
+              "dogru": "B",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Ejector pump' seçeneğidir."
+            },
+            {
+              "id": 1000,
+              "soru": "A ________ meter is used to measure the rate of flow of seawater or fuel in a piping system. (Bir boru hattındaki deniz suyu veya yakıt akış hızını ölçmek için ________ ölçer kullanılır.)",
+              "secenekler": [
+                "A) Salinity",
+                "B) Flow",
+                "C) Tachometer",
+                "D) Pyrometer",
+                "E) Hygrometer"
+              ],
+              "dogru": "B",
+              "aciklama": "Boru devresinden birim zamanda geçen akışkan hacmini veya kütlesini ölçen cihaza debi/akış ölçer (flow meter) denir."
+            },
+            {
+              "id": 1001,
+              "soru": "Which fire extinguisher can be used all types of fire but it is not cooling effect. / Hangi yangın söndürücü her tür yangında kullanılabilir ancak soğutma etkisi yoktur.",
+              "secenekler": [
+                "A) Water",
+                "B) Foam",
+                "C) Halon",
+                "D) Dry powder",
+                "E) Halon mixture"
+              ],
+              "dogru": "D",
+              "aciklama": "Kuru kimyevi toz (dry powder) A, B, C ve elektrik yangınlarında zincirleme kimyasal reaksiyonu kırarak etki gösterir; ancak su gibi belirgin bir soğutma (cooling) etkisi yoktur, bu yüzden yeniden tutuşma riskine dikkat edilmelidir."
+            },
+            {
+              "id": 1002,
+              "soru": "Every gas dedection on board must be sent to shore facility to be tested and _______ annually. / Gemideki her gaz algılayıcısı, test edilmek ve yıllık olarak ________ için kıyı tesisine gönderilmelidir.",
+              "secenekler": [
+                "A) renewed",
+                "B) overhauled",
+                "C) calibrated",
+                "D) lubricated",
+                "E) meger test"
+              ],
+              "dogru": "C",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'calibrated' ifadesidir."
+            },
+            {
+              "id": 1003,
+              "soru": "________ the billions of stars in the universe, many occur in binary pairs. (Evrendeki milyarlarca yıldız ________ pek çoğu ikili çiftler halinde bulunur.)",
+              "secenekler": [
+                "A) Between",
+                "B) Among",
+                "C) Into",
+                "D) Beneath",
+                "E) Through"
+              ],
+              "dogru": "B",
+              "aciklama": "İkiden fazla nesne veya geniş bir topluluk 'arasında' anlamı vermek için 'between' yerine 'among' edatı kullanılır."
+            },
+            {
+              "id": 1004,
+              "soru": "What is the definition of a vessel's displacement? (Bir gemide deplasman / displacement tanımı nedir?)",
+              "secenekler": [
+                "A) The total internal enclosed volume of cargo holds",
+                "B) The weight (or volume) of water displaced by the floating vessel, equal to the ship's total weight",
+                "C) The vertical distance from the main deck to the top of the mast",
+                "D) The maximum speed of the ship in knots",
+                "E) The weight of cargo alone excluding fuel and stores"
+              ],
+              "dogru": "B",
+              "aciklama": "Arşimet prensibine göre yüzen bir geminin yerini değiştirdiği suyun ağırlığına (veya hacmine) deplasman (displacement) denir ve geminin toplam ağırlığına eşittir."
+            },
+            {
+              "id": 1005,
+              "soru": "____________ is the length of a ship along the summer load line from the forward surface of the stem to the after surface of the sternpost (or centerline axis of the rudder stock). (Yaz yükleme hattı boyunca baş bodoslamanın ön yüzünden kıç bodoslamasına veya dümen şaftı eksenine kadar olan uzunluğa ne denir?)",
+              "secenekler": [
+                "A) Length Overall (LOA)",
+                "B) Moulded Breadth",
+                "C) Length Between Perpendiculars (LBP)",
+                "D) Freeboard Length",
+                "E) Air Draft"
+              ],
+              "dogru": "C",
+              "aciklama": "Baş dikme (FP) ile kıç dikme (AP - kıç bodoslaması veya dümen şaftı ekseni) arasındaki yatay mesafeye dikmeler arası boy (LBP - Length Between Perpendiculars) denir."
+            },
+            {
+              "id": 1006,
+              "soru": "The wasted cargo space inside a hold caused by irregular cargo shapes, dunnage, and hull curvature is called __________. (Ambar içinde yüklerin şekli, takozlar ve tekne eğriliği nedeniyle değerlendirilemeyen kayıp istif hacmine ne denir?)",
+              "secenekler": [
+                "A) Deadweight",
+                "B) Broken stowage",
+                "C) Freeboard",
+                "D) Ullage",
+                "E) Draft"
+              ],
+              "dogru": "B",
+              "aciklama": "Yüklerin arasındaki boşluklar ve ambar geometrisi nedeniyle kullanılamayan kayıp istif hacmine 'broken stowage' (kırık/kayıp istif) denir."
+            },
+            {
+              "id": 1007,
+              "soru": "Training in fire-fighting procedures and maintenance of fire-fighting equipment on board should be assured __________. (Gemide yangınla mücadele prosedürleri ve ekipman bakımı eğitimi __________ sağlanmalıdır.)",
+              "secenekler": [
+                "A) Only during dry-docking every five years",
+                "B) Only after a real fire occurs",
+                "C) At regular drills",
+                "D) Solely by shore-based inspectors",
+                "E) When the ship is laid up"
+              ],
+              "dogru": "C",
+              "aciklama": "SOLAS Bölüm III Kural 19 uyarınca tüm mürettebatın yangınla mücadele prosedürlerine ve donanım kullanımına hakimiyeti düzenli aralıklarla (en az ayda bir) yapılan yangın talimleriyle (regular drills) sağlanır."
+            },
+            {
+              "id": 1008,
+              "soru": "In which way started bellow one cannot change the direction of the dirrect current motors. / Aşağıda belirtilen hangi yöntemle doğru akım motorlarının yönü değiştirilemez.",
+              "secenekler": [
+                "A) When the direction of the current flowing through the armature and the excitation winding is changed together",
+                "B) If the armature winding ends are changed",
+                "C) If the excitation winding ends are changed",
+                "D) If it is fed from the alternating current network",
+                "E) If only one of the armature and excitation coil ends are replaced"
+              ],
+              "dogru": "A",
+              "aciklama": "DC motorların dönüş yönü ya yalnızca endüvi (armature) akımının ya da yalnızca uyarma (excitation) akımının yönü ters çevrilerek değiştirilir; ikisi birlikte değiştirilirse tork yönü değişmez ve motor aynı yönde dönmeye devam eder."
+            },
+            {
+              "id": 1009,
+              "soru": "Cooling of a marine diesel engine is achieved by circulating a cool __________ through the cylinder jackets. (Gemi dizel motorunun soğutulması, silindir ceketlerinden soğuk bir __________ dolaştırılmasıyla sağlanır.)",
+              "secenekler": [
+                "A) exhaust gas",
+                "B) heavy fuel",
+                "C) liquid",
+                "D) sludge",
+                "E) steam"
+              ],
+              "dogru": "C",
+              "aciklama": "Gemi dizel motorlarında silindir gömlekleri ve kapaklarındaki yanma ısısı, ceketlerden kimyasal katkılı soğuk tatlı su gibi bir soğutma sıvısı (liquid) dolaştırılarak uzaklaştırılır."
+            },
+            {
+              "id": 1010,
+              "soru": "___________ the service must be given voluntarily does not preclude the salvor from claiming a salvage reward. (Hizmetin gönüllü olarak verilmesi ___________ kurtarıcının kurtarma ücreti talep etmesini engellemez.)",
+              "secenekler": [
+                "A) Because of",
+                "B) Despite",
+                "C) Unless",
+                "D) In order to",
+                "E) The requirement that"
+              ],
+              "dogru": "E",
+              "aciklama": "Cümlenin öznesi bir isim cümleciği (noun clause) olup 'the requirement that...' (... gerekliliği) yapısı 'does not preclude' yüklemine gramer açısından doğru özne oluşturur."
+            },
+            {
+              "id": 1011,
+              "soru": "I was forced to admit that there was a significant drop ______ lube oil pressure during the watch. (Vardiya sırasında yağlama yağı basıncında belirgin bir düşüş olduğunu kabul etmek zorunda kaldım.)",
+              "secenekler": [
+                "A) in",
+                "B) at",
+                "C) to",
+                "D) by",
+                "E) with"
+              ],
+              "dogru": "A",
+              "aciklama": "İngilizcede bir nicelikteki düşüş veya artış ifade edilirken 'a drop/increase in + isim' ('a drop in pressure') edat yapısı kullanılır."
+            },
+            {
+              "id": 1012,
+              "soru": "The term that indicates the total weight (in metric tons) of cargo, fuel, fresh water, stores, and crew a vessel can safely carry is __________. (Bir geminin emniyetle taşıyabileceği yük, yakıt, tatlı su, kumanya ve mürettebatın toplam tonaj ağırlığını gösteren terim nedir?)",
+              "secenekler": [
+                "A) Gross tonnage",
+                "B) Net tonnage",
+                "C) Light displacement",
+                "D) Under keel clearance",
+                "E) Deadweight (DWT)"
+              ],
+              "dogru": "E",
+              "aciklama": "Deadweight (DWT - dedveyt tonajı), geminin yaz yükleme hattına kadar batırıldığında taşıyabileceği yük, yakıt, balast, tatlı su, kumanya ve personel toplam ağırlığıdır (DWT = Yüklü Deplasman − Boş Ağırlık)."
+            },
+            {
+              "id": 1013,
+              "soru": "Marine scientists are concerned that coral reefs will continue to deteriorate ________ strict pollution controls are enforced. (Deniz bilimciler, sıkı kirlilik kontrolleri uygulanmadıkça mercan resiflerinin bozulmaya devam edeceğinden endişe ediyorlar.)",
+              "secenekler": [
+                "A) because",
+                "B) therefore",
+                "C) so that",
+                "D) despite",
+                "E) unless"
+              ],
+              "dogru": "E",
+              "aciklama": "Olumsuz koşul bildiren 'unless' (-medikçe / -madıkça) bağlacı, sıkı önlemler alınmadığı takdirde bozulmanın süreceği anlamını doğru biçimde kurar."
+            },
+            {
+              "id": 1014,
+              "soru": "Which of the following word pairs does NOT belong to the same ship system? (Aşağıdaki kelime çiftlerinden hangisi aynı gemi sistemine ait DEĞİLDİR?)",
+              "secenekler": [
+                "A) Boiler - Superheater",
+                "B) Purifier - Bowl",
+                "C) Propeller - Steering gear",
+                "D) Refrigeration - Evaporator",
+                "E) Windlass - Anchor chain"
+              ],
+              "dogru": "C",
+              "aciklama": "Pervane (propeller) sevk sistemine (propulsion system), dümen donanımı (steering gear) ise yönlendirme sistemine aittir; diğer tüm çiftler aynı sistemin parçalarıdır."
+            },
+            {
+              "id": 1015,
+              "soru": "What is an OBO carrier, and which of the following cargoes does it NOT carry? (OBO gemisi nedir ve aşağıdaki yüklerden hangisini taşımaz?)",
+              "secenekler": [
+                "A) Crude oil / Petroleum",
+                "B) Cars (wheeled vehicles)",
+                "C) Iron ore",
+                "D) Grain",
+                "E) Coal"
+              ],
+              "dogru": "B",
+              "aciklama": "OBO (Ore-Bulk-Oil) gemileri cevher, dökme kuru yük (tahıl, kömür) ve petrol taşımak üzere tasarlanmış karma gemilerdir; otomobil gibi tekerlekli araçlar OBO yerine Ro-Ro veya PCTC gemileriyle taşınır."
+            },
+            {
+              "id": 1016,
+              "soru": "Which of the following is NOT equipment used by personnel when boarding or leaving a ship? (Aşağıdakilerden hangisi personelin gemiye binerken veya inerken kullandığı bir ekipman DEĞİLDİR?)",
+              "secenekler": [
+                "A) Pilot ladder",
+                "B) Gangway",
+                "C) Accommodation ladder",
+                "D) Cargo derrick",
+                "E) Combination ladder"
+              ],
+              "dogru": "D",
+              "aciklama": "Pilot merdiveni (pilot ladder), sürme iskele (gangway), borda iskelesi (accommodation ladder) ve kombine merdiven personel iniş-biniş donanımlarıdır; cargo derrick (yük bumbası) ise yük elleçleme içindir."
+            },
+            {
+              "id": 1017,
+              "soru": "Checking the provision of means of embarkation and disembarkation from ships for use in the port and in port-related operations, such as gangways and accommodation ladders” is a part of. / Limanda ve limanla ilgili operasyonlarda kullanılmak üzere gemilere biniş ve iniş araçlarının (örneğin, iskeleler ve yolcu merdivenleri) sağlanmasının kontrolü” aşağıdakilerden hangisinin bir parçasıdır.",
+              "secenekler": [
+                "A) Safety Equipment certificate survey",
+                "B) Safety Construction certificate survey",
+                "C) Load line certificate survey",
+                "D) Deck Equipment certificate survey",
+                "E) Classification certificate survey"
+              ],
+              "dogru": "A",
+              "aciklama": "Cümledeki zaman zarfı ve eylemler arası zaman ilişkisi gereği doğru fiil çekimi/zaman yapısı 'Safety Equipment certificate survey' seçeneğidir."
+            },
+            {
+              "id": 1018,
+              "soru": "OBO carriers are ………………………… / OBO taşıyıcıları ( gemileri ) …………………",
+              "secenekler": [
+                "A) auxiliary vessels",
+                "B) auxiliary cargo ships",
+                "C) special cargo ships",
+                "D) mixed cargo ships",
+                "E) war ships"
+              ],
+              "dogru": "D",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'mixed cargo ships' ifadesidir."
+            },
+            {
+              "id": 1019,
+              "soru": "Watertight bulkheads do not ………………………. / Su geçirmez bölmeler (perdeler) hangisini yapmaz ……………………",
+              "secenekler": [
+                "A) provide protection against fire",
+                "B) prevent odours from passing from one compartment to another",
+                "C) prevent leakage between the two adjacent compartments",
+                "D) divide the vessel into longitudinal subdivisions",
+                "E) store fresh water or ballast water"
+              ],
+              "dogru": "D",
+              "aciklama": "Enine su geçirmez perdeler (transverse watertight bulkheads) gemiyi uzunlamasına (longitudinal) değil, baş-kıç eksenine dik olarak enine su geçirmez bölmelere ayırır."
+            },
+            {
+              "id": 1020,
+              "soru": "Cooling of marine diesel engines is achieved by circulating a cool ________ through the cylinder jackets and heads. (Gemi dizel motorlarının soğutulması, silindir ceketlerinden ve kapaklarından soğuk bir ________ dolaştırılmasıyla sağlanır.)",
+              "secenekler": [
+                "A) fuel oil",
+                "B) exhaust gas",
+                "C) bilge sludge",
+                "D) liquid (water)",
+                "E) grease"
+              ],
+              "dogru": "D",
+              "aciklama": "Dizel motorlarda silindirlerin soğutulması kapalı devrede dolaştırılan soğutma sıvısı/tatlı su (cool liquid / fresh water) ile gerçekleştirilir."
+            },
+            {
+              "id": 1021,
+              "soru": "I ________ a TV addict, but now I hardly watch any TV on board. (Eskiden televizyon bağımlısıydım ama şimdi gemide neredeyse hiç televizyon izlemiyorum.)",
+              "secenekler": [
+                "A) am used to be",
+                "B) was used to",
+                "C) use to be",
+                "D) used to be",
+                "E) have used to be"
+              ],
+              "dogru": "D",
+              "aciklama": "Geçmişteki bir durumu/alışkanlığı anlatırken 'used to + yalın fiil' ('used to be') kullanılır; 'be used to' ise 'alışkın olmak' anlamına gelip isim veya V-ing alır."
+            },
+            {
+              "id": 1022,
+              "soru": "What is the conductive chemical solution inside a battery that reacts with the electrodes? (Bir akü içinde elektrotlarla kimyasal reaksiyona giren iletken çözeltiye ne denir?)",
+              "secenekler": [
+                "A) Coolant",
+                "B) Emulsifier",
+                "C) Lubricant",
+                "D) Electrolyte",
+                "E) Catalyst"
+              ],
+              "dogru": "D",
+              "aciklama": "Kurşun-asit akülerde seyreltik sülfürik asit (H₂SO₄ + saf su) veya alkali akülerde potasyum hidroksit gibi elektrotlarla tepkimeye girerek iyon akışı sağlayan çözeltiye elektrolit (electrolyte) denir."
+            },
+            {
+              "id": 1023,
+              "soru": "Which of the following is the way in which the starting resistor is connected during the first start of a shunt connected DC motor. / Şönt bağlantılı bir DC motorun ilk çalıştırılması sırasında başlangıç ​direncinin bağlanma şekli aşağıdakilerden hangisidir.",
+              "secenekler": [
+                "A) It is connected in series with the armature winding",
+                "B) It is connected in series with the excitation winding",
+                "C) It is connected in parallel with the excitation winding",
+                "D) It is connected in parallel to the armature winding",
+                "E) It is connected in parallel and in series with the excitation winding."
+              ],
+              "dogru": "A",
+              "aciklama": "Şönt DC motorların ilk kalkışında zıt EMK henüz sıfır olduğundan yüksek yol alma akımını sınırlamak için yol verme direnci (starting resistor) endüvi (armature) sargısına seri bağlanır."
+            },
+            {
+              "id": 1024,
+              "soru": "The ability an object to float can be defined by. / Bir cismin yüzebilme yeteneği ne ile tanımlanabilir.",
+              "secenekler": [
+                "A) Displacement",
+                "B) Gravity",
+                "C) Stability",
+                "D) Buoyancy",
+                "E) Inclination"
+              ],
+              "dogru": "D",
+              "aciklama": "Bir cismin su üzerinde yüzebilme yeteneğini ve suyun cisme uyguladığı yukarı yönlü kaldırma kuvvetini tanımlayan kavram 'buoyancy' (yüzerlik / kaldırma kuvveti) olarak adlandırılır."
+            },
+            {
+              "id": 1025,
+              "soru": "Observation of the sun, moon and planets ……… early investigators gave rise ………… the science of astrology. / Güneş, Ay ve gezegenlerin ilk araştırmacılar tarafından gözlemlenmesi, astroloji biliminin ortaya çıkmasına neden oldu.",
+              "secenekler": [
+                "A) by / to",
+                "B) for / to",
+                "C) in / to",
+                "D) with / for",
+                "E) from / into"
+              ],
+              "dogru": "A",
+              "aciklama": "Eylemi gerçekleştiren kişileri belirtmek için 'by' ('by early investigators') ve 'yol açmak/doğurmak' anlamındaki 'give rise to' sabit fiil öbeği için 'to' kullanılır."
+            },
+            {
+              "id": 1026,
+              "soru": "Everyone is coming …………… / Herkes geliyor ……………",
+              "secenekler": [
+                "A) isnt it",
+                "B) is it",
+                "C) are they",
+                "D) arent they",
+                "E) doesn't he"
+              ],
+              "dogru": "D",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'arent they' ifadesidir."
+            },
+            {
+              "id": 1027,
+              "soru": "What is the name of the part that is also called coal in dynamos. / Dinamolarda (üreteçlerde) kömür olarak da adlandırılan parçanın adı nedir.",
+              "secenekler": [
+                "A) rotor",
+                "B) collector",
+                "C) Brush",
+                "D) Armature",
+                "E) inductance"
+              ],
+              "dogru": "C",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Brush' ifadesidir."
+            },
+            {
+              "id": 1028,
+              "soru": "The newspaper says ______ climate change is a major threat ______ our oceans. (Gazete, iklim değişikliğinin okyanuslarımız için büyük bir tehdit olduğunu söylüyor.)",
+              "secenekler": [
+                "A) on / for",
+                "B) at / in",
+                "C) the / on",
+                "D) that / to",
+                "E) which / with"
+              ],
+              "dogru": "D",
+              "aciklama": "Aktarım fiili 'says' sonrasında isim cümleciği 'that' ile bağlanır ve 'bir şeye yönelik tehdit' ifadesi 'a threat to' edatıyla kurulur."
+            },
+            {
+              "id": 1029,
+              "soru": "Last DG overhaul can be found ………… on board. / Son jeneratör revizyon kaydı gemideki ………… üzerinde bulunabilir.",
+              "secenekler": [
+                "A) Tech File",
+                "B) PMS",
+                "C) IAPP",
+                "D) Engine organization Manuel",
+                "E) SMS"
+              ],
+              "dogru": "B",
+              "aciklama": "Son dizel jeneratör bakım/revizyon (overhaul) kayıtları, bakım geçmişi ve gelecek bakım tarihleri gemideki Planlı Bakım Sisteminde (PMS) tutulur."
+            },
+            {
+              "id": 1030,
+              "soru": "Viscosity is a resistance to ……… therefore a highly viscous fuel requires heating before use. / Viskozite (akmazlık) ………'a karşı bir dirençtir, bu nedenle yüksek viskoziteli bir yakıt kullanımdan önce ısıtılmalıdır.",
+              "secenekler": [
+                "A) Flow",
+                "B) Acid",
+                "C) Alkali",
+                "D) Water",
+                "E) Heat"
+              ],
+              "dogru": "A",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Flow' seçeneğidir."
+            },
+            {
+              "id": 1031,
+              "soru": "The interior of the ship is divided by the bulkhead and decks into watertight. / Geminin içi, bölme duvarı ve güvertelerle su geçirmez .......... ayrılmıştır.",
+              "secenekler": [
+                "A) Walls",
+                "B) Doors",
+                "C) Compartments",
+                "D) Pipelines",
+                "E) Stanchions"
+              ],
+              "dogru": "C",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Compartments' seçeneğidir."
+            },
+            {
+              "id": 1032,
+              "soru": "A pump in machine raised liquids from a ……… point to a high point. / Bir makinedeki pompa, sıvıları …………… bir noktadan yüksek bir noktaya yükseltir.",
+              "secenekler": [
+                "A) high",
+                "B) low",
+                "C) main",
+                "D) inflection",
+                "E) limit"
+              ],
+              "dogru": "B",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'low' seçeneğidir."
+            },
+            {
+              "id": 1033,
+              "soru": "The diesel engine is a type of internal ………… engine which ignities the fuel by injecting it into tick high-pressure in a combustion chamber. / Dizel motor, yakıtı yüksek basınçlı bir yanma odasına püskürterek tutuşturan bir tür içten ………… motordur.",
+              "secenekler": [
+                "A) Combastion",
+                "B) Regulation",
+                "C) Stress",
+                "D) Structure",
+                "E) Notation"
+              ],
+              "dogru": "A",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Combastion' seçeneğidir."
+            },
+            {
+              "id": 1034,
+              "soru": "What type of paint is specifically used on the underwater hull of a ship to prevent marine growth (barnacles and algae), as opposed to non-skid paint used on weather decks? (Güvertedeki kaymaz boyanın aksine, geminin su altı karinasında yosun ve kekamoz oluşumunu önlemek için hangi tür boya kullanılır?)",
+              "secenekler": [
+                "A) Heat-resistant exhaust paint",
+                "B) Water-based interior emulsion",
+                "C) Varnish",
+                "D) Acoustic insulation coating",
+                "E) Antifouling paint"
+              ],
+              "dogru": "E",
+              "aciklama": "Zehirli boya (antifouling paint) geminin su altı karinasında deniz canlılarının yapışmasını önleyerek sürtünme direncini ve yakıt tüketimini azaltır (açık güvertelerde ise kaymaz/non-skid boya kullanılır)."
+            },
+            {
+              "id": 1035,
+              "soru": "The beam of a ship is its width at the …………………. point as measured at the ship's nominal waterline. / Bir geminin genişliği, geminin nominal su hattında ölçüldüğünde ……………… noktasındaki genişliğidir.",
+              "secenekler": [
+                "A) Widest",
+                "B) Longest",
+                "C) Depth",
+                "D) Shallowest",
+                "E) Shortest"
+              ],
+              "dogru": "A",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Widest' ifadesidir."
+            },
+            {
+              "id": 1036,
+              "soru": "Depths which have been measured are indicated by the numbers shown on the chart. Depths on charts published in most parts of the world use …………………… / Ölçülen derinlikler, haritada gösterilen sayılarla belirtilir. Dünyanın çoğu yerinde yayınlanan haritalardaki derinlikler …………… kullanılır.",
+              "secenekler": [
+                "A) meters",
+                "B) feet",
+                "C) fathom",
+                "D) desimetre",
+                "E) cabl"
+              ],
+              "dogru": "A",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'meters' ifadesidir."
+            },
+            {
+              "id": 1037,
+              "soru": "Low power and high speed diesels are started by what medium. / Düşük güçlü ve yüksek hızlı dizel motorlar hangi ortamla çalıştırılır.",
+              "secenekler": [
+                "A) Compressed air",
+                "B) Electric starting motors",
+                "C) Hydraulic starters",
+                "D) Steam turbines",
+                "E) Manual hand cranking"
+              ],
+              "dogru": "B",
+              "aciklama": "Düşük güçlü ve yüksek devirli küçük dizel motorlar (filika motoru, küçük acil durum jeneratörleri vb.) genellikle akü destekli elektrikli marş motorları (electric starting motors) ile çalıştırılır."
+            },
+            {
+              "id": 1038,
+              "soru": "Most medium and slow speed diesels are started by what medium. / Çoğu orta ve düşük hızlı dizel motor hangi ortamla çalıştırılır.",
+              "secenekler": [
+                "A) Compressed air",
+                "B) Electric starting motor",
+                "C) Hydraulics",
+                "D) Either",
+                "E) Pressurized fresh water"
+              ],
+              "dogru": "A",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Compressed air' seçeneğidir."
+            },
+            {
+              "id": 1039,
+              "soru": "According to COLREG 1972 and its supplement, the master is not obligated to be on the bridge himself. / COLREG 1972 ve ekine göre, kaptanın köprüde bizzat bulunması zorunlu değildir.",
+              "secenekler": [
+                "A) While checking whistles daily",
+                "B) While mooring",
+                "C) When there is poor visibility",
+                "D) While berthing",
+                "E) While passing through the restricted waters"
+              ],
+              "dogru": "A",
+              "aciklama": "Kaptan dar sulardan geçiş, kısıtlı görüş, yanaşma ve bağlama gibi kritik manevralarda köprüüstünde bulunmalıdır; günlük düdük testi gibi rutin kontrollerde bizzat köprüüstünde bulunması zorunlu değildir."
+            },
+            {
+              "id": 1040,
+              "soru": "COLREG defines a vessel turning as a vessels ……………. / COLREG, dönüş yapan bir gemiyi ……………… olarak tanımlar.",
+              "secenekler": [
+                "A) making no move",
+                "B) making a small alteration in course",
+                "C) making a U turn",
+                "D) making a large alteration in course",
+                "E) not making any alteration"
+              ],
+              "dogru": "D",
+              "aciklama": "Uluslararası denizcilik sözleşmeleri (SOLAS/MARPOL/COLREG/STCW) ve sörvey kuralları doğrultusunda doğru karşılık 'making a large alteration in course' seçeneğidir."
+            },
+            {
+              "id": 1041,
+              "soru": "According to COLREG vessels should be deeled to be in sight of one another when one is observed …………… from to other. / COLREG'e göre gemiler birbirini ………… görüldüğünde \"birbirini görüşte\" kabul edilir.",
+              "secenekler": [
+                "A) by radar",
+                "B) in range",
+                "C) visually",
+                "D) on course",
+                "E) and heard"
+              ],
+              "dogru": "C",
+              "aciklama": "Uluslararası denizcilik sözleşmeleri (SOLAS/MARPOL/COLREG/STCW) ve sörvey kuralları doğrultusunda doğru karşılık 'visually' seçeneğidir."
+            },
+            {
+              "id": 1042,
+              "soru": "Viscosity defines a fluid's internal resistance to __________. (Viskozite / akmazlık, bir sıvının __________ karşı iç direncini tanımlar.)",
+              "secenekler": [
+                "A) Evaporation",
+                "B) Magnetism",
+                "C) Combustion",
+                "D) Radiation",
+                "E) Flow"
+              ],
+              "dogru": "E",
+              "aciklama": "Viskozite, bir akışkanın tabakaları arasındaki iç sürtünme sebebiyle akmaya (flow) karşı gösterdiği direncin ölçüsüdür."
+            },
+            {
+              "id": 1043,
+              "soru": "Which international maritime convention chapter specifically contains regulations on fire protection, fire detection, and fire extinction? (Yangından korunma, yangın algılama ve yangın söndürme kuralları hangi uluslararası sözleşme bölümünde yer alır?)",
+              "secenekler": [
+                "A) MARPOL Annex V",
+                "B) Load Line Convention Annex II",
+                "C) Tonnage Convention 1969",
+                "D) COLREG Part C",
+                "E) SOLAS Chapter II-2"
+              ],
+              "dogru": "E",
+              "aciklama": "Gemilerde yapısal yangın güvenliği, yangın algılama sistemleri ve sabit/seyyar yangın söndürme teçhizatı kuralları SOLAS Bölüm II-2 (Chapter II-2) ve FSS Kodunda düzenlenmiştir."
+            },
+            {
+              "id": 1044,
+              "soru": "It is the line or point towhichall measurement sare referred in ship construction. / Gemi yapımında tüm ölçümlerin referans alındığı çizgi veya noktadır.",
+              "secenekler": [
+                "A) Amidship",
+                "B) Halfway",
+                "C) Center line",
+                "D) Freeboard",
+                "E) Camber"
+              ],
+              "dogru": "C",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Center line' ifadesidir."
+            },
+            {
+              "id": 1045,
+              "soru": "In accordance with the latest reports, an official investigation ______ the cause ______ the engine room fire has begun. (Son raporlara göre makine dairesi yangınının nedenine yönelik resmi bir soruşturma başladı.)",
+              "secenekler": [
+                "A) on / from",
+                "B) at / by",
+                "C) for / with",
+                "D) to / under",
+                "E) into / of"
+              ],
+              "dogru": "E",
+              "aciklama": "İngilizcede 'bir konuyu soruşturma' kalıbı 'investigation into', 'bir şeyin nedeni' ise 'the cause of' edatlarıyla kullanılır."
+            },
+            {
+              "id": 1046,
+              "soru": "Boiler maintenance was done ______ trouble would not happen on the way to Antarctica, ______ they still faced some issues. (Antarktika yolunda sorun çıkmaması ______ kazan bakımı yapıldı, ______ yine de bazı sorunlarla karşılaştılar.)",
+              "secenekler": [
+                "A) so / however",
+                "B) since / but",
+                "C) so that / yet",
+                "D) because / therefore",
+                "E) although / so"
+              ],
+              "dogru": "C",
+              "aciklama": "Amaç bildiren cümlecik 'so that' (...sın diye) ile kurulur; ikinci kısımdaki zıtlık ise 'yet' (ancak/yine de) bağlacıyla ifade edilir."
+            },
+            {
+              "id": 1047,
+              "soru": "The term 'strake' used in refarance to …………… / Strak\" terimi aşağıdakilerden hangisine atıfta bulunur.",
+              "secenekler": [
+                "A) rudder mountings",
+                "B) anchor gear",
+                "C) hull plating",
+                "D) vessel framing",
+                "E) propeller blades"
+              ],
+              "dogru": "C",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'hull plating' seçeneğidir."
+            },
+            {
+              "id": 1048,
+              "soru": "The second is ………… that master and crew. / İkincisi, kaptan ve mürettebatın kullandığı …………",
+              "secenekler": [
+                "A) the more generic system",
+                "B) such generic a system",
+                "C) too generic a system",
+                "D) a too generic system",
+                "E) such a generic systems"
+              ],
+              "dogru": "C",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'too generic a system' ifadesidir."
+            },
+            {
+              "id": 1049,
+              "soru": "What is the forepeak tank at the extreme forward end of a vessel typically used for? (Geminin en baş kısmında bulunan baş pik / forepeak tankı genellikle ne amaçla kullanılır?)",
+              "secenekler": [
+                "A) Storing heavy fuel oil",
+                "B) Collecting engine room sludge",
+                "C) Storing flammable paint drums",
+                "D) Housing the emergency generator",
+                "E) Storing fresh water or ballast water (for trim adjustment)"
+              ],
+              "dogru": "E",
+              "aciklama": "Çatışma perdesinin önünde yer alan baş pik (forepeak) tankı, geminin trimini ayarlamak amacıyla balast suyu veya gerektiğinde teknik tatlı su depolamak için kullanılır; yakıt depolanması SOLAS/klas kuralları gereği yasaktır."
+            },
+            {
+              "id": 1050,
+              "soru": "Which of the following is a major disadvantage of Ro-Ro shipping compared to container ships? (Ro-Ro taşımacılığının konteyner gemilerine kıyasla başlıca dezavantajı aşağıdakilerden hangisidir?)",
+              "secenekler": [
+                "A) Lower cargo-carrying volume density (broken stowage) due to ramps and vehicle lanes",
+                "B) Impossibility of loading wheeled vehicles",
+                "C) Requirement for shore gantry cranes at every port",
+                "D) Inability to load or discharge cargo quickly",
+                "E) Complete absence of watertight doors"
+              ],
+              "dogru": "A",
+              "aciklama": "Ro-Ro gemilerinde dahili rampalar, araç geçiş koridorları ve araçlar arasındaki boşluklar nedeniyle ambar hacmi verimi (yük taşıma yoğunluğu) konteyner gemilerine göre daha düşüktür."
+            },
+            {
+              "id": 1051,
+              "soru": "What is the timber, matting, or packing material placed under and between cargo in holds to prevent movement, chafing, and moisture damage? (Ambarlarda yükün kaymasını, sürtünmesini ve nemden zarar görmesini önlemek için altına ve arasına konulan kereste/malzemeye ne denir?)",
+              "secenekler": [
+                "A) Dunnage",
+                "B) Ullage",
+                "C) Freeboard",
+                "D) Bunker",
+                "E) Draft"
+              ],
+              "dogru": "A",
+              "aciklama": "Dunnage (farş/istif tahtası ve takozları), yükü ambar tabanındaki terleme/nemden korumak, ağırlığı dağıtmak ve denizde yükün kaymasını engellemek amacıyla kullanılır."
+            },
+            {
+              "id": 1052,
+              "soru": "In marine engineering performance analysis, the two main types of engine ________ measured are indicated power and shaft (brake) power. (Gemi makineleri performans analizinde ölçülen iki temel makine ________ türü indike güç ve şaft/fren gücüdür.)",
+              "secenekler": [
+                "A) Viscosity",
+                "B) Power",
+                "C) Salinity",
+                "D) Trim",
+                "E) Draft"
+              ],
+              "dogru": "B",
+              "aciklama": "Makine performansında silindir içinde ölçülen indike güç (IHP) ile şaft/krank çıkışında ölçülen şaft/fren gücü (SHP/BHP) olmak üzere iki temel güç (power) ölçümü yapılır."
+            },
+            {
+              "id": 1053,
+              "soru": "_______ April 27, 1900, the shipyard has built hundreds of vessels; the first ship was launched _______ that very date. (27 Nisan 1900'_______ beri tersane yüzlerce gemi inşa etti; ilk gemi tam _______ o tarihte denize indirildi.)",
+              "secenekler": [
+                "A) Since / on",
+                "B) For / in",
+                "C) During / at",
+                "D) Until / by",
+                "E) From / into"
+              ],
+              "dogru": "A",
+              "aciklama": "Geçmişte belirli bir başlangıç tarihinden bugüne kadar süren eylemlerde 'since', belirli bir gün ve tarih öncesinde ise 'on' ('on April 27 / on that date') edatı kullanılır."
+            },
+            {
+              "id": 1054,
+              "soru": "The opening to the hold from the upper deck is called a/an ……………… / Üst güverteden ambarın girişine ……………… denir.",
+              "secenekler": [
+                "A) hatch",
+                "B) boom",
+                "C) derrick",
+                "D) upper peak",
+                "E) iner bottom"
+              ],
+              "dogru": "A",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'hatch' seçeneğidir."
+            },
+            {
+              "id": 1055,
+              "soru": "When instructing a crew member concerning the right way to lift a weight, you would instruct him to ………………… / Bir mürettebat üyesine ağırlığı doğru şekilde kaldırma konusunda talimat verirken, ona ………………… yapmasını söylersiniz.",
+              "secenekler": [
+                "A) arch the back to add strength to the muscles",
+                "B) bend his knees and lift with his legs",
+                "C) bend his back and stoop",
+                "D) bend his back and stoop with arms straight",
+                "E) twist his waist sharply while lifting heavy loads"
+              ],
+              "dogru": "B",
+              "aciklama": "İngilizce koşul (Conditional) veya dilek cümlesi zaman uyumu kurallarına göre cümleyi gramer açısından doğru tamamlayan yapı 'bend his knees and lift with his legs' seçeneğidir."
+            },
+            {
+              "id": 1056,
+              "soru": "The chief officer isn‘t in charge of …………………… / Birinci zabit aşağıdakilerden sorumlu değildir.",
+              "secenekler": [
+                "A) Cargo handling operations",
+                "B) Giving duties to the junior deck officers",
+                "C) Supervising the work done by the deck department",
+                "D) The maintenance and care of navigational equipment",
+                "E) Stability and ballast calculations"
+              ],
+              "dogru": "D",
+              "aciklama": "Birinci zabit (Chief Officer) yükleme-boşaltma, güverte bakımı ve stabiliteden sorumludur; seyir cihazları, haritalar ve seyir ekipmanının bakımı ise genellikle İkinci Zabit'in (Navigation Officer) görevidir."
+            },
+            {
+              "id": 1057,
+              "soru": "How is the starting resistor connected to which winding circuit to start the shunt connected DC motor. / Başlangıç ​direnci hangi sargı devresine nasıl bağlanır. Şönt bağlantılı DC motoru çalıştırmak için.",
+              "secenekler": [
+                "A) The starting resistor is connected in parallel with the shunt excitation winding",
+                "B) The starting resistor is connected in series with the shunt excitation winding",
+                "C) The starting resistor is connected in series with the armature winding",
+                "D) The starting resistor is connected in parallel with the armature winding",
+                "E) The starting resistor is connected across the main switchboard busbars"
+              ],
+              "dogru": "C",
+              "aciklama": "Şönt uyarmalı DC motorun ilk hareket anında yüksek kalkış akımını sınırlamak için yol verme direnci (starting resistor) endüvi (armature) sargısına seri olarak bağlanır."
+            },
+            {
+              "id": 1058,
+              "soru": "Diesel engine jacket cooling water is used in the fresh water ____________ process as the means of heating the seawater feed. (Dizel motor ceket soğutma suyu, tatlı su ____________ işleminde besleme deniz suyunu ısıtma ortamı olarak kullanılır.)",
+              "secenekler": [
+                "A) Combustion",
+                "B) Lubrication",
+                "C) Filtration",
+                "D) Supercharging",
+                "E) Distillation"
+              ],
+              "dogru": "E",
+              "aciklama": "Ana makine ceket soğutma suyunun atık ısısı (yaklaşık 75–85°C), vakumlu tatlı su damıtma (distillation / FWG) ünitesinde deniz suyunu buharlaştırmak için ısı kaynağı olarak kullanılır."
+            },
+            {
+              "id": 1059,
+              "soru": "Luxunous transport between interesting destinations in pleasant climates for its human Cargo expecting a supenor standart of accommontin and liesure facilitiesa. / Yolcularının üstün bir konaklama ve eğlence standardı beklediği, hoş iklimlere sahip ilginç yerler arasında lüks ulaşım aracı olan nedir.",
+              "secenekler": [
+                "A) Passenger ferry",
+                "B) Fast ferry",
+                "C) Combination carrier",
+                "D) Cruise liner",
+                "E) Excursion ship"
+              ],
+              "dogru": "D",
+              "aciklama": "Cümledeki zaman zarfı ve eylemler arası zaman ilişkisi gereği doğru fiil çekimi/zaman yapısı 'Cruise liner' seçeneğidir."
+            },
+            {
+              "id": 1060,
+              "soru": "What is the name given to accumulators consisting of a battery container, lead plates (electrode) and acidic water. / Bir pil kabı, kurşun plakalar (elektrot) ve asidik sudan oluşan akümülatörlere (biriktirici’ye) ne ad verilir.",
+              "secenekler": [
+                "A) Alkaline battery",
+                "B) Edison battery",
+                "C) Yunger battery",
+                "D) Lead plate acid battery",
+                "E) Dry battery"
+              ],
+              "dogru": "D",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Lead plate acid battery' seçeneğidir."
+            },
+            {
+              "id": 1061,
+              "soru": "Not found in DC machines, armature or other parts. / Hangisi doğru akım (DC) makinelerinde bulunan parçalardan biri değildir.",
+              "secenekler": [
+                "A) collector",
+                "B) Bracelets",
+                "C) Main pole winding",
+                "D) Coal and brush groups",
+                "E) Auxiliary and compensation winding"
+              ],
+              "dogru": "B",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Bracelets' ifadesidir."
+            },
+            {
+              "id": 1062,
+              "soru": "Which of the following is NOT located as an enclosed superstructure space on the upper weather deck? (Aşağıdakilerden hangisi üst açık güverte üzerinde yer alan kapalı bir mahal DEĞİLDİR?)",
+              "secenekler": [
+                "A) Paint locker",
+                "B) Boiler room",
+                "C) CO2 room",
+                "D) Emergency generator room",
+                "E) Bosun's store"
+              ],
+              "dogru": "B",
+              "aciklama": "Kazan dairesi (boiler room) güverte üstü bir mahal değil, geminin alt kısmında makine dairesi bünyesinde yer alır; boya deposu, acil jeneratör dairesi ve CO2 odası ise ana güverte/üst yapı seviyesindedir."
+            },
+            {
+              "id": 1063,
+              "soru": "Electrical power ________ to the DC ship's distribution board ________ a shunt or compound generator. (DC geminin dağıtım panosuna elektrik gücü bir şönt veya kompaund jeneratör ________ ________.)",
+              "secenekler": [
+                "A) supplies / from",
+                "B) is supplied / by",
+                "C) is supplying / into",
+                "D) supplied / to",
+                "E) has supplied / with"
+              ],
+              "dogru": "B",
+              "aciklama": "Elektrik gücü jeneratör tarafından sağlandığı için edilgen yapı ('is supplied') ve eylemi yapan kaynak önünde 'by' edatı ('is supplied by a generator') kullanılır."
+            },
+            {
+              "id": 1064,
+              "soru": "Vessel propellers are classified as being right hand or left hand. A right hand propeller turns clockwise when viewed from _____",
+              "secenekler": [
+                "A) The bow",
+                "B) The stern",
+                "C) The port side",
+                "D) The starboard side",
+                "E) Amidships"
+              ],
+              "dogru": "B",
+              "aciklama": "Sağ devirli (right-handed) bir pervane, geminin kıçından (from the stern / aft) başa doğru bakıldığında ileri yolda saat yönünde döner."
+            },
+            {
+              "id": 1065,
+              "soru": "The woman's children are her own __________. (Kadının çocukları onun öz __________.)",
+              "secenekler": [
+                "A) part and parcel",
+                "B) flesh and blood",
+                "C) ups and downs",
+                "D) odds and ends",
+                "E) wear and tear"
+              ],
+              "dogru": "B",
+              "aciklama": "'Flesh and blood' deyimi Türkçedeki 'kendi kanından canından / öz evladı' anlamına gelen kalıplaşmış İngilizce ifadedir."
+            },
+            {
+              "id": 1066,
+              "soru": "System cleanliness is very important to reduce ……… on the many finely fuel injection equipment. / Sistem temizliği, birçok hassas yakıt püskürtme ekipmanında ……… azaltmak için çok önemlidir.",
+              "secenekler": [
+                "A) Wear",
+                "B) Speed",
+                "C) Price.",
+                "D) Heat",
+                "E) Viscosity"
+              ],
+              "dogru": "A",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'Wear' seçeneğidir."
+            },
+            {
+              "id": 1067,
+              "soru": "The Adriatic Sea is a body ______ water separating the Italian Peninsula ______ the Balkan Peninsula. (Adriyatik Denizi, İtalya Yarımadası'nı Balkan Yarımadası'ndan ayıran bir su kütlesidir.)",
+              "secenekler": [
+                "A) in / to",
+                "B) of / from",
+                "C) with / by",
+                "D) for / into",
+                "E) on / between"
+              ],
+              "dogru": "B",
+              "aciklama": "'A body of water' (su kütlesi) ve 'separate A from B' (A'yı B'den ayırmak) sabit İngilizce edat kalıplarıdır."
+            },
+            {
+              "id": 1068,
+              "soru": "Safety valves are needed on a water-tube boiler to release any excess ________ from the boiler. (Su borulu bir kazanda kazandaki aşırı ________ tahliye etmek için emniyet valfleri gereklidir.)",
+              "secenekler": [
+                "A) feedwater",
+                "B) pressure (steam)",
+                "C) fuel oil",
+                "D) air",
+                "E) sludge"
+              ],
+              "dogru": "B",
+              "aciklama": "Kazan emniyet valfleri (safety valves), kazan basıncı izin verilen maksimum çalışma basıncını (MAWP) aştığında otomatik açılarak aşırı buhar basıncını (excess pressure) tahliye eder ve kazan patlamasını önler."
+            },
+            {
+              "id": 1069,
+              "soru": "Deniz cannot __________. He keeps eating all the food because the new cook's meals are delicious. (Deniz __________. Yeni aşçının yemekleri çok lezzetli olduğu için yemeye devam ediyor.)",
+              "secenekler": [
+                "A) keep himself",
+                "B) help himself",
+                "C) make himself",
+                "D) find himself",
+                "E) turn himself"
+              ],
+              "dogru": "B",
+              "aciklama": "'Cannot help oneself' (kendini tutamamak / engel olamamak) deyimi, bir eylemi yapmaktan alıkoyamama durumunu ifade eder."
+            },
+            {
+              "id": 1070,
+              "soru": "__________ the quick response of the engine room crew, the bilge fire would have spread to the main switchboard. (Makine dairesi personelinin hızlı müdahalesi __________, sintine yangını ana elektrik panosuna yayılacaktı.)",
+              "secenekler": [
+                "A) In addition to",
+                "B) But for",
+                "C) Because of",
+                "D) As well as",
+                "E) Despite"
+              ],
+              "dogru": "B",
+              "aciklama": "'But for + isim öbeği' (-olmasaydı / if it had not been for) kalıbı, 3. tip koşul anlamı vererek ana cümledeki 'would have + V3' yapısıyla kullanılır."
+            },
+            {
+              "id": 1071,
+              "soru": "I've edited 5 chapters of the manual this week so far, and by Friday we ________ the entire revision. (Bu hafta şimdiye kadar kılavuzun 5 bölümünü düzenledim ve Cuma gününe kadar tüm revizyonu ________.)",
+              "secenekler": [
+                "A) were finishing",
+                "B) had finished",
+                "C) have been finished",
+                "D) finished",
+                "E) will have finished"
+              ],
+              "dogru": "E",
+              "aciklama": "'By + gelecek zaman ifadesi' (by Friday) belirli bir gelecek noktasına kadar tamamlanmış olacak eylemler için Future Perfect ('will have finished') gerektirir."
+            },
+            {
+              "id": 1072,
+              "soru": "Ships' underwater hulls are coated with __________ paint to protect them from marine fouling organisms. (Gemilerin su altı karinaları deniz canlılarının yapışmasından korunmak için __________ boya ile boyanır.)",
+              "secenekler": [
+                "A) antifouling",
+                "B) chalk",
+                "C) enamel",
+                "D) lacquer",
+                "E) distemper"
+              ],
+              "dogru": "A",
+              "aciklama": "Karinada yosun, midye ve kekamoz oluşumunu (biofouling) engelleyerek tekne sürtünmesini düşük tutan özel deniz boyasına zehirli boya (antifouling paint) denir."
+            },
+            {
+              "id": 1073,
+              "soru": "In the mess room last night, the cook strongly recommended that we ________ the soup. (Dün gece yemekhanede aşçı çorbayı tatmamızı şiddetle tavsiye etti.)",
+              "secenekler": [
+                "A) should have tasted",
+                "B) taste",
+                "C) had tasted",
+                "D) tasting",
+                "E) to taste"
+              ],
+              "dogru": "B",
+              "aciklama": "'Recommend / suggest / insist + that + özne' yapısından sonra İngilizcede zaman ne olursa olsun yalın fiil (bare infinitive / subjunctive: 'taste' veya 'should taste') kullanılır."
+            },
+            {
+              "id": 1074,
+              "soru": "Which one is not studied in the same group as the others. / Hangisi diğerleriyle aynı grupta incelenmez.",
+              "secenekler": [
+                "A) Tween deck",
+                "B) Quarter",
+                "C) Stern",
+                "D) Bow",
+                "E) Port"
+              ],
+              "dogru": "A",
+              "aciklama": "Denizcilik mevzuatı ve gemi makineleri mühendisliği prensiplerine göre hatalı veya kapsam dışı olan ifade 'Tween deck' seçeneğidir; diğer şıklar teknik olarak doğrudur."
+            },
+            {
+              "id": 1075,
+              "soru": "Open Circuit …………… / Açık Devre ………………",
+              "secenekler": [
+                "A) it has a gap",
+                "B) it has not gap",
+                "C) none of them",
+                "D) excessive current",
+                "E) short circuit flow"
+              ],
+              "dogru": "A",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'it has a gap' seçeneğidir."
+            },
+            {
+              "id": 1076,
+              "soru": "Which of the following is not one of the equipments that should be ready to use on the deck near the enclosed space. / Aşağıdakilerden hangisi kapalı alanın yakınındaki güvertede kullanıma hazır olması gereken ekipmanlardan biri değildir.",
+              "secenekler": [
+                "A) Rescue crane used to remove the injured person from the tank",
+                "B) Stretchers",
+                "C) Portable breathing apparatus",
+                "D) Gas meter, toxic gas sensor",
+                "E) Life vest"
+              ],
+              "dogru": "E",
+              "aciklama": "Denizcilik mevzuatı ve gemi makineleri mühendisliği prensiplerine göre hatalı veya kapsam dışı olan ifade 'Life vest' seçeneğidir; diğer şıklar teknik olarak doğrudur."
+            },
+            {
+              "id": 1077,
+              "soru": "The Strait of Gibraltar connects two continents together; ________ it has been strategically important throughout history. (Cebelitarık Boğazı iki kıtayı birbirine bağlar; ________ tarih boyunca stratejik öneme sahip olmuştur.)",
+              "secenekler": [
+                "A) Even",
+                "B) Though",
+                "C) Since",
+                "D) Therefore",
+                "E) Although"
+              ],
+              "dogru": "D",
+              "aciklama": "İki bağımsız cümle arasında neden-sonuç ilişkisi kurarak 'bu nedenle / dolayısıyla' anlamı veren geçiş zarfı 'therefore'dur."
+            },
+            {
+              "id": 1078,
+              "soru": "Ships with hatch sterns that carry vehicles. / Araç taşıyan, kıçdan kapaklı gemiler.",
+              "secenekler": [
+                "A) OBO carriers",
+                "B) Bulk carriers",
+                "C) Tankers",
+                "D) Ferries",
+                "E) Container ships"
+              ],
+              "dogru": "D",
+              "aciklama": "Kıç kapaklı/rampalı olup araç ve yolcu taşımak için kullanılan gemiler (seçenekler arasında) feribotlardır (Ro-Pax / ferries); OBO, dökme yük, tanker ve konteyner gemileri bu yapıda değildir."
+            },
+            {
+              "id": 1079,
+              "soru": "What is the name of the dedicated space (usually located forward under the forecastle) where ship's paints and thinners are stored? (Genellikle baş kasara altında bulunan ve gemi boyaları ile tinerlerin saklandığı özel mahallin adı nedir?)",
+              "secenekler": [
+                "A) Chain locker",
+                "B) Steering gear flat",
+                "C) Pump room",
+                "D) Provision room",
+                "E) Paint room (Paint locker)"
+              ],
+              "dogru": "E",
+              "aciklama": "Boya ve yanıcı çözücülerin SOLAS gereği sabit yangın söndürme sistemiyle korunan, ayrı havalandırmalı olarak depolandığı mahalle boya odası/boya mağazası (paint room / paint locker) denir."
+            },
+            {
+              "id": 1080,
+              "soru": "The calorific value of a marine fuel oil represents the amount of __________ released when a unit mass of the fuel is completely burned. (Bir gemi yakıtının kalorifik değeri, birim kütlesi tamamen yakıldığında açığa çıkan __________ miktarını ifade eder.)",
+              "secenekler": [
+                "A) heat (thermal) energy",
+                "B) electrical voltage",
+                "C) water salinity",
+                "D) ash viscosity",
+                "E) air humidity"
+              ],
+              "dogru": "A",
+              "aciklama": "Yakıtın alt/üst ısıl değeri (calorific value - MJ/kg veya kJ/kg), 1 kg yakıtın tam yanması sonucu açığa çıkardığı ısıl enerji (heat / thermal energy) miktarını gösterir."
+            },
+            {
+              "id": 1081,
+              "soru": "International development banks primarily provide long-term loans and grants to support the __________. (Uluslararası kalkınma bankaları temel olarak __________ desteklemek için uzun vadeli kredi ve hibeler sağlar.)",
+              "secenekler": [
+                "A) scrapping of merchant vessels",
+                "B) development of developing countries",
+                "C) overhauling of auxiliary boilers",
+                "D) calibration of gas detectors",
+                "E) discharge of bilge water"
+              ],
+              "dogru": "B",
+              "aciklama": "Genel İngilizce okuma/anlama bağlamında kalkınma bankalarının temel işlevi gelişmekte olan ülkelerin kalkınmasını (development of developing countries) finanse etmektir."
+            },
+            {
+              "id": 1082,
+              "soru": "What should the engine room and deck crew pay special attention to when rough sea conditions are expected? (Fırtınalı ve dalgalı deniz koşulları beklendiğinde mürettebat nelere özellikle dikkat etmelidir?)",
+              "secenekler": [
+                "A) Check and secure all loose gear, spare parts, and watertight openings",
+                "B) Open all watertight doors for extra ventilation",
+                "C) Leave heavy spare pistons unsecured on the workshop floor",
+                "D) Drain the emergency generator day tank",
+                "E) Shut down the steering gear pumps"
+              ],
+              "dogru": "A",
+              "aciklama": "Ağır hava (heavy weather / rough sea) öncesi geminin sert yalpa hareketlerinde savrulup hasar veya yaralanma yaratmaması için tüm gevşek ekipman ve yedek parçalar (loose gear) emniyete alınmalıdır."
+            },
+            {
+              "id": 1083,
+              "soru": "In tanker operations, 'ullage' is measured as the vertical __________ from the top of the tank (reference point) down to the surface of the liquid cargo. (Tanker operasyonlarında 'ullage', tank tavanındaki ölçüm noktasından sıvı yüzeyine kadar olan dikey __________ olarak ölçülür.)",
+              "secenekler": [
+                "A) temperature",
+                "B) viscosity",
+                "C) salinity",
+                "D) distance / length (empty space height)",
+                "E) pressure"
+              ],
+              "dogru": "D",
+              "aciklama": "Ullage (boşluk mesafesi), bir sıvı tankında üst referans noktasından sıvı yüzeyine kadar ölçülen dikey uzunluk/mesafedir ve tanktaki genleşme payı ile kalan yük hacminin hesaplanmasında kullanılır."
+            },
+            {
+              "id": 1084,
+              "soru": "According to Archimedes' principle, a floating ship displaces a weight of water __________ its own weight. (Arşimet prensibine göre yüzen bir gemi, kendi ağırlığına __________ ağırlıkta suyun yerini değiştirir.)",
+              "secenekler": [
+                "A) equal to",
+                "B) greater than",
+                "C) less than",
+                "D) half of",
+                "E) double"
+              ],
+              "dogru": "A",
+              "aciklama": "Yüzme dengesi (Arşimet yasası) gereği bir geminin suya batıp dengede yüzebilmesi için taşırdığı suyun ağırlığı geminin toplam ağırlığına eşit (equal to) olmalıdır."
+            },
+            {
+              "id": 1085,
+              "soru": "Lubricating oil circulates through all moving parts in a _______ state when the engine is in operation, whereas it is thicker when the engine is cold. (Motor çalışırken yağlama yağı hareketli parçalarda _______ durumdadır; motor soğukken ise daha yoğundur.)",
+              "secenekler": [
+                "A) cold",
+                "B) warm",
+                "C) hot",
+                "D) chilly",
+                "E) frozen"
+              ],
+              "dogru": "C",
+              "aciklama": "Motor çalışma sıcaklığına ulaştığında yağlama yağı ısınarak sıcak (hot) ve akışkan hale gelir; motor soğukken ise viskozitesi yüksek (daha kalın) durumdadır."
+            },
+            {
+              "id": 1086,
+              "soru": "Which of the following is done to change the excitation current and the speed in shunt- connected direct current motors. / Şönt bağlantılı doğru akım motorlarında uyarma akımını ve hızı değiştirmek için aşağıdakilerden hangisi yapılır.",
+              "secenekler": [
+                "A) If we increase the excitation current, the number of revolutions will increase",
+                "B) If we reduce the excitation current, the number of revolutions will decrease",
+                "C) If we reduce the excitation current too much, the number of revolutions will not change",
+                "D) If we reduce the excitation current too much, the number of revolutions will increase a lot",
+                "E) Changing the excitation current does not change the number of revolutions."
+              ],
+              "dogru": "D",
+              "aciklama": "Şönt DC motorlarda devir sayısı uyarma akısı ile ters orantılıdır (n ∝ V/Φ); uyarma akımı aşırı azaltılırsa manyetik akı çok zayıflar ve motor devri tehlikeli derecede yükselir."
+            },
+            {
+              "id": 1087,
+              "soru": "What is the definition of GPS? (GPS tanımı nedir?)",
+              "secenekler": [
+                "A) The Global Positioning System, a satellite-based radionavigation system",
+                "B) A shipboard automatic fire extinguishing gas system",
+                "C) An underwater acoustic echo-sounding device for depth measurement",
+                "D) A high-pressure fuel injection timing controller",
+                "E) An international convention for preventing marine oil pollution"
+              ],
+              "dogru": "A",
+              "aciklama": "GPS (Global Positioning System / Küresel Konumlandırma Sistemi), uydular üzerinden geminin enlem, boylam, hız ve zaman bilgilerini yüksek hassasiyetle belirleyen uydu tabanlı radyo seyir sistemidir."
+            },
+            {
+              "id": 1088,
+              "soru": "Security is very strict at this port, __________ too many tourists arrive every summer. (Her yaz çok sayıda turistin geldiği bu limanda güvenlik oldukça sıkıdır.)",
+              "secenekler": [
+                "A) which",
+                "B) whom",
+                "C) where",
+                "D) whose",
+                "E) what"
+              ],
+              "dogru": "C",
+              "aciklama": "Öncesindeki yer ismini ('this port') niteleyip 'orada' ('at this port') zarf görevini üstlenen ilgi zamiri (relative adverb) 'where'dir."
+            },
+            {
+              "id": 1089,
+              "soru": "The cook made dessert last night. He insisted that we ________ it before the main course. (Aşçı dün gece tatlı yaptı. Ana yemekten önce onu ________ ısrar etti.)",
+              "secenekler": [
+                "A) should have been",
+                "B) had eaten",
+                "C) eat",
+                "D) eating",
+                "E) to eat"
+              ],
+              "dogru": "C",
+              "aciklama": "'Insist that + özne' kalıbı subjunctive yapı gerektirir; ana cümle geçmiş zaman olsa bile yan cümlede fiil yalın halde ('eat' veya 'should eat') kullanılır."
+            },
+            {
+              "id": 1090,
+              "soru": "Patient: 'Is it really necessary to take this medication every day?' Doctor: 'Yes, __________.' (Hasta: 'Bu ilacı her gün almak gerçekten gerekli mi?' Doktor: 'Evet, __________.')",
+              "secenekler": [
+                "A) you should throw all your prescriptions overboard",
+                "B) it is strictly necessary to keep your health under control",
+                "C) it is never needed during long sea voyages",
+                "D) taking medicine is prohibited on merchant ships",
+                "E) only the ship's carpenter can prescribe it"
+              ],
+              "dogru": "B",
+              "aciklama": "Diyalog tamamlamada hastanın tedavinin gerekliliğine ilişkin sorusuna doktorun verdiği mantıklı ve tıbbi açıdan tutarlı yanıt, sağlığını korumak için gerekli olduğunu vurgulamasıdır."
+            },
+            {
+              "id": 1091,
+              "soru": "Where can I find the ballast tank inspection deadline. / Balast tankı muayene son tarihi nerede bulunur.",
+              "secenekler": [
+                "A) PMS",
+                "B) Ballast",
+                "C) Manuel",
+                "D) Certificate",
+                "E) Engine log book"
+              ],
+              "dogru": "A",
+              "aciklama": "Gemi makineleri, elektrik ve gemi inşası mühendisliği esaslarına göre bu sistemin/terimin doğru teknik karşılığı 'PMS' seçeneğidir."
+            },
+            {
+              "id": 1092,
+              "soru": "He angular movement of a vessel about a horizontal line drawn from its bow to its stern is ………… / Geminin başından kıçına uzanan yatay bir eksen etrafındaki açısal hareketine ne ad verilir.",
+              "secenekler": [
+                "A) pitching",
+                "B) rolling",
+                "C) heaving",
+                "D) swaying",
+                "E) yawing"
+              ],
+              "dogru": "B",
+              "aciklama": "Geminin baş-kıç (boyuna) ekseni etrafında sancak ve iskeleye doğru yaptığı yanal salınım hareketine yalpa (rolling) denir."
+            },
+            {
+              "id": 1093,
+              "soru": "I ________ addicted to television, but I hardly watch any television on the ship. (Eskiden televizyona bağımlıydım ama gemide neredeyse hiç televizyon izlemiyorum.)",
+              "secenekler": [
+                "A) am used to",
+                "B) use to be",
+                "C) getting used to",
+                "D) used to be",
+                "E) would be"
+              ],
+              "dogru": "D",
+              "aciklama": "Geçmişte var olup bugün sona ermiş bir alışkanlık veya durumu ifade etmek için 'used to be' + sıfat ('used to be addicted to') yapısı kullanılır."
+            },
+            {
+              "id": 1094,
+              "soru": "Yes, that is ………. what the said ………. the stuation. / Evet, durum hakkında söyledikleri tam olarak buydu.",
+              "secenekler": [
+                "A) absolutely / about",
+                "B) exact / for",
+                "C) realistically / off",
+                "D) already / of",
+                "E) completely / for"
+              ],
+              "dogru": "A",
+              "aciklama": "Kesin onay anlamında 'absolutely' zarfı ve 'durum hakkında söylemek' anlamında 'about the situation' edat kullanımı doğrudur."
+            },
+            {
+              "id": 1095,
+              "soru": "The master of the vessel finally agreed to release news of the accident, but he did so ………… / Geminin kaptanı sonunda kaza haberini yayınlamayı kabul etti, ancak bunu ……… yaptı.",
+              "secenekler": [
+                "A) regularly",
+                "B) terribly",
+                "C) reasonably",
+                "D) extremely",
+                "E) reluctantly"
+              ],
+              "dogru": "E",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'reluctantly' ifadesidir."
+            },
+            {
+              "id": 1096,
+              "soru": "………… otherwise agreed in writing all discounts and coin missions obtained by the managers in the course of the management of to vessel shall be credited to the owners. / ……… yazılı olarak kararlaştırılmadıkça, geminin yönetimi sırasında yöneticiler tarafından elde edilen tüm indirimler ve madeni para komisyonları sahiplerine aktarılacaktır.",
+              "secenekler": [
+                "A) Unless",
+                "B) Provided that",
+                "C) Because",
+                "D) As",
+                "E) In order that"
+              ],
+              "dogru": "A",
+              "aciklama": "'Unless otherwise agreed in writing' (yazılı olarak aksi kararlaştırılmadıkça) deniz hukuku ve gemi işletme sözleşmelerinde standart olarak kullanılan hukuki kalıptır."
+            },
+            {
+              "id": 1097,
+              "soru": "Dissipated in the resistor. / Dirençte harcanan (dağıtılan) güç hangisidir.",
+              "secenekler": [
+                "A) P = V × I",
+                "B) P = V² / R",
+                "C) P = I² × R",
+                "D) P = I² / R",
+                "E) All except D"
+              ],
+              "dogru": "E",
+              "aciklama": "Ohm yasası (V = I × R) kullanılarak bir dirençte harcanan elektrik gücü P = V×I = I²×R = V²/R formüllerinin üçüyle de hesaplanabilir; yalnızca P = I²/R yanlıştır."
+            },
+            {
+              "id": 1098,
+              "soru": "I don't think I can stand this excessive engine room noise __________. (Bu aşırı makine dairesi gürültüsüne __________ dayanabileceğimi sanmıyorum.)",
+              "secenekler": [
+                "A) already",
+                "B) any longer",
+                "C) still",
+                "D) as well",
+                "E) too much more"
+              ],
+              "dogru": "B",
+              "aciklama": "Olumsuz cümlelerde 'artık / daha fazla' anlamı vermek için cümle sonunda 'any longer' (veya 'anymore') zarf öbeği kullanılır."
+            },
+            {
+              "id": 1099,
+              "soru": "The PSC inspector spoke much longer than he was supposed to, __________ everyone was already exhausted. (PSC müfettişi konuşması gerekenden çok daha uzun konuştu, __________ herkes zaten çok yorgundu.)",
+              "secenekler": [
+                "A) because of",
+                "B) in order to",
+                "C) due to",
+                "D) even though",
+                "E) so that"
+              ],
+              "dogru": "D",
+              "aciklama": "İki tam cümle arasında 'olmasına rağmen' şeklinde zıtlık kuran bağlaç 'even though'dur; because of ve due to ise yalnızca isim öbeği alır."
+            },
+            {
+              "id": 1100,
+              "soru": "The lignum vitae in a stern tube bearing is normally lubricated with ……………… / Bir kıç borusu yatağındaki lignum vitae normalde ……………… ile yağlanır.",
+              "secenekler": [
+                "A) Seawater",
+                "B) Fresh water",
+                "C) Grease",
+                "D) Oil",
+                "E) Tallow"
+              ],
+              "dogru": "A",
+              "aciklama": "Geleneksel kovan şaftı (stern tube) yataklarında kullanılan sert peygamber ağacı (lignum vitae) yatakları doğrudan deniz suyu (seawater) ile yağlanır ve soğutulur."
+            },
+            {
+              "id": 1101,
+              "soru": "What is it called when the bow and stern drafts of a ship are equal. / Geminin baş ve kıç draftlarının (su çekimlerinin) eşit olmasına ne denir.",
+              "secenekler": [
+                "A) Half trim",
+                "B) Full trim",
+                "C) Bow trim",
+                "D) Even keel",
+                "E) Stern trim"
+              ],
+              "dogru": "D",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Even keel' ifadesidir."
+            },
+            {
+              "id": 1102,
+              "soru": "What is the middle section of a ship called? (Geminin orta kısmına ne denir?)",
+              "secenekler": [
+                "A) Forecastle",
+                "B) Stern",
+                "C) Amidships",
+                "D) Poop deck",
+                "E) Quarter"
+              ],
+              "dogru": "C",
+              "aciklama": "Geminin baş (bow) ve kıç (stern) bölümleri arasında kalan orta bölgesine 'amidships' (gemi ortası) denir."
+            },
+            {
+              "id": 1103,
+              "soru": "The Chief Engineer was talking to the Bosun. The Master entered the room. What should they do? (Başmühendis lostromo ile konuşuyordu. Kaptan odaya girdi. Ne yapmaları gerekir?)",
+              "secenekler": [
+                "A) Ignore the Master and continue talking",
+                "B) Leave the room immediately without speaking",
+                "C) They should stand up and greet the Master",
+                "D) Ask the Master to wait outside",
+                "E) Sound the general alarm"
+              ],
+              "dogru": "C",
+              "aciklama": "Denizcilik örf, adet ve hiyerarşi kuralları gereği Kaptan (Master) gemideki en üst otoritedir; odaya girdiğinde ayağa kalkılıp selamlanmalıdır."
+            },
+            {
+              "id": 1104,
+              "soru": "The vessel is put at risk, if the officer of watch is preoccupied with charts when there is a risk of ……………… / Vardiya zabiti, ……………… riski varken haritalarla meşgul olursa, gemi risk altına girer.",
+              "secenekler": [
+                "A) Collision",
+                "B) Hellsman",
+                "C) Relieve watch",
+                "D) Notice no matter",
+                "E) bunkering"
+              ],
+              "dogru": "A",
+              "aciklama": "İngilizce koşul (Conditional) veya dilek cümlesi zaman uyumu kurallarına göre cümleyi gramer açısından doğru tamamlayan yapı 'Collision' seçeneğidir."
+            },
+            {
+              "id": 1105,
+              "soru": "I have been trying to do this for hours, but something always seems to ………… me. / Bunu saatlerdir yapmaya çalışıyorum ama bir şey hep beni ………… gibi görünüyor.",
+              "secenekler": [
+                "A) cut",
+                "B) interrupt",
+                "C) cover",
+                "D) repeat",
+                "E) interpose"
+              ],
+              "dogru": "B",
+              "aciklama": "Cümledeki zaman zarfı ve eylemler arası zaman ilişkisi gereği doğru fiil çekimi/zaman yapısı 'interrupt' seçeneğidir."
+            },
+            {
+              "id": 1106,
+              "soru": "Merchant vessel do not inclued …………. / Ticaret gemileri ………… içermez.",
+              "secenekler": [
+                "A) Reefers",
+                "B) Dredgers",
+                "C) Cargo ships",
+                "D) Sport crafts",
+                "E) Auxilart vessels"
+              ],
+              "dogru": "D",
+              "aciklama": "Denizcilik İngilizcesi gramer, edat ve kelime bilgisi kurallarına göre cümleyi anlam ve yapı bakımından doğru tamamlayan seçenek 'Sport crafts' ifadesidir."
+            },
+            {
+              "id": 1107,
+              "soru": "Radar __________ prior to and during the Second World War, and since then it __________ widely for marine navigation. (Radar İkinci Dünya Savaşı öncesinde ve sırasında __________ ve o zamandan beri deniz seyrüseferinde yaygın olarak __________.)",
+              "secenekler": [
+                "A) is invented / used",
+                "B) has invented / was used",
+                "C) invented / is using",
+                "D) was developed / has been used",
+                "E) was inventing / had used"
+              ],
+              "dogru": "D",
+              "aciklama": "Geçmişte belirli bir tarihte ('Second World War') yapılan işlem Past Simple Passive ('was developed'), 'since then' ile bugüne uzanan kullanım ise Present Perfect Passive ('has been used') gerektirir."
+            },
+            {
+              "id": 1108,
+              "soru": "Which verb tense is used in the sentence 'This week I have studied 5 chapters of SOLAS so far'? ('This week I have studied 5 chapters of SOLAS so far' cümlesinde hangi zaman yapısı kullanılır?)",
+              "secenekler": [
+                "A) Present Perfect",
+                "B) Past Simple",
+                "C) Future Continuous",
+                "D) Past Perfect",
+                "E) Present Continuous"
+              ],
+              "dogru": "A",
+              "aciklama": "'So far' (şimdiye kadar) ve henüz bitmemiş zaman dilimi ('this week') ifadeleri, geçmişte başlayıp şu ana kadar tamamlanan miktarı gösteren Present Perfect Tense (have/has + V3) kullanımını zorunlu kılar."
+            },
+            {
+              "id": 1109,
+              "soru": "Which option gives the correct order of electrical machines that: (1) does not change the form of electrical energy, (2) converts electrical energy into mechanical energy, and (3) converts mechanical energy into electrical energy?",
+              "secenekler": [
+                "A) Motor, transformer, generator",
+                "B) Transformer, motor, generator",
+                "C) Generator, motor, transformer",
+                "D) Transformer, generator, motor",
+                "E) Rectifier, stator, rotor"
+              ],
+              "dogru": "B",
+              "aciklama": "Trafo (transformer) AC elektrik enerjisinin türünü değiştirmeden yalnızca gerilim/akım seviyesini dönüştürür; motor elektrik enerjisini mekanik enerjiye, jeneratör ise mekanik enerjiyi elektrik enerjisine çevirir."
+            },
+            {
+              "id": 1110,
+              "soru": "Why is it necessary to ventilate a compartment containing storage batteries? (Akülerin bulunduğu bir odayı havalandırmak neden gereklidir?)",
+              "secenekler": [
+                "A) To increase the specific gravity of the electrolyte",
+                "B) To lower the ambient oxygen level below 10%",
+                "C) To disperse flammable and explosive hydrogen gas released during charging",
+                "D) To prevent corrosion on the propeller shaft",
+                "E) To warm up the battery terminals"
+              ],
+              "dogru": "C",
+              "aciklama": "Aküler şarj sırasında patlayıcı ve yanıcı hidrojen gazı ürettiğinden, ortamda patlama sınırına ulaşmasını önlemek için akü odasının sürekli havalandırılması zorunludur."
+            },
+            {
+              "id": 1111,
+              "soru": "Unlike a commuter ferry used for short point-to-point crossings, a ship specifically designed for long-distance leisure voyages with luxury accommodation is a __________. (Kısa mesafeli geçiş yapan feribotların aksine, lüks konaklamalı uzun tatil seferleri için tasarlanmış yolcu gemisi hangisidir?)",
+              "secenekler": [
+                "A) Bulk carrier",
+                "B) Tugboat",
+                "C) Oil tanker",
+                "D) Cruise ship",
+                "E) Dredger"
+              ],
+              "dogru": "D",
+              "aciklama": "Feribotlar kısa mesafede yolcu/araç taşımacılığı yaparken, kruvaziyerler (cruise ships) yüksek konforlu uzun turistik deniz yolculukları için tasarlanmıştır."
+            },
+            {
+              "id": 1112,
+              "soru": "Under the crane, __________ a crowd of people watching the heavy lift, and __________ all wearing safety helmets. (Vincin altında ağır kaldırmayı izleyen bir kalabalık __________ ve hepsi baret __________.)",
+              "secenekler": [
+                "A) there were / it was",
+                "B) it was / there were",
+                "C) they were / there was",
+                "D) there is / they was",
+                "E) there was / they were"
+              ],
+              "dogru": "E",
+              "aciklama": "'A crowd of people' tekil bir topluluk adı olarak 'there was' ile ifade edilir; devamında kalabalıktaki bireylere ('all wearing') atıf yapıldığından çoğul 'they were' kullanılır."
+            },
+            {
+              "id": 1113,
+              "soru": "Which English verb phrase correctly means 'to hoist and display a ship's national or courtesy flag'? (Bir geminin bayrağını göndere çekmek anlamına gelen doğru İngilizce fiil öbeği hangisidir?)",
+              "secenekler": [
+                "A) Sink a flag",
+                "B) Anchor a flag",
+                "C) Fly a flag",
+                "D) Weld a flag",
+                "E) Pump a flag"
+              ],
+              "dogru": "C",
+              "aciklama": "Denizcilik İngilizcesinde bir geminin bayrak çekmesi veya belirli bir devletin bayrağını taşıması 'fly a flag' (ör. flying the Turkish flag) ifadesiyle belirtilir."
+            },
+            {
+              "id": 1114,
+              "soru": "In Maritime English vocabulary, which word is closest in meaning to 'affair' or 'matter requiring response'? (Denizcilik İngilizcesinde 'affair' / iş, olay veya müdahale gerektiren durum kelimesine anlamca en yakın sözcük hangisidir?)",
+              "secenekler": [
+                "A) Action",
+                "B) Anchor",
+                "C) Boiler",
+                "D) Rudder",
+                "E) Ballast"
+              ],
+              "dogru": "A",
+              "aciklama": "İngilizce kelime bilgisinde 'affair' (iş, mesele, eylem/faaliyet) bağlama göre 'action / matter' (eylem/iş) ile eşleşir."
+            },
+            {
+              "id": 1115,
+              "soru": "Which English noun refers to the quality of having experience, knowledge, and good judgment? (Deneyim, bilgi ve sağduyulu karar verme yeteneğini ifade eden İngilizce isim hangisidir?)",
+              "secenekler": [
+                "A) Negligence",
+                "B) Wisdom",
+                "C) Friction",
+                "D) Corrosion",
+                "E) Cavitation"
+              ],
+              "dogru": "B",
+              "aciklama": "'Wisdom' (bilgelik/sağduyu), bilgi ve deneyime dayalı doğru muhakeme yapabilme niteliğini tanımlayan isimdir."
+            },
+            {
+              "id": 1116,
+              "soru": "Who represents the shipowner in a port to arrange pilotage, berthing, customs clearance, crew changes, and supplies? (Bir limanda armatörü temsil ederek kılavuzluk, yanaşma, gümrük, personel değişimi ve ikmal işlerini yürüten kişi/kuruluş kimdir?)",
+              "secenekler": [
+                "A) Chief Steward",
+                "B) Fitter",
+                "C) Oiler",
+                "D) Lookout",
+                "E) Shipping Agent"
+              ],
+              "dogru": "E",
+              "aciklama": "Gemi acentesi (Shipping Agent), geminin liman uğraklarında resmi mercilerle tüm gümrük, sağlık, ikmal, kılavuzluk ve personel işlemlerini armatör adına yürütür."
+            },
+            {
+              "id": 1117,
+              "soru": "Which independent power unit located above the uppermost continuous deck automatically supplies electrical power to essential safety systems during a main power blackout? (Ana elektrik kesintisinde / blackout durumunda temel emniyet sistemlerine otomatik güç sağlayan ve en üst sürekli güverte üzerinde yer alan bağımsız ünite hangisidir?)",
+              "secenekler": [
+                "A) Shaft generator",
+                "B) Cargo winch motor",
+                "C) Emergency generator",
+                "D) Exhaust gas economizer",
+                "E) Main air compressor"
+              ],
+              "dogru": "C",
+              "aciklama": "SOLAS Bölüm II-1 Kural 43 gereği acil durum jeneratörü (emergency generator), ana güç kesildiğinde en geç 45 saniye içinde otomatik devreye girerek acil aydınlatma, seyir, yangın ve dümen sistemlerini besler."
+            },
+            {
+              "id": 1118,
+              "soru": "There were _________ spare parts left uncatalogued in the store that it took two days to count them. (Depoda o kadar çok kayıt dışı yedek parça vardı ki saymak iki gün sürdü.)",
+              "secenekler": [
+                "A) so much",
+                "B) so many",
+                "C) too little",
+                "D) such a much",
+                "E) very few than"
+              ],
+              "dogru": "B",
+              "aciklama": "'Spare parts' sayılabilir çoğul bir isim olduğu ve devamında 'that' sonuç cümleciği geldiği için 'o kadar çok ... ki' anlamında 'so many ... that' kalıbı kullanılır."
+            },
+            {
+              "id": 1119,
+              "soru": "If the vessel does not reduce speed before entering the heavy storm, it __________ severe pounding and structural stress. (Gemi şiddetli fırtınaya girmeden önce süratini düşürmezse, sert baş vuruntusu ve yapısal gerilmelerle __________.)",
+              "secenekler": [
+                "A) faced",
+                "B) had faced",
+                "C) was facing",
+                "D) will face",
+                "E) has been faced"
+              ],
+              "dogru": "D",
+              "aciklama": "Koşul cümleciği Present Simple ('does not reduce' - Type 1 Conditional) olduğundan ana cümlede gelecek zaman sonucu olarak 'will + V1' ('will face') kullanılır."
+            },
+            {
+              "id": 1120,
+              "soru": "Which area of a ship is directly exposed to the weather, sea spray, and sunlight? (Geminin hava koşullarına, deniz serpintisine ve güneşe doğrudan maruz kalan bölümü hangisidir?)",
+              "secenekler": [
+                "A) Double bottom",
+                "B) Outer (weather) deck",
+                "C) Crankcase",
+                "D) Engine control room",
+                "E) Chain locker"
+              ],
+              "dogru": "B",
+              "aciklama": "Geminin dış hava ve deniz etkilerine açık üst güvertesine açık güverte / dış güverte (outer deck / weather deck) denir."
+            },
+            {
+              "id": 1121,
+              "soru": "In basic marine electrical safety, how is electric shock fundamentally defined? (Temel gemi elektrik emniyetinde elektrik çarpması nasıl tanımlanır?)",
+              "secenekler": [
+                "A) It is the storage of chemical energy in an electrolyte",
+                "B) It is the cooling of generator windings by a fan",
+                "C) It is the flow of electric current through the human body",
+                "D) It is the reduction of voltage in a step-down transformer",
+                "E) It is the measurement of insulation resistance with a megger"
+              ],
+              "dogru": "C",
+              "aciklama": "Elektrik çarpması, insan vücudunun canlı iletken ile toprak veya başka bir faz arasında devre kurarak üzerinden elektrik akımı geçmesi (flow of current through the body) olayıdır."
+            },
+            {
+              "id": 1122,
+              "soru": "What is the watertight structural space between the outer bottom shell plating and the inner bottom (tank top) plating of a ship called? (Geminin dış dip kaplama sacı ile iç dip / tank top sacı arasındaki su geçirmez yapısal alana ne denir?)",
+              "secenekler": [
+                "A) Double bottom",
+                "B) Forecastle",
+                "C) Poop deck",
+                "D) Funnel casing",
+                "E) Bridge wing"
+              ],
+              "dogru": "A",
+              "aciklama": "Çift dip (double bottom), karaya oturma halinde dış karina delinse bile suyun ambarlara veya makine dairesine girmesini önleyen ve balast/yakıt tankı olarak kullanılan koruyucu yapıdır."
+            },
+            {
+              "id": 1123,
+              "soru": "What is the narrow empty watertight space separating two adjacent tanks (such as a fuel oil tank and a fresh water or cargo tank) to prevent contamination? (Yakıt tankı ile tatlı su veya yük tankı gibi iki bitişik tankı ayırarak karışmayı önleyen dar boş su geçirmez bölmeye ne denir?)",
+              "secenekler": [
+                "A) Hawsepipe",
+                "B) Scupper",
+                "C) Chain locker",
+                "D) Cofferdam",
+                "E) Superheater"
+              ],
+              "dogru": "D",
+              "aciklama": "Koferdam (cofferdam), birbirine karışması tehlikeli veya sakıncalı sıvıların (ör. yakıt-tatlı su, yük-makine dairesi) bulunduğu tanklar arasında sızıntı bariyeri oluşturan dar boş güvenlik bölmesidir."
+            },
+            {
+              "id": 1124,
+              "soru": "Which verb means 'to rise and fall irregularly in number, voltage, pressure, or level'? (Sayı, gerilim, basınç veya seviye bakımından düzensiz şekilde inip çıkmak / dalgalanmak anlamına gelen fiil hangisidir?)",
+              "secenekler": [
+                "A) Fluctuates",
+                "B) Solidifies",
+                "C) Lubricates",
+                "D) Calibrates",
+                "E) Insulates"
+              ],
+              "dogru": "A",
+              "aciklama": "'Fluctuate' (dalgalanmak), makine dairesi parametrelerinde (ör. jeneratör gerilimi, yakıt basıncı veya devir sayısı) düzensiz iniş çıkışları tanımlamak için kullanılan teknik fiildir."
+            },
+            {
+              "id": 1125,
+              "soru": "What type of electricity is generated by friction between dissimilar materials or fluid flow in pipelines and poses an ignition hazard on tankers? (Farklı malzemelerin sürtünmesi veya borulardaki akışkan hareketiyle oluşan ve tankerlerde tutuşma tehlikesi yaratan elektrik türü hangisidir?)",
+              "secenekler": [
+                "A) Alternating current",
+                "B) Static electricity",
+                "C) Three-phase power",
+                "D) Eddy current",
+                "E) Shore power"
+              ],
+              "dogru": "B",
+              "aciklama": "Statik elektrik (static electricity), sürtünme ve yüksek hızlı yakıt/yük akışı sonucu yüzeylerde biriken durağan elektrik yüküdür; tankerlerde kıvılcım riskine karşı topraklama (bonding/earthing) ve düşük başlangıç yükleme hızı uygulanır."
             }
           ]
         }
