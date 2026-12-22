@@ -46,6 +46,10 @@ let currentMode = "dashboard"; // 'dashboard' | 'study' | 'exam' | 'errors' | 's
 let currentCourseId = "";
 let currentTestId = "";
 let searchQuery = "";
+let searchMode = "smart"; // 'smart' | 'all' | 'exact'
+let searchScope = "current"; // 'current' | 'course'
+let searchDebounceTimer = null;
+const searchIndexCache = new Map();
 let pageSize = 50; // 10 | 50 | 100
 let currentPage = 1;
 let currentErrorOrderIds = []; // Hata havuzu sayfalama sırasında şık basınca sıra bozulmasın diye sabitlenir
@@ -78,18 +82,73 @@ function createEmptyCustomDb() {
   };
 }
 
+function toCleanArray(val) {
+  if (Array.isArray(val)) return val.filter((x) => x !== null && x !== undefined);
+  if (val && typeof val === "object") {
+    return Object.keys(val)
+      .sort((a, b) => Number(a) - Number(b))
+      .map((k) => val[k])
+      .filter((x) => x !== null && x !== undefined);
+  }
+  return [];
+}
+
+function normalizeMapOfArrays(obj, itemMapper = null) {
+  const out = {};
+  if (!obj || typeof obj !== "object") return out;
+  Object.keys(obj).forEach((key) => {
+    const arr = toCleanArray(obj[key]);
+    out[key] = itemMapper ? arr.map(itemMapper).filter(Boolean) : arr;
+  });
+  return out;
+}
+
+function normalizeTestObject(t) {
+  if (!t || typeof t !== "object") return null;
+  const qs = toCleanArray(t.questions).map((q, idx) => ({
+    id: q && q.id !== undefined && q.id !== null ? q.id : idx + 1,
+    soru: String((q && q.soru) || "").trim(),
+    secenekler: toCleanArray(q && q.secenekler).map(String),
+    dogru: String((q && (q.dogru || q.dogru_cevap)) || "A").trim().charAt(0).toUpperCase(),
+    aciklama: String((q && q.aciklama) || "").trim()
+  }));
+  return {
+    id: String(t.id || `test_${Date.now()}`),
+    name: String(t.name || "Özel Test"),
+    questions: qs
+  };
+}
+
 function normalizeCustomDb(raw) {
   const base = createEmptyCustomDb();
   if (!raw || typeof raw !== "object") return base;
   return {
     updatedAt: Number(raw.updatedAt || 0),
-    addedCourses: Array.isArray(raw.addedCourses) ? raw.addedCourses : [],
-    addedTests: raw.addedTests && typeof raw.addedTests === "object" ? raw.addedTests : {},
-    deletedTestIds: raw.deletedTestIds && typeof raw.deletedTestIds === "object" ? raw.deletedTestIds : {},
-    addedQuestions: raw.addedQuestions && typeof raw.addedQuestions === "object" ? raw.addedQuestions : {},
-    deletedQuestions: raw.deletedQuestions && typeof raw.deletedQuestions === "object" ? raw.deletedQuestions : {},
+    addedCourses: toCleanArray(raw.addedCourses).map((c) => {
+      if (!c || typeof c !== "object" || !c.id) return null;
+      return { ...c, tests: toCleanArray(c.tests).map(normalizeTestObject).filter(Boolean) };
+    }).filter(Boolean),
+    addedTests: normalizeMapOfArrays(raw.addedTests, normalizeTestObject),
+    deletedTestIds: normalizeMapOfArrays(raw.deletedTestIds, String),
+    addedQuestions: normalizeMapOfArrays(raw.addedQuestions, (q) => q && typeof q === "object" ? {
+      id: q.id,
+      soru: String(q.soru || "").trim(),
+      secenekler: toCleanArray(q.secenekler).map(String),
+      dogru: String(q.dogru || q.dogru_cevap || "A").trim().charAt(0).toUpperCase(),
+      aciklama: String(q.aciklama || "").trim()
+    } : null),
+    deletedQuestions: normalizeMapOfArrays(raw.deletedQuestions),
     editedQuestions: raw.editedQuestions && typeof raw.editedQuestions === "object" ? raw.editedQuestions : {}
   };
+}
+
+function countCustomTests(dbObj) {
+  let count = 0;
+  if (!dbObj || !dbObj.addedTests) return 0;
+  Object.values(dbObj.addedTests).forEach((arr) => {
+    count += toCleanArray(arr).length;
+  });
+  return count;
 }
 
 function loadLocalCustomDb() {
@@ -101,13 +160,19 @@ function loadLocalCustomDb() {
   }
 }
 
-function saveLocalCustomDb(syncToCloud = true) {
+async function saveLocalCustomDb(syncToCloud = true) {
   customDb.updatedAt = Date.now();
-  localStorage.setItem(CUSTOM_DB_KEY, JSON.stringify(customDb));
+  try {
+    localStorage.setItem(CUSTOM_DB_KEY, JSON.stringify(customDb));
+  } catch (storageErr) {
+    console.error("localStorage kotası aşıldı:", storageErr);
+    showToast("Tarayıcı yerel depolama alanı doldu! Yalnızca buluta yazmayı deniyorum.", "warn");
+  }
   buildEffectiveDatabase();
   if (syncToCloud) {
-    pushCustomDbToCloud();
+    return await pushCustomDbToCloud();
   }
+  return { ok: true };
 }
 
 // Eski IndexedDB (v2) içinde yerel olarak eklenmiş Test 5 vb. testleri tek seferlik kurtarır
@@ -195,7 +260,7 @@ async function migrateLegacyIndexedDbIfNeeded() {
     });
 
     if (migratedCount > 0) {
-      saveLocalCustomDb(true);
+      await saveLocalCustomDb(true);
       showToast(`Önceki sürümde eklediğin ${migratedCount} test/düzenleme buluta aktarıldı!`, "success");
       return true;
     }
@@ -391,9 +456,13 @@ document.addEventListener("DOMContentLoaded", async () => {
     showToast("Uyarı: database.js dosyası bu klasörde bulunamadı. Soruların görünmesi için database.js dosyasını index.html yanına koyun.", "warn");
   }
 
-  // Eski yerel testleri kurtar ve bulut ile eşitle
-  await migrateLegacyIndexedDbIfNeeded();
+  // Önce buluttaki güncel veriyi çek, ardından varsa eksik kalan eski yerel testleri güvenle ekle
   await initCloudSync();
+  const migrated = await migrateLegacyIndexedDbIfNeeded();
+  if (migrated) {
+    populateCourseSelectors();
+    refreshActiveScreen();
+  }
 });
 
 function applyInitialThemeAndLayout() {
@@ -411,6 +480,12 @@ function applyInitialThemeAndLayout() {
   }
   updatePageSizeButtons();
 
+  // Arama modu tercihi
+  if (["smart", "all", "exact"].includes(prefs.searchMode)) {
+    searchMode = prefs.searchMode;
+  }
+  updateSearchOptionButtons();
+
   // Sol çekmece: Mobilde (<1100px) daima kapalı başlar; masaüstünde tercihi hatırlar
   const isMobile = window.innerWidth < 1100;
   if (isMobile || prefs.sidebarCollapsed === true) {
@@ -427,6 +502,15 @@ function updateThemeIcons() {
 function updatePageSizeButtons() {
   document.querySelectorAll(".seg-btn").forEach((btn) => {
     btn.classList.toggle("active", Number(btn.getAttribute("data-pagesize")) === pageSize);
+  });
+}
+
+function updateSearchOptionButtons() {
+  document.querySelectorAll("[data-searchmode]").forEach((btn) => {
+    btn.classList.toggle("active", btn.getAttribute("data-searchmode") === searchMode);
+  });
+  document.querySelectorAll("[data-searchscope]").forEach((btn) => {
+    btn.classList.toggle("active", btn.getAttribute("data-searchscope") === searchScope);
   });
 }
 
@@ -621,21 +705,46 @@ function bindUIEvents() {
     refreshActiveScreen();
   });
 
-  // Arama Çubuğu
+  // Arama Çubuğu (120ms debounce ile 1800+ soruda sıfır kasma)
   const searchInput = document.getElementById("searchInput");
   const clearSearchBtn = document.getElementById("clearSearchBtn");
   searchInput.addEventListener("input", (e) => {
     searchQuery = e.target.value.trim();
     currentPage = 1;
     clearSearchBtn.classList.toggle("hidden", searchQuery.length === 0);
-    renderQuestionListScreen();
+    clearTimeout(searchDebounceTimer);
+    searchDebounceTimer = setTimeout(() => {
+      renderQuestionListScreen();
+    }, 120);
   });
   clearSearchBtn.addEventListener("click", () => {
+    clearTimeout(searchDebounceTimer);
     searchInput.value = "";
     searchQuery = "";
     currentPage = 1;
     clearSearchBtn.classList.add("hidden");
     renderQuestionListScreen();
+  });
+
+  // Arama Modu (Akıllı / Tüm Kelimeler / Birebir)
+  document.querySelectorAll("[data-searchmode]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      searchMode = btn.getAttribute("data-searchmode");
+      currentPage = 1;
+      savePref("searchMode", searchMode);
+      updateSearchOptionButtons();
+      if (searchQuery.length > 0) renderQuestionListScreen();
+    });
+  });
+
+  // Arama Kapsamı (Bu Test / Tüm Ders)
+  document.querySelectorAll("[data-searchscope]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      searchScope = btn.getAttribute("data-searchscope");
+      currentPage = 1;
+      updateSearchOptionButtons();
+      if (searchQuery.length > 0) renderQuestionListScreen();
+    });
   });
 
   // Sayfa Boyutu (1-10 / 1-50 / 1-100)
@@ -754,10 +863,15 @@ function bindUIEvents() {
     closeSyncModal();
   });
   document.getElementById("forcePushSyncBtn").addEventListener("click", async () => {
-    await pushProgressToCloud();
-    await pushCustomDbToCloud();
-    showToast("Bu cihazdaki tüm veriler ve testler buluta yazıldı.", "success");
-    closeSyncModal();
+    const r1 = await pushProgressToCloud();
+    const r2 = await pushCustomDbToCloud();
+    if (r1.ok && r2.ok) {
+      showToast(`Bu cihazdaki veriler ve ${countCustomTests(customDb)} özel test buluta yazıldı.`, "success");
+      closeSyncModal();
+    } else {
+      const msg = !r2.ok ? r2.message : r1.message;
+      showToast(`Buluta yazılamadı: ${msg}`, "error");
+    }
   });
 
   // Deneme Sınavı
@@ -1131,9 +1245,265 @@ function renderDashboard() {
 // ============================================================================
 // 7. SORU LİSTELEME, SAYFALAMA (1-10 / 1-50 / 1-100) VE SON KALINAN SORU
 // ============================================================================
+const SEARCH_STOPWORDS = new Set([
+  "ve", "ile", "bir", "bu", "su", "da", "de", "ki", "mi", "mu", "ne", "ya", "en", "icin", "gibi", "daha", "cok",
+  "the", "of", "in", "to", "a", "an", "is", "are", "was", "were", "for", "on", "at", "by", "as", "or", "be", "it", "that", "this", "which", "what"
+]);
+
+function normalizeSearchText(str) {
+  return String(str || "")
+    .replace(/İ/g, "i")
+    .replace(/I/g, "ı")
+    .toLocaleLowerCase("tr-TR")
+    .replace(/ç/g, "c")
+    .replace(/ğ/g, "g")
+    .replace(/ı/g, "i")
+    .replace(/ö/g, "o")
+    .replace(/ş/g, "s")
+    .replace(/ü/g, "u")
+    .replace(/[âàá]/g, "a")
+    .replace(/[îìí]/g, "i")
+    .replace(/[ûùú]/g, "u")
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+}
+
+function getQuestionSearchIndex(q) {
+  const sig = `${q.soru.length}|${(q.secenekler || []).length}|${(q.aciklama || "").length}|${q.soru.slice(0, 20)}`;
+  const cached = searchIndexCache.get(q.uniqueId);
+  if (cached && cached.sig === sig) return cached;
+
+  const normSoru = normalizeSearchText(q.soru);
+  const normOpts = normalizeSearchText((q.secenekler || []).join(" "));
+  const normExp = normalizeSearchText(q.aciklama || "");
+  const normAll = `${normSoru} ${normOpts} ${normExp}`.trim();
+
+  const soruWords = normSoru ? Array.from(new Set(normSoru.split(" "))) : [];
+  const optsWords = normOpts ? Array.from(new Set(normOpts.split(" "))) : [];
+  const expWords = normExp ? Array.from(new Set(normExp.split(" "))) : [];
+
+  const entry = { sig, normSoru, normOpts, normExp, normAll, soruWords, optsWords, expWords };
+  searchIndexCache.set(q.uniqueId, entry);
+  return entry;
+}
+
+// Damerau-Levenshtein (eksik harf, fazla harf, yanlış harf ve bitişik harf yer değiştirmesi = 1 hata)
+function boundedEditDistance(a, b, maxDist) {
+  const lenA = a.length;
+  const lenB = b.length;
+  if (Math.abs(lenA - lenB) > maxDist) return maxDist + 1;
+  if (a === b) return 0;
+
+  let prevPrev = new Int16Array(lenB + 1);
+  let prev = new Int16Array(lenB + 1);
+  let curr = new Int16Array(lenB + 1);
+
+  for (let j = 0; j <= lenB; j++) prev[j] = j;
+
+  for (let i = 1; i <= lenA; i++) {
+    curr[0] = i;
+    let rowMin = curr[0];
+    const chA = a.charCodeAt(i - 1);
+
+    for (let j = 1; j <= lenB; j++) {
+      const cost = chA === b.charCodeAt(j - 1) ? 0 : 1;
+      let val = prev[j] + 1; // silme
+      const ins = curr[j - 1] + 1; // ekleme
+      const sub = prev[j - 1] + cost; // değiştirme
+      if (ins < val) val = ins;
+      if (sub < val) val = sub;
+
+      if (i > 1 && j > 1 && chA === b.charCodeAt(j - 2) && a.charCodeAt(i - 2) === b.charCodeAt(j - 1)) {
+        const trans = prevPrev[j - 2] + 1;
+        if (trans < val) val = trans;
+      }
+
+      curr[j] = val;
+      if (val < rowMin) rowMin = val;
+    }
+
+    if (rowMin > maxDist) return maxDist + 1;
+
+    const tmp = prevPrev;
+    prevPrev = prev;
+    prev = curr;
+    curr = tmp;
+  }
+
+  return prev[lenB];
+}
+
+function scoreTokenInField(token, words, fullText, allowFuzzy) {
+  if (!fullText) return 0;
+
+  // 1. Tam kelime veya kelime başı eşleşmesi (en yüksek kalite)
+  for (let i = 0; i < words.length; i++) {
+    const w = words[i];
+    if (w === token) return 1.0;
+    if (w.startsWith(token)) return 0.9;
+  }
+
+  // 2. Kelime içi parça eşleşmesi (örn. "valf" -> "egzozvalfi" veya "seperat" -> "seperator")
+  if (token.length >= 3 && fullText.includes(token)) return 0.78;
+
+  // 3. Kullanıcı kelimenin sonuna fazladan ek/harf yazdıysa (örn. "seperatorler" vs "seperator")
+  if (token.length >= 5) {
+    for (let i = 0; i < words.length; i++) {
+      const w = words[i];
+      if (w.length >= 4 && token.startsWith(w)) return 0.76;
+    }
+  }
+
+  if (!allowFuzzy || token.length < 4) return 0;
+
+  // 4. Yazım hatası toleransı (4-6 harf: 1 hata, 7+ harf: 2 hata; Türkçe ekler için kök öneki kontrolü dahil)
+  const maxDist = token.length >= 7 ? 2 : 1;
+  let best = 0;
+  for (let i = 0; i < words.length; i++) {
+    const w = words[i];
+    if (w.length < 3) continue;
+
+    if (Math.abs(w.length - token.length) <= maxDist) {
+      const d = boundedEditDistance(token, w, maxDist);
+      if (d <= maxDist) {
+        const s = d === 1 ? 0.66 : 0.56;
+        if (s > best) best = s;
+        if (best >= 0.66) return best;
+      }
+    }
+
+    // Türkçe ek almış uzun kelimede yazım hatası (örn. "yaglma" vs "yaglama", "seperatru" vs "seperatoru")
+    if (token.length >= 5 && w.length > token.length && w.charCodeAt(0) === token.charCodeAt(0)) {
+      const prefixA = w.slice(0, token.length);
+      const d1 = boundedEditDistance(token, prefixA, 1);
+      if (d1 <= 1) return 0.64;
+      if (w.length >= token.length + 1) {
+        const prefixB = w.slice(0, token.length + 1);
+        const d2 = boundedEditDistance(token, prefixB, 1);
+        if (d2 <= 1) return 0.62;
+      }
+    }
+  }
+
+  return best;
+}
+
+function scoreTokenOnQuestion(token, idx, allowFuzzy) {
+  const s1 = scoreTokenInField(token, idx.soruWords, idx.normSoru, allowFuzzy);
+  if (s1 >= 0.9) return s1 * 1.4;
+  const s2 = scoreTokenInField(token, idx.optsWords, idx.normOpts, allowFuzzy);
+  const s3 = scoreTokenInField(token, idx.expWords, idx.normExp, allowFuzzy);
+  return Math.max(s1 * 1.4, s2 * 1.0, s3 * 0.65);
+}
+
+function filterAndRankBySearch(pool, rawQuery) {
+  const normQuery = normalizeSearchText(rawQuery);
+  if (!normQuery) return pool;
+
+  const idMatch = normQuery.match(/^(?:soru\s+)?(\d+)$/);
+  const exactIdStr = idMatch ? idMatch[1] : null;
+
+  // MOD 3: BİREBİR ARAMA
+  if (searchMode === "exact") {
+    const exactMatches = [];
+    pool.forEach((q, origIdx) => {
+      const idx = getQuestionSearchIndex(q);
+      const isId = exactIdStr && String(q.id) === exactIdStr;
+      const inSoru = idx.normSoru.includes(normQuery);
+      const inOpts = idx.normOpts.includes(normQuery);
+      const inExp = idx.normExp.includes(normQuery);
+      if (isId || inSoru || inOpts || inExp) {
+        const score = (isId ? 1000 : 0) + (inSoru ? 100 : 0) + (inOpts ? 50 : 0) + (inExp ? 20 : 0);
+        exactMatches.push({ q, score, origIdx });
+      }
+    });
+    exactMatches.sort((a, b) => b.score - a.score || a.origIdx - b.origIdx);
+    return exactMatches.map((x) => x.q);
+  }
+
+  // Kelimelere ayır (tekrarları temizle)
+  const rawTokens = Array.from(new Set(normQuery.split(" ").filter(Boolean)));
+  if (rawTokens.length === 0) return pool;
+
+  // MOD 2: TÜM KELİMELER (Sıradan bağımsız, yazılan tüm kelimelerin bir arada geçtiği sorular)
+  if (searchMode === "all") {
+    const allMatches = [];
+    pool.forEach((q, origIdx) => {
+      const idx = getQuestionSearchIndex(q);
+      if (exactIdStr && String(q.id) === exactIdStr) {
+        allMatches.push({ q, score: 1000, origIdx });
+        return;
+      }
+      let totalScore = 0;
+      for (let i = 0; i < rawTokens.length; i++) {
+        const tScore = scoreTokenOnQuestion(rawTokens[i], idx, true);
+        if (tScore <= 0) return; // Her kelime mutlaka eşleşmeli
+        totalScore += tScore;
+      }
+      if (idx.normSoru.includes(normQuery)) totalScore += 60;
+      else if (idx.normOpts.includes(normQuery)) totalScore += 30;
+      allMatches.push({ q, score: totalScore, origIdx });
+    });
+    allMatches.sort((a, b) => b.score - a.score || a.origIdx - b.origIdx);
+    return allMatches.map((x) => x.q);
+  }
+
+  // MOD 1: AKILLI ARAMA (Varsayılan — Yazım hatası + fazla/eksik kelime toleransı + skora göre sıralama)
+  let tokens = rawTokens;
+  if (rawTokens.length >= 3) {
+    const meaningful = rawTokens.filter((t) => t.length >= 2 && !SEARCH_STOPWORDS.has(t));
+    if (meaningful.length >= 2) tokens = meaningful;
+  }
+
+  // Kaç kelimenin eşleşmesi gerekiyor?
+  // 1 kelime -> 1/1 | 2 kelime -> 2/2 | 3 kelime -> en az 2/3 | 4+ kelime (cümle) -> en az %55
+  let minRequired = tokens.length;
+  if (tokens.length === 3) minRequired = 2;
+  else if (tokens.length >= 4) minRequired = Math.max(2, Math.ceil(tokens.length * 0.55));
+
+  const ranked = [];
+  pool.forEach((q, origIdx) => {
+    const idx = getQuestionSearchIndex(q);
+    let score = 0;
+
+    if (exactIdStr && String(q.id) === exactIdStr) {
+      score += 1000;
+    }
+
+    let matchedCount = 0;
+    let tokenQualitySum = 0;
+    for (let i = 0; i < tokens.length; i++) {
+      const ts = scoreTokenOnQuestion(tokens[i], idx, true);
+      if (ts > 0) {
+        matchedCount++;
+        tokenQualitySum += ts;
+      }
+    }
+
+    if (score === 0 && matchedCount < minRequired) return;
+
+    // Tam ifade bonusu
+    if (tokens.length >= 2) {
+      if (idx.normSoru.includes(normQuery)) score += 220;
+      else if (idx.normOpts.includes(normQuery)) score += 130;
+      else if (idx.normExp.includes(normQuery)) score += 60;
+    }
+
+    // Kapsama oranı (tüm kelimeleri eşleşenler kısmi eşleşenlerin her zaman üstünde çıkar)
+    const coverage = matchedCount / tokens.length;
+    score += coverage * 150 + tokenQualitySum * 25;
+
+    ranked.push({ q, score, origIdx });
+  });
+
+  ranked.sort((a, b) => b.score - a.score || a.origIdx - b.origIdx);
+  return ranked.map((x) => x.q);
+}
+
 function getFilteredQuestionPool() {
   const state = loadCourseState(currentCourseId);
-  let pool = getQuestionsForScope(currentCourseId, currentTestId);
+  const effectiveTestId = (searchQuery.length > 0 && searchScope === "course") ? "ALL_COMBINED" : currentTestId;
+  let pool = getQuestionsForScope(currentCourseId, effectiveTestId);
 
   if (currentMode === "errors") {
     pool = pool.filter((q) => state.status[q.uniqueId] === "wrong");
@@ -1157,13 +1527,7 @@ function getFilteredQuestionPool() {
   }
 
   if (searchQuery.length > 0) {
-    const qLower = searchQuery.toLocaleLowerCase("tr-TR");
-    pool = pool.filter((q) => {
-      const matchId = String(q.id) === qLower || `soru ${q.id}` === qLower;
-      const matchText = q.soru.toLocaleLowerCase("tr-TR").includes(qLower);
-      const matchOpts = (q.secenekler || []).some((opt) => opt.toLocaleLowerCase("tr-TR").includes(qLower));
-      return matchId || matchText || matchOpts;
-    });
+    pool = filterAndRankBySearch(pool, searchQuery);
   }
 
   return pool;
@@ -1228,8 +1592,17 @@ function renderQuestionListScreen() {
   const canAddQuestion = currentTestId && currentTestId !== "ALL_COMBINED" && Boolean(getTestById(currentCourseId, currentTestId));
   toolbarAddQBtn.classList.toggle("hidden", !canAddQuestion);
 
+  const scopeGroupEl = document.getElementById("searchScopeGroup");
+  if (scopeGroupEl) {
+    scopeGroupEl.classList.toggle("hidden", currentTestId === "ALL_COMBINED" || !currentTestId);
+  }
+  updateSearchOptionButtons();
+
   updateGoToLastButtonState();
-  document.getElementById("questionCountBadge").textContent = `${pool.length} Soru`;
+  const isCourseSearchActive = searchQuery.length > 0 && searchScope === "course" && currentTestId !== "ALL_COMBINED";
+  document.getElementById("questionCountBadge").textContent = searchQuery.length > 0
+    ? `${pool.length} Eşleşme${isCourseSearchActive ? " (Tüm Ders)" : ""}`
+    : `${pool.length} Soru`;
 
   // Sayfalama Hesabı
   const totalPages = Math.max(1, Math.ceil(pool.length / pageSize));
@@ -2219,7 +2592,7 @@ async function handleAddNewTest() {
       questions: normalizedQuestions
     });
 
-    saveLocalCustomDb(true);
+    const syncRes = await saveLocalCustomDb(true);
 
     currentCourseId = targetCourseId;
     document.getElementById("courseSelect").value = currentCourseId;
@@ -2233,7 +2606,11 @@ async function handleAddNewTest() {
 
     closeUploadModal();
     refreshActiveScreen();
-    showToast(`"${testNameInput}" (${normalizedQuestions.length} soru) eklendi ve buluta eşitlendi!`, "success");
+    if (syncRes && syncRes.ok) {
+      showToast(`"${testNameInput}" (${normalizedQuestions.length} soru) eklendi ve buluta eşitlendi!`, "success");
+    } else {
+      showToast(`"${testNameInput}" bu cihaza eklendi fakat BULUTA GİTMEDİ (${syncRes ? syncRes.message : "Ağ hatası"})!`, "error");
+    }
   } catch (err) {
     alert("JSON formatı hatalı!\nDetay: " + err.message);
   }
@@ -2298,11 +2675,15 @@ async function handleConfirmAddQuestion() {
     if (optE) secenekler.push(`E) ${optE}`);
 
     const newQ = { id: nextId, soru, secenekler, dogru, aciklama };
-    appendQuestionsToCustomDb(currentCourseId, testObj.id, [newQ], isCustomTest);
+    const syncRes = await appendQuestionsToCustomDb(currentCourseId, testObj.id, [newQ], isCustomTest);
     closeAddQuestionModal();
     populateTestSelector();
     refreshActiveScreen();
-    showToast(`Soru ${nextId}, ${testObj.name} içine eklendi ve eşitlendi.`, "success");
+    if (syncRes && syncRes.ok) {
+      showToast(`Soru ${nextId}, ${testObj.name} içine eklendi ve buluta eşitlendi.`, "success");
+    } else {
+      showToast(`Soru bu cihaza eklendi ama buluta yazılamadı (${syncRes ? syncRes.message : "Hata"}).`, "error");
+    }
   } else {
     const fileInput = document.getElementById("addBulkFile");
     let raw = document.getElementById("addBulkTextarea").value.trim();
@@ -2326,18 +2707,22 @@ async function handleConfirmAddQuestion() {
         dogru: String(item.dogru || item.dogru_cevap || "A").trim().charAt(0).toUpperCase(),
         aciklama: String(item.aciklama || "").trim()
       }));
-      appendQuestionsToCustomDb(currentCourseId, testObj.id, newQuestions, isCustomTest);
+      const syncRes = await appendQuestionsToCustomDb(currentCourseId, testObj.id, newQuestions, isCustomTest);
       closeAddQuestionModal();
       populateTestSelector();
       refreshActiveScreen();
-      showToast(`${newQuestions.length} yeni soru ${testObj.name} içine eklendi ve eşitlendi!`, "success");
+      if (syncRes && syncRes.ok) {
+        showToast(`${newQuestions.length} yeni soru ${testObj.name} içine eklendi ve buluta eşitlendi!`, "success");
+      } else {
+        showToast(`Sorular bu cihaza eklendi ama buluta yazılamadı (${syncRes ? syncRes.message : "Hata"}).`, "error");
+      }
     } catch (err) {
       alert("JSON formatı hatalı!\nDetay: " + err.message);
     }
   }
 }
 
-function appendQuestionsToCustomDb(courseId, testId, questionsArr, isCustomTest) {
+async function appendQuestionsToCustomDb(courseId, testId, questionsArr, isCustomTest) {
   if (isCustomTest) {
     const targetTest = (customDb.addedTests[courseId] || []).find((t) => t.id === testId);
     if (targetTest) {
@@ -2347,7 +2732,7 @@ function appendQuestionsToCustomDb(courseId, testId, questionsArr, isCustomTest)
     if (!customDb.addedQuestions[testId]) customDb.addedQuestions[testId] = [];
     customDb.addedQuestions[testId].push(...questionsArr);
   }
-  saveLocalCustomDb(true);
+  return await saveLocalCustomDb(true);
 }
 
 function handleDeleteSingleQuestion(courseId, testId, questionId) {
@@ -2583,8 +2968,24 @@ function updateSyncCodeLabels() {
   if (modalEl) modalEl.textContent = code;
 }
 
+let lastSyncMessage = "Hazır";
+
+function formatFirebaseHttpError(status) {
+  if (status === 401 || status === 403) return `HTTP ${status} — Firebase yazma/okuma izni reddedildi (Rules kontrol edin)`;
+  if (status === 413) return `HTTP 413 — Veri boyutu çok büyük`;
+  return `HTTP ${status}`;
+}
+
+function updateSyncDiagText() {
+  const el = document.getElementById("syncDiagText");
+  if (!el) return;
+  const customCount = countCustomTests(customDb);
+  el.textContent = `Bu cihazdaki özel test: ${customCount} • Durum: ${lastSyncMessage}`;
+}
+
 function openSyncModal() {
   updateSyncCodeLabels();
+  updateSyncDiagText();
   document.getElementById("syncCodeInput").value = "";
   document.getElementById("syncModal").classList.remove("hidden");
   syncBodyScrollLock(false);
@@ -2614,7 +3015,7 @@ async function initCloudSync() {
 
 // Yalnızca ilerleme verisini PATCH ile yazar (customDb'yi ezmez ve her tıklamada büyük test verisi yollamaz)
 async function pushProgressToCloud() {
-  if (!FIREBASE_URL || FIREBASE_URL.includes("SENIN-PROJEN")) return;
+  if (!FIREBASE_URL || FIREBASE_URL.includes("SENIN-PROJEN")) return { ok: false, message: "Firebase URL tanımlı değil" };
   const code = getOrCreateSyncCode();
   setSyncStatus("syncing");
 
@@ -2645,16 +3046,29 @@ async function pushProgressToCloud() {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload)
     });
-    setSyncStatus(res.ok ? "synced" : "error");
+    if (!res.ok) {
+      const msg = formatFirebaseHttpError(res.status);
+      lastSyncMessage = msg;
+      setSyncStatus("error");
+      updateSyncDiagText();
+      return { ok: false, status: res.status, message: msg };
+    }
+    lastSyncMessage = `Eşitlendi (${new Date().toLocaleTimeString("tr-TR")})`;
+    setSyncStatus("synced");
+    updateSyncDiagText();
+    return { ok: true };
   } catch (err) {
+    lastSyncMessage = "Bağlantı hatası";
     setSyncStatus("error");
+    updateSyncDiagText();
     console.warn("İlerleme buluta gönderilemedi:", err);
+    return { ok: false, message: "İnternet bağlantısı kurulamadı" };
   }
 }
 
 // Kişiye özel eklenen/silinen/düzenlenen test ve soruları ayrı düğüme yazar
 async function pushCustomDbToCloud() {
-  if (!FIREBASE_URL || FIREBASE_URL.includes("SENIN-PROJEN")) return;
+  if (!FIREBASE_URL || FIREBASE_URL.includes("SENIN-PROJEN")) return { ok: false, message: "Firebase URL tanımlı değil" };
   const code = getOrCreateSyncCode();
   setSyncStatus("syncing");
 
@@ -2665,10 +3079,23 @@ async function pushCustomDbToCloud() {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(customDb)
     });
-    setSyncStatus(res.ok ? "synced" : "error");
+    if (!res.ok) {
+      const msg = formatFirebaseHttpError(res.status);
+      lastSyncMessage = msg;
+      setSyncStatus("error");
+      updateSyncDiagText();
+      return { ok: false, status: res.status, message: msg };
+    }
+    lastSyncMessage = `Eşitlendi (${new Date().toLocaleTimeString("tr-TR")})`;
+    setSyncStatus("synced");
+    updateSyncDiagText();
+    return { ok: true };
   } catch (err) {
+    lastSyncMessage = "Bağlantı hatası";
     setSyncStatus("error");
+    updateSyncDiagText();
     console.warn("Özel testler buluta gönderilemedi:", err);
+    return { ok: false, message: "İnternet bağlantısı kurulamadı" };
   }
 }
 
@@ -2678,9 +3105,13 @@ async function pullAllFromCloud(code, showNotification = false) {
 
   try {
     const cleanUrl = FIREBASE_URL.replace(/\/+$/, "");
-    const res = await fetch(`${cleanUrl}/users/${code}.json`);
+    const res = await fetch(`${cleanUrl}/users/${code}.json`, { cache: "no-store" });
     if (!res.ok) {
+      const msg = formatFirebaseHttpError(res.status);
+      lastSyncMessage = msg;
       setSyncStatus("error");
+      updateSyncDiagText();
+      if (showNotification) showToast(`Buluttan çekilemedi: ${msg}`, "error");
       return;
     }
     const cloudData = await res.json();
@@ -2689,18 +3120,29 @@ async function pullAllFromCloud(code, showNotification = false) {
       // 1. Önce kişisel veritabanı değişikliklerini (eklenen testler/sorular) çek
       if (cloudData.customDb) {
         const remoteCustom = normalizeCustomDb(cloudData.customDb);
-        // Bulut daha güncelse veya manuel eşitleme istendiyse bulutu al
-        if (showNotification || remoteCustom.updatedAt >= customDb.updatedAt) {
+        // Bulut daha güncelse, manuel eşitleme istendiyse veya yerelde hiç özel veri yoksa bulutu al
+        if (showNotification || customDb.updatedAt === 0 || remoteCustom.updatedAt >= customDb.updatedAt) {
           customDb = remoteCustom;
-          localStorage.setItem(CUSTOM_DB_KEY, JSON.stringify(customDb));
+          try { localStorage.setItem(CUSTOM_DB_KEY, JSON.stringify(customDb)); } catch (_) {}
           buildEffectiveDatabase();
         } else if (customDb.updatedAt > remoteCustom.updatedAt) {
-          // Yerel customDb daha güncelse buluta gönder
-          pushCustomDbToCloud();
+          // Yerel customDb daha güncelse: buluttaki ek testleri kaybetmeden birleştirip gönder
+          Object.keys(remoteCustom.addedTests || {}).forEach((cid) => {
+            const deletedSet = new Set(customDb.deletedTestIds[cid] || []);
+            if (!customDb.addedTests[cid]) customDb.addedTests[cid] = [];
+            (remoteCustom.addedTests[cid] || []).forEach((rt) => {
+              if (!deletedSet.has(rt.id) && !customDb.addedTests[cid].some((lt) => lt.id === rt.id)) {
+                customDb.addedTests[cid].push(rt);
+              }
+            });
+          });
+          try { localStorage.setItem(CUSTOM_DB_KEY, JSON.stringify(customDb)); } catch (_) {}
+          buildEffectiveDatabase();
+          await pushCustomDbToCloud();
         }
       } else if (customDb.updatedAt > 0) {
         // Bulutta henüz customDb yoksa yereldeki özel testleri buluta yolla
-        pushCustomDbToCloud();
+        await pushCustomDbToCloud();
       }
 
       // 2. Ders istatistiklerini çek (Yıldızları silen eski bug tamamen giderildi!)
@@ -2714,7 +3156,7 @@ async function pullAllFromCloud(code, showNotification = false) {
               answers: remoteCourse.answers && typeof remoteCourse.answers === "object" ? remoteCourse.answers : {},
               status: remoteCourse.status && typeof remoteCourse.status === "object" ? remoteCourse.status : {},
               errorCounts: remoteCourse.errorCounts && typeof remoteCourse.errorCounts === "object" ? remoteCourse.errorCounts : {},
-              stars: Array.isArray(remoteCourse.stars) ? remoteCourse.stars : []
+              stars: toCleanArray(remoteCourse.stars)
             };
             localStorage.setItem(courseKey, JSON.stringify(cleanState));
           } else {
@@ -2724,8 +3166,9 @@ async function pullAllFromCloud(code, showNotification = false) {
       }
 
       // 3. Sınav geçmişini ve son kalınan soruyu çek
-      if (Array.isArray(cloudData.examHistory)) {
-        localStorage.setItem("goss_exam_history_v2", JSON.stringify(cloudData.examHistory));
+      const remoteHistory = toCleanArray(cloudData.examHistory);
+      if (remoteHistory.length > 0) {
+        localStorage.setItem("goss_exam_history_v2", JSON.stringify(remoteHistory));
       } else {
         localStorage.removeItem("goss_exam_history_v2");
       }
@@ -2737,18 +3180,29 @@ async function pullAllFromCloud(code, showNotification = false) {
       populateCourseSelectors();
       refreshActiveScreen();
 
+      const syncedTestCount = countCustomTests(customDb);
+      lastSyncMessage = `Eşitlendi (${new Date().toLocaleTimeString("tr-TR")})`;
+      updateSyncDiagText();
+
       if (showNotification) {
-        showToast(`"${code}" profili (testler ve ilerleme) eşitlendi!`, "success");
+        showToast(`"${code}" profili eşitlendi (${syncedTestCount} özel test)!`, "success");
       }
     } else if (showNotification) {
-      await pushProgressToCloud();
-      await pushCustomDbToCloud();
-      showToast(`"${code}" kodu buluta tanımlandı.`, "success");
+      const r1 = await pushProgressToCloud();
+      const r2 = await pushCustomDbToCloud();
+      if (r1.ok && r2.ok) {
+        showToast(`"${code}" kodu buluta tanımlandı.`, "success");
+      } else {
+        showToast(`Buluta yazılamadı: ${!r2.ok ? r2.message : r1.message}`, "error");
+      }
     }
     setSyncStatus("synced");
   } catch (err) {
+    lastSyncMessage = "Bağlantı/işleme hatası";
     setSyncStatus("error");
-    if (showNotification) showToast("İnternet bağlantısı kurulamadı.", "error");
+    updateSyncDiagText();
+    console.error("Buluttan çekme hatası:", err);
+    if (showNotification) showToast("Eşitleme sırasında hata oluştu: " + err.message, "error");
   }
 }
 
@@ -3003,7 +3457,7 @@ async function handleImportDbFileSelected(e) {
   }
 }
 
-function handleConfirmImportDb() {
+async function handleConfirmImportDb() {
   if (!pendingImportedDb) return;
 
   const baseCourses = (window.INITIAL_DATABASE && Array.isArray(window.INITIAL_DATABASE.courses))
@@ -3076,9 +3530,13 @@ function handleConfirmImportDb() {
     });
   });
 
-  saveLocalCustomDb(true);
+  const syncRes = await saveLocalCustomDb(true);
   populateCourseSelectors();
   refreshActiveScreen();
   closeImportDbModal();
-  showToast("Veritabanı mevcut ilerlemen korunarak yüklendi ve buluta eşitlendi!", "success");
+  if (syncRes && syncRes.ok) {
+    showToast("Veritabanı mevcut ilerlemen korunarak yüklendi ve buluta eşitlendi!", "success");
+  } else {
+    showToast(`Veritabanı yerelde yüklendi ama buluta yazılamadı (${syncRes ? syncRes.message : "Hata"}).`, "error");
+  }
 }

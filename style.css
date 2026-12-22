@@ -2431,3 +2431,68 @@ body.sidebar-collapsed .app-shell {
   background: var(--bg-wrong);
   color: var(--col-wrong);
 }
+
+
+/* ARAMA FİLTRE ÇUBUĞU (AKILLI / TÜM KELİMELER / BİREBİR + KAPSAM) */
+.search-options-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+  padding: 7px 12px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.search-opt-group {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.search-opt-label {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-right: 2px;
+}
+
+.search-chip {
+  padding: 4px 9px;
+  border-radius: 5px;
+  border: 1px solid var(--border);
+  background: var(--bg-surface-alt);
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.14s ease;
+  white-space: nowrap;
+}
+
+.search-chip:hover {
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+
+.search-chip.active {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: var(--accent-border);
+}
+
+@media (max-width: 768px) {
+  .search-options-bar {
+    padding: 8px 10px;
+    gap: 8px;
+  }
+  .search-chip {
+    font-size: 11.5px;
+    padding: 4px 8px;
+  }
+}

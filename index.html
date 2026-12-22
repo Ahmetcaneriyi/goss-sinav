@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=9">
+  <link rel="stylesheet" href="style.css?v=11">
 </head>
 <body>
 
@@ -422,7 +422,7 @@
         <div class="filter-toolbar">
           <div class="search-box">
             <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            <input type="text" id="searchInput" class="search-input" placeholder="Soru no, kelime veya şık ara...">
+            <input type="text" id="searchInput" class="search-input" placeholder="Soru no, kelime veya cümle ara (yazım hatası tolere edilir)...">
             <button id="clearSearchBtn" class="search-clear-btn hidden" aria-label="Aramayı Temizle">✕</button>
           </div>
 
@@ -433,6 +433,22 @@
               <button class="seg-btn active" data-pagesize="50">1-50</button>
               <button class="seg-btn" data-pagesize="100">1-100</button>
             </div>
+          </div>
+        </div>
+
+        <!-- ARAMA FİLTRE ÇUBUĞU -->
+        <div class="search-options-bar" id="searchOptionsBar">
+          <div class="search-opt-group" role="group" aria-label="Arama Eşleşme Modu">
+            <span class="search-opt-label">Mod:</span>
+            <button type="button" class="search-chip active" data-searchmode="smart" title="Yazım hatasını, Türkçe karakter farkını ve cümledeki fazla/eksik kelimeleri tolere eder; en yakın eşleşmeleri en üste sıralar">Akıllı</button>
+            <button type="button" class="search-chip" data-searchmode="all" title="Yazdığın tüm kelimelerin (sırasından bağımsız) bir arada geçtiği soruları getirir">Tüm Kelimeler</button>
+            <button type="button" class="search-chip" data-searchmode="exact" title="Yazdığın ifadenin birebir geçtiği soruları getirir">Birebir</button>
+          </div>
+
+          <div class="search-opt-group" id="searchScopeGroup" role="group" aria-label="Arama Kapsamı">
+            <span class="search-opt-label">Kapsam:</span>
+            <button type="button" class="search-chip active" data-searchscope="current" title="Yalnızca seçili test içinde arar">Bu Test</button>
+            <button type="button" class="search-chip" data-searchscope="course" title="Seçili dersteki tüm testlerde arar">Tüm Ders</button>
           </div>
         </div>
 
@@ -653,6 +669,7 @@
             <strong id="modalCurrentSyncCode" class="mono-text">GOSS-....</strong>
             <button id="copySyncCodeBtn" class="btn-outline">Kopyala</button>
           </div>
+          <div id="syncDiagText" class="muted-text" style="margin-top:8px; font-size:12px;"></div>
         </div>
         <div class="form-field" style="margin-top:16px;">
           <label for="syncCodeInput">Başka Cihazın Kodunu Bağla</label>
@@ -714,6 +731,6 @@
   <div id="toastContainer" class="toast-container" aria-live="polite"></div>
 
   <script src="database.js?v=8"></script>
-  <script src="app.js?v=9"></script>
+  <script src="app.js?v=11"></script>
 </body>
 </html>
